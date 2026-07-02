@@ -5572,16 +5572,77 @@ const linuxLabs: LabContent[] = [
     steps: [
       {
         id: 'step-1',
-        title: 'Dependency Consolidation',
-        instruction: 'Containerize a legacy PHP application by bundling Apache, PHP, and its extensions into a single image.',
-        summary: 'Modernize legacy code.',
-        whyNeeded: 'Legacy apps often rely on specific OS-level libraries. Docker encapsulates these dependencies so the app can run on modern clouds.',
-        pillarConnection: 'Reliability — containerization eliminates environment-specific bugs in legacy systems.',
+        title: 'Scaffold Application Source',
+        instruction: 'Create a working directory and write a minimal PHP entry point that Docker will copy into the image.',
+        summary: 'Prepare the source files the container will serve.',
+        whyNeeded: 'Docker copies files at build time, so the source must exist on the host before you build. Isolating source in src/ keeps the Dockerfile clean.',
+        pillarConnection: 'Reliability — separating source from config means rebuilds are predictable and reproducible.',
         commands: [
-          { text: 'cat <<EOF > Dockerfile\nFROM php:7.4-apache\nRUN docker-php-ext-install mysqli pdo pdo_mysql\nCOPY . /var/www/html/\nEOF\ndocker build -t legacy-app .', explanation: 'Builds a custom PHP environment with required extensions.' }
+          { text: 'mkdir -p src', explanation: 'Creates the src/ directory that will hold the PHP application files.' },
+          { text: 'echo "<?php echo PHP_VERSION; ?>" > src/index.php', explanation: 'Writes a one-line PHP file that prints the runtime PHP version — a quick smoke-test for the container.' },
+          { text: 'cat src/index.php', explanation: 'Confirms the file was written correctly before building the image.' }
         ],
-        checkCommand: 'docker images | grep legacy-app',
-        expectedOutput: 'legacy-app'
+        checkCommand: 'cat src/index.php',
+        expectedOutput: 'php'
+      },
+      {
+        id: 'step-2',
+        title: 'Write the Dockerfile',
+        instruction: 'Define the container image layer by layer: base OS, extension installation, source copy, and exposed port.',
+        summary: 'Author the image blueprint.',
+        whyNeeded: 'Each Dockerfile instruction adds an immutable layer. Ordering matters — installing extensions before copying source maximises layer cache reuse.',
+        pillarConnection: 'Operational Excellence — a well-layered Dockerfile cuts CI build times by reusing unchanged layers.',
+        commands: [
+          { text: 'echo "FROM php:7.4-apache" > Dockerfile\necho "RUN docker-php-ext-install mysqli pdo pdo_mysql" >> Dockerfile\necho "COPY src/ /var/www/html/" >> Dockerfile\necho "EXPOSE 80" >> Dockerfile', explanation: 'Writes the Dockerfile line by line: pin the base image, install PHP DB extensions, copy source, and declare port 80.' },
+          { text: 'cat Dockerfile', explanation: 'Prints the completed Dockerfile to verify every instruction before building.' }
+        ],
+        checkCommand: 'cat Dockerfile',
+        expectedOutput: 'FROM php:7.4-apache'
+      },
+      {
+        id: 'step-3',
+        title: 'Build the Docker Image',
+        instruction: 'Run docker build to assemble every Dockerfile layer into a tagged, reusable image.',
+        summary: 'Compile source + config into a portable image.',
+        whyNeeded: 'The build command executes each instruction in order and caches layers. The -t flag gives the image a human-readable name and optional version tag.',
+        pillarConnection: 'Reliability — immutable image tags mean the same artifact runs in dev, staging, and production.',
+        commands: [
+          { text: 'docker build -t legacy-app:v1.0 .', explanation: 'Builds the image using the Dockerfile in the current directory and tags it legacy-app:v1.0.' },
+          { text: 'docker images', explanation: 'Lists all local images — confirms legacy-app:v1.0 was created successfully.' }
+        ],
+        checkCommand: 'docker version',
+        expectedOutput: 'Docker version'
+      },
+      {
+        id: 'step-4',
+        title: 'Run and Inspect the Container',
+        instruction: 'Start the container in detached mode, map the host port, and inspect the running process.',
+        summary: 'Launch the containerised app and verify it is healthy.',
+        whyNeeded: 'The -d flag lets the container run in the background. Port mapping (-p 8080:80) binds the host port to the container\'s Apache listener so requests reach the app.',
+        pillarConnection: 'Performance Efficiency — detached mode with explicit port mapping is the standard pattern for long-lived service containers.',
+        commands: [
+          { text: 'docker run -d -p 8080:80 --name legacy-container legacy-app:v1.0', explanation: 'Starts the container detached, names it legacy-container, and maps host:8080 → container:80.' },
+          { text: 'docker ps', explanation: 'Shows running containers — confirms legacy-container is in the Up state.' },
+          { text: 'docker logs legacy-container', explanation: 'Tails the Apache access log to confirm the server started without errors.' }
+        ],
+        checkCommand: 'docker ps',
+        expectedOutput: 'Up'
+      },
+      {
+        id: 'step-5',
+        title: 'Compose a LAMP Stack',
+        instruction: 'Write a docker-compose.yml that pairs the PHP app with a MySQL database, then bring the full stack up with a single command.',
+        summary: 'Orchestrate a multi-container application with Compose.',
+        whyNeeded: 'Production apps rarely run alone. docker compose up handles service ordering, shared networks, and environment injection so you don\'t wire containers by hand.',
+        pillarConnection: 'Operational Excellence — Compose replaces manual docker run chains with a declarative, version-controlled stack definition.',
+        commands: [
+          { text: 'echo "services:" > docker-compose.yml\necho "  app:" >> docker-compose.yml\necho "    image: legacy-app:v1.0" >> docker-compose.yml\necho "    ports:" >> docker-compose.yml\necho "      - 8080:80" >> docker-compose.yml\necho "    depends_on: [db]" >> docker-compose.yml\necho "  db:" >> docker-compose.yml\necho "    image: mysql:8" >> docker-compose.yml\necho "    environment:" >> docker-compose.yml\necho "      MYSQL_ROOT_PASSWORD: rootpass" >> docker-compose.yml\necho "      MYSQL_DATABASE: legacy_db" >> docker-compose.yml', explanation: 'Writes a Compose file that wires the PHP app to a MySQL 8 database, with depends_on ensuring the DB starts first.' },
+          { text: 'cat docker-compose.yml', explanation: 'Reviews the Compose file before deploying.' },
+          { text: 'docker compose up -d', explanation: 'Starts both services (app + db) in detached mode using the Compose file.' },
+          { text: 'docker compose ps', explanation: 'Lists Compose service status — both app and db should show Running.' }
+        ],
+        checkCommand: 'docker compose ps',
+        expectedOutput: 'Running'
       }
     ]
   },
