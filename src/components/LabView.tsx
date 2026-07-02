@@ -940,7 +940,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
   const stepBreakdowns = stepCommands.map(cmd => getCommandBreakdown(cmd.text)).filter(b => b.length > 0);
   const hasBreakdown = stepBreakdowns.length > 0;
   const hasQuickRefContent = uniqueConcepts.length > 0 || hasBreakdown;
-  const questTheme = QUEST_THEMES[String(lab.projectId)];
+  const questTheme = QUEST_THEMES[lab.projectId] ?? QUEST_THEMES['5'];
   const activeAccentText = questTheme?.accentText || 'text-blue-300';
   const activeAccentBg = questTheme?.accentBg || 'bg-brand-blue/10';
   const activeAccentBorder = questTheme?.accentBorder || 'border-brand-blue/20';
@@ -1104,20 +1104,20 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
           {/* Left Column: Guide */}
           <div className="w-[45%] min-w-[360px] max-w-[55%] border-r border-zinc-200/60 bg-gradient-to-b from-white via-zinc-50/80 to-zinc-100/50 h-full overflow-y-auto flex flex-col scrollbar-thin scrollbar-thumb-zinc-300">
             {/* Top Navigation Row */}
-            <div className="flex justify-between items-center px-6 py-3.5 bg-white border-b border-zinc-200/60 shrink-0 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+            <div className="flex justify-between items-center px-6 py-3.5 bg-zinc-950 border-b border-zinc-800 shrink-0 shadow-[0_1px_3px_rgba(0,0,0,0.2)]">
               <button 
                 onClick={onClose}
-                className="flex items-center gap-1.5 bg-zinc-50 border border-zinc-200 hover:bg-zinc-100 hover:border-zinc-300 text-zinc-600 px-3.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all active:scale-[0.98] cursor-pointer"
+                className="flex items-center gap-1.5 bg-white/10 border border-white/15 hover:bg-white/20 hover:border-white/25 text-white px-3.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all active:scale-[0.98] cursor-pointer"
               >
-                <ChevronLeft className="w-3.5 h-3.5 text-zinc-400" />
+                <ChevronLeft className="w-3.5 h-3.5 text-white/60" />
                 Exit Lab
               </button>
               
               <button 
                 onClick={handleShare}
-                className="flex items-center gap-1.5 bg-brand-blue/5 border border-brand-blue/15 hover:bg-brand-blue/10 hover:border-brand-blue/25 text-brand-blue px-3.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all active:scale-[0.98] cursor-pointer"
+                className="flex items-center gap-1.5 bg-white/10 border border-white/15 hover:bg-white/20 hover:border-white/25 text-white px-3.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all active:scale-[0.98] cursor-pointer"
               >
-                <Share2 className="w-3.5 h-3.5 text-brand-blue/60" />
+                <Share2 className="w-3.5 h-3.5 text-white/60" />
                 {shareText}
               </button>
             </div>
@@ -1156,7 +1156,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
 
             {questTheme && (
               <div className="px-6 mb-6">
-                <div className={`rounded-2xl border ${activeAccentBorder} ${activeAccentBg} overflow-hidden shadow-sm`}>
+                <div className="rounded-2xl border ${activeAccentBorder} ${activeAccentBg} overflow-hidden shadow-sm">
                   <button
                     type="button"
                     onClick={() => setIsQuestBriefOpen(prev => !prev)}
