@@ -240,8 +240,8 @@ export function JenkinsSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }
               <FolderGit2 className="w-4 h-4 text-zinc-500" />
               <h2 className="text-base font-semibold text-zinc-800">Pipeline · Configure</h2>
             </div>
-            <button onClick={() => runBuild('blue')} disabled={!pipelineSaved}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] border border-zinc-300 text-xs text-zinc-600 hover:bg-zinc-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors">
+            <button onClick={() => runBuild('blue')}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] border border-zinc-300 text-xs text-zinc-600 hover:bg-zinc-50 cursor-pointer transition-colors">
               <Play className="w-3.5 h-3.5" /> Build Now
             </button>
           </div>
@@ -256,8 +256,8 @@ export function JenkinsSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }
               }}
               className="px-4 py-2 rounded-[3px] bg-[#1a9bd7] hover:bg-[#1789c0] active:bg-[#1575a8] text-white text-xs font-semibold cursor-pointer transition-colors"
             >Save</button>
-            <button onClick={() => runBuild('blue')} disabled={!pipelineSaved}
-              className="px-4 py-2 rounded-[3px] border border-zinc-300 text-zinc-700 text-xs font-semibold hover:bg-zinc-50 disabled:opacity-40 flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed transition-colors">
+            <button onClick={() => runBuild('blue')}
+              className="px-4 py-2 rounded-[3px] border border-zinc-300 text-zinc-700 text-xs font-semibold hover:bg-zinc-50 flex items-center gap-1.5 cursor-pointer transition-colors">
               <Play className="w-3.5 h-3.5" /> Build Now
             </button>
           </div>
