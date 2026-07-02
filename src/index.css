@@ -87,10 +87,8 @@
 }
 
 .bg-grid-cyber {
-  background-image: 
-    linear-gradient(to right, rgba(0, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 @keyframes laser-flow {

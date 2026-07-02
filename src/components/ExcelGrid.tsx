@@ -134,7 +134,7 @@ export function ExcelGrid({ currentStepIndex, onVerifyStep, onStepSuccess }: Exc
   const currentFormat = formats[selectedCell] || {};
 
   return (
-    <div className="border border-zinc-200 bg-white rounded-2xl p-0 shadow-2xl overflow-hidden text-zinc-800 flex flex-col h-full">
+    <div className="border border-zinc-200 bg-white rounded-none p-0 shadow-2xl overflow-hidden text-zinc-800 flex flex-col h-full">
       
       {/* Top Ribbon / Title bar */}
       <div className="flex items-center justify-between bg-[#107c41] text-white px-5 py-3 shrink-0">

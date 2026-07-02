@@ -89,7 +89,7 @@ export function PowerBiSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }
   };
 
   return (
-    <div className="border border-zinc-300 bg-[#f3f2f1] rounded-2xl p-0 shadow-2xl overflow-hidden text-zinc-800 flex flex-col h-full font-sans select-none">
+    <div className="border border-zinc-300 bg-[#f3f2f1] rounded-none p-0 shadow-2xl overflow-hidden text-zinc-800 flex flex-col h-full font-sans select-none">
       
       {/* Power BI Title Bar */}
       <div className="bg-[#1f1f1f] text-zinc-300 px-4 py-1.5 flex items-center justify-between text-[11px] shrink-0 border-b border-zinc-800">

@@ -374,16 +374,16 @@ const QUEST_THEMES: Record<string, {
   accentBorder: string;
   headerBg: string;
 }> = {
-  '5': { label: 'DevOps Quest', callsign: 'Pipeline Fire Drill', briefing: 'Release traffic is backing up. Restore the CI/CD path before the deploy window closes.', winCondition: 'Ship a repeatable GitHub Actions workflow and prove the build path is green.', icon: '', accentText: 'text-cyan-300', accentBg: 'bg-cyan-500/10', accentBorder: 'border-cyan-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.22),transparent_34%),linear-gradient(135deg,#06111f,#101935)]' },
-  '83': { label: 'DevOps Quest', callsign: 'Jenkins War Room', briefing: 'The controller is waiting for pipeline-as-code discipline. Turn the release room from manual clicks into versioned automation.', winCondition: 'Author the Jenkins pipeline flow and validate agent-ready delivery.', icon: '', accentText: 'text-amber-300', accentBg: 'bg-amber-500/10', accentBorder: 'border-amber-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(251,191,36,0.24),transparent_34%),linear-gradient(135deg,#1c1206,#101935)]' },
-  '84': { label: 'DevOps Quest', callsign: 'Config Drift Hunt', briefing: 'The fleet is drifting. Bring every web node back under declarative control before small differences become outages.', winCondition: 'Apply Ansible configuration management and verify consistent service state.', icon: '', accentText: 'text-emerald-300', accentBg: 'bg-emerald-500/10', accentBorder: 'border-emerald-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(52,211,153,0.22),transparent_34%),linear-gradient(135deg,#061a14,#101935)]' },
-  '1': { label: 'DevOps Quest', callsign: 'Harden The Edge', briefing: 'Public traffic is touching an exposed web tier. Lock down the service before it becomes the easiest target in the stack.', winCondition: 'Stand up the Linux web server and apply the required security posture.', icon: '', accentText: 'text-rose-300', accentBg: 'bg-rose-500/10', accentBorder: 'border-rose-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(251,113,133,0.22),transparent_34%),linear-gradient(135deg,#220914,#101935)]' },
-  '4': { label: 'DevOps Quest', callsign: 'Backup Blackout', briefing: 'The restore path is untrusted. Build the automation that turns backup panic into operational muscle memory.', winCondition: 'Create the backup workflow and prove the routine can be repeated safely.', icon: '', accentText: 'text-purple-300', accentBg: 'bg-purple-500/10', accentBorder: 'border-purple-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(192,132,252,0.22),transparent_34%),linear-gradient(135deg,#170b25,#101935)]' },
-  '10': { label: 'DevOps Quest', callsign: 'GitOps Takeover', briefing: 'The cluster should obey Git, not shell history. Move desired state into a controller-driven deployment loop.', winCondition: 'Connect GitOps workflow controls and verify the target state converges.', icon: '', accentText: 'text-cyan-300', accentBg: 'bg-cyan-500/10', accentBorder: 'border-cyan-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.22),transparent_34%),linear-gradient(135deg,#06111f,#101935)]' },
-  'docker-swarm-cluster': { label: 'DevOps Quest', callsign: 'Swarm Surge', briefing: 'Traffic is about to spike. Give container services a resilient swarm before one host becomes the bottleneck.', winCondition: 'Build the swarm path and validate service resilience.', icon: '', accentText: 'text-emerald-300', accentBg: 'bg-emerald-500/10', accentBorder: 'border-emerald-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(52,211,153,0.22),transparent_34%),linear-gradient(135deg,#061a14,#101935)]' },
-  'gitlab-ci-node': { label: 'DevOps Quest', callsign: 'Merge Train Express', briefing: 'Node builds need fast feedback before broken commits pile up. Wire the delivery lane and keep the train moving.', winCondition: 'Build the GitLab CI path and validate the Node delivery flow.', icon: '', accentText: 'text-amber-300', accentBg: 'bg-amber-500/10', accentBorder: 'border-amber-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(251,191,36,0.24),transparent_34%),linear-gradient(135deg,#1c1206,#101935)]' },
-  'sonarqube-quality': { label: 'DevOps Quest', callsign: 'Quality Gate Lockdown', briefing: 'Risky code is slipping through the pipeline. Put a quality gate in front of production.', winCondition: 'Configure the scan path and confirm the gate can block bad releases.', icon: '', accentText: 'text-rose-300', accentBg: 'bg-rose-500/10', accentBorder: 'border-rose-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(251,113,133,0.22),transparent_34%),linear-gradient(135deg,#220914,#101935)]' },
-  'grafana-dashboards': { label: 'DevOps Quest', callsign: 'Dashboard Command Post', briefing: 'The system is talking, but nobody can see the signal. Turn raw telemetry into an operating picture.', winCondition: 'Launch the dashboard path and surface useful infrastructure metrics.', icon: '', accentText: 'text-purple-300', accentBg: 'bg-purple-500/10', accentBorder: 'border-purple-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(192,132,252,0.22),transparent_34%),linear-gradient(135deg,#170b25,#101935)]' },
+  '5': { label: 'DevOps Quest', callsign: 'Pipeline Fire Drill', briefing: 'Release traffic is backing up. Restore the CI/CD path before the deploy window closes.', winCondition: 'Ship a repeatable GitHub Actions workflow and prove the build path is green.', icon: '', accentText: 'text-cyan-600', accentBg: 'bg-cyan-500/10', accentBorder: 'border-cyan-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.22),transparent_34%),linear-gradient(135deg,#06111f,#101935)]' },
+  '83': { label: 'DevOps Quest', callsign: 'Jenkins War Room', briefing: 'The controller is waiting for pipeline-as-code discipline. Turn the release room from manual clicks into versioned automation.', winCondition: 'Author the Jenkins pipeline flow and validate agent-ready delivery.', icon: '', accentText: 'text-amber-600', accentBg: 'bg-amber-500/10', accentBorder: 'border-amber-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(251,191,36,0.24),transparent_34%),linear-gradient(135deg,#1c1206,#101935)]' },
+  '84': { label: 'DevOps Quest', callsign: 'Config Drift Hunt', briefing: 'The fleet is drifting. Bring every web node back under declarative control before small differences become outages.', winCondition: 'Apply Ansible configuration management and verify consistent service state.', icon: '', accentText: 'text-emerald-600', accentBg: 'bg-emerald-500/10', accentBorder: 'border-emerald-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(52,211,153,0.22),transparent_34%),linear-gradient(135deg,#061a14,#101935)]' },
+  '1': { label: 'DevOps Quest', callsign: 'Harden The Edge', briefing: 'Public traffic is touching an exposed web tier. Lock down the service before it becomes the easiest target in the stack.', winCondition: 'Stand up the Linux web server and apply the required security posture.', icon: '', accentText: 'text-rose-600', accentBg: 'bg-rose-500/10', accentBorder: 'border-rose-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(251,113,133,0.22),transparent_34%),linear-gradient(135deg,#220914,#101935)]' },
+  '4': { label: 'DevOps Quest', callsign: 'Backup Blackout', briefing: 'The restore path is untrusted. Build the automation that turns backup panic into operational muscle memory.', winCondition: 'Create the backup workflow and prove the routine can be repeated safely.', icon: '', accentText: 'text-purple-600', accentBg: 'bg-purple-500/10', accentBorder: 'border-purple-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(192,132,252,0.22),transparent_34%),linear-gradient(135deg,#170b25,#101935)]' },
+  '10': { label: 'DevOps Quest', callsign: 'GitOps Takeover', briefing: 'The cluster should obey Git, not shell history. Move desired state into a controller-driven deployment loop.', winCondition: 'Connect GitOps workflow controls and verify the target state converges.', icon: '', accentText: 'text-cyan-600', accentBg: 'bg-cyan-500/10', accentBorder: 'border-cyan-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.22),transparent_34%),linear-gradient(135deg,#06111f,#101935)]' },
+  'docker-swarm-cluster': { label: 'DevOps Quest', callsign: 'Swarm Surge', briefing: 'Traffic is about to spike. Give container services a resilient swarm before one host becomes the bottleneck.', winCondition: 'Build the swarm path and validate service resilience.', icon: '', accentText: 'text-emerald-600', accentBg: 'bg-emerald-500/10', accentBorder: 'border-emerald-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(52,211,153,0.22),transparent_34%),linear-gradient(135deg,#061a14,#101935)]' },
+  'gitlab-ci-node': { label: 'DevOps Quest', callsign: 'Merge Train Express', briefing: 'Node builds need fast feedback before broken commits pile up. Wire the delivery lane and keep the train moving.', winCondition: 'Build the GitLab CI path and validate the Node delivery flow.', icon: '', accentText: 'text-amber-600', accentBg: 'bg-amber-500/10', accentBorder: 'border-amber-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(251,191,36,0.24),transparent_34%),linear-gradient(135deg,#1c1206,#101935)]' },
+  'sonarqube-quality': { label: 'DevOps Quest', callsign: 'Quality Gate Lockdown', briefing: 'Risky code is slipping through the pipeline. Put a quality gate in front of production.', winCondition: 'Configure the scan path and confirm the gate can block bad releases.', icon: '', accentText: 'text-rose-600', accentBg: 'bg-rose-500/10', accentBorder: 'border-rose-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(251,113,133,0.22),transparent_34%),linear-gradient(135deg,#220914,#101935)]' },
+  'grafana-dashboards': { label: 'DevOps Quest', callsign: 'Dashboard Command Post', briefing: 'The system is talking, but nobody can see the signal. Turn raw telemetry into an operating picture.', winCondition: 'Launch the dashboard path and surface useful infrastructure metrics.', icon: '', accentText: 'text-purple-600', accentBg: 'bg-purple-500/10', accentBorder: 'border-purple-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(192,132,252,0.22),transparent_34%),linear-gradient(135deg,#170b25,#101935)]' },
   'excel-fundamentals': { label: 'Excel Quest', callsign: 'Spreadsheet Launchpad', briefing: 'The analytics team needs trustworthy workbook basics before dashboards can depend on the numbers.', winCondition: 'Enter the required values, formulas, and ranges to prove the workbook can calculate cleanly.', icon: '', accentText: 'text-emerald-700', accentBg: 'bg-emerald-50', accentBorder: 'border-emerald-200', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(16,124,65,0.25),transparent_34%),linear-gradient(135deg,#06351f,#101935)]' },
   'excel-formatting': { label: 'Excel Quest', callsign: 'Executive Report Polish', briefing: 'The numbers are present, but the report is hard to read. Give the workbook structure, emphasis, and visual hierarchy.', winCondition: 'Apply the required formats so the report can be scanned under pressure.', icon: '', accentText: 'text-cyan-700', accentBg: 'bg-cyan-50', accentBorder: 'border-cyan-200', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.2),transparent_34%),linear-gradient(135deg,#06313a,#101935)]' },
   'excel-basic-formulas': { label: 'Excel Quest', callsign: 'Formula Control Room', briefing: 'Manual math is dragging the operation. Replace repeated calculations with reliable formulas.', winCondition: 'Build formula references that recalculate instead of relying on static values.', icon: '', accentText: 'text-amber-700', accentBg: 'bg-amber-50', accentBorder: 'border-amber-200', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(251,191,36,0.22),transparent_34%),linear-gradient(135deg,#3a2506,#101935)]' },
@@ -442,7 +442,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
   const [checkProgressTrigger, setCheckProgressTrigger] = useState<number>(0);
   const [isCheckingProgress, setIsCheckingProgress] = useState(false);
   const [isQuickRefOpen, setIsQuickRefOpen] = useState(false);
-  const [isQuestBriefOpen, setIsQuestBriefOpen] = useState(true);
+  const [isQuestBriefOpen, setIsQuestBriefOpen] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [activeParticles, setActiveParticles] = useState<{ id: number; x: number; y: number; color: string; scale: number; rotation: number }[]>([]);
   const [floatingXp, setFloatingXp] = useState<{ id: number; amount: number; x: number; y: number } | null>(null);
@@ -941,7 +941,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
   const hasBreakdown = stepBreakdowns.length > 0;
   const hasQuickRefContent = uniqueConcepts.length > 0 || hasBreakdown;
   const questTheme = QUEST_THEMES[lab.projectId] ?? QUEST_THEMES['5'];
-  const activeAccentText = questTheme?.accentText || 'text-blue-300';
+  const activeAccentText = questTheme?.accentText || 'text-blue-600';
   const activeAccentBg = questTheme?.accentBg || 'bg-brand-blue/10';
   const activeAccentBorder = questTheme?.accentBorder || 'border-brand-blue/20';
 
@@ -991,29 +991,11 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
 
       {/* 2. Main content split/unsplit based on isStarted */}
       {!isStarted ? (
-        <div className={`flex-1 overflow-y-auto flex items-center justify-center p-8 relative ${questTheme ? 'bg-zinc-950 bg-grid-cyber' : 'bg-zinc-950'}`}>
-          {/* Floating ambient orbs — non-quest only */}
-          {!questTheme && (
-            <>
-              <div className="absolute top-1/4 left-[15%] w-72 h-72 bg-brand-blue/8 rounded-full blur-[100px] pointer-events-none animate-float-orb" />
-              <div className="absolute bottom-1/4 right-[12%] w-80 h-80 bg-indigo-400/6 rounded-full blur-[120px] pointer-events-none animate-float-orb-reverse" />
-            </>
-          )}
+        <div className={`flex-1 overflow-y-auto flex items-center justify-center p-8 relative ${questTheme ? 'bg-white bg-grid-cyber' : 'bg-white'}`}>
 
-          <div className={`${questTheme ? 'bg-zinc-950/90 border-cyan-500/20 text-white shadow-cyan-950/40' : 'bg-white border-zinc-200/80 shadow-xl shadow-zinc-200/50'} max-w-md w-full rounded-[2rem] border p-8 text-center relative overflow-hidden`}>
-            {/* Decorative corner accents */}
-            {!questTheme && (
-              <>
-                <div className="absolute -right-20 -top-20 w-64 h-64 bg-brand-blue/5 rounded-full blur-3xl pointer-events-none" />
-                <div className="absolute -left-20 -bottom-20 w-64 h-64 bg-indigo-400/5 rounded-full blur-3xl pointer-events-none" />
-              </>
-            )}
-            {questTheme && (
-              <>
-                <div className="absolute -right-20 -top-20 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-                <div className="absolute -left-20 -bottom-20 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-              </>
-            )}
+
+          <div className="max-w-[420px] w-full rounded-3xl bg-white text-center relative overflow-hidden shadow-[0_12px_60px_rgba(0,0,0,0.1)] border border-zinc-200/40">
+
             <AnimatePresence mode="wait">
               {isConnecting ? (
                 <motion.div 
@@ -1021,13 +1003,10 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 1.1 }}
-                  className="w-full max-w-sm mx-auto"
+                  className="w-full max-w-sm mx-auto p-10"
                 >
-                  <div className="w-20 h-20 rounded-full flex items-center justify-center mb-8 mx-auto relative">
-                    {/* Spinner ring */}
-                    <div className="absolute inset-0 rounded-full border-2 border-zinc-100 border-t-brand-blue animate-spin"></div>
-                    {/* Inner icon */}
-                    <div className={`w-12 h-12 ${questTheme ? activeAccentBg : 'bg-brand-blue/10'} rounded-full flex items-center justify-center`}>
+                  <div className="mb-8 mx-auto flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-2xl bg-brand-blue/10 flex items-center justify-center">
                       <TerminalIcon className="w-6 h-6 text-brand-blue" />
                     </div>
                   </div>
@@ -1053,47 +1032,75 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.4, ease: 'easeOut' }}
-                  className="flex flex-col items-center relative z-10"
+                  className="flex flex-col relative z-10"
                 >
-                  {/* Icon */}
-                  <div className="relative mb-6">
-                    <div className="absolute inset-0 w-24 h-24 -m-2 rounded-full border border-brand-blue/10 animate-ring-pulse" />
-                    <div className={`w-20 h-20 ${questTheme ? `${activeAccentBg} ${activeAccentBorder}` : 'bg-brand-blue/8 border-brand-blue/15'} rounded-full flex items-center justify-center border text-4xl animate-subtle-bounce`}>
-                      {questTheme ? questTheme.icon : <Play className="w-10 h-10 text-brand-blue fill-brand-blue/15 ml-1" />}
+                  {/* Hero gradient header with emoji */}
+                  <div className="relative bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900 px-8 pt-10 pb-12 overflow-hidden">
+                    {/* Subtle grid overlay */}
+                    <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
+                    {/* Glow accent */}
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-32 bg-brand-blue/20 blur-[80px] rounded-full pointer-events-none" />
+                    
+                    <div className="relative z-10 flex flex-col items-center">
+                      <motion.div 
+                        className="text-6xl mb-4"
+                        animate={{ y: [0, -6, 0] }}
+                        transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
+                      >
+                        {questTheme ? questTheme.icon : '💻'}
+                      </motion.div>
+                      <div className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-white/80 text-[9px] font-black uppercase tracking-[0.25em] border border-white/10">
+                        {questTheme ? questTheme.label : 'Lab Session'}
+                      </div>
                     </div>
                   </div>
 
-                  {questTheme && (
-                    <div className={`mb-3 px-3 py-1 rounded-full border ${activeAccentBorder} ${activeAccentBg} ${activeAccentText} text-[10px] font-black uppercase tracking-[0.2em]`}>
-                      {questTheme.label}
+                  {/* Body content */}
+                  <div className="px-8 pt-7 pb-8">
+                    <h2 className="text-[22px] font-black mb-2.5 tracking-tight text-zinc-900 leading-tight">
+                      {questTheme ? questTheme.callsign : 'Initialize Cloud Sandbox'}
+                    </h2>
+                    <p className="text-zinc-400 text-[13px] max-w-sm mx-auto mb-5 leading-relaxed">
+                      {questTheme ? questTheme.briefing : 'This will provision a dedicated container with all required cloud tools and configuration pre-installed for this lab.'}
+                    </p>
+
+                    {/* Stats row */}
+                    <div className="flex items-center justify-center gap-3 mb-7">
+                      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-50 border border-zinc-200/60">
+                        <Target className="w-3.5 h-3.5 text-zinc-400" />
+                        <span className="text-zinc-600 text-[11px] font-bold">{lab.steps.length} steps</span>
+                      </div>
+                      {lab.xpReward && (
+                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200/60">
+                          <span className="text-amber-500 text-xs">✦</span>
+                          <span className="text-amber-700 text-[11px] font-bold">{lab.xpReward} XP</span>
+                        </div>
+                      )}
+                      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/60">
+                        <span className="text-emerald-500 text-xs">◆</span>
+                        <span className="text-emerald-700 text-[11px] font-bold">Guided</span>
+                      </div>
                     </div>
-                  )}
 
-                  <h2 className={`text-2xl font-black mb-3 tracking-tight ${questTheme ? 'text-white' : 'text-zinc-900'}`}>
-                    {questTheme ? questTheme.callsign : 'Initialize Cloud Sandbox'}
-                  </h2>
-                  <p className={`${questTheme ? 'text-zinc-300' : 'text-zinc-500'} text-sm max-w-md mb-8 leading-relaxed`}>
-                    {questTheme ? questTheme.briefing : 'This will provision a dedicated container with all required cloud tools and configuration pre-installed for this lab.'}
-                  </p>
+                    {/* Feature pills — non-quest only */}
+                    {!questTheme && (
+                      <div className="flex flex-wrap justify-center gap-2 mb-6">
+                        {['Pre-configured Tools', 'Isolated Environment', 'Real-time Validation'].map((feat) => (
+                          <span key={feat} className="px-3 py-1 rounded-full bg-zinc-50 border border-zinc-200 text-zinc-500 text-[10px] font-bold tracking-wide">
+                            {feat}
+                          </span>
+                        ))}
+                      </div>
+                    )}
 
-                  {/* Feature pills */}
-                  {!questTheme && (
-                    <div className="flex flex-wrap justify-center gap-2 mb-8">
-                      {['Pre-configured Tools', 'Isolated Environment', 'Real-time Validation'].map((feat) => (
-                        <span key={feat} className="px-3 py-1 rounded-full bg-zinc-50 border border-zinc-200 text-zinc-500 text-[10px] font-bold tracking-wide">
-                          {feat}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  <button 
-                    onClick={startLabSession}
-                    className="bg-zinc-900 text-white px-10 py-3.5 rounded-full font-black uppercase tracking-widest text-xs hover:bg-zinc-800 transition-all duration-200 shadow-lg shadow-zinc-900/15 flex items-center gap-3 cursor-pointer hover:scale-[1.02]"
-                  >
-                    <Play className="w-4 h-4 fill-current" />
-                    {questTheme ? 'Accept Quest' : 'Start Lab Session'}
-                  </button>
+                    <button 
+                      onClick={startLabSession}
+                      className="w-full bg-gradient-to-r from-brand-blue to-cyan-500 text-white py-4 rounded-2xl font-black uppercase tracking-widest text-xs hover:from-brand-blue/90 hover:to-cyan-400 transition-all duration-200 shadow-lg shadow-brand-blue/25 flex items-center justify-center gap-3 cursor-pointer hover:scale-[1.01] hover:shadow-xl hover:shadow-brand-blue/30 active:scale-[0.98]"
+                    >
+                      <Play className="w-4 h-4 fill-current" />
+                      {questTheme ? 'Accept Quest' : 'Start Lab Session'}
+                    </button>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -1123,7 +1130,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
             </div>
 
             {/* Header Card */}
-            <div className={`${questTheme?.headerBg || 'bg-gradient-to-br from-brand-blue via-blue-600 to-indigo-700'} text-white px-6 pb-6 pt-6 m-6 mt-4 rounded-2xl flex flex-col justify-between relative shadow-lg shadow-brand-blue/15 overflow-hidden`}>
+            <div className={`${questTheme?.headerBg || 'bg-gradient-to-br from-brand-blue via-blue-600 to-indigo-700'} text-white px-6 pb-6 pt-6 m-6 mt-4 rounded-2xl flex flex-col justify-between relative shadow-lg shadow-brand-blue/15`}>
               {/* Decorative background glow */}
               <div className="absolute -right-16 -bottom-16 w-48 h-48 bg-white/10 rounded-full blur-3xl pointer-events-none" />
               <div className="absolute -left-16 -top-16 w-48 h-48 bg-white/5 rounded-full blur-3xl pointer-events-none" />
@@ -1132,7 +1139,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
               <div className="relative z-10">
 
                 {/* Mission Info & Title */}
-                <div className="flex justify-between items-end gap-4">
+                <div className="flex justify-between items-center gap-4">
                   <div className="min-w-0">
                     <span className={`text-[10px] font-black ${questTheme ? activeAccentText : 'text-blue-200'} uppercase tracking-[0.2em] block mb-1.5`}>
                       {questTheme ? questTheme.label : 'Mission'} {currentStepIndex + 1} OF {lab.steps.length}
@@ -1509,7 +1516,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                       <button
                         onClick={prevStep}
                         disabled={isFirstStep}
-                        className={`flex-1 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-200 border cursor-pointer ${(isFirstStep) ? 'text-zinc-300 bg-zinc-50 border-zinc-200/60 cursor-not-allowed' : 'text-zinc-500 border-zinc-200 hover:bg-white hover:border-zinc-300 hover:text-zinc-700 bg-zinc-50 shadow-sm'}`}
+                        className={`flex-1 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-200 border cursor-pointer ${(isFirstStep) ? 'text-zinc-400 bg-zinc-100 border-zinc-200 cursor-not-allowed' : 'text-zinc-700 border-zinc-300 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 bg-white shadow-sm'}`}
                       >
                         Back
                       </button>
@@ -1519,7 +1526,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                         className={`flex-[2] py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer ${
                           completedSteps.includes(currentStep.id)
                             ? 'bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 hover:scale-[1.01]'
-                            : 'bg-zinc-100 text-zinc-300 cursor-not-allowed border border-zinc-200/60'
+                            : 'bg-zinc-200 text-zinc-400 cursor-not-allowed border border-zinc-300'
                         }`}
                       >
                         {isLastStep ? '🏆 Complete Lab' : 'Next Step →'}
