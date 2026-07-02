@@ -818,82 +818,69 @@ const linuxLabs: LabContent[] = [
     steps: [
       {
         id: 'step-1',
-        title: 'Service Provisioning',
-        instruction: 'Run Jenkins via Docker to get a complete, isolated automation server running in seconds.',
-        summary: 'Launch Jenkins on the application server.',
-        whyNeeded: 'Jenkins is the central hub for CI/CD. It coordinates builds, tests, and deployments, making it the heartbeat of software delivery.',
-        pillarConnection: 'Operational Excellence — centralized automation is key to maintaining a high deployment frequency.',
-        commands: [
-          { text: 'docker volume create jenkins_home', explanation: 'Creates a named volume so Jenkins data (jobs, plugins, config) persists across container restarts.' },
-          { text: 'docker run -d --name jenkins -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts-jdk17', explanation: 'Starts the official LTS Jenkins image. Port 8080 serves the web UI; port 50000 is used by build agents to register.' }
-        ],
-        checkCommand: 'docker inspect jenkins --format \'{{.State.Status}}\'',
-        expectedOutput: 'running'
+        title: 'Launch the Jenkins Controller',
+        instruction: 'Jenkins is provisioned and waiting. Click "Start using Jenkins" in the panel on the right to bring the controller online and create the first pipeline job.',
+        summary: 'Boot the automation server.',
+        whyNeeded: 'Jenkins is the central hub for CI/CD. Starting the controller provisions the pipeline execution engine that coordinates builds, tests, and deployments across every environment.',
+        pillarConnection: 'Operational Excellence — centralised automation is the foundation of high deployment frequency.',
+        commands: [],
+        checkCommand: 'jenkins_start',
+        expectedOutput: 'started'
       },
       {
         id: 'step-2',
-        title: 'Pipeline as Code',
-        instruction: 'Write a declarative Jenkinsfile that defines Build, Test, and Deploy stages.',
-        summary: 'Define a CI/CD pipeline as versioned code.',
-        whyNeeded: 'Storing pipeline definitions alongside the application source means build logic is version-controlled, peer-reviewed, and reproducible.',
-        pillarConnection: 'Operational Excellence — Pipeline as Code makes the build process as auditable as the application code itself.',
-        commands: [
-          { text: 'cat > Jenkinsfile <<\'EOF\'\npipeline {\n  agent any\n  stages {\n    stage(\'Build\') { steps { sh \'echo "Building application..."\' } }\n    stage(\'Test\')  { steps { sh \'echo "Running tests..."\' } }\n    stage(\'Deploy\'){ steps { sh \'echo "Deploying to staging..."\' } }\n  }\n  post {\n    always  { echo \'Pipeline complete.\' }\n    failure { echo \'Build failed — check logs.\' }\n  }\n}\nEOF', explanation: 'Creates a complete declarative pipeline. The post block runs regardless of result — always for notifications, failure to alert the team.' }
-        ],
-        checkCommand: 'grep "agent any" Jenkinsfile',
-        expectedOutput: 'agent any'
+        title: 'Author the Jenkinsfile',
+        instruction: 'The pipeline editor on the right contains a declarative Jenkinsfile. Make sure it has Build, Test, and Deploy stages, then click Save. Once saved, click Build Now to trigger the first run.',
+        summary: 'Version-control the pipeline definition.',
+        whyNeeded: 'Pipeline-as-Code stores build logic alongside application source. Every change is peer-reviewed and reproducible — no more manually clicking boxes in a UI that nobody can audit.',
+        pillarConnection: 'Operational Excellence — a Jenkinsfile makes the build process as auditable as the application code itself.',
+        commands: [],
+        checkCommand: 'jenkins_pipeline',
+        expectedOutput: 'saved'
       },
       {
         id: 'step-3',
-        title: 'Credential Management',
-        instruction: 'Retrieve the one-time admin password Jenkins generates on first boot.',
-        summary: 'Secure the initial admin credential.',
-        whyNeeded: 'Jenkins auto-generates a strong random password on first run. Retrieving it correctly is the first secure-access step before UI setup.',
-        pillarConnection: 'Security — never hardcode passwords in Jenkinsfiles; use the built-in credentials store so secrets are encrypted at rest.',
-        commands: [
-          { text: 'docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword', explanation: 'Reads the initial admin password Jenkins wrote to disk. Paste this into the browser setup wizard at http://localhost:8080 to complete installation.' }
-        ],
-        checkCommand: 'docker exec jenkins test -f /var/jenkins_home/secrets/initialAdminPassword && echo exists',
-        expectedOutput: 'exists'
+        title: 'Store a Credential',
+        instruction: 'Use the Credentials panel on the right. Select a Kind, enter a meaningful ID (e.g. sap-api-key or deploy-token), then click Create to encrypt and store the secret.',
+        summary: 'Encrypt secrets in the Jenkins credential store.',
+        whyNeeded: 'Hardcoding tokens in a Jenkinsfile is a critical security failure. The Jenkins credentials store encrypts secrets at rest so pipelines reference them safely by ID — the secret value never appears in logs.',
+        pillarConnection: 'Security — centralised secret management keeps credentials out of source control and build logs.',
+        commands: [],
+        checkCommand: 'jenkins_credential',
+        expectedOutput: 'stored'
       },
       {
         id: 'step-4',
-        title: 'Jenkins Agent Scaling',
-        instruction: 'Define an SSH build agent configuration so the controller can offload jobs to a dedicated executor.',
-        summary: 'Declare a remote build agent.',
-        whyNeeded: 'Running builds directly on the Jenkins controller slows the UI and is a security risk. Build agents isolate workloads and provide horizontal scaling.',
-        pillarConnection: 'Reliability — distributing builds across multiple nodes keeps the controller responsive and stable.',
-        commands: [
-          { text: 'cat > agent.xml <<\'EOF\'\n<slave>\n  <name>build-agent-01</name>\n  <remoteFS>/home/jenkins/agent</remoteFS>\n  <numExecutors>2</numExecutors>\n  <launcher class="hudson.plugins.sshslaves.SSHLauncher">\n    <host>build-agent.internal</host>\n    <port>22</port>\n  </launcher>\n</slave>\nEOF', explanation: 'Writes the node configuration XML. Import this in Jenkins via Manage Nodes → New Node → Permanent Agent. Replace build-agent.internal with the actual agent hostname or IP.' }
-        ],
-        checkCommand: 'grep "build-agent-01" agent.xml',
-        expectedOutput: 'build-agent-01'
+        title: 'Register a Build Agent',
+        instruction: 'Open the Nodes panel on the right. Give the agent a name (e.g. build-agent-01) and click Create Agent to register it with the controller.',
+        summary: 'Offload builds to a dedicated executor.',
+        whyNeeded: 'Running builds on the controller wastes resources and is a security risk. Build agents isolate workloads and provide horizontal scale — when jobs queue, you add more agents without touching the controller.',
+        pillarConnection: 'Reliability — distributed builds keep the controller responsive and stable under peak load.',
+        commands: [],
+        checkCommand: 'jenkins_agent',
+        expectedOutput: 'connected'
       },
       {
         id: 'step-5',
-        title: 'Artifact Archiving',
-        instruction: 'Update the Jenkinsfile to produce and archive a build artifact so every run leaves a traceable output.',
-        summary: 'Preserve build outputs per run.',
-        whyNeeded: 'Artifacts create a 1-to-1 record between a commit and what was built — essential for rollback decisions and compliance audits.',
-        pillarConnection: 'Reliability — formal artifact management ensures traceability between code commits and deployed binaries.',
-        commands: [
-          { text: 'cat > Jenkinsfile <<\'EOF\'\npipeline {\n  agent any\n  stages {\n    stage(\'Build\') {\n      steps {\n        sh \'echo "Build output" > app.txt\'\n        archiveArtifacts artifacts: \'app.txt\', fingerprint: true\n      }\n    }\n    stage(\'Test\')  { steps { sh \'echo "Tests passed"\' } }\n    stage(\'Deploy\'){ steps { sh \'echo "Deploying..."\' } }\n  }\n}\nEOF', explanation: 'Adds archiveArtifacts to the Build stage. fingerprint: true generates a SHA-1 hash so Jenkins can track which builds used a specific file version.' }
-        ],
-        checkCommand: 'grep "archiveArtifacts" Jenkinsfile',
-        expectedOutput: 'archiveArtifacts'
+        title: 'Archive Build Artifacts',
+        instruction: 'Click "Apply archiveArtifacts" in the panel on the right. This adds a post-build step that fingerprints and stores build outputs with every run — a new build triggers automatically.',
+        summary: 'Preserve binaries for traceability and rollback.',
+        whyNeeded: 'Artifacts create a 1:1 record between a commit and what was shipped. fingerprint: true links artifacts across jobs so Jenkins can tell you exactly which build produced the file in production.',
+        pillarConnection: 'Reliability — formal artifact management provides a clear audit trail from code commit to deployed binary.',
+        commands: [],
+        checkCommand: 'jenkins_archive',
+        expectedOutput: 'archived'
       },
       {
         id: 'step-6',
-        title: 'Parallel Pipeline Execution',
-        instruction: 'Refactor the pipeline to run Lint and Unit Tests in parallel, cutting total feedback time.',
-        summary: 'Parallelise independent CI stages.',
-        whyNeeded: 'Linear pipelines are slow. Lint and Unit Tests are independent — running them simultaneously halves the feedback cycle for developers.',
-        pillarConnection: 'Performance Efficiency — parallel execution significantly reduces mean-time-to-feedback for engineering teams.',
-        commands: [
-          { text: 'cat > Jenkinsfile <<\'EOF\'\npipeline {\n  agent any\n  stages {\n    stage(\'Parallel Checks\') {\n      parallel {\n        stage(\'Lint\')       { steps { sh \'echo "Linting code..."\' } }\n        stage(\'Unit Tests\') { steps { sh \'echo "Running unit tests..."\' } }\n      }\n    }\n    stage(\'Build\') {\n      steps {\n        sh \'echo "Build output" > app.txt\'\n        archiveArtifacts artifacts: \'app.txt\', fingerprint: true\n      }\n    }\n    stage(\'Deploy\'){ steps { sh \'echo "Deploying..."\' } }\n  }\n}\nEOF', explanation: 'Wraps Lint and Unit Tests inside a parallel { } block. Jenkins runs both stages simultaneously on available executors, then waits for both to pass before proceeding to Build.' }
-        ],
-        checkCommand: 'grep "parallel {" Jenkinsfile',
-        expectedOutput: 'parallel {'
+        title: 'Optimise with Parallel Stages',
+        instruction: 'Click "Convert to parallel" in the panel on the right. Lint and Test will run simultaneously in the Stage View, cutting total feedback time in half.',
+        summary: 'Run independent stages concurrently.',
+        whyNeeded: 'Linear pipelines are slow by design. Lint and Unit Tests are fully independent — parallelising them halves the feedback cycle for every developer push without adding infrastructure.',
+        pillarConnection: 'Performance Efficiency — parallel execution is the highest-leverage way to cut developer wait time.',
+        commands: [],
+        checkCommand: 'jenkins_parallel',
+        expectedOutput: 'parallel'
       }
     ]
   },
