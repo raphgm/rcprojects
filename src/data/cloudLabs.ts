@@ -5593,7 +5593,10 @@ const linuxLabs: LabContent[] = [
         whyNeeded: 'Each Dockerfile instruction adds an immutable layer. Ordering matters — installing extensions before copying source maximises layer cache reuse.',
         pillarConnection: 'Operational Excellence — a well-layered Dockerfile cuts CI build times by reusing unchanged layers.',
         commands: [
-          { text: 'echo "FROM php:7.4-apache" > Dockerfile\necho "RUN docker-php-ext-install mysqli pdo pdo_mysql" >> Dockerfile\necho "COPY src/ /var/www/html/" >> Dockerfile\necho "EXPOSE 80" >> Dockerfile', explanation: 'Writes the Dockerfile line by line: pin the base image, install PHP DB extensions, copy source, and declare port 80.' },
+          { text: 'echo "FROM php:7.4-apache" > Dockerfile', explanation: 'Creates the Dockerfile and sets php:7.4-apache (Apache variant) as the base image.' },
+          { text: 'echo "RUN docker-php-ext-install mysqli pdo pdo_mysql" >> Dockerfile', explanation: 'Appends the RUN layer — installs three PHP database extensions: mysqli, PDO, and pdo_mysql.' },
+          { text: 'echo "COPY src/ /var/www/html/" >> Dockerfile', explanation: 'Appends COPY to include the application source files inside the image at build time.' },
+          { text: 'echo "EXPOSE 80" >> Dockerfile', explanation: 'Documents that the container listens on port 80 (the Apache default).' },
           { text: 'cat Dockerfile', explanation: 'Prints the completed Dockerfile to verify every instruction before building.' }
         ],
         checkCommand: 'cat Dockerfile',
@@ -5636,7 +5639,7 @@ const linuxLabs: LabContent[] = [
         whyNeeded: 'Production apps rarely run alone. docker compose up handles service ordering, shared networks, and environment injection so you don\'t wire containers by hand.',
         pillarConnection: 'Operational Excellence — Compose replaces manual docker run chains with a declarative, version-controlled stack definition.',
         commands: [
-          { text: 'echo "services:" > docker-compose.yml\necho "  app:" >> docker-compose.yml\necho "    image: legacy-app:v1.0" >> docker-compose.yml\necho "    ports:" >> docker-compose.yml\necho "      - 8080:80" >> docker-compose.yml\necho "    depends_on: [db]" >> docker-compose.yml\necho "  db:" >> docker-compose.yml\necho "    image: mysql:8" >> docker-compose.yml\necho "    environment:" >> docker-compose.yml\necho "      MYSQL_ROOT_PASSWORD: rootpass" >> docker-compose.yml\necho "      MYSQL_DATABASE: legacy_db" >> docker-compose.yml', explanation: 'Writes a Compose file that wires the PHP app to a MySQL 8 database, with depends_on ensuring the DB starts first.' },
+          { text: 'printf "services:\\n  app:\\n    image: legacy-app:v1.0\\n    ports:\\n      - 8080:80\\n    depends_on: [db]\\n  db:\\n    image: mysql:8\\n    environment:\\n      MYSQL_ROOT_PASSWORD: rootpass\\n      MYSQL_DATABASE: legacy_db\\n" > docker-compose.yml', explanation: 'Writes the full Compose file in one shot using printf with \\n escape sequences — no heredoc needed.' },
           { text: 'cat docker-compose.yml', explanation: 'Reviews the Compose file before deploying.' },
           { text: 'docker compose up -d', explanation: 'Starts both services (app + db) in detached mode using the Compose file.' },
           { text: 'docker compose ps', explanation: 'Lists Compose service status — both app and db should show Running.' }

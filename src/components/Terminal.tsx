@@ -76,9 +76,22 @@ const normalizeCommandToLinux = (cmd: string): string => {
 };
 
 // Detects known-incorrect command patterns and returns a corrected version + reason.
+// Returns the Levenshtein edit distance between two strings.
+const editDistance = (a: string, b: string): number => {
+  const m = a.length, n = b.length;
+  const dp: number[][] = Array.from({ length: m + 1 }, (_, i) =>
+    Array.from({ length: n + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0))
+  );
+  for (let i = 1; i <= m; i++)
+    for (let j = 1; j <= n; j++)
+      dp[i][j] = a[i-1] === b[j-1] ? dp[i-1][j-1] : 1 + Math.min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]);
+  return dp[m][n];
+};
+
 const autocorrectCommand = (
   cmd: string,
-  currentDir: string
+  currentDir: string,
+  fileSystem?: Record<string, string[]>
 ): { fixed: string; reason: string } | null => {
   const trimmed = cmd.trim();
 
@@ -97,6 +110,25 @@ const autocorrectCommand = (
   if (/^echo\s+-e\s+/.test(trimmed) && (trimmed.includes('\\n') || trimmed.includes('\\t'))) {
     const inner = trimmed.replace(/^echo\s+-e\s+/, '').replace(/^"|"$/g, '').replace(/^'|'$/g, '');
     return { fixed: `printf '${inner}\\n'`, reason: 'echo -e is not POSIX-portable — using printf for reliable newlines' };
+  }
+
+  // cd <typo> — fuzzy-match against known subdirectories (edit distance ≤ 2)
+  const cdMatch = trimmed.match(/^cd\s+(\S+)$/);
+  if (cdMatch && fileSystem) {
+    const typed = cdMatch[1];
+    const resolvedTyped = typed.startsWith('/') ? typed : (currentDir === '/' ? `/${typed}` : `${currentDir}/${typed}`);
+    if (!fileSystem[resolvedTyped]) {
+      const siblings = fileSystem[currentDir] ?? [];
+      let best: string | null = null;
+      let bestDist = 3; // only correct when dist ≤ 2
+      for (const sibling of siblings) {
+        const dist = editDistance(typed, sibling);
+        if (dist < bestDist) { bestDist = dist; best = sibling; }
+      }
+      if (best) {
+        return { fixed: `cd ${best}`, reason: `"${typed}" not found — did you mean "${best}"?` };
+      }
+    }
   }
 
   return null;
@@ -820,7 +852,7 @@ export const Terminal: React.FC<TerminalProps> = ({
         refreshSudoAuth();
         const originalCmd = pendingCommand || '';
         setPendingCommand(null);
-        const sudoFix = autocorrectCommand(originalCmd, currentDirRef.current);
+        const sudoFix = autocorrectCommand(originalCmd, currentDirRef.current, fileSystemRef.current);
         if (sudoFix) {
           setHistory(prev => [...prev, `⚡ [AUTOCORRECT] ${sudoFix.reason}`, `   → Running: ${sudoFix.fixed}`]);
           if (onCommandFix && currentStep && pendingCmdIndexRef.current !== undefined) {
@@ -867,7 +899,7 @@ export const Terminal: React.FC<TerminalProps> = ({
     }
 
     // Apply autocorrect before running
-    const topFix = autocorrectCommand(normalizedCmd, currentDirRef.current);
+    const topFix = autocorrectCommand(normalizedCmd, currentDirRef.current, fileSystemRef.current);
     if (topFix) {
       setHistory(prev => [...prev, `⚡ [AUTOCORRECT] ${topFix.reason}`, `   → Running: ${topFix.fixed}`]);
       if (onCommandFix && currentStep && pendingCmdIndexRef.current !== undefined) {
@@ -1019,6 +1051,22 @@ export const Terminal: React.FC<TerminalProps> = ({
         redirectFile = redirectFile.slice(1, -1);
       }
       isRedirecting = true;
+
+      // Detect space-collapsed multi-command (\n was lost in rendering).
+      // Signature: redirectFile contains " echo " or " printf " — a filename can't contain those.
+      if (/\s+(?:echo|printf)\s+["']/.test(redirectFile)) {
+        const full = `${commandToRun} ${redirectMode === 'append' ? '>>' : '>'} ${redirectFile}`;
+        const subParts = full.split(/\s+(?=(?:echo|printf)\s+["'])/);
+        if (subParts.length > 1) {
+          for (const sp of subParts.map(s => s.trim()).filter(Boolean)) {
+            setHistory(prev => [...prev, `user@${flavor}:${currentDirRef.current}$ ${sp}`]);
+            await processActualCommand(sp);
+          }
+          setIsExecuting(false);
+          setInput('');
+          return;
+        }
+      }
     }
 
     const args = commandToRun.split(' ');
