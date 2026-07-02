@@ -1720,7 +1720,7 @@ const staticProjects: Project[] = [
     difficulty: 'Intermediate',
     duration: '2.5 hours',
     tags: ['Jenkins', 'Groovy', 'SAP CI/CD', 'SAP Automation'],
-    image: 'https://picsum.photos/seed/jenkins-pipeline/800/600'
+    image: 'https://www.jenkins.io/images/logos/jenkins/jenkins.svg'
   },
   {
     id: '84',

@@ -815,14 +815,9 @@ const linuxLabs: LabContent[] = [
         summary: 'Install Jenkins on the application server.',
         whyNeeded: 'Jenkins is the central hub for CI/CD. It coordinates builds, tests, and deployments, making it the heartbeat of software delivery.',
         pillarConnection: 'Operational Excellence — centralized automation is key to maintaining a high deployment frequency.',
-        commands: [
-          {
-            text: 'sudo apt update && sudo apt install openjdk-17-jdk jenkins -y',
-            explanation: 'Installs the Java runtime (required by Jenkins) and the Jenkins server itself.'
-          }
-        ],
-        checkCommand: 'systemctl is-active jenkins',
-        expectedOutput: 'active'
+        commands: [],
+        checkCommand: 'jenkins_start',
+        expectedOutput: 'started'
       },
       {
         id: 'step-2',
@@ -831,14 +826,9 @@ const linuxLabs: LabContent[] = [
         summary: 'Define a declarative CI/CD pipeline.',
         whyNeeded: 'Storing pipeline definitions as code alongside the application allows for versioned, reproducible build processes.',
         pillarConnection: 'Operational Excellence — "Pipeline as Code" ensures that the build process is as visible and auditable as the application code.',
-        commands: [
-          {
-            text: 'cat <<EOF > Jenkinsfile\npipeline {\n    agent any\n    stages {\n        stage("Build") {\n            steps { echo "Compiling Source..." }\n        }\n        stage("Test") {\n            steps { echo "Running Unit Tests..." }\n        }\n        stage("Deploy") {\n            steps { echo "Shipping to Staging..." }\n        }\n    }\n}\nEOF',
-            explanation: 'Creates a standard 3-stage pipeline (Build, Test, Deploy) using Jenkins Declarative syntax.'
-          }
-        ],
-        checkCommand: 'ls Jenkinsfile',
-        expectedOutput: 'Jenkinsfile'
+        commands: [],
+        checkCommand: 'jenkins_pipeline',
+        expectedOutput: 'saved'
       },
       {
         id: 'step-3',
@@ -847,18 +837,9 @@ const linuxLabs: LabContent[] = [
         summary: 'Integrate Jenkins Credentials.',
         whyNeeded: 'Security is paramount in CI/CD. Never hardcode passwords in Jenkinsfiles. Using the built-in credentials store ensures secrets are encrypted and only accessible to authorized jobs.',
         pillarConnection: 'Security — proper secret management prevents credential leakage in CI/CD logs and source code.',
-        commands: [
-          {
-            text: 'sudo touch /var/lib/jenkins/secrets/custom_secret',
-            explanation: 'Creates a placeholder for a secure credential file within the protected Jenkins filesystem.'
-          },
-          {
-            text: 'echo "MY_TOP_SECRET_KEY" | sudo tee /var/lib/jenkins/secrets/custom_secret > /dev/null',
-            explanation: 'Securely writes sensitive data to a file that only the Jenkins service account can access.'
-          }
-        ],
-        checkCommand: 'sudo ls /var/lib/jenkins/secrets/custom_secret',
-        expectedOutput: 'custom_secret'
+        commands: [],
+        checkCommand: 'jenkins_credential',
+        expectedOutput: 'added'
       },
       {
         id: 'step-4',
@@ -867,14 +848,9 @@ const linuxLabs: LabContent[] = [
         summary: 'Add a remote build agent.',
         whyNeeded: 'Running builds on the Jenkins controller (master) is risky; it can slow down the UI and poses a security risk. Agents allow for horizontal scaling of build capacity.',
         pillarConnection: 'Reliability — distributing builds across multiple nodes ensures the controller remains responsive and stable.',
-        commands: [
-          {
-            text: 'sudo mkdir -p /home/jenkins/agent && sudo chown -R jenkins:jenkins /home/jenkins/agent',
-            explanation: 'Sets up the home directory and permissions for a remote execution agent.'
-          }
-        ],
-        checkCommand: 'ls -d /home/jenkins/agent',
-        expectedOutput: 'agent'
+        commands: [],
+        checkCommand: 'jenkins_agent',
+        expectedOutput: 'connected'
       },
       {
         id: 'step-5',
@@ -883,14 +859,9 @@ const linuxLabs: LabContent[] = [
         summary: 'Preserve build outputs.',
         whyNeeded: 'You need a record of what was actually built. Archiving allows you to download and inspect historical binaries even if the build environment is wiped.',
         pillarConnection: 'Reliability — formal artifact management ensures traceability between code commits and deployed binaries.',
-        commands: [
-          {
-            text: 'sed -i \'/Unit Tests/a \        stage("Archive") { steps { archiveArtifacts artifacts: "**/*.jar", fingerprint: true } }\' Jenkinsfile',
-            explanation: 'Injects an archiving stage into the declarative pipeline.'
-          }
-        ],
-        checkCommand: 'grep "archiveArtifacts" Jenkinsfile',
-        expectedOutput: 'archiveArtifacts'
+        commands: [],
+        checkCommand: 'jenkins_archive',
+        expectedOutput: 'archived'
       },
       {
         id: 'step-6',
@@ -899,14 +870,9 @@ const linuxLabs: LabContent[] = [
         summary: 'Parallelize CI tasks.',
         whyNeeded: 'Linear pipelines are slow. If tasks don\'t depend on each other, running them at the same time reduces the overall cycle time for developers.',
         pillarConnection: 'Performance Efficiency — parallel execution significantly reduces the mean-time-to-feedback (MTTF) for engineering teams.',
-        commands: [
-          {
-            text: 'sed -i \'s/stage("Test") {/stage("Analysis") { \n            parallel { \n                stage("Lint") { steps { echo "Linting..." } } \n                stage("Test") { /\' Jenkinsfile',
-            explanation: 'Refactors the pipeline into a parallel execution block using Jenkins DSL.'
-          }
-        ],
-        checkCommand: 'grep "parallel" Jenkinsfile',
-        expectedOutput: 'parallel'
+        commands: [],
+        checkCommand: 'jenkins_parallel',
+        expectedOutput: 'parallelized'
       }
     ]
   },
