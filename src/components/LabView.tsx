@@ -438,7 +438,8 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
   const [progressPercentage, setProgressPercentage] = useState(0);
   const [selectedOS, setSelectedOS] = useState<'macos' | 'windows' | 'linux'>('linux');
   const [shareText, setShareText] = useState('Share Lab');
-  const [runCommandTrigger, setRunCommandTrigger] = useState<{ command: string; timestamp: number } | null>(null);
+  const [runCommandTrigger, setRunCommandTrigger] = useState<{ command: string; timestamp: number; cmdIndex?: number } | null>(null);
+  const [commandCorrections, setCommandCorrections] = useState<Record<string, Record<number, string>>>({})
   const [checkProgressTrigger, setCheckProgressTrigger] = useState<number>(0);
   const [isCheckingProgress, setIsCheckingProgress] = useState(false);
   const [isQuickRefOpen, setIsQuickRefOpen] = useState(false);
@@ -903,11 +904,19 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
   const newRank = getRank(newTotalXp);
   const didRankUp = newRank.title !== oldRank.title;
 
-  const handleCommandClick = (cmdText: string) => {
+  const handleCommandClick = (cmdText: string, cmdIndex?: number) => {
     setRunCommandTrigger({
       command: cmdText,
-      timestamp: Date.now()
+      timestamp: Date.now(),
+      cmdIndex
     });
+  };
+
+  const handleCommandFix = (stepId: string, cmdIndex: number, correctedCmd: string) => {
+    setCommandCorrections(prev => ({
+      ...prev,
+      [stepId]: { ...(prev[stepId] || {}), [cmdIndex]: correctedCmd }
+    }));
   };
 
   const handleCheckProgress = () => {
@@ -1462,16 +1471,21 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                       <h4 className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] flex items-center gap-2"><TerminalIcon className="w-3.5 h-3.5" /> Target Commands <span className="text-zinc-300 font-bold">· Click to Run</span></h4>
                       {currentStep.commands.map((cmd, idx) => {
                         const translatedCmd = getOSCommand(cmd.text, selectedOS);
+                        const correctedCmd = commandCorrections[currentStep.id]?.[idx];
+                        const displayCmd = correctedCmd || translatedCmd;
                         return (
                           <button
                             key={idx}
-                            onClick={() => handleCommandClick(translatedCmd)}
+                            onClick={() => handleCommandClick(displayCmd, idx)}
                             disabled={isCheckingProgress}
                             className="w-full text-left bg-zinc-900 p-4 rounded-2xl border border-zinc-800 hover:border-brand-blue/40 hover:shadow-lg hover:shadow-brand-blue/10 transition-all duration-200 group cursor-pointer disabled:cursor-not-allowed flex justify-between items-start gap-4"
                           >
                             <div className="flex-1 min-w-0">
                               <div className="font-mono text-xs text-cyan-400 mb-1.5 group-hover:text-white transition-colors break-all">
-                                {translatedCmd}
+                                {displayCmd}
+                                {correctedCmd && (
+                                  <span className="ml-2 text-[9px] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-1.5 py-0.5 rounded-full font-sans font-bold not-italic">⚡ Auto-fixed</span>
+                                )}
                               </div>
                               <p className="text-xs text-zinc-400 leading-relaxed group-hover:text-zinc-300 transition-colors">
                                 {cmd.explanation}
@@ -1479,7 +1493,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                             </div>
                             <div className="shrink-0 text-zinc-500 hover:text-white transition-colors p-1" onClick={(e) => {
                               e.stopPropagation();
-                              copyToClipboard(translatedCmd, `cmd-${idx}`);
+                              copyToClipboard(displayCmd, `cmd-${idx}`);
                             }}>
                               {copied === `cmd-${idx}` ? (
                                 <Check className="w-3.5 h-3.5 text-emerald-500" />
@@ -1605,6 +1619,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                   setIsCheckingProgress(checking);
                   setProgressPercentage(progress);
                 }}
+                onCommandFix={handleCommandFix}
                 currentStep={currentStep}
                 allSteps={lab.steps}
                 currentStepIndex={currentStepIndex}

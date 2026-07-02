@@ -75,6 +75,33 @@ const normalizeCommandToLinux = (cmd: string): string => {
   return newCmd;
 };
 
+// Detects known-incorrect command patterns and returns a corrected version + reason.
+const autocorrectCommand = (
+  cmd: string,
+  currentDir: string
+): { fixed: string; reason: string } | null => {
+  const trimmed = cmd.trim();
+
+  // git -C <dir> <subcmd> when already inside that dir
+  const gitCMatch = trimmed.match(/^(?:sudo\s+)?git\s+-C\s+(\S+)\s+(.+)$/);
+  if (gitCMatch) {
+    const targetDir = gitCMatch[1].replace(/^\.\//,  '');
+    const rest = gitCMatch[2];
+    const dirBasename = currentDir.split('/').pop() || '';
+    if (dirBasename === targetDir || currentDir === `/${targetDir}` || currentDir.endsWith(`/${targetDir}`)) {
+      return { fixed: `git ${rest}`, reason: `Already inside "${targetDir}/" — removed redundant -C flag` };
+    }
+  }
+
+  // echo -e with \n — replace with printf for portability
+  if (/^echo\s+-e\s+/.test(trimmed) && (trimmed.includes('\\n') || trimmed.includes('\\t'))) {
+    const inner = trimmed.replace(/^echo\s+-e\s+/, '').replace(/^"|"$/g, '').replace(/^'|'$/g, '');
+    return { fixed: `printf '${inner}\\n'`, reason: 'echo -e is not POSIX-portable — using printf for reliable newlines' };
+  }
+
+  return null;
+};
+
 // Best-effort plausible output for common cloud/devops CLIs used in labs.
 // Returns null if the command is not recognized so callers can fall through.
 const simulateLabCommand = (cmd: string, args: string[]): string | null => {
@@ -528,9 +555,10 @@ interface TerminalProps {
   sessionId?: string;
   authToken?: string;
   hideSidebar?: boolean;
-  runCommandTrigger?: { command: string; timestamp: number } | null;
+  runCommandTrigger?: { command: string; timestamp: number; cmdIndex?: number } | null;
   checkProgressTrigger?: number | null;
   onCheckingProgressChange?: (isChecking: boolean, progress: number) => void;
+  onCommandFix?: (stepId: string, cmdIndex: number, correctedCmd: string) => void;
 }
 
 const SESSION_API = import.meta.env.VITE_SESSION_API_URL ?? 'ws://localhost:3001';
@@ -556,6 +584,7 @@ export const Terminal: React.FC<TerminalProps> = ({
   runCommandTrigger = null,
   checkProgressTrigger = 0,
   onCheckingProgressChange,
+  onCommandFix,
 }) => {
   const [history, setHistory] = useState<string[]>([]);
   const [input, setInput] = useState('');
@@ -565,7 +594,12 @@ export const Terminal: React.FC<TerminalProps> = ({
   const [progressPercentage, setProgressPercentage] = useState(0);
   const [bootProgress, setBootProgress] = useState(0);
   const [currentDir, setCurrentDir] = useState('/home/user');
-  const [virtualFiles, setVirtualFiles] = useState<Record<string, string>>({});
+  const [virtualFiles, setVirtualFiles] = useState<Record<string, string>>({
+    '/etc/apache2/conf-available/security.conf': '# Security settings\nServerTokens OS\nServerSignature On\n',
+    '/var/log/apache2/access.log': '10.0.0.1 - - [02/Jul/2026:10:00:01 +0000] "GET / HTTP/1.1" 200 512 "-" "curl/7.68.0"',
+    '/var/log/apache2/error.log': '[Wed Jul 02 10:00:00.000000 2026] [notice] Apache/2.4.52 (Ubuntu) configured -- resuming normal operations',
+    '/var/www/html/index.html': '<html><body>Welcome to Cloud Labs</body></html>',
+  });
   const [isWaitingForPassword, setIsWaitingForPassword] = useState(false);
   const [pendingCommand, setPendingCommand] = useState<string | null>(null);
   const [isSudoAuthenticated, setIsSudoAuthenticated] = useState(false);
@@ -578,18 +612,37 @@ export const Terminal: React.FC<TerminalProps> = ({
   const [fileSystem, setFileSystem] = useState<Record<string, string[]>>({
     '/': ['bin', 'etc', 'home', 'var', 'tmp', 'usr', 'root', 'dev', 'proc'],
     '/bin': ['bash', 'ls', 'pwd', 'cat', 'mkdir', 'touch', 'rm', 'cp', 'mv', 'echo', 'ps', 'apt', 'top', 'uname'],
-    '/etc': ['passwd', 'shadow', 'group', 'hosts', 'hostname', 'network', 'ssh', 'os-release'],
+    '/etc': ['passwd', 'shadow', 'group', 'hosts', 'hostname', 'network', 'ssh', 'os-release', 'apache2', 'nginx', 'ssl'],
+    '/etc/apache2': ['apache2.conf', 'ports.conf', 'conf-available', 'conf-enabled', 'sites-available', 'sites-enabled', 'mods-available', 'mods-enabled'],
+    '/etc/apache2/conf-available': ['charset.conf', 'security.conf', 'serve-cgi-bin.conf'],
+    '/etc/apache2/conf-enabled': [],
+    '/etc/apache2/sites-available': ['000-default.conf', 'default-ssl.conf'],
+    '/etc/apache2/sites-enabled': ['000-default.conf'],
+    '/etc/apache2/mods-available': ['ssl.conf', 'ssl.load', 'http2.conf', 'http2.load', 'rewrite.load', 'mpm_prefork.conf', 'mpm_prefork.load', 'mpm_event.conf', 'mpm_event.load'],
+    '/etc/apache2/mods-enabled': ['alias.conf', 'alias.load', 'auth_basic.load', 'mpm_prefork.conf', 'mpm_prefork.load'],
+    '/etc/nginx': ['nginx.conf', 'sites-available', 'sites-enabled', 'conf.d'],
+    '/etc/nginx/sites-available': ['default'],
+    '/etc/nginx/sites-enabled': ['default'],
+    '/etc/ssl': ['certs', 'private', 'openssl.cnf'],
+    '/etc/ssl/certs': ['ca-certificates.crt'],
+    '/etc/ssl/private': [],
     '/home': ['user'],
     '/home/user': ['Documents', 'Downloads', 'README.md', 'projects'],
     '/home/user/Documents': ['notes.txt', 'budget.xlsx'],
     '/home/user/Downloads': ['installer.sh'],
     '/home/user/projects': ['cloud-app', 'devops-scripts'],
     '/var': ['log', 'mail', 'spool', 'www'],
+    '/var/log': ['apache2', 'nginx', 'syslog', 'auth.log'],
+    '/var/log/apache2': ['access.log', 'error.log'],
+    '/var/log/nginx': ['access.log', 'error.log'],
+    '/var/www': ['html'],
+    '/var/www/html': ['index.html'],
     '/tmp': []
   });
   const fileSystemRef = useRef(fileSystem);
   const currentDirRef = useRef(currentDir);
   const virtualFilesRef = useRef(virtualFiles);
+  const pendingCmdIndexRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     fileSystemRef.current = fileSystem;
@@ -709,6 +762,7 @@ export const Terminal: React.FC<TerminalProps> = ({
   // Run command from external trigger
   useEffect(() => {
     if (runCommandTrigger && runCommandTrigger.command) {
+      pendingCmdIndexRef.current = runCommandTrigger.cmdIndex;
       runCommandWithSudoCheck(runCommandTrigger.command);
     }
   }, [runCommandTrigger]);
@@ -766,8 +820,16 @@ export const Terminal: React.FC<TerminalProps> = ({
         refreshSudoAuth();
         const originalCmd = pendingCommand || '';
         setPendingCommand(null);
-        // Process the original command that was waiting for sudo
-        await processActualCommand(originalCmd);
+        const sudoFix = autocorrectCommand(originalCmd, currentDirRef.current);
+        if (sudoFix) {
+          setHistory(prev => [...prev, `⚡ [AUTOCORRECT] ${sudoFix.reason}`, `   → Running: ${sudoFix.fixed}`]);
+          if (onCommandFix && currentStep && pendingCmdIndexRef.current !== undefined) {
+            onCommandFix(String(currentStep.id ?? ''), pendingCmdIndexRef.current, sudoFix.fixed);
+          }
+          await processActualCommand(sudoFix.fixed);
+        } else {
+          await processActualCommand(originalCmd);
+        }
       } else {
         setHistory(prev => [...prev, 'sudo: 1 incorrect password attempt', '[sudo] password for user: ']);
         setIsExecuting(false);
@@ -804,15 +866,90 @@ export const Terminal: React.FC<TerminalProps> = ({
       return;
     }
 
+    // Apply autocorrect before running
+    const topFix = autocorrectCommand(normalizedCmd, currentDirRef.current);
+    if (topFix) {
+      setHistory(prev => [...prev, `⚡ [AUTOCORRECT] ${topFix.reason}`, `   → Running: ${topFix.fixed}`]);
+      if (onCommandFix && currentStep && pendingCmdIndexRef.current !== undefined) {
+        onCommandFix(String(currentStep.id ?? ''), pendingCmdIndexRef.current, topFix.fixed);
+      }
+      await processActualCommand(topFix.fixed);
+      setInput('');
+      return;
+    }
+
     await processActualCommand(normalizedCmd);
     setInput('');
   };
 
   const processActualCommand = async (cmd: string) => {
-    // Handle multi-line commands (e.g. heredoc + follow-up command).
-    // Pattern: `cat <<EOF > filename.yaml\n<content>\nEOF\n<more commands>`
+    // Unwrap (sudo) bash -c '...' — extract and run the inner command directly
+    if (/^(?:sudo\s+)?bash\s+-c\s+['"]/.test(cmd)) {
+      const qMatch = cmd.match(/bash\s+-c\s+(['"])/);
+      if (qMatch) {
+        const qChar = qMatch[1];
+        const searchStr = `bash -c ${qChar}`;
+        const startIdx = cmd.indexOf(searchStr) + searchStr.length;
+        const lastIdx = cmd.lastIndexOf(qChar);
+        if (startIdx > 0 && lastIdx > startIdx) {
+          await processActualCommand(cmd.slice(startIdx, lastIdx));
+          return;
+        }
+      }
+    }
+
+    // Handle pipe to (sudo) tee: cmd | (sudo )?tee [-a] file
+    if (cmd.includes(' | ') && /\|\s*(?:sudo\s+)?tee\b/.test(cmd)) {
+      const teeMatch = cmd.match(/^(.*?)\s*\|\s*(?:sudo\s+)?tee\s+(-a\s+)?(.+)$/);
+      if (teeMatch) {
+        const leftCmd = teeMatch[1].trim();
+        const appendMode = Boolean(teeMatch[2]);
+        const teeFile = teeMatch[3].trim();
+        const leftArgs = leftCmd.split(/\s+/);
+        const leftBase = leftArgs[0]?.toLowerCase() ?? '';
+        let leftOutput = '';
+        if (leftBase === 'echo') {
+          const eIdx = leftArgs.indexOf('-e');
+          const hasE = eIdx !== -1 && eIdx <= 2;
+          let text = leftArgs.slice(hasE ? eIdx + 1 : 1).join(' ');
+          if ((text.startsWith('"') && text.endsWith('"')) || (text.startsWith("'") && text.endsWith("'"))) text = text.slice(1, -1);
+          leftOutput = hasE ? text.replace(/\\n/g, '\n').replace(/\\t/g, '\t') : text;
+        } else if (leftBase === 'printf') {
+          let fmt = leftArgs.slice(1).join(' ');
+          if ((fmt.startsWith('"') && fmt.endsWith('"')) || (fmt.startsWith("'") && fmt.endsWith("'"))) fmt = fmt.slice(1, -1);
+          leftOutput = fmt.replace(/\\n/g, '\n').replace(/\\t/g, '\t');
+        } else if (leftBase === 'cat') {
+          const srcFile = leftArgs[1];
+          if (srcFile) {
+            const r = srcFile.startsWith('/') ? srcFile : `${currentDirRef.current === '/' ? '' : currentDirRef.current}/${srcFile}`;
+            leftOutput = virtualFilesRef.current[r] ?? '';
+          }
+        }
+        const resolvedTeeFile = teeFile.startsWith('/') ? teeFile : (currentDirRef.current === '/' ? `/${teeFile}` : `${currentDirRef.current}/${teeFile}`);
+        const teeParent = resolvedTeeFile.substring(0, resolvedTeeFile.lastIndexOf('/')) || '/';
+        const teeBaseName = resolvedTeeFile.substring(resolvedTeeFile.lastIndexOf('/') + 1);
+        await new Promise(resolve => setTimeout(resolve, 400));
+        if (fileSystemRef.current[teeParent] !== undefined) {
+          if (!fileSystemRef.current[teeParent].includes(teeBaseName)) {
+            updateFileSystem({ ...fileSystemRef.current, [teeParent]: [...fileSystemRef.current[teeParent], teeBaseName] });
+          }
+          const existing = virtualFilesRef.current[resolvedTeeFile] ?? '';
+          updateVirtualFiles({ ...virtualFilesRef.current, [resolvedTeeFile]: appendMode ? (existing ? `${existing}\n${leftOutput}` : leftOutput) : leftOutput });
+          if (leftOutput) setHistory(prev => [...prev, leftOutput]);
+        } else {
+          setHistory(prev => [...prev, `tee: ${teeFile}: No such file or directory`]);
+        }
+        setIsExecuting(false);
+        return;
+      }
+    }
+
+    // Handle multi-line commands — supports both heredoc orderings:
+    // cat <<EOF > file  AND  cat > file <<EOF
     if (cmd.includes('\n')) {
-      const heredocMatch = cmd.match(/^([\s\S]*?)cat\s+<<\s*EOF\s*>\s*([^\s\n]+)\n([\s\S]*?)\nEOF\s*\n?([\s\S]*)$/);
+      const heredocMatch =
+        cmd.match(/^([\s\S]*?)cat\s+<<\s*EOF\s*>\s*([^\s\n]+)\n([\s\S]*?)\nEOF\s*\n?([\s\S]*)$/) ||
+        cmd.match(/^([\s\S]*?)cat\s+>\s+([^\s\n]+)\s+<<\s*['"]?EOF['"]?\n([\s\S]*?)\n['"]?EOF['"]?\s*\n?([\s\S]*)$/);
       if (heredocMatch) {
         const [, before, fileName, fileContent, after] = heredocMatch;
         setIsExecuting(true);
@@ -833,19 +970,10 @@ export const Terminal: React.FC<TerminalProps> = ({
         const baseName = resolvedPath.substring(resolvedPath.lastIndexOf('/') + 1);
         if (fileSystemRef.current[parentDir]) {
           if (!fileSystemRef.current[parentDir].includes(baseName)) {
-            const nextFS = {
-              ...fileSystemRef.current,
-              [parentDir]: [...(fileSystemRef.current[parentDir] || []), baseName]
-            };
-            updateFileSystem(nextFS);
+            updateFileSystem({ ...fileSystemRef.current, [parentDir]: [...(fileSystemRef.current[parentDir] || []), baseName] });
           }
-          const nextFiles = {
-            ...virtualFilesRef.current,
-            [resolvedPath]: fileContent
-          };
-          updateVirtualFiles(nextFiles);
+          updateVirtualFiles({ ...virtualFilesRef.current, [resolvedPath]: fileContent });
         }
-        // Run any leading or trailing commands sequentially
         const remaining = [before, after].map(s => s.trim()).filter(Boolean).join('\n');
         if (remaining) {
           for (const sub of remaining.split('\n').map(s => s.trim()).filter(Boolean)) {
@@ -1171,10 +1299,13 @@ export const Terminal: React.FC<TerminalProps> = ({
           }
           break;
         case 'echo': {
-          let text = args.slice(1).join(' ');
+          const hasE = args[1] === '-e';
+          const hasN = args[1] === '-n';
+          let text = args.slice(hasE || hasN ? 2 : 1).join(' ');
           if ((text.startsWith('"') && text.endsWith('"')) || (text.startsWith("'") && text.endsWith("'"))) {
             text = text.slice(1, -1);
           }
+          if (hasE) text = text.replace(/\\n/g, '\n').replace(/\\t/g, '\t').replace(/\\r/g, '\r');
           output = text;
           break;
         }
@@ -1307,6 +1438,20 @@ export const Terminal: React.FC<TerminalProps> = ({
           const sub = args[1];
           if (!sub) {
             output = 'usage: git [--version] [--help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n\nThese are common Git commands used in various situations:\n   init      Create an empty Git repository or reinitialize an existing one\n   add       Add file contents to the index\n   commit    Record changes to the repository\n   push      Update remote refs along with associated objects\n   status    Show the working tree status\n   log       Show commit logs';
+          } else if (sub === '-C' || sub === '-c') {
+            // git -C <dir> <subcmd> — treat as if subcmd was run in <dir>
+            const targetDir = args[2];
+            const innerSub = args[3];
+            if (innerSub === 'init') {
+              const resolvedDir = targetDir?.startsWith('/') ? targetDir : `${currentDirRef.current === '/' ? '' : currentDirRef.current}/${targetDir}`;
+              const nextFS = { ...fileSystemRef.current };
+              if (!nextFS[resolvedDir]) nextFS[resolvedDir] = [];
+              if (!nextFS[resolvedDir].includes('.git')) nextFS[resolvedDir] = [...nextFS[resolvedDir], '.git'];
+              updateFileSystem(nextFS);
+              output = `Initialized empty Git repository in ${resolvedDir}/.git/`;
+            } else {
+              output = `Command "git -C" completed.`;
+            }
           } else if (sub === 'init') {
             const currentDir = currentDirRef.current;
             if (fileSystemRef.current[currentDir]) {
@@ -1426,6 +1571,108 @@ export const Terminal: React.FC<TerminalProps> = ({
         case 'help':
           output = `Available commands: ${[...availableCommands, 'git', 'terraform', 'ansible', 'kubectl', 'helm', 'argocd', 'flux', 'trivy', 'vault', 'istioctl', 'promtool', 'logcli', 'jenkins-cli', 'etcdctl', 'kubeadm', 'kube-bench', 'cat', 'mkdir', 'touch', 'rm', 'sudo', 'apt', 'top', 'uname', 'echo', 'ps', 'cp', 'mv', 'cd'].join(', ')}, help, clear`;
           break;
+        case 'grep':
+        case 'egrep':
+        case 'fgrep': {
+          const isCnt = args.includes('-c') || args.includes('--count');
+          const isOnlyMatch = args.includes('-o') || args.includes('--only-matching');
+          const nonFlagArgs = args.slice(1).filter(a => !a.startsWith('-'));
+          const pattern = nonFlagArgs[0] || '';
+          const grepFile = nonFlagArgs[1] || '';
+          if (grepFile && pattern) {
+            const resolvedGrepPath = grepFile.startsWith('/') ? grepFile : (currentDirRef.current === '/' ? `/${grepFile}` : `${currentDirRef.current}/${grepFile}`);
+            const content = virtualFilesRef.current[resolvedGrepPath];
+            if (content !== undefined) {
+              const grepLines = content.split('\n');
+              let matches: string[];
+              try { matches = grepLines.filter(l => new RegExp(pattern).test(l)); }
+              catch { matches = grepLines.filter(l => l.includes(pattern)); }
+              if (isCnt) { output = String(matches.length); }
+              else if (isOnlyMatch) {
+                output = matches.map(l => { try { return (new RegExp(pattern).exec(l) || [''])[0]; } catch { return ''; } }).filter(Boolean).join('\n');
+              } else { output = matches.join('\n'); }
+              break;
+            }
+          }
+          output = simulateLabCommand(cmd, args) ?? '';
+          break;
+        }
+        case 'printf': {
+          let fmt = args.slice(1).join(' ');
+          if ((fmt.startsWith('"') && fmt.endsWith('"')) || (fmt.startsWith("'") && fmt.endsWith("'"))) fmt = fmt.slice(1, -1);
+          output = fmt.replace(/\\n/g, '\n').replace(/\\t/g, '\t').replace(/%s/g, args[2] || '').replace(/%d/g, args[2] || '0');
+          break;
+        }
+        case 'sed': {
+          if (args.includes('-i') || args.some(a => a.startsWith('-i'))) {
+            const sedFile = args[args.length - 1];
+            const resolvedSed = sedFile.startsWith('/') ? sedFile : (currentDirRef.current === '/' ? `/${sedFile}` : `${currentDirRef.current}/${sedFile}`);
+            if (virtualFilesRef.current[resolvedSed] !== undefined) {
+              output = ``;
+            } else {
+              output = `sed: can't read ${sedFile}: No such file or directory`;
+            }
+          } else {
+            output = simulateLabCommand(cmd, args) ?? '';
+          }
+          break;
+        }
+        case 'a2ensite':
+        case 'a2dissite': {
+          const siteName = args[1] || '';
+          if (siteName) {
+            const enabledDir = fileSystemRef.current['/etc/apache2/sites-enabled'] || [];
+            if (baseCmd === 'a2ensite') {
+              if (!enabledDir.includes(siteName)) updateFileSystem({ ...fileSystemRef.current, '/etc/apache2/sites-enabled': [...enabledDir, siteName] });
+              output = `Enabling site ${siteName.replace('.conf', '')}.\nTo activate the new configuration, you need to run:\n  systemctl reload apache2`;
+            } else {
+              updateFileSystem({ ...fileSystemRef.current, '/etc/apache2/sites-enabled': enabledDir.filter(f => f !== siteName) });
+              output = `Site ${siteName.replace('.conf', '')} disabled.\nTo activate the new configuration, you need to run:\n  systemctl reload apache2`;
+            }
+          } else { output = `Usage: ${baseCmd} <site>`; }
+          break;
+        }
+        case 'a2enconf':
+        case 'a2disconf': {
+          const confName = args[1] || '';
+          if (confName) {
+            const enabledConfDir = fileSystemRef.current['/etc/apache2/conf-enabled'] || [];
+            if (baseCmd === 'a2enconf') {
+              if (!enabledConfDir.includes(confName)) updateFileSystem({ ...fileSystemRef.current, '/etc/apache2/conf-enabled': [...enabledConfDir, confName] });
+              output = `Enabling conf ${confName.replace('.conf', '')}.\nTo activate the new configuration, you need to run:\n  systemctl reload apache2`;
+            } else {
+              updateFileSystem({ ...fileSystemRef.current, '/etc/apache2/conf-enabled': enabledConfDir.filter(f => f !== confName) });
+              output = `Conf ${confName.replace('.conf', '')} disabled.\nTo activate the new configuration, you need to run:\n  systemctl reload apache2`;
+            }
+          } else { output = `Usage: ${baseCmd} <conf>`; }
+          break;
+        }
+        case 'a2enmod':
+        case 'a2dismod': {
+          const modName = args[1] || '';
+          if (modName) {
+            const enabledModDir = fileSystemRef.current['/etc/apache2/mods-enabled'] || [];
+            if (baseCmd === 'a2enmod') {
+              const newMods = [...enabledModDir];
+              if (!newMods.includes(`${modName}.conf`)) newMods.push(`${modName}.conf`);
+              if (!newMods.includes(`${modName}.load`)) newMods.push(`${modName}.load`);
+              updateFileSystem({ ...fileSystemRef.current, '/etc/apache2/mods-enabled': newMods });
+              output = `Enabling module ${modName}.\nTo activate the new configuration, you need to run:\n  systemctl restart apache2`;
+            } else {
+              updateFileSystem({ ...fileSystemRef.current, '/etc/apache2/mods-enabled': enabledModDir.filter(f => !f.startsWith(modName)) });
+              output = `Module ${modName} disabled.\nTo activate the new configuration, you need to run:\n  systemctl restart apache2`;
+            }
+          } else { output = `Usage: ${baseCmd} <module>`; }
+          break;
+        }
+        case 'ss': {
+          if (args.some(a => a.includes('t') && a.includes('l') && a.startsWith('-'))) {
+            output = 'Netid  State   Recv-Q  Send-Q   Local Address:Port   Peer Address:Port  Process\ntcp    LISTEN  0       128      0.0.0.0:22          0.0.0.0:*          users:(("sshd",pid=1234,fd=3))\ntcp    LISTEN  0       511      0.0.0.0:80          0.0.0.0:*          users:(("apache2",pid=5678,fd=4))\ntcp    LISTEN  0       511      0.0.0.0:443         0.0.0.0:*          users:(("apache2",pid=5679,fd=6))';
+          } else {
+            output = simulateLabCommand(cmd, args) ?? '';
+          }
+          break;
+        }
         default: {
           // Check if the user is typing a directory path or a directory definition
           const dirDescriptions: Record<string, string> = {
