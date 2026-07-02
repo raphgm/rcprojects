@@ -306,14 +306,14 @@ const linuxLabs: LabContent[] = [
       {
         id: 'step-5',
         title: 'Artifact Management',
-        instruction: 'Upload the compiled build output so it can be downloaded by later jobs or used in a deployment step.',
+        instruction: 'Append an upload step to preserve the compiled build output for later jobs.',
         summary: 'Persist the build artifact.',
         whyNeeded: 'Each GitHub Actions job runs in an isolated VM that is discarded after completion. Without uploading the build output, the next job (like containerize or deploy) cannot access what was built. The artifact is the handoff between jobs.',
         pillarConnection: 'Reliability — using immutable build artifacts ensures that exactly what was tested is what gets deployed, eliminating "works on my machine" discrepancies.',
         commands: [
           {
-            text: 'cat <<\'EOF\' > react-pipeline/.github/workflows/main.yml\nname: React CI/CD\non:\n  push:\n    branches: [main]\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n      - name: Set up Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: "20"\n      - name: Install dependencies\n        run: npm ci\n      - name: Run tests\n        run: npm test --if-present\n      - name: Build application\n        run: npm run build\n      - name: Upload build artifact\n        uses: actions/upload-artifact@v4\n        with:\n          name: react-build\n          path: dist/\n          retention-days: 7\nEOF',
-            explanation: 'Adds actions/upload-artifact@v4 after the build step. path: dist/ uploads only the compiled output — not node_modules or source files. retention-days: 7 auto-expires the artifact after a week to control storage costs.'
+            text: "cat <<'EOF' >> react-pipeline/.github/workflows/main.yml\n      - name: Upload build artifact\n        uses: actions/upload-artifact@v4\n        with:\n          name: react-build\n          path: dist/\n          retention-days: 7\nEOF",
+            explanation: 'Appends the upload-artifact step to the existing file — no rewrite needed. path: dist/ uploads only the compiled output. retention-days: 7 auto-expires the artifact after a week to control storage costs.'
           }
         ],
         checkCommand: 'grep "upload-artifact" react-pipeline/.github/workflows/main.yml',
@@ -322,14 +322,14 @@ const linuxLabs: LabContent[] = [
       {
         id: 'step-6',
         title: 'Global Environment Variables',
-        instruction: 'Inject environment variables and reference GitHub Secrets to configure the pipeline for different deployment targets without hardcoding values.',
+        instruction: 'Insert a top-level env block into the existing workflow to inject environment variables without touching any other lines.',
         summary: 'Parameterise the workflow with env vars.',
         whyNeeded: 'Hardcoding values like API keys, registry URLs, or environment names directly in the YAML is a security risk and makes the pipeline inflexible. env: variables are visible in logs; secrets: variables are masked and never exposed.',
         pillarConnection: 'Security — separating configuration from code is a core Twelve-Factor App principle. Secrets stored in GitHub Settings are encrypted at rest and masked in all log output.',
         commands: [
           {
-            text: 'cat <<\'EOF\' > react-pipeline/.github/workflows/main.yml\nname: React CI/CD\non:\n  push:\n    branches: [main]\nenv:\n  DEPLOY_ENV: production\n  NODE_ENV: production\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n      - name: Set up Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: "20"\n      - name: Install dependencies\n        run: npm ci\n      - name: Run tests\n        run: npm test --if-present\n      - name: Build application\n        run: npm run build\n      - name: Upload build artifact\n        uses: actions/upload-artifact@v4\n        with:\n          name: react-build\n          path: dist/\n          retention-days: 7\nEOF',
-            explanation: 'Moves env vars to the top-level env: block so they are available to all jobs. NODE_ENV: production tells bundlers like Vite and Webpack to enable production optimisations. Sensitive values such as API tokens should be stored in GitHub Settings → Secrets and referenced as ${{ secrets.MY_SECRET }} — never as plain env vars.'
+            text: "python3 -c \"\nt = open('react-pipeline/.github/workflows/main.yml').read()\nt = t.replace('\\njobs:', '\\nenv:\\n  DEPLOY_ENV: production\\n  NODE_ENV: production\\n\\njobs:')\nopen('react-pipeline/.github/workflows/main.yml', 'w').write(t)\n\"",
+            explanation: 'Inserts the env: block immediately before jobs: using a targeted string replacement — only two lines are added, nothing else in the file changes. NODE_ENV: production tells bundlers like Vite and Webpack to enable production optimisations. Sensitive values should be stored in GitHub Settings → Secrets and referenced as ${{ secrets.MY_SECRET }}.'
           }
         ],
         checkCommand: 'grep "DEPLOY_ENV" react-pipeline/.github/workflows/main.yml',
@@ -338,14 +338,18 @@ const linuxLabs: LabContent[] = [
       {
         id: 'step-7',
         title: 'Workflow Triggers & Caching',
-        instruction: 'Add a manual trigger, restrict push events to specific branches, and cache npm dependencies to cut install time by up to 90%.',
+        instruction: 'Add pull_request and workflow_dispatch triggers, then insert an npm cache step before the install step.',
         summary: 'Optimise triggers and restore speed with caching.',
         whyNeeded: 'npm ci downloads all packages on every run, which can take 60–90 seconds. actions/cache stores the npm cache directory between runs so subsequent installs restore from cache in under 5 seconds. workflow_dispatch adds a manual "Run workflow" button in the GitHub UI for on-demand deployments.',
         pillarConnection: 'Performance Efficiency — CI feedback loops under 2 minutes keep developers in flow. Caching is the single highest-impact optimisation you can make to a Node.js pipeline.',
         commands: [
           {
-            text: 'cat <<\'EOF\' > react-pipeline/.github/workflows/main.yml\nname: React CI/CD\non:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n  workflow_dispatch:\nenv:\n  DEPLOY_ENV: production\n  NODE_ENV: production\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n      - name: Set up Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: "20"\n      - name: Cache npm dependencies\n        uses: actions/cache@v4\n        with:\n          path: ~/.npm\n          key: npm-${{ runner.os }}-${{ hashFiles(\'**/package-lock.json\') }}\n          restore-keys: |\n            npm-${{ runner.os }}-\n      - name: Install dependencies\n        run: npm ci\n      - name: Run tests\n        run: npm test --if-present\n      - name: Build application\n        run: npm run build\n      - name: Upload build artifact\n        uses: actions/upload-artifact@v4\n        with:\n          name: react-build\n          path: dist/\n          retention-days: 7\nEOF',
-            explanation: 'Adds pull_request trigger so the pipeline also runs on PRs before merging. The cache key is hashed from package-lock.json — if dependencies change, the hash changes and a fresh install runs. restore-keys provides a fallback to the most recent cache if an exact match is unavailable, still saving partial install time.'
+            text: "python3 -c \"\nt = open('react-pipeline/.github/workflows/main.yml').read()\nt = t.replace(\n    '    branches: [main]\\n',\n    '    branches: [main]\\n  pull_request:\\n    branches: [main]\\n  workflow_dispatch:\\n',\n    1\n)\nopen('react-pipeline/.github/workflows/main.yml', 'w').write(t)\n\"",
+            explanation: 'Adds the pull_request and workflow_dispatch triggers by replacing only the first occurrence of the push branches line. The rest of the file is untouched.'
+          },
+          {
+            text: "python3 -c \"\ncache = '''      - name: Cache npm dependencies\n        uses: actions/cache@v4\n        with:\n          path: ~/.npm\n          key: npm-\\${{ runner.os }}-\\${{ hashFiles(\\\"**/package-lock.json\\\") }}\n          restore-keys: |\n            npm-\\${{ runner.os }}-\n'''\nt = open('react-pipeline/.github/workflows/main.yml').read()\nt = t.replace('      - name: Install dependencies\\n', cache + '      - name: Install dependencies\\n')\nopen('react-pipeline/.github/workflows/main.yml', 'w').write(t)\n\"",
+            explanation: 'Inserts the cache step immediately before the Install dependencies step. The cache key is hashed from package-lock.json — if dependencies change the hash changes and a fresh install runs. restore-keys provides a fallback to the most recent partial cache.'
           }
         ],
         checkCommand: 'grep "actions/cache" react-pipeline/.github/workflows/main.yml',
@@ -354,18 +358,18 @@ const linuxLabs: LabContent[] = [
       {
         id: 'step-8',
         title: 'Containerization Strategy',
-        instruction: 'Write a production-grade Dockerfile using layer caching, then add a containerize job that builds and tags the Docker image using the commit SHA.',
+        instruction: 'Create a multi-stage Dockerfile, then append a containerize job to the existing workflow file.',
         summary: 'Build an immutable Docker image per commit.',
         whyNeeded: 'Container images are the standard deployment unit for modern cloud infrastructure. Tagging with the commit SHA creates a 1-to-1 trace between what runs in production and the exact code that was reviewed — critical for rollbacks and incident investigation.',
         pillarConnection: 'Reliability — immutable image tags prevent silent updates and ensure every deployment is reproducible and auditable.',
         commands: [
           {
-            text: 'cat <<\'EOF\' > react-pipeline/Dockerfile\nFROM node:20-alpine AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nRUN npm run build\n\nFROM nginx:alpine\nCOPY --from=builder /app/dist /usr/share/nginx/html\nEXPOSE 80\nCMD ["nginx", "-g", "daemon off;"]\nEOF',
-            explanation: 'Uses a multi-stage build: the builder stage compiles the React app, and the final nginx:alpine stage serves only the compiled static files — no Node.js runtime, no source code, no dev dependencies. This produces a ~25MB image instead of ~400MB. COPY package*.json ./ before COPY . . is intentional — Docker layer caching re-uses the npm ci layer as long as package files do not change, which dramatically speeds up rebuilds.'
+            text: "cat <<'EOF' > react-pipeline/Dockerfile\nFROM node:20-alpine AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nRUN npm run build\n\nFROM nginx:alpine\nCOPY --from=builder /app/dist /usr/share/nginx/html\nEXPOSE 80\nCMD [\"nginx\", \"-g\", \"daemon off;\"]\nEOF",
+            explanation: 'Multi-stage build: the builder stage compiles the React app; the final nginx:alpine stage serves only compiled static files — no Node runtime, no source, no dev dependencies. This produces a ~25 MB image instead of ~400 MB. COPY package*.json ./ before COPY . . lets Docker reuse the npm ci layer on rebuilds when only source files change.'
           },
           {
-            text: 'cat <<\'EOF\' > react-pipeline/.github/workflows/main.yml\nname: React CI/CD\non:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n  workflow_dispatch:\nenv:\n  DEPLOY_ENV: production\n  NODE_ENV: production\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n      - name: Set up Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: "20"\n      - name: Cache npm dependencies\n        uses: actions/cache@v4\n        with:\n          path: ~/.npm\n          key: npm-${{ runner.os }}-${{ hashFiles(\'**/package-lock.json\') }}\n          restore-keys: |\n            npm-${{ runner.os }}-\n      - name: Install dependencies\n        run: npm ci\n      - name: Run tests\n        run: npm test --if-present\n      - name: Build application\n        run: npm run build\n      - name: Upload build artifact\n        uses: actions/upload-artifact@v4\n        with:\n          name: react-build\n          path: dist/\n          retention-days: 7\n  containerize:\n    runs-on: ubuntu-latest\n    needs: build\n    if: github.ref == \'refs/heads/main\'\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n      - name: Build Docker image\n        run: docker build -t cloud-app:${{ github.sha }} .\n      - name: Tag image as latest\n        run: docker tag cloud-app:${{ github.sha }} cloud-app:latest\nEOF',
-            explanation: 'Adds the containerize job with needs: build so it only runs after a successful build. if: github.ref == refs/heads/main restricts it to main branch pushes only — PRs run the build and test but do not build production images. The image is tagged with ${{ github.sha }} for full traceability and also with latest for convenience.'
+            text: "cat <<'EOF' >> react-pipeline/.github/workflows/main.yml\n\n  containerize:\n    runs-on: ubuntu-latest\n    needs: build\n    if: github.ref == 'refs/heads/main'\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n      - name: Build Docker image\n        run: docker build -t cloud-app:${{ github.sha }} .\n      - name: Tag image as latest\n        run: docker tag cloud-app:${{ github.sha }} cloud-app:latest\nEOF",
+            explanation: 'Appends the containerize job to the existing workflow. needs: build ensures it only runs after a successful build. if: github.ref == refs/heads/main restricts image builds to main branch pushes — PRs run build and test but never produce production images. The image is tagged with ${{ github.sha }} for full traceability.'
           }
         ],
         checkCommand: 'grep "docker build" react-pipeline/.github/workflows/main.yml',
@@ -374,14 +378,14 @@ const linuxLabs: LabContent[] = [
       {
         id: 'step-9',
         title: 'Automated Alerting',
-        instruction: 'Add a failure notification step that posts a Slack message via webhook whenever the build job fails.',
+        instruction: 'Insert a Slack failure notification step into the build job without touching any other part of the file.',
         summary: 'Alert the team on pipeline failure.',
         whyNeeded: 'A broken main branch costs the team every minute it goes unnoticed. A Slack notification via curl and a webhook fires in seconds and requires no third-party Actions — just a secret stored in your repo settings.',
         pillarConnection: 'Operational Excellence — proactive alerting reduces Mean Time To Repair (MTTR) by surfacing failures immediately rather than waiting for a developer to check the Actions tab.',
         commands: [
           {
-            text: 'cat <<\'EOF\' > react-pipeline/.github/workflows/main.yml\nname: React CI/CD\non:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n  workflow_dispatch:\nenv:\n  DEPLOY_ENV: production\n  NODE_ENV: production\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n      - name: Set up Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: "20"\n      - name: Cache npm dependencies\n        uses: actions/cache@v4\n        with:\n          path: ~/.npm\n          key: npm-${{ runner.os }}-${{ hashFiles(\'**/package-lock.json\') }}\n          restore-keys: |\n            npm-${{ runner.os }}-\n      - name: Install dependencies\n        run: npm ci\n      - name: Run tests\n        run: npm test --if-present\n      - name: Build application\n        run: npm run build\n      - name: Upload build artifact\n        uses: actions/upload-artifact@v4\n        with:\n          name: react-build\n          path: dist/\n          retention-days: 7\n      - name: Notify Slack on failure\n        if: failure()\n        run: |\n          curl -s -X POST "${{ secrets.SLACK_WEBHOOK_URL }}" \\\n            -H "Content-type: application/json" \\\n            -d \'{"text":"Pipeline failed on `${{ github.ref_name }}` — <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View run>"}\'\n  containerize:\n    runs-on: ubuntu-latest\n    needs: build\n    if: github.ref == \'refs/heads/main\'\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n      - name: Build Docker image\n        run: docker build -t cloud-app:${{ github.sha }} .\n      - name: Tag image as latest\n        run: docker tag cloud-app:${{ github.sha }} cloud-app:latest\nEOF',
-            explanation: 'Adds the Slack notification step inside the build job with if: failure() — this condition means the step runs ONLY when a previous step fails, and is skipped on success. The curl command posts a JSON payload to a Slack Incoming Webhook URL stored as SLACK_WEBHOOK_URL in repo Secrets. The message includes the branch name and a direct link to the failed run. To enable: go to GitHub repo → Settings → Secrets → Actions → New secret, name it SLACK_WEBHOOK_URL, paste your webhook URL.'
+            text: "python3 -c \"\nnotify = '''      - name: Notify Slack on failure\n        if: failure()\n        run: |\n          curl -s -X POST \\\"\\${{ secrets.SLACK_WEBHOOK_URL }}\\\" \\\\\\\\\n            -H \\\"Content-type: application/json\\\" \\\\\\\\\n            -d \\'{\\'\\\"text\\'\\\":\\'\\\"Pipeline failed on \\`\\${{ github.ref_name }}\\` \\\\u2014 <\\${{ github.server_url }}/\\${{ github.repository }}/actions/runs/\\${{ github.run_id }}|View run>\\\"}\\'\\n'''\nt = open('react-pipeline/.github/workflows/main.yml').read()\nt = t.replace('\\n  containerize:', '\\n' + notify + '\\n  containerize:')\nopen('react-pipeline/.github/workflows/main.yml', 'w').write(t)\n\"",
+            explanation: 'Inserts the Slack step inside the build job immediately before the containerize job declaration — only this one step is added. if: failure() means the step is skipped on success and only fires when a previous step fails. Store the webhook URL under GitHub repo → Settings → Secrets → Actions → SLACK_WEBHOOK_URL.'
           }
         ],
         checkCommand: 'grep "if: failure()" react-pipeline/.github/workflows/main.yml',
