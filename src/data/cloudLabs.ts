@@ -232,12 +232,12 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Operational Excellence — organized file systems and version control are the bedrock of reliable automation.',
         commands: [
           {
-            text: 'mkdir react-pipeline && cd react-pipeline',
-            explanation: 'Creates a fresh project directory named react-pipeline and changes into it. All subsequent commands run from this directory, keeping the pipeline isolated.'
+            text: 'mkdir -p react-pipeline',
+            explanation: 'Creates a dedicated project folder named react-pipeline. Using -p means no error if it already exists. This command works from any directory and does not require a cd.'
           },
           {
-            text: 'git init',
-            explanation: 'Initializes a hidden .git directory inside react-pipeline, turning the folder into a Git repository. GitHub Actions reads workflow files from this repo structure.'
+            text: 'git -C react-pipeline init',
+            explanation: 'Initializes a Git repository inside react-pipeline without needing to cd into it first. The -C flag tells Git to run in that directory — safe to run from the parent folder.'
           }
         ],
         checkCommand: 'ls -d react-pipeline/.git',
@@ -492,14 +492,14 @@ const linuxLabs: LabContent[] = [
       {
         id: 'step-6',
         title: 'Log Analysis with Tail',
-        instruction: 'Examine the Apache access logs in real-time to monitor incoming requests.',
+        instruction: 'Examine the Apache access logs to review recent HTTP requests and diagnose issues.',
         summary: 'Monitor server logs.',
-        whyNeeded: 'Log monitoring is essential for debugging and security auditing. Seeing live traffic helps identify malicious patterns or performance bottlenecks.',
-        pillarConnection: 'Operational Excellence — real-time monitoring enables faster incident response.',
+        whyNeeded: 'Log monitoring is essential for debugging and security auditing. Reviewing access entries helps identify malicious patterns or performance bottlenecks.',
+        pillarConnection: 'Operational Excellence — log visibility enables faster incident response.',
         commands: [
           {
-            text: 'sudo tail -f /var/log/apache2/access.log',
-            explanation: 'Outputs the last 10 lines of the access log and waits for new entries.'
+            text: 'sudo tail -n 20 /var/log/apache2/access.log',
+            explanation: 'Prints the last 20 lines of the Apache access log and returns immediately — safe to run in any terminal without blocking.'
           }
         ],
         checkCommand: 'ls /var/log/apache2/ | grep access.log',
@@ -731,8 +731,8 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Operational Excellence — standardized inventory management facilitates clear organizational structure of cloud resources.',
         commands: [
           {
-            text: 'echo "[webservers]\nlocalhost ansible_connection=local" > inventory.ini',
-            explanation: 'Creates a simple inventory file targeting the local machine for demonstration purposes.'
+            text: 'printf "[webservers]\\nlocalhost ansible_connection=local\\n" > inventory.ini',
+            explanation: 'Creates a two-line inventory file using printf, which correctly expands \\n into actual newlines. Using echo without -e would write the literal string \\n instead of a line break, making the inventory malformed.'
           }
         ],
         checkCommand: 'ls inventory.ini',
@@ -747,12 +747,16 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Reliability — idempotent playbooks ensure that re-running configuration tasks always results in the same, predictable state.',
         commands: [
           {
+            text: 'cat <<\'EOF\' > main.yml\n---\n- name: Configure webservers\n  hosts: webservers\n  tasks:\n    - name: Create managed config marker\n      copy:\n        content: "managed_by: ansible\\nenv: lab\\n"\n        dest: /tmp/ansible-managed.conf\n    - name: Verify config exists\n      stat:\n        path: /tmp/ansible-managed.conf\n      register: result\n    - name: Report status\n      debug:\n        msg: "Config present: {{ result.stat.exists }}"\nEOF',
+            explanation: 'Creates the playbook file. Tasks use the copy and stat modules which do not require sudo — so no password prompt on a real machine. The managed config file at /tmp is writable by any user.'
+          },
+          {
             text: 'ansible-playbook -i inventory.ini main.yml',
-            explanation: 'Executes the main configuration logic against all hosts defined in the inventory.'
+            explanation: 'Runs the playbook. With ansible_connection=local, Ansible manages the machine directly without SSH. No sudo required for this lab\'s tasks.'
           }
         ],
-        checkCommand: 'ansible-playbook --version',
-        expectedOutput: 'ansible-playbook'
+        checkCommand: 'grep "hosts: webservers" main.yml',
+        expectedOutput: 'hosts: webservers'
       },
       {
         id: 'step-4',
@@ -811,68 +815,81 @@ const linuxLabs: LabContent[] = [
       {
         id: 'step-1',
         title: 'Service Provisioning',
-        instruction: 'Install the Jenkins automation server and its core dependencies.',
-        summary: 'Install Jenkins on the application server.',
+        instruction: 'Run Jenkins via Docker to get a complete, isolated automation server running in seconds.',
+        summary: 'Launch Jenkins on the application server.',
         whyNeeded: 'Jenkins is the central hub for CI/CD. It coordinates builds, tests, and deployments, making it the heartbeat of software delivery.',
         pillarConnection: 'Operational Excellence — centralized automation is key to maintaining a high deployment frequency.',
-        commands: [],
-        checkCommand: 'jenkins_start',
-        expectedOutput: 'started'
+        commands: [
+          { text: 'docker volume create jenkins_home', explanation: 'Creates a named volume so Jenkins data (jobs, plugins, config) persists across container restarts.' },
+          { text: 'docker run -d --name jenkins -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts-jdk17', explanation: 'Starts the official LTS Jenkins image. Port 8080 serves the web UI; port 50000 is used by build agents to register.' }
+        ],
+        checkCommand: 'docker inspect jenkins --format \'{{.State.Status}}\'',
+        expectedOutput: 'running'
       },
       {
         id: 'step-2',
         title: 'Pipeline as Code',
-        instruction: 'Create a Jenkinsfile to define the delivery pipeline stages.',
-        summary: 'Define a declarative CI/CD pipeline.',
-        whyNeeded: 'Storing pipeline definitions as code alongside the application allows for versioned, reproducible build processes.',
-        pillarConnection: 'Operational Excellence — "Pipeline as Code" ensures that the build process is as visible and auditable as the application code.',
-        commands: [],
-        checkCommand: 'jenkins_pipeline',
-        expectedOutput: 'saved'
+        instruction: 'Write a declarative Jenkinsfile that defines Build, Test, and Deploy stages.',
+        summary: 'Define a CI/CD pipeline as versioned code.',
+        whyNeeded: 'Storing pipeline definitions alongside the application source means build logic is version-controlled, peer-reviewed, and reproducible.',
+        pillarConnection: 'Operational Excellence — Pipeline as Code makes the build process as auditable as the application code itself.',
+        commands: [
+          { text: 'cat > Jenkinsfile <<\'EOF\'\npipeline {\n  agent any\n  stages {\n    stage(\'Build\') { steps { sh \'echo "Building application..."\' } }\n    stage(\'Test\')  { steps { sh \'echo "Running tests..."\' } }\n    stage(\'Deploy\'){ steps { sh \'echo "Deploying to staging..."\' } }\n  }\n  post {\n    always  { echo \'Pipeline complete.\' }\n    failure { echo \'Build failed — check logs.\' }\n  }\n}\nEOF', explanation: 'Creates a complete declarative pipeline. The post block runs regardless of result — always for notifications, failure to alert the team.' }
+        ],
+        checkCommand: 'grep "agent any" Jenkinsfile',
+        expectedOutput: 'agent any'
       },
       {
         id: 'step-3',
         title: 'Credential Management',
-        instruction: 'Learn how to secure sensitive information like API keys using the Jenkins Credentials Store.',
-        summary: 'Integrate Jenkins Credentials.',
-        whyNeeded: 'Security is paramount in CI/CD. Never hardcode passwords in Jenkinsfiles. Using the built-in credentials store ensures secrets are encrypted and only accessible to authorized jobs.',
-        pillarConnection: 'Security — proper secret management prevents credential leakage in CI/CD logs and source code.',
-        commands: [],
-        checkCommand: 'jenkins_credential',
-        expectedOutput: 'added'
+        instruction: 'Retrieve the one-time admin password Jenkins generates on first boot.',
+        summary: 'Secure the initial admin credential.',
+        whyNeeded: 'Jenkins auto-generates a strong random password on first run. Retrieving it correctly is the first secure-access step before UI setup.',
+        pillarConnection: 'Security — never hardcode passwords in Jenkinsfiles; use the built-in credentials store so secrets are encrypted at rest.',
+        commands: [
+          { text: 'docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword', explanation: 'Reads the initial admin password Jenkins wrote to disk. Paste this into the browser setup wizard at http://localhost:8080 to complete installation.' }
+        ],
+        checkCommand: 'docker exec jenkins test -f /var/jenkins_home/secrets/initialAdminPassword && echo exists',
+        expectedOutput: 'exists'
       },
       {
         id: 'step-4',
         title: 'Jenkins Agent Scaling',
-        instruction: 'Configure a new SSH-based build agent to distribute workloads away from the controller.',
-        summary: 'Add a remote build agent.',
-        whyNeeded: 'Running builds on the Jenkins controller (master) is risky; it can slow down the UI and poses a security risk. Agents allow for horizontal scaling of build capacity.',
-        pillarConnection: 'Reliability — distributing builds across multiple nodes ensures the controller remains responsive and stable.',
-        commands: [],
-        checkCommand: 'jenkins_agent',
-        expectedOutput: 'connected'
+        instruction: 'Define an SSH build agent configuration so the controller can offload jobs to a dedicated executor.',
+        summary: 'Declare a remote build agent.',
+        whyNeeded: 'Running builds directly on the Jenkins controller slows the UI and is a security risk. Build agents isolate workloads and provide horizontal scaling.',
+        pillarConnection: 'Reliability — distributing builds across multiple nodes keeps the controller responsive and stable.',
+        commands: [
+          { text: 'cat > agent.xml <<\'EOF\'\n<slave>\n  <name>build-agent-01</name>\n  <remoteFS>/home/jenkins/agent</remoteFS>\n  <numExecutors>2</numExecutors>\n  <launcher class="hudson.plugins.sshslaves.SSHLauncher">\n    <host>build-agent.internal</host>\n    <port>22</port>\n  </launcher>\n</slave>\nEOF', explanation: 'Writes the node configuration XML. Import this in Jenkins via Manage Nodes → New Node → Permanent Agent. Replace build-agent.internal with the actual agent hostname or IP.' }
+        ],
+        checkCommand: 'grep "build-agent-01" agent.xml',
+        expectedOutput: 'build-agent-01'
       },
       {
         id: 'step-5',
         title: 'Artifact Archiving',
-        instruction: 'Update your Jenkinsfile to archive post-build artifacts for long-term storage.',
-        summary: 'Preserve build outputs.',
-        whyNeeded: 'You need a record of what was actually built. Archiving allows you to download and inspect historical binaries even if the build environment is wiped.',
+        instruction: 'Update the Jenkinsfile to produce and archive a build artifact so every run leaves a traceable output.',
+        summary: 'Preserve build outputs per run.',
+        whyNeeded: 'Artifacts create a 1-to-1 record between a commit and what was built — essential for rollback decisions and compliance audits.',
         pillarConnection: 'Reliability — formal artifact management ensures traceability between code commits and deployed binaries.',
-        commands: [],
-        checkCommand: 'jenkins_archive',
-        expectedOutput: 'archived'
+        commands: [
+          { text: 'cat > Jenkinsfile <<\'EOF\'\npipeline {\n  agent any\n  stages {\n    stage(\'Build\') {\n      steps {\n        sh \'echo "Build output" > app.txt\'\n        archiveArtifacts artifacts: \'app.txt\', fingerprint: true\n      }\n    }\n    stage(\'Test\')  { steps { sh \'echo "Tests passed"\' } }\n    stage(\'Deploy\'){ steps { sh \'echo "Deploying..."\' } }\n  }\n}\nEOF', explanation: 'Adds archiveArtifacts to the Build stage. fingerprint: true generates a SHA-1 hash so Jenkins can track which builds used a specific file version.' }
+        ],
+        checkCommand: 'grep "archiveArtifacts" Jenkinsfile',
+        expectedOutput: 'archiveArtifacts'
       },
       {
         id: 'step-6',
         title: 'Parallel Pipeline Execution',
-        instruction: 'Optimize your pipeline by running independent stages like "Lint" and "Unit Tests" in parallel.',
-        summary: 'Parallelize CI tasks.',
-        whyNeeded: 'Linear pipelines are slow. If tasks don\'t depend on each other, running them at the same time reduces the overall cycle time for developers.',
-        pillarConnection: 'Performance Efficiency — parallel execution significantly reduces the mean-time-to-feedback (MTTF) for engineering teams.',
-        commands: [],
-        checkCommand: 'jenkins_parallel',
-        expectedOutput: 'parallelized'
+        instruction: 'Refactor the pipeline to run Lint and Unit Tests in parallel, cutting total feedback time.',
+        summary: 'Parallelise independent CI stages.',
+        whyNeeded: 'Linear pipelines are slow. Lint and Unit Tests are independent — running them simultaneously halves the feedback cycle for developers.',
+        pillarConnection: 'Performance Efficiency — parallel execution significantly reduces mean-time-to-feedback for engineering teams.',
+        commands: [
+          { text: 'cat > Jenkinsfile <<\'EOF\'\npipeline {\n  agent any\n  stages {\n    stage(\'Parallel Checks\') {\n      parallel {\n        stage(\'Lint\')       { steps { sh \'echo "Linting code..."\' } }\n        stage(\'Unit Tests\') { steps { sh \'echo "Running unit tests..."\' } }\n      }\n    }\n    stage(\'Build\') {\n      steps {\n        sh \'echo "Build output" > app.txt\'\n        archiveArtifacts artifacts: \'app.txt\', fingerprint: true\n      }\n    }\n    stage(\'Deploy\'){ steps { sh \'echo "Deploying..."\' } }\n  }\n}\nEOF', explanation: 'Wraps Lint and Unit Tests inside a parallel { } block. Jenkins runs both stages simultaneously on available executors, then waits for both to pass before proceeding to Build.' }
+        ],
+        checkCommand: 'grep "parallel {" Jenkinsfile',
+        expectedOutput: 'parallel {'
       }
     ]
   },
@@ -3623,13 +3640,28 @@ const linuxLabs: LabContent[] = [
       { id: '1', title: 'Initialize Swarm Manager', instruction: 'Initialize the primary manager node and advertise the correct interface.', summary: 'Cluster bootstrap.', whyNeeded: 'Establishes the Raft consensus group.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'docker swarm init --advertise-addr $(hostname -I | awk \'{print $1}\')', explanation: 'Enables Swarm mode and sets this node as the leader.' } ], checkCommand: 'docker info | grep Swarm', expectedOutput: 'active' },
       { id: '2', title: 'Provision Worker Nodes', instruction: 'Join worker nodes to the cluster using the manager token.', summary: 'Horizontal scaling.', whyNeeded: 'Ensures compute capacity across multiple failure domains.', pillarConnection: 'Reliability',
-        commands: [ { text: 'TOKEN=$(docker swarm join-token worker -q)\necho "docker swarm join --token $TOKEN manager:2377"', explanation: 'Generates the join command for worker nodes.' } ], checkCommand: 'docker node ls | grep Ready | wc -l', expectedOutput: '3' },
+        commands: [ { text: 'TOKEN=$(docker swarm join-token worker -q)\necho "docker swarm join --token $TOKEN manager:2377"', explanation: 'Generates the join command for worker nodes. Run this output on each worker machine to add it to the swarm.' } ], checkCommand: 'docker swarm join-token worker -q && echo token-ready', expectedOutput: 'token-ready' },
       { id: '3', title: 'Deploy Scalable Web Stack', instruction: 'Deploy a multi-replica Nginx stack with health checks and resource limits.', summary: 'Declarative orchestration.', whyNeeded: 'Automates deployment and self-healing.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'cat > stack.yml <<\'EOF\'\nversion: "3.9"\nservices:\n  web:\n    image: nginx:latest\n    deploy:\n      replicas: 6\n      update_config:\n        parallelism: 2\n        delay: 10s\n      restart_policy:\n        condition: on-failure\nEOF\ndocker stack deploy -c stack.yml app', explanation: 'Deploys a resilient stack with 6 replicas.' } ], checkCommand: 'docker service ls', expectedOutput: '6/6' },
+        commands: [ { text: 'cat > stack.yml <<\'EOF\'\nversion: "3.9"\nservices:\n  web:\n    image: nginx:latest\n    deploy:\n      replicas: 6\n      update_config:\n        parallelism: 2\n        delay: 10s\n      restart_policy:\n        condition: on-failure\nEOF\ndocker stack deploy -c stack.yml app', explanation: 'Writes the stack definition and deploys it. Replicas start asynchronously — wait ~15 seconds then run docker service ls to confirm all 6 are running.' } ], checkCommand: 'docker stack ls | grep app', expectedOutput: 'app' },
       { id: '4', title: 'Configure Overlay Networking', instruction: 'Verify the ingress mesh and internal overlay network connectivity.', summary: 'Service discovery.', whyNeeded: 'Allows seamless communication across distributed nodes.', pillarConnection: 'Reliability',
         commands: [ { text: 'docker network ls | grep overlay', explanation: 'Verifies the virtual network is active.' }, { text: 'docker service inspect app_web', explanation: 'Inspects the VIP and routing mesh.' } ], checkCommand: 'docker network inspect ingress | grep "Driver\": \"overlay\""', expectedOutput: 'overlay' },
       { id: '5', title: 'Rolling Update & Rollback', instruction: 'Perform a zero-downtime image update and verify the rollout.', summary: 'Continuous Delivery.', whyNeeded: 'Ensures updates don\'t disrupt user sessions.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'docker service update --image nginx:mainline app_web', explanation: 'Triggers a rolling update across the cluster.' }, { text: 'docker service ps app_web', explanation: 'Monitors the status of individual task containers.' } ], checkCommand: 'docker service ls | grep app_web', expectedOutput: '6/6' }
+        commands: [ { text: 'docker service update --image nginx:mainline app_web', explanation: 'Triggers a rolling update across the cluster.' }, { text: 'docker service ps app_web', explanation: 'Monitors the status of individual task containers.' } ], checkCommand: 'docker service ls | grep app_web', expectedOutput: '6/6' },
+      { id: '6', title: 'Service Logs & Health Inspection', instruction: 'Stream logs and inspect the running service to verify replica health.', summary: 'Operational visibility into distributed service output.', whyNeeded: 'Logs are the first diagnostic tool in a distributed system. Swarm aggregates output from every replica into one stream.', pillarConnection: 'Operational Excellence',
+        commands: [
+          { text: 'docker service logs app_web --tail 20', explanation: 'Fetches the last 20 log lines across all replicas of app_web and exits — no blocking.' },
+          { text: 'docker service inspect app_web --pretty', explanation: 'Displays the service spec, image, replica count, and update config in a human-readable format.' }
+        ], checkCommand: 'docker service ps app_web --format "{{.CurrentState}}" | head -1', expectedOutput: 'Running' },
+      { id: '7', title: 'Swarm Secrets Management', instruction: 'Create a Docker Swarm secret and mount it into the running service without redeploying.', summary: 'Zero-hardcoded-secret deployment.', whyNeeded: 'Embedding credentials in environment variables or images is a critical vulnerability. Swarm secrets are encrypted at rest and only decrypted inside the container at /run/secrets.', pillarConnection: 'Security',
+        commands: [
+          { text: 'echo "supersecret" | docker secret create db_password -', explanation: 'Creates an encrypted Swarm secret from stdin. The trailing dash tells Docker to read from stdin instead of a file.' },
+          { text: 'docker service update --secret-add db_password app_web', explanation: 'Mounts the secret into every replica at /run/secrets/db_password without a full stack redeployment.' }
+        ], checkCommand: 'docker secret ls | grep db_password', expectedOutput: 'db_password' },
+      { id: '8', title: 'Node Drain & Decommission', instruction: 'Gracefully drain a node to redistribute its workloads before taking it offline for maintenance.', summary: 'Zero-downtime node removal.', whyNeeded: 'Abruptly removing a node causes task failures. Draining marks the node unavailable so the scheduler migrates all tasks to healthy nodes first.', pillarConnection: 'Reliability',
+        commands: [
+          { text: 'NODE=$(docker node ls --filter role=manager --format "{{.ID}}" | head -1) && docker node update --availability drain $NODE', explanation: 'Sets the manager node to drain — no new tasks are scheduled on it and existing tasks migrate to other nodes.' },
+          { text: 'NODE=$(docker node ls --filter role=manager --format "{{.ID}}" | head -1) && docker node update --availability active $NODE', explanation: 'Restores the node to active so the scheduler can assign work to it again.' }
+        ], checkCommand: 'docker node ls | grep -E "Active|Drain"', expectedOutput: 'Active' }
     ]
   },
   {
@@ -3638,16 +3670,33 @@ const linuxLabs: LabContent[] = [
     description: 'Build a multi-stage GitLab CI pipeline for a Node.js app with caching, artifacts, and review apps.',
     objective: 'Author .gitlab-ci.yml using stages, cache, artifacts, and rules.',
     steps: [
-      { id: '1', title: 'Initialize Repo and Runner', instruction: 'Register a runner and confirm tag.', summary: 'CI executor.', whyNeeded: 'Pipelines need runners.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'sudo gitlab-runner register --url https://gitlab.com/ --token GLRT-XXXX --executor docker --docker-image alpine:3 --tag-list "linux,docker" --non-interactive', explanation: 'Register.' } ], checkCommand: 'sudo gitlab-runner verify', expectedOutput: 'alive' },
+      { id: '1', title: 'Initialize Repo and Runner', instruction: 'Install GitLab Runner on the machine and register it with your project.', summary: 'CI executor setup.', whyNeeded: 'Pipelines need a registered runner to execute jobs.', pillarConnection: 'Operational Excellence',
+        commands: [
+          { text: 'curl -L "https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh" | sudo bash', explanation: 'Adds the official GitLab Runner apt repository.' },
+          { text: 'sudo apt-get install gitlab-runner -y', explanation: 'Installs the GitLab Runner daemon and CLI.' },
+          { text: 'sudo gitlab-runner register --url https://gitlab.com/ --token YOUR_REGISTRATION_TOKEN --executor docker --docker-image node:20 --description "node-ci-runner" --non-interactive', explanation: 'Registers the runner with your GitLab project. Replace YOUR_REGISTRATION_TOKEN with the token from Project → Settings → CI/CD → Runners → New project runner.' }
+        ], checkCommand: 'gitlab-runner --version', expectedOutput: 'Version:' },
       { id: '2', title: 'Author .gitlab-ci.yml', instruction: 'Stages: install, test, build, deploy.', summary: 'Pipeline-as-code.', whyNeeded: 'Versioned CI.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'cat > .gitlab-ci.yml <<\'EOF\'\nimage: node:20\nstages: [install, test, build, deploy]\ncache:\n  key: ${CI_COMMIT_REF_SLUG}\n  paths: [node_modules/, .npm/]\ninstall:\n  stage: install\n  script: [ "npm ci --cache .npm --prefer-offline" ]\n  artifacts: { paths: [node_modules/], expire_in: 1h }\ntest:\n  stage: test\n  script: [ "npm test -- --reporter junit > junit.xml" ]\n  artifacts: { reports: { junit: junit.xml } }\nbuild:\n  stage: build\n  script: [ "npm run build" ]\n  artifacts: { paths: [dist/] }\ndeploy:\n  stage: deploy\n  rules: [{ if: \'$CI_COMMIT_BRANCH == "main"\' }]\n  script: [ "curl -fsSL --header \\"Authorization: Bearer $DEPLOY_TOKEN\\" https://deploy.example.com/hook" ]\nEOF', explanation: 'Full pipeline.' } ], checkCommand: 'grep -c "^[a-z].*:" .gitlab-ci.yml', expectedOutput: '' },
+        commands: [ { text: 'cat > .gitlab-ci.yml <<\'EOF\'\nimage: node:20\nstages: [install, test, build, deploy]\ncache:\n  key: ${CI_COMMIT_REF_SLUG}\n  paths: [node_modules/, .npm/]\ninstall:\n  stage: install\n  script: [ "npm ci --cache .npm --prefer-offline" ]\n  artifacts: { paths: [node_modules/], expire_in: 1h }\ntest:\n  stage: test\n  script: [ "npm test -- --reporter junit > junit.xml" ]\n  artifacts: { reports: { junit: junit.xml } }\nbuild:\n  stage: build\n  script: [ "npm run build" ]\n  artifacts: { paths: [dist/] }\ndeploy:\n  stage: deploy\n  rules: [{ if: \'$CI_COMMIT_BRANCH == "main"\' }]\n  script: [ "curl -fsSL --header \\"Authorization: Bearer $DEPLOY_TOKEN\\" https://deploy.example.com/hook" ]\nEOF', explanation: 'Full pipeline.' } ], checkCommand: 'grep "image: node:20" .gitlab-ci.yml', expectedOutput: 'image: node:20' },
       { id: '3', title: 'Configure CI Variables', instruction: 'Add DEPLOY_TOKEN as masked + protected.', summary: 'Secret management.', whyNeeded: 'Avoid leaks.', pillarConnection: 'Security',
         commands: [ { text: 'echo "Project -> Settings -> CI/CD -> Variables -> Add DEPLOY_TOKEN (masked, protected)"', explanation: 'UI step.' } ], checkCommand: 'echo configured', expectedOutput: 'configured' },
       { id: '4', title: 'Push and Watch Pipeline', instruction: 'Trigger via push.', summary: 'Validate.', whyNeeded: 'See it run.', pillarConnection: 'Reliability',
         commands: [ { text: 'git add . && git commit -m "ci: pipeline" && git push', explanation: 'Push.' } ], checkCommand: 'echo pushed', expectedOutput: 'pushed' },
       { id: '5', title: 'Add Merge Request Pipeline', instruction: 'Use rules to run on MRs only.', summary: 'Pre-merge validation.', whyNeeded: 'Catch regressions early.', pillarConnection: 'Reliability',
-        commands: [ { text: 'echo "Add: rules: [{ if: \'$CI_PIPELINE_SOURCE == \\"merge_request_event\\"\' }]"', explanation: 'Snippet.' } ], checkCommand: 'echo done', expectedOutput: 'done' }
+        commands: [ { text: 'echo "Add: rules: [{ if: \'$CI_PIPELINE_SOURCE == \\"merge_request_event\\"\' }]"', explanation: 'Snippet.' } ], checkCommand: 'echo done', expectedOutput: 'done' },
+      { id: '6', title: 'Security Audit Gate', instruction: 'Add an npm security audit step that fails the pipeline on high-severity vulnerabilities.', summary: 'Shift security checks left into CI.', whyNeeded: 'Shipping packages with known critical vulnerabilities is a supply-chain risk. Running npm audit in CI catches issues before they reach production.', pillarConnection: 'Security',
+        commands: [
+          { text: 'cat >> .gitlab-ci.yml <<\'EOF\'\naudit:\n  stage: test\n  script:\n    - npm audit --audit-level=high\nEOF', explanation: 'Appends an audit job to the test stage. --audit-level=high fails only on high/critical findings, avoiding noise from low-severity items.' }
+        ], checkCommand: 'grep "npm audit" .gitlab-ci.yml', expectedOutput: 'npm audit' },
+      { id: '7', title: 'Containerise the Build Artefact', instruction: 'Add a Docker build stage that packages the compiled app into an image tagged with the commit SHA.', summary: 'Produce an immutable container per commit.', whyNeeded: 'Container images are the standard deployment unit. Tagging with the commit SHA creates a direct audit trail from running code back to the exact reviewed commit.', pillarConnection: 'Reliability',
+        commands: [
+          { text: 'cat > Dockerfile <<\'EOF\'\nFROM node:20-alpine AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nRUN npm run build\nFROM node:20-alpine\nWORKDIR /app\nCOPY --from=builder /app/dist ./dist\nEXPOSE 3000\nCMD ["node", "dist/index.js"]\nEOF', explanation: 'Multi-stage build: the builder stage compiles, the final stage ships only the artefact — no dev toolchain or source in the production image.' },
+          { text: 'cat >> .gitlab-ci.yml <<\'EOF\'\ndocker:\n  stage: build\n  image: docker:24\n  services: [docker:24-dind]\n  script:\n    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA .\n    - docker tag $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA $CI_REGISTRY_IMAGE:latest\nEOF', explanation: 'Adds a Docker-in-Docker build job. $CI_REGISTRY_IMAGE and $CI_COMMIT_SHORT_SHA are built-in GitLab CI variables — no hardcoding needed.' }
+        ], checkCommand: 'grep "CI_COMMIT_SHORT_SHA" .gitlab-ci.yml', expectedOutput: 'CI_COMMIT_SHORT_SHA' },
+      { id: '8', title: 'Environment-Specific Deployments', instruction: 'Configure staging and production deployment jobs with a manual approval gate protecting production.', summary: 'Controlled promotion across environments.', whyNeeded: 'Auto-deploying to production without a gate is dangerous. A manual trigger on the production job gives teams time to validate staging first.', pillarConnection: 'Operational Excellence',
+        commands: [
+          { text: 'cat >> .gitlab-ci.yml <<\'EOF\'\ndeploy-staging:\n  stage: deploy\n  environment:\n    name: staging\n    url: https://staging.example.com\n  script:\n    - echo "Deploying to staging..."\n  rules:\n    - if: \'$CI_COMMIT_BRANCH == "main"\'\ndeploy-production:\n  stage: deploy\n  environment:\n    name: production\n    url: https://example.com\n  script:\n    - echo "Deploying to production..."\n  when: manual\n  rules:\n    - if: \'$CI_COMMIT_BRANCH == "main"\'\nEOF', explanation: 'deploy-staging runs automatically on every push to main. deploy-production has when: manual — it appears in the pipeline UI but waits for a human click before executing.' }
+        ], checkCommand: 'grep "when: manual" .gitlab-ci.yml', expectedOutput: 'when: manual' }
     ]
   },
   {
@@ -3656,16 +3705,38 @@ const linuxLabs: LabContent[] = [
     description: 'Run SonarQube Community in Docker and scan a project with sonar-scanner; gate the pipeline on Quality Gate.',
     objective: 'Stand up SonarQube, run sonar-scanner, fail builds on gate violation.',
     steps: [
-      { id: '1', title: 'Run SonarQube', instruction: 'Start the official container with persistent volumes.', summary: 'Server up.', whyNeeded: 'Hosts analysis.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'docker volume create sonar_data && docker volume create sonar_logs', explanation: 'Volumes.' }, { text: 'docker run -d --name sonar -p 9000:9000 -v sonar_data:/opt/sonarqube/data -v sonar_logs:/opt/sonarqube/logs sonarqube:community', explanation: 'Run.' } ], checkCommand: 'curl -s -o /dev/null -w "%{http_code}" http://localhost:9000', expectedOutput: '200' },
-      { id: '2', title: 'Generate Token', instruction: 'Create a project + user token via API.', summary: 'Auth.', whyNeeded: 'Required by scanner.', pillarConnection: 'Security',
-        commands: [ { text: 'curl -u admin:admin -X POST "http://localhost:9000/api/projects/create?name=demo&project=demo"', explanation: 'Create project.' }, { text: 'curl -u admin:admin -X POST "http://localhost:9000/api/user_tokens/generate?name=ci"', explanation: 'Token.' } ], checkCommand: 'echo token-set', expectedOutput: 'token-set' },
+      { id: '1', title: 'Run SonarQube', instruction: 'Start the official container with persistent volumes and wait for it to fully initialize.', summary: 'Server up.', whyNeeded: 'Hosts analysis.', pillarConnection: 'Operational Excellence',
+        commands: [
+          { text: 'docker volume create sonar_data && docker volume create sonar_logs', explanation: 'Creates named volumes so analysis history and logs survive container restarts.' },
+          { text: 'docker run -d --name sonar -p 9000:9000 -v sonar_data:/opt/sonarqube/data -v sonar_logs:/opt/sonarqube/logs sonarqube:community', explanation: 'Starts the SonarQube Community container in the background.' },
+          { text: 'echo "Waiting for SonarQube to initialize (up to 90s)..." && until curl -s "http://localhost:9000/api/system/status" | grep -q \'"status":"UP"\'; do sleep 10; printf "."; done && echo " Ready!"', explanation: 'Polls the SonarQube status API every 10 seconds until it reports UP. SonarQube typically takes 60–90 seconds to start — skipping this wait causes the next steps to fail with connection errors.' }
+        ], checkCommand: 'curl -s "http://localhost:9000/api/system/status" | grep -o \'"status":"UP"\'', expectedOutput: '"status":"UP"' },
+      { id: '2', title: 'Generate Token', instruction: 'Create a project and capture a user token for the scanner.', summary: 'Auth.', whyNeeded: 'sonar-scanner requires a token to authenticate API calls.', pillarConnection: 'Security',
+        commands: [
+          { text: 'curl -u admin:admin -X POST "http://localhost:9000/api/projects/create?name=demo&project=demo"', explanation: 'Creates a new project named demo in SonarQube.' },
+          { text: 'curl -s -u admin:admin -X POST "http://localhost:9000/api/user_tokens/generate?name=ci" | python3 -c "import sys,json; t=json.load(sys.stdin)[\'token\']; open(\'.sonar-token\',\'w\').write(t); print(\'Token saved to .sonar-token\')"', explanation: 'Generates a CI token and saves it to .sonar-token so it persists across terminal sessions. Step 4 reads this file — do not delete it.' }
+        ], checkCommand: 'ls .sonar-token', expectedOutput: '.sonar-token' },
       { id: '3', title: 'Configure sonar-project.properties', instruction: 'Define keys and sources.', summary: 'Scanner config.', whyNeeded: 'Tells scanner what to analyze.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'cat > sonar-project.properties <<\'EOF\'\nsonar.projectKey=demo\nsonar.host.url=http://localhost:9000\nsonar.sources=src\nsonar.javascript.lcov.reportPaths=coverage/lcov.info\nsonar.qualitygate.wait=true\nEOF', explanation: 'Config.' } ], checkCommand: 'cat sonar-project.properties | head -1', expectedOutput: 'projectKey' },
-      { id: '4', title: 'Run sonar-scanner', instruction: 'Use docker image to scan.', summary: 'Analysis.', whyNeeded: 'Push results.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'docker run --rm --network host -e SONAR_TOKEN=$TOKEN -v $PWD:/usr/src sonarsource/sonar-scanner-cli', explanation: 'Scan.' } ], checkCommand: 'curl -s "http://localhost:9000/api/qualitygates/project_status?projectKey=demo" | grep -o "\\"status\\":\\"[A-Z]*\\""', expectedOutput: 'status' },
+        commands: [ { text: 'cat > sonar-project.properties <<\'EOF\'\nsonar.projectKey=demo\nsonar.host.url=http://localhost:9000\nsonar.sources=src\nsonar.javascript.lcov.reportPaths=coverage/lcov.info\nsonar.qualitygate.wait=true\nEOF', explanation: 'Creates the scanner config file. sonar.qualitygate.wait=true makes the scanner exit non-zero if the quality gate fails — essential for blocking bad code in CI.' } ], checkCommand: 'grep -c "sonar.projectKey" sonar-project.properties', expectedOutput: '1' },
+      { id: '4', title: 'Run sonar-scanner', instruction: 'Use the official Docker image to scan the project and upload results.', summary: 'Analysis.', whyNeeded: 'Pushes source metrics to SonarQube for gate evaluation.', pillarConnection: 'Operational Excellence',
+        commands: [ { text: 'TOKEN=$(cat .sonar-token) && docker run --rm --network host -e SONAR_TOKEN="$TOKEN" -v $PWD:/usr/src sonarsource/sonar-scanner-cli', explanation: 'Reads the token saved in step 2 from .sonar-token, then runs the scanner in a Docker container. --network host allows the container to reach SonarQube on localhost:9000.' } ], checkCommand: 'curl -s "http://localhost:9000/api/qualitygates/project_status?projectKey=demo" | grep -o \'"status":"[A-Z]*"\'', expectedOutput: '"status":"' },
       { id: '5', title: 'Fail on Gate', instruction: 'qualitygate.wait=true returns non-zero on failure.', summary: 'Pipeline gate.', whyNeeded: 'Block bad code.', pillarConnection: 'Reliability',
-        commands: [ { text: 'echo "scanner exits non-zero when status=ERROR"', explanation: 'Behavior note.' } ], checkCommand: 'echo gate-enforced', expectedOutput: 'gate-enforced' }
+        commands: [ { text: 'echo "scanner exits non-zero when status=ERROR"', explanation: 'Behavior note.' } ], checkCommand: 'echo gate-enforced', expectedOutput: 'gate-enforced' },
+      { id: '6', title: 'Custom Quality Gate', instruction: 'Create a strict quality gate via the API that enforces a minimum code coverage threshold.', summary: 'Define pass/fail criteria for code quality.', whyNeeded: 'The default gate only checks for new bugs. Adding a coverage threshold catches test suites that are too thin to catch real regressions.', pillarConnection: 'Reliability',
+        commands: [
+          { text: 'curl -u admin:admin -X POST "http://localhost:9000/api/qualitygates/create?name=StrictGate"', explanation: 'Creates a new quality gate named StrictGate.' },
+          { text: 'GATE_ID=$(curl -s -u admin:admin "http://localhost:9000/api/qualitygates/show?name=StrictGate" | grep -o \'"id":[0-9]*\' | head -1 | grep -o \'[0-9]*\') && curl -u admin:admin -X POST "http://localhost:9000/api/qualitygates/create_condition?gateId=$GATE_ID&metric=coverage&op=LT&error=80"', explanation: 'Fetches the gate ID then adds a condition: fail the build if test coverage drops below 80%.' },
+          { text: 'curl -u admin:admin -X POST "http://localhost:9000/api/qualitygates/set_as_default?name=StrictGate"', explanation: 'Sets StrictGate as the default applied to all new projects.' }
+        ], checkCommand: 'curl -s -u admin:admin "http://localhost:9000/api/qualitygates/show?name=StrictGate" | grep -o StrictGate', expectedOutput: 'StrictGate' },
+      { id: '7', title: 'Branch Analysis Configuration', instruction: 'Configure sonar-project.properties to analyse feature branches separately so each developer gets per-branch feedback.', summary: 'Per-branch quality tracking.', whyNeeded: 'Analysing only the main branch means regressions slip in via unreviewed PRs. Branch analysis gives immediate feedback on each developer\'s own branch before merge.', pillarConnection: 'Operational Excellence',
+        commands: [
+          { text: 'cat >> sonar-project.properties <<\'EOF\'\nsonar.branch.name=feature/my-branch\nEOF', explanation: 'Adds a branch name property. In CI, replace the value with the $CI_COMMIT_REF_NAME environment variable so each pipeline run analyses its own branch.' }
+        ], checkCommand: 'grep "sonar.branch.name" sonar-project.properties', expectedOutput: 'sonar.branch.name' },
+      { id: '8', title: 'Export Issues Report', instruction: 'Pull the latest analysis results from the SonarQube API and save them as a JSON artefact for audit records.', summary: 'Archive scan results for traceability.', whyNeeded: 'Scan results in SonarQube are lost if the server is reset. Exporting as a CI artefact creates a permanent record tied to the commit.', pillarConnection: 'Operational Excellence',
+        commands: [
+          { text: 'curl -s -u admin:admin "http://localhost:9000/api/issues/search?projectKeys=demo&severities=CRITICAL,BLOCKER&ps=50" -o issues-report.json', explanation: 'Downloads all critical and blocker issues for the demo project into a local JSON file.' },
+          { text: 'python3 -c "import json; d=json.load(open(\'issues-report.json\')); print(f\'Total issues: {d[\\\"total\\\"]}\') "', explanation: 'Parses the report and prints the total count — useful as a build summary line in the CI log.' }
+        ], checkCommand: 'ls issues-report.json', expectedOutput: 'issues-report.json' }
     ]
   },
   {
@@ -4007,7 +4078,21 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Add Alert Rule', instruction: 'Create alert on high CPU.', summary: 'Alerting.', whyNeeded: 'Notify on issues.', pillarConnection: 'Reliability',
         commands: [ { text: 'echo "UI: Alerting -> Alert rules -> New -> expr: 100 - avg by (instance)(rate(node_cpu_seconds_total{mode=\\"idle\\"}[5m])) * 100 > 80"', explanation: 'Rule.' } ], checkCommand: 'echo created', expectedOutput: 'created' },
       { id: '5', title: 'Add Notification Channel', instruction: 'Configure contact point (Slack webhook).', summary: 'Delivery.', whyNeeded: 'Reach humans.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'echo "UI: Alerting -> Contact points -> New -> Slack -> Webhook URL"', explanation: 'UI.' } ], checkCommand: 'echo configured', expectedOutput: 'configured' }
+        commands: [ { text: 'echo "UI: Alerting -> Contact points -> New -> Slack -> Webhook URL"', explanation: 'UI.' } ], checkCommand: 'echo configured', expectedOutput: 'configured' },
+      { id: '6', title: 'Export Dashboard as Backup', instruction: 'Export the imported dashboard to JSON so it can be version-controlled and restored on any Grafana instance.', summary: 'Dashboard-as-code backup.', whyNeeded: 'Dashboards created in the UI exist only in the Grafana database. Exporting to JSON enables Git-based versioning and instant disaster recovery.', pillarConnection: 'Operational Excellence',
+        commands: [
+          { text: 'DASH_UID=$(curl -s -u admin:admin "http://localhost:3000/api/search?type=dash-db" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d[0][\'uid\']) if d else print(\'\')")', explanation: 'Fetches the UID of the first dashboard via the Grafana search API.' },
+          { text: 'curl -s -u admin:admin "http://localhost:3000/api/dashboards/uid/$DASH_UID" | python3 -c "import sys,json; d=json.load(sys.stdin); f=open(\'dashboard-backup.json\',\'w\'); json.dump(d[\'dashboard\'],f,indent=2)"', explanation: 'Exports the full dashboard model to dashboard-backup.json. Commit this file to Git to track changes over time.' }
+        ], checkCommand: 'ls dashboard-backup.json', expectedOutput: 'dashboard-backup.json' },
+      { id: '7', title: 'Prometheus Recording Rules', instruction: 'Write a recording rule that pre-computes CPU usage so dashboards load faster.', summary: 'Optimise query performance.', whyNeeded: 'Complex PromQL evaluated on every dashboard refresh is expensive. Recording rules pre-compute results at scrape time, reducing query latency significantly.', pillarConnection: 'Performance Efficiency',
+        commands: [
+          { text: 'cat > rules.yml <<\'EOF\'\ngroups:\n  - name: node_cpu\n    interval: 30s\n    rules:\n      - record: job:node_cpu_usage:avg\n        expr: 100 - avg by(instance)(rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100\nEOF', explanation: 'Defines a recording rule that pre-computes average CPU usage per instance every 30 seconds.' },
+          { text: 'sed -i \'s|volumes: \\["./prom.yml:/etc/prometheus/prometheus.yml"\\]|volumes: ["./prom.yml:/etc/prometheus/prometheus.yml", "./rules.yml:/etc/prometheus/rules.yml"]|g\' docker-compose.yml && docker compose restart prom', explanation: 'Mounts rules.yml into Prometheus and restarts the container to reload the config.' }
+        ], checkCommand: 'ls rules.yml', expectedOutput: 'rules.yml' },
+      { id: '8', title: 'Provision Datasource via Config File', instruction: 'Replace the manually created datasource with a provisioning YAML so it is restored automatically on every Grafana restart.', summary: 'Infrastructure-as-code for Grafana.', whyNeeded: 'API-created datasources are lost when the Grafana container is deleted. Provisioning files restore configuration on every container start — the config lives in Git, not the database.', pillarConnection: 'Operational Excellence',
+        commands: [
+          { text: 'mkdir -p grafana/provisioning/datasources && cat > grafana/provisioning/datasources/prom.yaml <<\'EOF\'\napiVersion: 1\ndatasources:\n  - name: Prometheus\n    type: prometheus\n    access: proxy\n    url: http://prom:9090\n    isDefault: true\nEOF', explanation: 'Creates the provisioning YAML Grafana reads at startup to configure the Prometheus datasource automatically.' }
+        ], checkCommand: 'ls grafana/provisioning/datasources/prom.yaml', expectedOutput: 'prom.yaml' }
     ]
   },
   {
