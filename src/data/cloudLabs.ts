@@ -6505,4 +6505,370 @@ const linuxLabs: LabContent[] = [
   }
 ];
 
-export const cloudLabs: LabContent[] = [...linuxLabs, ...excelLabs, ...sapLabs, ...powerBiLabs, ...espLabs];
+const cybersecLabs: LabContent[] = [
+  {
+    projectId: '125',
+    environment: 'cybersec-network',
+    description: 'Perform a full network vulnerability assessment using industry-standard scanning and firewall/IDS configuration techniques.',
+    objective: 'Discover hosts, scan ports, identify vulnerabilities, harden the firewall, deploy IDS rules, and generate a security report.',
+    missionNumber: 1,
+    totalMissions: 6,
+    xpReward: 350,
+    steps: [
+      {
+        id: 'step-1',
+        title: 'Host Discovery',
+        instruction: 'Run a ping sweep across the target subnet to discover live hosts.',
+        summary: 'Map the live attack surface.',
+        whyNeeded: 'You cannot assess what you cannot see — host discovery is the first phase of any network assessment.',
+        pillarConnection: 'Security — asset inventory is the foundation of every control framework.',
+        commands: [
+          { text: 'nmap -sn 192.168.1.0/24', explanation: 'Ping sweep: discovers live hosts without port scanning.' }
+        ],
+        checkCommand: 'netsec_host_discovery',
+        expectedOutput: 'hosts_discovered'
+      },
+      {
+        id: 'step-2',
+        title: 'Port Scanning',
+        instruction: 'Perform a SYN scan on discovered hosts to enumerate open ports and services.',
+        summary: 'Enumerate exposed services.',
+        whyNeeded: 'Open ports are potential entry points — knowing what is exposed is critical before hardening.',
+        pillarConnection: 'Security — attack surface reduction starts with knowing what is open.',
+        commands: [
+          { text: 'nmap -sS -sV -O 192.168.1.10', explanation: 'SYN scan with service/OS detection.' }
+        ],
+        checkCommand: 'netsec_port_scan',
+        expectedOutput: 'ports_scanned'
+      },
+      {
+        id: 'step-3',
+        title: 'Vulnerability Scanning',
+        instruction: 'Run an NSE vulnerability scan to identify known CVEs on open services.',
+        summary: 'Identify exploitable weaknesses.',
+        whyNeeded: 'CVE data links open services to known exploits — prioritising remediation requires this mapping.',
+        pillarConnection: 'Security — vulnerability management reduces mean time to remediation.',
+        commands: [
+          { text: 'nmap --script vuln 192.168.1.10', explanation: 'Runs Nmap vulnerability scripts against the target.' }
+        ],
+        checkCommand: 'netsec_vuln_scan',
+        expectedOutput: 'vulns_identified'
+      },
+      {
+        id: 'step-4',
+        title: 'Firewall Rule Configuration',
+        instruction: 'Add iptables rules to drop unnecessary inbound traffic and allow only required ports.',
+        summary: 'Restrict the attack surface.',
+        whyNeeded: 'Firewall rules are the primary control to block unauthorised access to open ports.',
+        pillarConnection: 'Security — defence in depth starts at the network boundary.',
+        commands: [
+          { text: 'iptables -A INPUT -p tcp --dport 22 -j ACCEPT', explanation: 'Allow SSH.' },
+          { text: 'iptables -A INPUT -p tcp --dport 80 -j ACCEPT', explanation: 'Allow HTTP.' },
+          { text: 'iptables -A INPUT -j DROP', explanation: 'Drop all other inbound traffic.' }
+        ],
+        checkCommand: 'netsec_firewall_rule',
+        expectedOutput: 'firewall_configured'
+      },
+      {
+        id: 'step-5',
+        title: 'IDS Rule Deployment',
+        instruction: 'Write a Snort rule to alert on SSH brute-force attempts.',
+        summary: 'Detect active threats in real time.',
+        whyNeeded: 'Firewalls block known-bad; IDS detects novel or permitted-but-suspicious traffic patterns.',
+        pillarConnection: 'Security — continuous monitoring enables rapid incident response.',
+        commands: [
+          { text: 'echo \'alert tcp any any -> $HOME_NET 22 (msg:"SSH brute force"; threshold:type both,track by_src,count 5,seconds 60; sid:1000001;)\' >> /etc/snort/rules/local.rules', explanation: 'Adds a Snort rule alerting on >5 SSH attempts in 60 s from the same source.' }
+        ],
+        checkCommand: 'netsec_ids_rule',
+        expectedOutput: 'ids_rule_added'
+      },
+      {
+        id: 'step-6',
+        title: 'Security Report',
+        instruction: 'Generate and review the assessment summary report.',
+        summary: 'Document findings for stakeholders.',
+        whyNeeded: 'A written report turns technical findings into actionable business remediation tasks.',
+        pillarConnection: 'Security — governance requires evidence-based reporting.',
+        commands: [
+          { text: 'nmap -oX /tmp/vuln-report.xml 192.168.1.10', explanation: 'Export scan results to XML for reporting.' }
+        ],
+        checkCommand: 'netsec_report',
+        expectedOutput: 'report_generated'
+      }
+    ]
+  },
+  {
+    projectId: '117',
+    environment: 'cybersec-network',
+    description: 'Deploy and tune Snort as a network intrusion detection system, simulating real attack scenarios and validating alert generation.',
+    objective: 'Discover the network, scan for open services, detect vulnerabilities, configure firewall rules, add IDS signatures, and report findings.',
+    missionNumber: 1,
+    totalMissions: 6,
+    xpReward: 350,
+    steps: [
+      {
+        id: 'step-1',
+        title: 'Network Reconnaissance',
+        instruction: 'Use nmap to identify live hosts on the lab network before IDS deployment.',
+        summary: 'Establish network baseline.',
+        whyNeeded: 'Knowing the live hosts lets you scope Snort monitoring interfaces correctly.',
+        pillarConnection: 'Security — baseline knowledge precedes effective detection.',
+        commands: [
+          { text: 'nmap -sn 10.0.0.0/24', explanation: 'Discover live hosts in the IDS lab subnet.' }
+        ],
+        checkCommand: 'netsec_host_discovery',
+        expectedOutput: 'hosts_discovered'
+      },
+      {
+        id: 'step-2',
+        title: 'Service Enumeration',
+        instruction: 'Scan for open ports and services to understand what Snort needs to monitor.',
+        summary: 'Map services to monitor.',
+        whyNeeded: 'IDS rules must target specific protocols and ports — enumeration drives rule authoring.',
+        pillarConnection: 'Security — targeted monitoring reduces false positives.',
+        commands: [
+          { text: 'nmap -sV -p- 10.0.0.5', explanation: 'Full port scan with service version detection.' }
+        ],
+        checkCommand: 'netsec_port_scan',
+        expectedOutput: 'ports_scanned'
+      },
+      {
+        id: 'step-3',
+        title: 'Attack Simulation',
+        instruction: 'Simulate a vulnerability scan against the target so Snort can detect and alert.',
+        summary: 'Generate detectable traffic.',
+        whyNeeded: 'Testing IDS rules with simulated attacks confirms signatures fire correctly before production.',
+        pillarConnection: 'Security — validate detection before relying on it.',
+        commands: [
+          { text: 'nmap --script vuln 10.0.0.5', explanation: 'Runs vulnerability scripts that Snort should detect.' }
+        ],
+        checkCommand: 'netsec_vuln_scan',
+        expectedOutput: 'vulns_identified'
+      },
+      {
+        id: 'step-4',
+        title: 'Firewall Pre-configuration',
+        instruction: 'Configure iptables to allow Snort to operate inline and block obvious threats.',
+        summary: 'Prepare network for IDS inline mode.',
+        whyNeeded: 'IPS/IDS inline mode requires firewall cooperation — mismatched rules break detection.',
+        pillarConnection: 'Security — layered controls work together.',
+        commands: [
+          { text: 'iptables -I INPUT -p tcp --dport 22 -j ACCEPT', explanation: 'Ensure management access is not blocked.' },
+          { text: 'iptables -I INPUT -p icmp -j LOG --log-prefix "SNORT-ICMP: "', explanation: 'Log ICMP for Snort correlation.' }
+        ],
+        checkCommand: 'netsec_firewall_rule',
+        expectedOutput: 'firewall_configured'
+      },
+      {
+        id: 'step-5',
+        title: 'Snort Rule Authoring',
+        instruction: 'Write custom Snort rules to detect port scans and brute-force attempts.',
+        summary: 'Author detection signatures.',
+        whyNeeded: 'Custom rules fill gaps where default community rules don\'t cover your specific environment.',
+        pillarConnection: 'Security — tuned signatures improve signal-to-noise ratio.',
+        commands: [
+          { text: 'echo \'alert tcp any any -> $HOME_NET any (msg:"Nmap SYN scan detected"; flags:S; threshold:type both,track by_src,count 20,seconds 5; sid:1000002;)\' >> /etc/snort/rules/local.rules', explanation: 'Detect rapid SYN scanning from single source.' }
+        ],
+        checkCommand: 'netsec_ids_rule',
+        expectedOutput: 'ids_rule_added'
+      },
+      {
+        id: 'step-6',
+        title: 'IDS Report',
+        instruction: 'Review Snort alert logs and produce a detection summary.',
+        summary: 'Document detection findings.',
+        whyNeeded: 'Alert review closes the detection loop — unreviewed alerts have zero defensive value.',
+        pillarConnection: 'Security — continuous monitoring requires regular log review.',
+        commands: [
+          { text: 'cat /var/log/snort/alert | tail -50', explanation: 'Review the most recent Snort alerts.' }
+        ],
+        checkCommand: 'netsec_report',
+        expectedOutput: 'report_generated'
+      }
+    ]
+  },
+  {
+    projectId: '123',
+    environment: 'cybersec-webapp',
+    description: 'Configure and validate a Web Application Firewall, detecting and blocking XSS, SQL injection, CSRF, and hardening security headers.',
+    objective: 'Detect XSS and SQLi attacks, test CSRF controls, configure WAF rules, and enforce HTTP security headers.',
+    missionNumber: 1,
+    totalMissions: 6,
+    xpReward: 350,
+    steps: [
+      {
+        id: 'step-1',
+        title: 'XSS Detection',
+        instruction: 'Use the proxy interceptor to inject a reflected XSS payload and confirm the WAF detects it.',
+        summary: 'Validate XSS detection.',
+        whyNeeded: 'XSS is in the OWASP Top 10 — WAF rules must catch both reflected and stored variants.',
+        pillarConnection: 'Security — input validation and output encoding prevent script injection.',
+        commands: [
+          { text: 'curl -s "http://localhost/search?q=<script>alert(1)</script>"', explanation: 'Send a reflected XSS payload to the target app.' }
+        ],
+        checkCommand: 'websec_xss_detect',
+        expectedOutput: 'xss_detected'
+      },
+      {
+        id: 'step-2',
+        title: 'SQL Injection Detection',
+        instruction: 'Send a SQL injection payload and verify the WAF intercepts it before it reaches the database.',
+        summary: 'Validate SQLi detection.',
+        whyNeeded: 'SQL injection remains the #1 cause of data breaches — WAF rules are a critical defence layer.',
+        pillarConnection: 'Security — parameterised queries plus WAF provide defence in depth.',
+        commands: [
+          { text: "curl -s \"http://localhost/login?user=' OR '1'='1\"", explanation: 'Classic OR-based SQL injection test.' }
+        ],
+        checkCommand: 'websec_sqli_detect',
+        expectedOutput: 'sqli_detected'
+      },
+      {
+        id: 'step-3',
+        title: 'CSRF Testing',
+        instruction: 'Use the proxy to craft a forged cross-origin request and verify CSRF tokens block it.',
+        summary: 'Validate CSRF protection.',
+        whyNeeded: 'CSRF exploits authenticated sessions — token validation and SameSite cookies must be tested.',
+        pillarConnection: 'Security — state-changing requests must be authenticated and authorised.',
+        commands: [
+          { text: "curl -s -X POST http://localhost/transfer -d 'amount=1000&to=attacker' -H 'Origin: http://evil.com'", explanation: 'Simulate a CSRF attack from a foreign origin.' }
+        ],
+        checkCommand: 'websec_csrf_test',
+        expectedOutput: 'csrf_blocked'
+      },
+      {
+        id: 'step-4',
+        title: 'WAF XSS Rule',
+        instruction: 'Add a ModSecurity rule to block all requests containing XSS patterns.',
+        summary: 'Deploy XSS blocking rule.',
+        whyNeeded: 'Detection without blocking is monitoring — WAF rules must actively drop malicious requests.',
+        pillarConnection: 'Security — WAF rules convert detection to prevention.',
+        commands: [
+          { text: "echo 'SecRule ARGS \"@detectXSS\" \"id:1001,phase:2,deny,status:403,msg:\\'XSS Attack Blocked\\'\"' >> /etc/modsecurity/rules/custom.conf", explanation: 'Add ModSecurity rule to block XSS payloads.' }
+        ],
+        checkCommand: 'websec_waf_rule_xss',
+        expectedOutput: 'waf_xss_rule_added'
+      },
+      {
+        id: 'step-5',
+        title: 'WAF SQLi Rule',
+        instruction: 'Add a ModSecurity rule to block SQL injection patterns in all request parameters.',
+        summary: 'Deploy SQLi blocking rule.',
+        whyNeeded: 'WAF SQLi rules protect legacy applications that cannot be immediately patched at the code level.',
+        pillarConnection: 'Security — compensating controls buy time for root-cause remediation.',
+        commands: [
+          { text: "echo 'SecRule ARGS \"@detectSQLi\" \"id:1002,phase:2,deny,status:403,msg:\\'SQLi Attack Blocked\\'\"' >> /etc/modsecurity/rules/custom.conf", explanation: 'Add ModSecurity rule to block SQL injection payloads.' }
+        ],
+        checkCommand: 'websec_waf_rule_sqli',
+        expectedOutput: 'waf_sqli_rule_added'
+      },
+      {
+        id: 'step-6',
+        title: 'Security Headers',
+        instruction: 'Configure Content-Security-Policy, X-Frame-Options, and HSTS headers in the web server.',
+        summary: 'Enforce HTTP security headers.',
+        whyNeeded: 'Security headers are a zero-cost control that eliminates entire attack classes at the browser layer.',
+        pillarConnection: 'Security — defence in depth extends from server to client.',
+        commands: [
+          { text: "echo 'Header always set Content-Security-Policy \"default-src \\'self\\'\"' >> /etc/apache2/conf-enabled/security-headers.conf", explanation: 'Restrict resource origins with CSP.' },
+          { text: "echo 'Header always set X-Frame-Options DENY' >> /etc/apache2/conf-enabled/security-headers.conf", explanation: 'Prevent clickjacking.' },
+          { text: "echo 'Header always set Strict-Transport-Security \"max-age=31536000; includeSubDomains\"' >> /etc/apache2/conf-enabled/security-headers.conf", explanation: 'Enforce HTTPS via HSTS.' }
+        ],
+        checkCommand: 'websec_security_headers',
+        expectedOutput: 'headers_configured'
+      }
+    ]
+  },
+  {
+    projectId: '121',
+    environment: 'cybersec-soc',
+    description: 'Build a Security Operations Centre capability using the ELK Stack — ingest logs, create detection rules, triage alerts, hunt threats, and run incident response playbooks.',
+    objective: 'Ingest logs into Elasticsearch, write detection rules, triage alerts, perform threat hunting, classify incidents, and execute a response playbook.',
+    missionNumber: 1,
+    totalMissions: 6,
+    xpReward: 400,
+    steps: [
+      {
+        id: 'step-1',
+        title: 'Log Ingestion',
+        instruction: 'Configure Filebeat to ship system logs to Elasticsearch via Logstash.',
+        summary: 'Establish log pipeline.',
+        whyNeeded: 'Centralised log ingestion is the foundation of all SIEM detection capabilities.',
+        pillarConnection: 'Security — you cannot detect what you cannot see.',
+        commands: [
+          { text: 'filebeat setup --index-management -E output.logstash.enabled=false -E output.elasticsearch.hosts=["localhost:9200"]', explanation: 'Bootstrap Filebeat index management.' },
+          { text: 'systemctl start filebeat', explanation: 'Start Filebeat log shipping.' }
+        ],
+        checkCommand: 'soc_log_ingest',
+        expectedOutput: 'logs_ingested'
+      },
+      {
+        id: 'step-2',
+        title: 'Detection Rule Creation',
+        instruction: 'Write an Elasticsearch query rule to detect failed SSH login attempts.',
+        summary: 'Author a SIEM detection rule.',
+        whyNeeded: 'Detection rules define what "bad" looks like — without them the SIEM is just a log store.',
+        pillarConnection: 'Security — rules translate threat intelligence into operational detections.',
+        commands: [
+          { text: "curl -X POST 'localhost:9200/_watcher/watch/ssh-brute-force' -H 'Content-Type: application/json' -d '{\"trigger\":{\"schedule\":{\"interval\":\"5m\"}},\"input\":{\"search\":{\"request\":{\"indices\":[\"filebeat-*\"],\"body\":{\"query\":{\"bool:{\"filter\":[{\"match\":{\"event.action\":\"ssh_login_failed\"}}],\"must\":[{\"range\":{\"@timestamp\":{\"gte\":\"now-5m\"}}}]}}}}}},\"condition\":{\"compare\":{\"ctx.payload.hits.total\":{\"gte\":5}}},\"actions\":{\"log_it\":{\"logging\":{\"text\":\"SSH brute force detected\"}}}}' 2>/dev/null && echo 'rule_created'", explanation: 'Create an Elasticsearch Watcher rule for SSH brute-force detection.' }
+        ],
+        checkCommand: 'soc_rule_create',
+        expectedOutput: 'rule_created'
+      },
+      {
+        id: 'step-3',
+        title: 'Alert Triage',
+        instruction: 'Review generated alerts in the alert queue, assign severity, and acknowledge confirmed true positives.',
+        summary: 'Triage and prioritise alerts.',
+        whyNeeded: 'Alert triage separates true positives from noise — analysts must assess each alert before escalating.',
+        pillarConnection: 'Security — mean time to detect is only meaningful if alerts are actioned.',
+        commands: [
+          { text: "curl -s 'localhost:9200/.siem-signals-default/_search?size=10' | python3 -m json.tool | grep '\"rule.name\"\\|\"signal.status\"'", explanation: 'List recent SIEM signals and their status.' }
+        ],
+        checkCommand: 'soc_alert_triage',
+        expectedOutput: 'alert_triaged'
+      },
+      {
+        id: 'step-4',
+        title: 'Threat Hunting',
+        instruction: 'Write a KQL query to hunt for lateral movement patterns in authentication logs.',
+        summary: 'Proactively hunt for threats.',
+        whyNeeded: 'Threat hunting finds threats that evade automated rules — it is intelligence-led and hypothesis-driven.',
+        pillarConnection: 'Security — proactive hunting reduces dwell time.',
+        commands: [
+          { text: "curl -s -X POST 'localhost:9200/filebeat-*/_search' -H 'Content-Type: application/json' -d '{\"query\":{\"bool\":{\"must\":[{\"match\":{\"event.action\":\"logged-on\"}},{\"range\":{\"@timestamp\":{\"gte\":\"now-1h\"}}}],\"must_not\":[{\"match\":{\"source.ip\":\"10.0.0.0/8\"}}]}},\"aggs\":{\"unique_users\":{\"cardinality\":{\"field\":\"user.name.keyword\"}}}}' 2>/dev/null | python3 -m json.tool | head -20", explanation: 'Hunt for external logins in the past hour.' }
+        ],
+        checkCommand: 'soc_threat_hunt',
+        expectedOutput: 'hunt_completed'
+      },
+      {
+        id: 'step-5',
+        title: 'Incident Classification',
+        instruction: 'Classify the detected event as a security incident, assign a severity, and create an incident ticket.',
+        summary: 'Formally classify the incident.',
+        whyNeeded: 'Classification triggers the correct response procedure and SLA clock for stakeholder reporting.',
+        pillarConnection: 'Security — incident classification enables consistent, auditable response.',
+        commands: [
+          { text: "curl -X POST 'localhost:9200/.siem-signals-default/_update_by_query' -H 'Content-Type: application/json' -d '{\"script\":{\"source\":\"ctx._source.signal.status = params.status\",\"params\":{\"status\":\"open\"}},\"query\":{\"match\":{\"signal.rule.name\":\"SSH brute force detected\"}}}'", explanation: 'Set matching alerts to open incident status.' }
+        ],
+        checkCommand: 'soc_incident_classify',
+        expectedOutput: 'incident_classified'
+      },
+      {
+        id: 'step-6',
+        title: 'Playbook Execution',
+        instruction: 'Run the SSH brute-force response playbook: isolate the source IP, notify the team, and document the response.',
+        summary: 'Execute the response playbook.',
+        whyNeeded: 'Playbooks ensure consistent, documented responses — they reduce analyst cognitive load under pressure.',
+        pillarConnection: 'Security — documented playbooks satisfy audit and compliance requirements.',
+        commands: [
+          { text: 'iptables -A INPUT -s <attacker-ip> -j DROP', explanation: 'Block the attacking IP address.' },
+          { text: 'echo "Incident $(date +%Y%m%d-%H%M%S): SSH brute force from <attacker-ip> — IP blocked, team notified" >> /var/log/incident-response.log', explanation: 'Log the response action for audit trail.' }
+        ],
+        checkCommand: 'soc_playbook_run',
+        expectedOutput: 'playbook_executed'
+      }
+    ]
+  }
+];
+
+export const cloudLabs: LabContent[] = [...linuxLabs, ...excelLabs, ...sapLabs, ...powerBiLabs, ...espLabs, ...cybersecLabs];

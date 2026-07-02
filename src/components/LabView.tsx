@@ -14,6 +14,9 @@ import { SapSandbox } from './SapSandbox';
 import { PowerBiSandbox } from './PowerBiSandbox';
 import { EspSandbox } from './EspSandbox';
 import { JenkinsSandbox } from './JenkinsSandbox';
+import { CybersecNetworkSandbox } from './CybersecNetworkSandbox';
+import { CybersecWebSandbox } from './CybersecWebSandbox';
+import { CybersecSocSandbox } from './CybersecSocSandbox';
 import { SquigglyArrow, Sparkle, DoodleWrapper } from './Doodles';
 import { projects } from '../data/projects';
 import { conceptDictionary } from '../data/conceptDictionary';
@@ -789,6 +792,54 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
         return action === 'add_parallel';
       default:
         return false;
+    }
+  };
+
+  const handleVerifyNetworkSecStep = (
+    action: string,
+    _inputs: { [key: string]: string }
+  ): boolean => {
+    const check = lab.steps[currentStepIndex]?.checkCommand?.trim();
+    switch (check) {
+      case 'netsec_host_discovery': return action === 'host_discovery';
+      case 'netsec_port_scan':      return action === 'port_scan';
+      case 'netsec_vuln_scan':      return action === 'vuln_scan';
+      case 'netsec_firewall_rule':  return action === 'firewall_rule';
+      case 'netsec_ids_rule':       return action === 'ids_rule';
+      case 'netsec_report':         return action === 'report';
+      default: return false;
+    }
+  };
+
+  const handleVerifyWebSecStep = (
+    action: string,
+    _inputs: { [key: string]: string }
+  ): boolean => {
+    const check = lab.steps[currentStepIndex]?.checkCommand?.trim();
+    switch (check) {
+      case 'websec_xss_detect':       return action === 'xss_detect';
+      case 'websec_sqli_detect':      return action === 'sqli_detect';
+      case 'websec_csrf_test':        return action === 'csrf_test';
+      case 'websec_waf_rule_xss':     return action === 'waf_rule_xss';
+      case 'websec_waf_rule_sqli':    return action === 'waf_rule_sqli';
+      case 'websec_security_headers': return action === 'security_headers';
+      default: return false;
+    }
+  };
+
+  const handleVerifySocStep = (
+    action: string,
+    _inputs: { [key: string]: string }
+  ): boolean => {
+    const check = lab.steps[currentStepIndex]?.checkCommand?.trim();
+    switch (check) {
+      case 'soc_log_ingest':        return action === 'log_ingest';
+      case 'soc_rule_create':       return action === 'rule_create';
+      case 'soc_alert_triage':      return action === 'alert_triage';
+      case 'soc_threat_hunt':       return action === 'threat_hunt';
+      case 'soc_incident_classify': return action === 'incident_classify';
+      case 'soc_playbook_run':      return action === 'playbook_run';
+      default: return false;
     }
   };
 
@@ -1594,6 +1645,39 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
               <EspSandbox 
                 currentStepIndex={currentStepIndex}
                 onVerifyStep={handleVerifyEspStep}
+                onStepSuccess={() => {
+                  if (!completedSteps.includes(currentStep.id)) {
+                    setCompletedSteps(prev => [...prev, currentStep.id]);
+                    triggerConfettiAndXp(25);
+                  }
+                }}
+              />
+            ) : (lab.environment === 'cybersec-network' || lab.environment === 'cybersec-ids') ? (
+              <CybersecNetworkSandbox
+                currentStepIndex={currentStepIndex}
+                onVerifyStep={handleVerifyNetworkSecStep}
+                onStepSuccess={() => {
+                  if (!completedSteps.includes(currentStep.id)) {
+                    setCompletedSteps(prev => [...prev, currentStep.id]);
+                    triggerConfettiAndXp(25);
+                  }
+                }}
+              />
+            ) : lab.environment === 'cybersec-webapp' ? (
+              <CybersecWebSandbox
+                currentStepIndex={currentStepIndex}
+                onVerifyStep={handleVerifyWebSecStep}
+                onStepSuccess={() => {
+                  if (!completedSteps.includes(currentStep.id)) {
+                    setCompletedSteps(prev => [...prev, currentStep.id]);
+                    triggerConfettiAndXp(25);
+                  }
+                }}
+              />
+            ) : lab.environment === 'cybersec-soc' ? (
+              <CybersecSocSandbox
+                currentStepIndex={currentStepIndex}
+                onVerifyStep={handleVerifySocStep}
                 onStepSuccess={() => {
                   if (!completedSteps.includes(currentStep.id)) {
                     setCompletedSteps(prev => [...prev, currentStep.id]);
