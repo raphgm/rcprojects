@@ -115,12 +115,19 @@ export function JenkinsSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }
   const [parallel, setParallel] = useState(false);
   const [newItemName, setNewItemName] = useState('');
   const [newItemType, setNewItemType] = useState('pipeline');
+  const [jobs, setJobs] = useState<{ name: string; type: string; status: Ball }[]>([]);
+  const [manageTab, setManageTab] = useState<'credentials' | 'system' | 'plugins' | 'security'>('credentials');
+  const [selectedBuild, setSelectedBuild] = useState<number | null>(null);
+  const [selectedUser, setSelectedUser] = useState<string | null>(null);
+  const [jenkinsUrl, setJenkinsUrl] = useState('http://localhost:8080/');
+  const [adminEmail, setAdminEmail] = useState('admin@jenkins.local');
+  const [execCount, setExecCount] = useState('2');
 
   // Auto-navigate sidebar to match the current lab step
   useEffect(() => {
     if (currentStepIndex === 0) setNavView('dashboard');
     else if (currentStepIndex === 1) setNavView('pipeline');
-    else if (currentStepIndex === 2) setNavView('manage-jenkins');
+    else if (currentStepIndex === 2) { setNavView('manage-jenkins'); setManageTab('credentials'); }
     else if (currentStepIndex === 3) setNavView('nodes');
     else if (currentStepIndex === 4 || currentStepIndex === 5) setNavView('pipeline');
   }, [currentStepIndex]);
@@ -212,6 +219,7 @@ export function JenkinsSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }
               <th className="px-3 py-2 text-left">Last Success</th>
               <th className="px-3 py-2 text-left">Last Failure</th>
               <th className="px-3 py-2 text-left">Duration</th>
+              <th className="px-3 py-2 text-left" />
             </tr>
           </thead>
           <tbody>
@@ -224,7 +232,35 @@ export function JenkinsSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }
               <td className="px-3 py-2 text-xs text-zinc-500">4 min ago</td>
               <td className="px-3 py-2 text-xs text-zinc-500">1h ago</td>
               <td className="px-3 py-2 text-xs text-zinc-500">12s</td>
+              <td className="px-3 py-2">
+                <button onClick={(e) => { e.stopPropagation(); runBuild('blue'); }}
+                  className="flex items-center gap-1 px-2 py-1 rounded-[3px] border border-zinc-300 text-[11px] text-zinc-600 hover:bg-zinc-50 cursor-pointer transition-colors">
+                  <Play className="w-3 h-3" /> Build
+                </button>
+              </td>
             </tr>
+            {jobs.map((job) => (
+              <tr key={job.name} className="hover:bg-[#f0f8ff] cursor-pointer border-b border-zinc-100 transition-colors">
+                <td className="px-3 py-2"><BuildBall ball={job.status} /></td>
+                <td className="px-3 py-2">
+                  <span className="text-[#1a9bd7] font-medium">{job.name}</span>
+                  <span className="ml-2 text-[10px] text-zinc-400 bg-zinc-100 rounded px-1">{job.type}</span>
+                </td>
+                <td className="px-3 py-2 text-xs text-zinc-400">N/A</td>
+                <td className="px-3 py-2 text-xs text-zinc-400">N/A</td>
+                <td className="px-3 py-2 text-xs text-zinc-400">N/A</td>
+                <td className="px-3 py-2">
+                  <div className="flex items-center gap-1">
+                    <button onClick={(e) => { e.stopPropagation(); runBuild('blue'); }}
+                      className="flex items-center gap-1 px-2 py-1 rounded-[3px] border border-zinc-300 text-[11px] text-zinc-600 hover:bg-zinc-50 cursor-pointer transition-colors">
+                      <Play className="w-3 h-3" /> Build
+                    </button>
+                    <button onClick={(e) => { e.stopPropagation(); setJobs(prev => prev.filter(j => j.name !== job.name)); flash('info', `Job '${job.name}' deleted.`); }}
+                      className="px-2 py-1 rounded-[3px] border border-red-200 text-[11px] text-red-500 hover:bg-red-50 cursor-pointer transition-colors">✕</button>
+                  </div>
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -330,19 +366,22 @@ export function JenkinsSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }
 
   const renderManageJenkins = () => {
     const isActive = currentStepIndex === 2;
+    const tabs: { tab: 'credentials'|'system'|'plugins'|'security'; icon: React.ReactNode; label: string; sub: string }[] = [
+      { tab: 'credentials', icon: <KeyRound className="w-4 h-4 text-[#1a9bd7]" />, label: 'Credentials', sub: 'Manage stored credentials' },
+      { tab: 'system',      icon: <Settings className="w-4 h-4 text-zinc-500" />,  label: 'System',      sub: 'Configure global settings' },
+      { tab: 'plugins',     icon: <Package  className="w-4 h-4 text-zinc-500" />,  label: 'Plugins',     sub: 'Add and update plugins' },
+      { tab: 'security',    icon: <Users    className="w-4 h-4 text-zinc-500" />,  label: 'Security',    sub: 'Configure security options' },
+    ];
     return (
       <div>
         <h2 className="text-base font-semibold text-zinc-800 mb-4">Manage Jenkins</h2>
         <div className="grid grid-cols-2 gap-3 mb-6 max-w-xl">
-          {[
-            { icon: <KeyRound className="w-4 h-4 text-[#1a9bd7]" />, label: 'Credentials',       sub: 'Manage stored credentials',    active: isActive },
-            { icon: <Settings className="w-4 h-4 text-zinc-500" />, label: 'System',             sub: 'Configure global settings',    active: false },
-            { icon: <Package  className="w-4 h-4 text-zinc-500" />, label: 'Plugins',            sub: 'Add and update plugins',       active: false },
-            { icon: <Users    className="w-4 h-4 text-zinc-500" />, label: 'Security',           sub: 'Configure security options',   active: false },
-          ].map((card) => (
-            <button key={card.label}
+          {tabs.map((card) => (
+            <button key={card.tab} onClick={() => setManageTab(card.tab)}
               className={`flex items-start gap-3 p-3 rounded-[3px] border text-left cursor-pointer transition-colors ${
-                card.active ? 'border-[#1a9bd7] bg-[#f0f9ff]' : 'border-zinc-200 bg-[#fbfbfb] hover:bg-zinc-50 hover:border-zinc-300'
+                manageTab === card.tab || (card.tab === 'credentials' && isActive && manageTab === 'credentials')
+                  ? 'border-[#1a9bd7] bg-[#f0f9ff]'
+                  : 'border-zinc-200 bg-[#fbfbfb] hover:bg-zinc-50 hover:border-zinc-300'
               }`}>
               <div className="mt-0.5">{card.icon}</div>
               <div>
@@ -352,11 +391,102 @@ export function JenkinsSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-2 mb-3">
-          <KeyRound className="w-4 h-4 text-zinc-500" />
-          <h3 className="text-sm font-semibold text-zinc-800">Credentials · System · Global</h3>
-        </div>
-        {isActive ? (
+        {manageTab === 'system' && (
+          <div className="max-w-lg space-y-4">
+            <h3 className="text-sm font-semibold text-zinc-800 mb-3">System Configuration</h3>
+            <div className="space-y-3 border border-zinc-200 rounded-[3px] p-4 bg-[#fbfbfb]">
+              <div>
+                <label className="block text-xs font-semibold text-zinc-500 mb-1">Jenkins URL</label>
+                <input value={jenkinsUrl} onChange={e => setJenkinsUrl(e.target.value)}
+                  className="w-full border border-zinc-300 rounded-[3px] px-2 py-1.5 text-sm font-mono cursor-text focus:outline-none focus:border-[#1a9bd7]" />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-zinc-500 mb-1">System Admin e-mail address</label>
+                <input value={adminEmail} onChange={e => setAdminEmail(e.target.value)}
+                  className="w-full border border-zinc-300 rounded-[3px] px-2 py-1.5 text-sm cursor-text focus:outline-none focus:border-[#1a9bd7]" />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-zinc-500 mb-1"># of executors</label>
+                <input type="number" min="1" max="20" value={execCount} onChange={e => setExecCount(e.target.value)}
+                  className="w-24 border border-zinc-300 rounded-[3px] px-2 py-1.5 text-sm cursor-text focus:outline-none focus:border-[#1a9bd7]" />
+              </div>
+              <div className="flex gap-2 pt-1">
+                <button onClick={() => flash('success', 'System configuration saved.')}
+                  className="px-4 py-2 rounded-[3px] bg-[#1a9bd7] hover:bg-[#1789c0] text-white text-xs font-semibold cursor-pointer transition-colors">Save</button>
+                <button onClick={() => { setJenkinsUrl('http://localhost:8080/'); setAdminEmail('admin@jenkins.local'); setExecCount('2'); flash('info', 'Changes discarded.'); }}
+                  className="px-4 py-2 rounded-[3px] border border-zinc-300 text-zinc-600 text-xs font-semibold hover:bg-zinc-50 cursor-pointer transition-colors">Discard</button>
+              </div>
+            </div>
+          </div>
+        )}
+        {manageTab === 'plugins' && (
+          <div className="max-w-lg">
+            <h3 className="text-sm font-semibold text-zinc-800 mb-3">Installed Plugins</h3>
+            <div className="border border-zinc-200 rounded-[3px] overflow-hidden">
+              <table className="w-full text-xs">
+                <thead><tr className="bg-[#f8f8f8] text-zinc-500 border-b border-zinc-200">
+                  <th className="px-3 py-2 text-left">Name</th><th className="px-3 py-2 text-left">Version</th><th className="px-3 py-2 text-left">Status</th><th className="px-3 py-2" />
+                </tr></thead>
+                <tbody>
+                  {[{ name: 'Pipeline', ver: '2.7', enabled: true }, { name: 'Git', ver: '4.14', enabled: true }, { name: 'Docker Pipeline', ver: '1.29', enabled: true }, { name: 'Blue Ocean', ver: '1.27', enabled: false }, { name: 'Credentials Binding', ver: '657.v', enabled: true }].map(p => (
+                    <tr key={p.name} className="border-b border-zinc-100 hover:bg-zinc-50 transition-colors">
+                      <td className="px-3 py-2 font-medium text-zinc-700">{p.name}</td>
+                      <td className="px-3 py-2 text-zinc-500">{p.ver}</td>
+                      <td className="px-3 py-2">{p.enabled ? <span className="text-emerald-600 font-medium">Enabled</span> : <span className="text-zinc-400">Disabled</span>}</td>
+                      <td className="px-3 py-2">
+                        <button onClick={() => flash('info', `${p.enabled ? 'Disabling' : 'Enabling'} ${p.name}...`)}
+                          className="px-2 py-0.5 rounded-[3px] border border-zinc-300 text-[11px] text-zinc-600 hover:bg-zinc-50 cursor-pointer transition-colors">{p.enabled ? 'Disable' : 'Enable'}</button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <button onClick={() => flash('info', 'Checking for plugin updates...')}
+              className="mt-3 px-4 py-2 rounded-[3px] bg-[#1a9bd7] hover:bg-[#1789c0] text-white text-xs font-semibold cursor-pointer transition-colors">Check for Updates</button>
+          </div>
+        )}
+        {manageTab === 'security' && (
+          <div className="max-w-lg space-y-4">
+            <h3 className="text-sm font-semibold text-zinc-800 mb-3">Security Configuration</h3>
+            <div className="space-y-3 border border-zinc-200 rounded-[3px] p-4 bg-[#fbfbfb]">
+              <div>
+                <label className="block text-xs font-semibold text-zinc-500 mb-1">Security Realm</label>
+                <select className="w-full border border-zinc-300 rounded-[3px] px-2 py-1.5 text-sm bg-white cursor-pointer focus:outline-none focus:border-[#1a9bd7]">
+                  <option>Jenkins' own user database</option>
+                  <option>LDAP</option>
+                  <option>Delegate to servlet container</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-zinc-500 mb-1">Authorization</label>
+                <select className="w-full border border-zinc-300 rounded-[3px] px-2 py-1.5 text-sm bg-white cursor-pointer focus:outline-none focus:border-[#1a9bd7]">
+                  <option>Matrix-based security</option>
+                  <option>Project-based Matrix Authorization Strategy</option>
+                  <option>Logged-in users can do anything</option>
+                </select>
+              </div>
+              <div className="flex items-center gap-2">
+                <input type="checkbox" defaultChecked className="cursor-pointer" />
+                <label className="text-sm text-zinc-700 cursor-pointer">Enable agent → controller access control</label>
+              </div>
+              <div className="flex gap-2 pt-1">
+                <button onClick={() => flash('success', 'Security configuration saved.')}
+                  className="px-4 py-2 rounded-[3px] bg-[#1a9bd7] hover:bg-[#1789c0] text-white text-xs font-semibold cursor-pointer transition-colors">Save</button>
+                <button className="px-4 py-2 rounded-[3px] border border-zinc-300 text-zinc-600 text-xs font-semibold hover:bg-zinc-50 cursor-pointer transition-colors">Discard</button>
+              </div>
+            </div>
+          </div>
+        )}
+        {manageTab === 'credentials' && (
+          <div>
+            <div className="flex items-center gap-2 mb-3">
+              <KeyRound className="w-4 h-4 text-zinc-500" />
+              <h3 className="text-sm font-semibold text-zinc-800">Credentials · System · Global</h3>
+            </div>
+          </div>
+        )}
+        {manageTab === 'credentials' && isActive ? (
           <div className="space-y-3 border border-zinc-200 rounded-[3px] p-4 bg-[#fbfbfb] max-w-lg">
             <div>
               <label className="block text-xs font-semibold text-zinc-500 mb-1">Kind</label>
@@ -408,7 +538,7 @@ export function JenkinsSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }
             </table>
           </div>
         )}
-        {credAdded && (
+        {manageTab === 'credentials' && credAdded && (
           <div className="mt-3 flex items-center gap-2 text-sm text-emerald-700 max-w-lg">
             <CheckCircle2 className="w-4 h-4" /> Stored in the Jenkins Credentials Store.
           </div>
@@ -436,15 +566,19 @@ export function JenkinsSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }
           <table className="w-full text-xs">
             <thead>
               <tr className="bg-[#f8f8f8] text-zinc-500 border-b border-zinc-200">
-                <th className="px-3 py-2 text-left">Name</th><th className="px-3 py-2 text-left">Architecture</th><th className="px-3 py-2 text-left">Executors</th><th className="px-3 py-2 text-left">Status</th>
+                <th className="px-3 py-2 text-left">Name</th><th className="px-3 py-2 text-left">Architecture</th><th className="px-3 py-2 text-left">Executors</th><th className="px-3 py-2 text-left">Status</th><th className="px-3 py-2 text-left" />
               </tr>
             </thead>
             <tbody>
               <tr className="border-b border-zinc-100 hover:bg-zinc-50 cursor-pointer transition-colors">
                 <td className="px-3 py-2 font-medium text-zinc-700">Built-In Node</td>
                 <td className="px-3 py-2 text-zinc-500">Linux (amd64)</td>
-                <td className="px-3 py-2 text-zinc-500">2</td>
+                <td className="px-3 py-2 text-zinc-500">{execCount}</td>
                 <td className="px-3 py-2 text-emerald-600 font-medium">● Idle</td>
+                <td className="px-3 py-2">
+                  <button onClick={() => flash('info', 'Built-In Node configuration is read-only.')}
+                    className="px-2 py-0.5 rounded-[3px] border border-zinc-300 text-[11px] text-zinc-500 hover:bg-zinc-50 cursor-pointer transition-colors">Configure</button>
+                </td>
               </tr>
               {agentAdded && (
                 <tr className="border-b border-zinc-100 hover:bg-zinc-50 cursor-pointer transition-colors">
@@ -452,6 +586,14 @@ export function JenkinsSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }
                   <td className="px-3 py-2 text-zinc-500">Linux (amd64)</td>
                   <td className="px-3 py-2 text-zinc-500">2</td>
                   <td className="px-3 py-2 text-emerald-600 font-medium">● Connected</td>
+                  <td className="px-3 py-2">
+                    <div className="flex gap-1">
+                      <button onClick={() => flash('info', `Configuring ${agentName}...`)}
+                        className="px-2 py-0.5 rounded-[3px] border border-zinc-300 text-[11px] text-zinc-500 hover:bg-zinc-50 cursor-pointer transition-colors">Configure</button>
+                      <button onClick={() => flash('info', `Disconnecting ${agentName}...`)}
+                        className="px-2 py-0.5 rounded-[3px] border border-red-200 text-[11px] text-red-500 hover:bg-red-50 cursor-pointer transition-colors">Disconnect</button>
+                    </div>
+                  </td>
                 </tr>
               )}
             </tbody>
@@ -499,93 +641,198 @@ export function JenkinsSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }
     );
   };
 
-  const renderNewItem = () => (
-    <div className="max-w-lg">
-      <h2 className="text-base font-semibold text-zinc-800 mb-4">New Item</h2>
-      <div>
-        <label className="block text-xs font-semibold text-zinc-500 mb-1">Enter an item name</label>
-        <input value={newItemName} onChange={(e) => setNewItemName(e.target.value)} placeholder="e.g. my-pipeline"
-          className="w-full border border-zinc-300 rounded-[3px] px-3 py-2 text-sm font-mono focus:outline-none focus:border-[#1a9bd7] cursor-text" />
-      </div>
-      <div className="mt-4 space-y-2">
-        {[
-          { id: 'pipeline',    label: 'Pipeline',             desc: 'Orchestrates long-running activities that can span multiple build agents, using a DSL.' },
-          { id: 'freestyle',   label: 'Freestyle project',    desc: 'Build a free-style software project combining any SCM with any build system.' },
-          { id: 'multibranch', label: 'Multibranch Pipeline', desc: 'Creates a set of Pipeline projects according to detected branches in a source repository.' },
-          { id: 'folder',      label: 'Folder',               desc: 'Creates a container to store nested items. Groups jobs by project or team.' },
-        ].map((type) => (
-          <button key={type.id} onClick={() => setNewItemType(type.id)}
-            className={`w-full flex items-start gap-3 p-3 rounded-[3px] border text-left cursor-pointer transition-colors ${
-              newItemType === type.id ? 'border-[#1a9bd7] bg-[#f0f9ff]' : 'border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50'
-            }`}>
-            <div className="w-8 h-8 rounded bg-zinc-100 flex items-center justify-center shrink-0 mt-0.5">
-              <FolderGit2 className="w-4 h-4 text-zinc-500" />
-            </div>
-            <div>
-              <div className="text-sm font-medium text-zinc-800">{type.label}</div>
-              <div className="text-xs text-zinc-500 mt-0.5">{type.desc}</div>
-            </div>
-          </button>
-        ))}
-      </div>
-      <div className="mt-4 flex gap-2">
-        <button disabled={!newItemName.trim()}
-          onClick={() => { if (newItemName.trim()) { flash('info', `Job '${newItemName}' created (sandbox demo).`); setNavView('dashboard'); } }}
-          className="px-4 py-2 rounded-[3px] bg-[#1a9bd7] hover:bg-[#1789c0] active:bg-[#1575a8] text-white text-xs font-semibold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors">OK</button>
-        <button onClick={() => setNavView('dashboard')}
-          className="px-4 py-2 rounded-[3px] border border-zinc-300 text-zinc-600 text-xs font-semibold hover:bg-zinc-50 cursor-pointer transition-colors">Cancel</button>
-      </div>
-    </div>
-  );
-
-  const renderPeople = () => (
-    <div>
-      <h2 className="text-base font-semibold text-zinc-800 mb-4">People</h2>
-      <table className="w-full border border-zinc-200 rounded-[3px] overflow-hidden text-sm">
-        <thead>
-          <tr className="bg-[#f8f8f8] text-[11px] font-semibold text-zinc-500 border-b border-zinc-200">
-            <th className="px-3 py-2 text-left">User ID</th><th className="px-3 py-2 text-left">Name</th><th className="px-3 py-2 text-left">Last Commit Activity</th>
-          </tr>
-        </thead>
-        <tbody>
+  const renderNewItem = () => {
+    const trimmed = newItemName.trim();
+    const isValidChars = !trimmed || /^[a-zA-Z0-9_\-.]+$/.test(trimmed);
+    const isDuplicate = trimmed === 'sap-cts-pipeline' || jobs.some(j => j.name === trimmed);
+    const canCreate = !!trimmed && isValidChars && !isDuplicate;
+    return (
+      <div className="max-w-lg">
+        <h2 className="text-base font-semibold text-zinc-800 mb-4">New Item</h2>
+        <div>
+          <label className="block text-xs font-semibold text-zinc-500 mb-1">Enter an item name</label>
+          <input value={newItemName} onChange={(e) => setNewItemName(e.target.value)} placeholder="e.g. my-pipeline"
+            className={`w-full border rounded-[3px] px-3 py-2 text-sm font-mono focus:outline-none cursor-text ${
+              trimmed && !isValidChars ? 'border-red-400 focus:border-red-500' :
+              isDuplicate ? 'border-amber-400 focus:border-amber-500' :
+              'border-zinc-300 focus:border-[#1a9bd7]'
+            }`} />
+          {trimmed && !isValidChars && <p className="text-red-500 text-xs mt-1">Name can only contain letters, numbers, hyphens, underscores, and periods.</p>}
+          {isDuplicate && <p className="text-amber-600 text-xs mt-1">A job with this name already exists.</p>}
+        </div>
+        <div className="mt-4 space-y-2">
           {[
-            { id: 'admin',    name: 'Administrator', last: '4 min ago' },
-            { id: 'ci-bot',   name: 'CI Bot',        last: '21 min ago' },
-            { id: 'dev-team', name: 'Dev Team',       last: '1h ago' },
-          ].map((u) => (
-            <tr key={u.id} className="border-b border-zinc-100 hover:bg-zinc-50 cursor-pointer transition-colors">
-              <td className="px-3 py-2 font-mono text-[#1a9bd7]">{u.id}</td>
-              <td className="px-3 py-2 text-zinc-700">{u.name}</td>
-              <td className="px-3 py-2 text-zinc-500">{u.last}</td>
-            </tr>
+            { id: 'pipeline',    label: 'Pipeline',             desc: 'Orchestrates long-running activities that can span multiple build agents, using a DSL.' },
+            { id: 'freestyle',   label: 'Freestyle project',    desc: 'Build a free-style software project combining any SCM with any build system.' },
+            { id: 'multibranch', label: 'Multibranch Pipeline', desc: 'Creates a set of Pipeline projects according to detected branches in a source repository.' },
+            { id: 'folder',      label: 'Folder',               desc: 'Creates a container to store nested items. Groups jobs by project or team.' },
+          ].map((type) => (
+            <button key={type.id} onClick={() => setNewItemType(type.id)}
+              className={`w-full flex items-start gap-3 p-3 rounded-[3px] border text-left cursor-pointer transition-colors ${
+                newItemType === type.id ? 'border-[#1a9bd7] bg-[#f0f9ff]' : 'border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50'
+              }`}>
+              <div className="w-8 h-8 rounded bg-zinc-100 flex items-center justify-center shrink-0 mt-0.5">
+                <FolderGit2 className="w-4 h-4 text-zinc-500" />
+              </div>
+              <div>
+                <div className="text-sm font-medium text-zinc-800">{type.label}</div>
+                <div className="text-xs text-zinc-500 mt-0.5">{type.desc}</div>
+              </div>
+            </button>
           ))}
-        </tbody>
-      </table>
-    </div>
-  );
+        </div>
+        <div className="mt-4 flex gap-2">
+          <button disabled={!canCreate}
+            onClick={() => {
+              if (canCreate) {
+                setJobs(prev => [...prev, { name: trimmed, type: newItemType.charAt(0).toUpperCase() + newItemType.slice(1), status: 'grey' as Ball }]);
+                flash('success', `Job '${trimmed}' created successfully.`);
+                setNewItemName('');
+                setNavView('dashboard');
+              }
+            }}
+            className="px-4 py-2 rounded-[3px] bg-[#1a9bd7] hover:bg-[#1789c0] active:bg-[#1575a8] text-white text-xs font-semibold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors">OK</button>
+          <button onClick={() => { setNewItemName(''); setNavView('dashboard'); }}
+            className="px-4 py-2 rounded-[3px] border border-zinc-300 text-zinc-600 text-xs font-semibold hover:bg-zinc-50 cursor-pointer transition-colors">Cancel</button>
+        </div>
+      </div>
+    );
+  };
 
-  const renderBuildHistory = () => (
-    <div>
-      <h2 className="text-base font-semibold text-zinc-800 mb-4">Build History</h2>
-      <table className="w-full border border-zinc-200 rounded-[3px] overflow-hidden text-sm">
-        <thead>
-          <tr className="bg-[#f8f8f8] text-[11px] font-semibold text-zinc-500 border-b border-zinc-200">
-            <th className="px-3 py-2 text-left w-6" /><th className="px-3 py-2 text-left">Build</th><th className="px-3 py-2 text-left">Time</th><th className="px-3 py-2 text-left">Duration</th>
-          </tr>
-        </thead>
-        <tbody>
-          {builds.map((b) => (
-            <tr key={b.n} className="border-b border-zinc-100 hover:bg-zinc-50 cursor-pointer transition-colors">
-              <td className="px-3 py-2"><BuildBall ball={b.ball} /></td>
-              <td className="px-3 py-2 text-[#1a9bd7] font-medium">#{b.n}</td>
-              <td className="px-3 py-2 text-zinc-500">{b.label.replace(`#${b.n} · `, '')}</td>
-              <td className="px-3 py-2 text-zinc-500">~12s</td>
+  const renderPeople = () => {
+    const users = [
+      { id: 'admin',    name: 'Administrator', last: '4 min ago',  email: 'admin@jenkins.local',  role: 'System Admin',     builds: 25 },
+      { id: 'ci-bot',   name: 'CI Bot',        last: '21 min ago', email: 'ci-bot@jenkins.local', role: 'Build Operator',   builds: 103 },
+      { id: 'dev-team', name: 'Dev Team',       last: '1h ago',     email: 'dev@jenkins.local',    role: 'Developer',        builds: 47 },
+    ];
+    return (
+      <div>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-base font-semibold text-zinc-800">People</h2>
+          <button onClick={() => flash('info', 'User creation requires Security configuration.')}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] border border-zinc-300 text-xs text-zinc-600 hover:bg-zinc-50 cursor-pointer transition-colors">
+            <Plus className="w-3.5 h-3.5" /> Add User
+          </button>
+        </div>
+        <table className="w-full border border-zinc-200 rounded-[3px] overflow-hidden text-sm">
+          <thead>
+            <tr className="bg-[#f8f8f8] text-[11px] font-semibold text-zinc-500 border-b border-zinc-200">
+              <th className="px-3 py-2 text-left">User ID</th><th className="px-3 py-2 text-left">Name</th><th className="px-3 py-2 text-left">Last Commit Activity</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+          </thead>
+          <tbody>
+            {users.map((u) => (
+              <React.Fragment key={u.id}>
+                <tr onClick={() => setSelectedUser(selectedUser === u.id ? null : u.id)}
+                  className="border-b border-zinc-100 hover:bg-zinc-50 cursor-pointer transition-colors">
+                  <td className="px-3 py-2 font-mono text-[#1a9bd7]">{u.id}</td>
+                  <td className="px-3 py-2 text-zinc-700">{u.name}</td>
+                  <td className="px-3 py-2 text-zinc-500 flex items-center justify-between">
+                    <span>{u.last}</span>
+                    <ChevronRight className={`w-3.5 h-3.5 text-zinc-400 transition-transform ${selectedUser === u.id ? 'rotate-90' : ''}`} />
+                  </td>
+                </tr>
+                {selectedUser === u.id && (
+                  <tr className="border-b border-zinc-100 bg-[#f8fbff]">
+                    <td colSpan={3} className="px-4 py-3">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="space-y-1 text-xs text-zinc-600">
+                          <div><span className="font-semibold text-zinc-500">Email:</span> {u.email}</div>
+                          <div><span className="font-semibold text-zinc-500">Role:</span> {u.role}</div>
+                          <div><span className="font-semibold text-zinc-500">Total Builds Triggered:</span> {u.builds}</div>
+                        </div>
+                        <div className="flex gap-2 shrink-0">
+                          <button onClick={() => flash('info', `Configuring user '${u.id}'...`)}
+                            className="px-3 py-1.5 rounded-[3px] border border-zinc-300 text-xs text-zinc-600 hover:bg-zinc-50 cursor-pointer transition-colors">Configure</button>
+                          {u.id !== 'admin' && (
+                            <button onClick={() => flash('info', `Deleting user '${u.id}'...`)}
+                              className="px-3 py-1.5 rounded-[3px] border border-red-200 text-xs text-red-500 hover:bg-red-50 cursor-pointer transition-colors">Delete</button>
+                          )}
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                )}
+              </React.Fragment>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  };
+
+  const renderBuildHistory = () => {
+    const logLines = (n: number, ball: Ball) => [
+      `Started by user admin`,
+      `[Pipeline] Start of Pipeline`,
+      `[Pipeline] { stage ("Build") }`,
+      `[Pipeline] echo`,
+      `Compiling Source... OK`,
+      `[Pipeline] { stage ("Test") }`,
+      `[Pipeline] echo`,
+      ball === 'red' ? `Tests FAILED — 2 failures detected` : `All tests passed (42/42)`,
+      `[Pipeline] { stage ("Deploy") }`,
+      ball === 'red' ? `[Pipeline] Skipped due to earlier failure` : `[Pipeline] echo`,
+      ball === 'red' ? `` : `Deploying to staging... OK`,
+      `[Pipeline] End of Pipeline`,
+      `Finished: ${ball === 'red' ? 'FAILURE' : 'SUCCESS'} (${n % 3 === 0 ? '14s' : '11s'})`,
+    ].filter(Boolean);
+    return (
+      <div>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-base font-semibold text-zinc-800">Build History</h2>
+          <button onClick={() => runBuild('blue')}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] border border-zinc-300 text-xs text-zinc-600 hover:bg-zinc-50 cursor-pointer transition-colors">
+            <Play className="w-3.5 h-3.5" /> Build Now
+          </button>
+        </div>
+        <table className="w-full border border-zinc-200 rounded-[3px] overflow-hidden text-sm">
+          <thead>
+            <tr className="bg-[#f8f8f8] text-[11px] font-semibold text-zinc-500 border-b border-zinc-200">
+              <th className="px-3 py-2 text-left w-6" /><th className="px-3 py-2 text-left">Build</th><th className="px-3 py-2 text-left">Time</th><th className="px-3 py-2 text-left">Duration</th><th className="px-3 py-2 w-5" />
+            </tr>
+          </thead>
+          <tbody>
+            {builds.map((b) => (
+              <React.Fragment key={b.n}>
+                <tr onClick={() => setSelectedBuild(selectedBuild === b.n ? null : b.n)}
+                  className="border-b border-zinc-100 hover:bg-zinc-50 cursor-pointer transition-colors">
+                  <td className="px-3 py-2"><BuildBall ball={b.ball} /></td>
+                  <td className="px-3 py-2 text-[#1a9bd7] font-medium">#{b.n}</td>
+                  <td className="px-3 py-2 text-zinc-500">{b.label.replace(`#${b.n} · `, '')}</td>
+                  <td className="px-3 py-2 text-zinc-500">~{b.n % 3 === 0 ? '14' : '11'}s</td>
+                  <td className="px-3 py-2">
+                    <ChevronRight className={`w-3.5 h-3.5 text-zinc-400 transition-transform duration-200 ${selectedBuild === b.n ? 'rotate-90' : ''}`} />
+                  </td>
+                </tr>
+                {selectedBuild === b.n && (
+                  <tr className="border-b border-zinc-100">
+                    <td colSpan={5} className="px-3 py-0">
+                      <div className="bg-[#1a1a1a] text-green-400 font-mono text-[11px] p-3 rounded-[3px] my-2 leading-relaxed">
+                        {logLines(b.n, b.ball).map((line, i) => (
+                          <div key={i} className={line.includes('FAIL') ? 'text-red-400' : line.includes('SUCCESS') ? 'text-emerald-400' : ''}>
+                            {line}
+                          </div>
+                        ))}
+                      </div>
+                      <div className="flex gap-2 pb-3">
+                        <button onClick={() => { runBuild('blue'); setSelectedBuild(null); }}
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] border border-zinc-300 text-xs text-zinc-600 hover:bg-zinc-50 cursor-pointer transition-colors">
+                          <Play className="w-3 h-3" /> Rebuild
+                        </button>
+                        <button onClick={() => setSelectedBuild(null)}
+                          className="px-3 py-1.5 rounded-[3px] border border-zinc-300 text-xs text-zinc-600 hover:bg-zinc-50 cursor-pointer transition-colors">Close</button>
+                      </div>
+                    </td>
+                  </tr>
+                )}
+              </React.Fragment>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  };
 
   const renderMain = () => {
     switch (navView) {
