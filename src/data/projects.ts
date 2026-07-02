@@ -1283,6 +1283,36 @@ const staticProjects: Project[] = [
     image: 'https://picsum.photos/seed/kubernetes-monitoring/800/600'
   },
   {
+    id: 'k8s-kubeadm',
+    title: 'Kubernetes Cluster Bootstrap (kubeadm)',
+    description: 'Provision a self-managed Kubernetes cluster on Ubuntu using kubeadm, containerd, and Calico CNI — including the exact kubeconfig setup commands to run kubectl as a regular user.',
+    category: 'Kubernetes',
+    difficulty: 'Intermediate',
+    duration: '45 mins',
+    tags: ['kubernetes', 'kubeadm', 'containerd', 'calico', 'control-plane', 'kubectl'],
+    image: 'https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?q=80&w=800&auto=format&fit=crop'
+  },
+  {
+    id: 'k8s-aks',
+    title: 'AKS Cluster Provisioning (Azure)',
+    description: 'Provision a managed Azure Kubernetes Service cluster with the Azure CLI and connect kubectl using az aks get-credentials — the managed alternative to manual kubeconfig setup.',
+    category: 'Kubernetes',
+    difficulty: 'Beginner',
+    duration: '30 mins',
+    tags: ['kubernetes', 'azure', 'aks', 'kubectl', 'cloud', 'az-cli'],
+    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop'
+  },
+  {
+    id: 'k8s-eks',
+    title: 'EKS Cluster Provisioning (AWS)',
+    description: 'Provision an Amazon EKS cluster using eksctl and configure kubectl access with aws eks update-kubeconfig — the AWS managed Kubernetes path.',
+    category: 'Kubernetes',
+    difficulty: 'Beginner',
+    duration: '30 mins',
+    tags: ['kubernetes', 'aws', 'eks', 'eksctl', 'cloud', 'aws-cli'],
+    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop'
+  },
+  {
     id: '3',
     title: 'Serverless Data Pipeline with Azure Functions',
     description: 'Build a scalable data ingestion pipeline using Azure Functions, Event Hubs, and Cosmos DB.',
