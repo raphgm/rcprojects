@@ -132,7 +132,7 @@ Modern DevOps is not just "Dev + Ops"; it is the engineering discipline of build
         task: 'Initialize your DevOps engineering workspace by verifying the presence of core toolchains (Terraform, Kubectl, and ArgoCD).',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'Engineering Workspace Initialized. [Mission 1: Environment Verification]',
+          initialMessage: 'Engineering Workspace Initialized. [Operation 1: Environment Verification]',
           availableCommands: ['terraform --version', 'kubectl version --client', 'argocd version --client', 'ls', 'clear']
         },
         commands: [
@@ -168,7 +168,7 @@ A CI/CD pipeline is the central nervous system of any high-velocity engineering 
         task: 'Initialize a new CI/CD pipeline configuration by verifying the presence of the Jenkins and GitLab-CI runners.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'Pipeline Runner Context Initialized. [Mission 1: Runner Verification]',
+          initialMessage: 'Pipeline Runner Context Initialized. [Operation 1: Runner Verification]',
           availableCommands: ['jenkins-cli --version', 'git status', 'ls', 'clear']
         },
         commands: [
@@ -264,7 +264,7 @@ Infrastructure as Code (IaC) is the practice of managing and provisioning comput
         task: 'Initialize your Terraform workspace and inspect the provider ecosystem by running `terraform init`.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'Terraform CLI Initialized. [Mission 1: Provider Provisioning]',
+          initialMessage: 'Terraform CLI Initialized. [Operation 1: Provider Provisioning]',
           availableCommands: ['terraform init', 'terraform plan', 'terraform apply', 'ls', 'clear']
         },
         commands: [
@@ -300,7 +300,7 @@ Ansible is a powerful configuration management and orchestration engine that all
         task: 'Verify your connectivity to the managed node fleet by executing the Ansible ad-hoc ping module.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'Ansible Controller Initialized. [Mission 1: Fleet Verification]',
+          initialMessage: 'Ansible Controller Initialized. [Operation 1: Fleet Verification]',
           availableCommands: ['ansible all -m ping', 'ansible-inventory --list', 'ls', 'clear']
         },
         commands: [
@@ -325,7 +325,7 @@ Jenkins remains the industry standard for complex, highly-customizable CI/CD wor
 ## Core Architectural Pillars
 - **Controller/Agent Model**: The Jenkins Controller manages the UI and job scheduling, while ephemeral agents (often running in Docker or Kubernetes) execute the actual build tasks.
 - **Pipeline-as-Code (DSL)**: Workflows are defined in a \`Jenkinsfile\` using a Groovy-based Domain Specific Language, ensuring they are version-controlled alongside the application code.
-- **Ephemeral Build Environments**: To ensure build isolation and reproducibility, modern Jenkins pipelines leverage containerized agents that are destroyed after the mission completes.
+- **Ephemeral Build Environments**: To ensure build isolation and reproducibility, modern Jenkins pipelines leverage containerized agents that are destroyed after the operation completes.
 
 ## Engineering Objectives
 1. **Mastering the Groovy DSL**: Understanding Declarative vs. Scripted pipeline syntax.
@@ -336,7 +336,7 @@ Jenkins remains the industry standard for complex, highly-customizable CI/CD wor
         task: 'Verify the health of the distributed agent pool and inspect the Jenkins controller configuration using the CLI.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'Jenkins Management Context Initialized. [Mission 1: Grid Verification]',
+          initialMessage: 'Jenkins Management Context Initialized. [Operation 1: Grid Verification]',
           availableCommands: ['jenkins-cli list-nodes', 'jenkins-cli version', 'ls', 'clear']
         },
         commands: [
@@ -560,14 +560,14 @@ Prompt Engineering is the process of structuring text that can be interpreted an
 # 🚨 Quest: Cloud Cost Emergency
 **Quest 2 of 7 · 300 XP · 🟢 Beginner · ⏱ 20 minutes**
 
-## Story
+## 🎯 Quest Briefing
 It's Monday morning. Your engineering team receives an alert.
 
 Yesterday's cloud bill jumped from **$210/day** to **$1,480/day**.
 
-The CFO is demanding answers. Your mission is to identify the cost issue before more money is wasted.
+The CFO is demanding answers. Your assignment is to identify the cost issue before more money is wasted.
 
-## Mission Objectives
+## 📖 Background — Learning Objectives
 - ✅ Learn what FinOps is
 - ✅ Understand who participates in FinOps
 - ✅ Find expensive cloud resources
@@ -596,7 +596,7 @@ Exactly what FinOps is about.
 
 ---
 
-## Mission 1 — Connect to Azure  (+25 XP)
+## 🧭 Operation 1 — Connect to Azure  (+25 XP)
 **Objective:** Access the cloud environment.
 
 Open Cloud Shell and verify your account:
@@ -612,7 +612,7 @@ az account show
 }
 \`\`\`
 
-## Mission 2 — Discover Your Resources  (+30 XP)
+## 🧭 Operation 2 — Discover Your Resources  (+30 XP)
 **Objective:** Find what is consuming money.
 
 \`\`\`bash
@@ -621,7 +621,7 @@ az resource list --output table
 
 You should see \`VM-Web01\`, \`VM-Test01\`, \`VM-Analytics\`, \`StorageAccount01\`, and \`SQL-Production\`.
 
-## Mission 3 — Meet the FinOps Team  (+40 XP)
+## 🧭 Operation 3 — Meet the FinOps Team  (+40 XP)
 Match each responsibility to the correct team:
 
 | Team | Responsibility |
@@ -633,7 +633,7 @@ Match each responsibility to the correct team:
 
 FinOps is the shared operating model that ties all four together.
 
-## Mission 4 — Identify Cost Drivers  (+50 XP)
+## 🧭 Operation 4 — Identify Cost Drivers  (+50 XP)
 Open Cost Explorer. You discover:
 
 | Resource | Daily Cost |
@@ -648,7 +648,7 @@ Open Cost Explorer. You discover:
 - ⬜ SQL
 - ✅ **VM-Test01**
 
-## Mission 5 — Investigate the VM
+## 🧭 Operation 5 — Investigate the VM
 Inspect the suspect VM:
 \`\`\`bash
 az vm show --resource-group FinOps-RG --name VM-Test01
@@ -661,7 +661,7 @@ Size: Standard_D16s_v5
 
 **Question:** Is this oversized for a development VM?  →  **Yes.** A 16-vCPU class SKU is production-grade — a dev box rarely needs more than 2 vCPUs.
 
-## Mission 6 — Rightsize the VM  (+60 XP)
+## 🧭 Operation 6 — Rightsize the VM  (+60 XP)
 \`\`\`bash
 az vm resize --resource-group FinOps-RG --name VM-Test01 --size Standard_B2ms
 \`\`\`
@@ -672,7 +672,7 @@ Updating VM...
 Succeeded
 \`\`\`
 
-## Mission 7 — Measure the Savings  (+70 XP)
+## 🧭 Operation 7 — Measure the Savings  (+70 XP)
 
 | Metric | Value |
 |--------|-------|
@@ -681,14 +681,14 @@ Succeeded
 | **Daily savings** | **$278/day** |
 | **Annual savings** | **$101,470** |
 
-## Mission 8 — FinOps Decision
+## 🧭 Operation 8 — FinOps Decision
 **Question:** Did we optimize cost while maintaining business value?  →  **Yes.**
 
 FinOps is not about making everything cheap. It is about making cloud spending **intentional** and delivering **maximum business value**.
 
 ---
 
-## 👑 Final Boss — Executive Report
+## � Executive Report
 
 | Line | Answer |
 |------|--------|
@@ -697,7 +697,7 @@ FinOps is not about making everything cheap. It is about making cloud spending *
 | Optimization performed | **Rightsized VM** |
 | Estimated annual savings | **$101,470** |
 
-## 🏆 Mission Accomplished — 300 XP Earned
+## 🏆 Quest Complete — 300 XP Earned
 **Unlocked:** Quest 3 — *The Hidden Cost of Idle Resources*
 **Badge:** 🏅 First FinOps Investigation
 
@@ -707,17 +707,17 @@ Find **three additional cost optimization opportunities** — each worth **+25 X
 - An idle public IP address
 - An overprovisioned SQL database
         `,
-        task: 'Complete Missions 1 through 8: connect to Azure, discover resources, identify the cost driver, and rightsize VM-Test01 to Standard_B2ms.',
+        task: 'Complete Operations 1 through 8: connect to Azure, discover resources, identify the cost driver, and rightsize VM-Test01 to Standard_B2ms.',
         demoType: 'terminal',
         demoConfig: {
           initialMessage: 'AcmeCloud FinOps Lab — Cloud Shell ready. Yesterday: $210/day. Today: $1,480/day. Start with `az account show`.',
           availableCommands: ['az', 'echo', 'cat', 'clear']
         },
         commands: [
-          { text: 'az account show', explanation: 'Mission 1 — verify you are connected to the SkillSch-Lab Azure subscription before touching any resource.' },
-          { text: 'az resource list --output table', explanation: 'Mission 2 — enumerate everything in the resource group so you can see what is consuming money.' },
-          { text: 'az vm show --resource-group FinOps-RG --name VM-Test01', explanation: 'Mission 5 — inspect the suspect VM and confirm it is running a production-grade SKU (Standard_D16s_v5) for a dev workload.' },
-          { text: 'az vm resize --resource-group FinOps-RG --name VM-Test01 --size Standard_B2ms', explanation: 'Mission 6 — rightsize the oversized VM to a burstable dev-appropriate SKU. Saves ~$278/day (~$101,470/year).' }
+          { text: 'az account show', explanation: 'Operation 1 — verify you are connected to the SkillSch-Lab Azure subscription before touching any resource.' },
+          { text: 'az resource list --output table', explanation: 'Operation 2 — enumerate everything in the resource group so you can see what is consuming money.' },
+          { text: 'az vm show --resource-group FinOps-RG --name VM-Test01', explanation: 'Operation 5 — inspect the suspect VM and confirm it is running a production-grade SKU (Standard_D16s_v5) for a dev workload.' },
+          { text: 'az vm resize --resource-group FinOps-RG --name VM-Test01 --size Standard_B2ms', explanation: 'Operation 6 — rightsize the oversized VM to a burstable dev-appropriate SKU. Saves ~$278/day (~$101,470/year).' }
         ]
       },
       {
@@ -727,14 +727,14 @@ Find **three additional cost optimization opportunities** — each worth **+25 X
 # 🚀 Quest: Cloud Economics Crisis
 **Quest 2 of 7 · 300 XP · Module: FinOps Fundamentals**
 
-## Story
+## 🎯 Quest Briefing
 You're the new FinOps Engineer at **SkillCloud**, a fast-growing SaaS startup. Yesterday everything looked great. Today your CEO messages you:
 
 > "We gained 2,000 new customers, but somehow we're losing money on every user."
 
-Your mission is to discover **why**.
+Your assignment is to discover **why**.
 
-## Learning Objectives
+## 📖 Background — Learning Objectives
 - ✅ Cloud Economics
 - ✅ Fixed vs Variable Costs
 - ✅ Cost per Customer
@@ -750,7 +750,7 @@ Customers → Load Balancer → Web Servers → API Servers → Database → Sto
 
 ---
 
-## Mission 1 — Explore the Business  (+20 XP)
+## 🧭 Operation 1 — Explore the Business  (+20 XP)
 Get the company snapshot:
 
 | Metric | Value |
@@ -760,7 +760,7 @@ Get the company snapshot:
 | Transactions | 2,400,000 |
 | Monthly Revenue | **$120,000** |
 
-## Mission 2 — Inspect Cloud Costs  (+30 XP)
+## 🧭 Operation 2 — Inspect Cloud Costs  (+30 XP)
 Pull the monthly cloud bill:
 
 | Service | Cost |
@@ -775,14 +775,14 @@ Pull the monthly cloud bill:
 
 **Question:** Which service contributes the most to cloud spend?  →  **Compute.**
 
-## Mission 3 — Cost per Customer  (+35 XP)
+## 🧭 Operation 3 — Cost per Customer  (+35 XP)
 \`\`\`
 Cost Per Customer = Cloud Cost ÷ Customers
                   = $106,000 ÷ 20,000
                   = $5.30
 \`\`\`
 
-## Mission 4 — Cost per Transaction  (+40 XP)
+## 🧭 Operation 4 — Cost per Transaction  (+40 XP)
 \`\`\`
 Cost Per Transaction = Cloud Cost ÷ Transactions
                      = $106,000 ÷ 2,400,000
@@ -790,7 +790,7 @@ Cost Per Transaction = Cloud Cost ÷ Transactions
 \`\`\`
 Every payment costs **$0.044** to process.
 
-## Mission 5 — Is the Business Profitable?  (+40 XP)
+## 🧭 Operation 5 — Is the Business Profitable?  (+40 XP)
 
 | Line | Value |
 |------|-------|
@@ -801,7 +801,7 @@ Every payment costs **$0.044** to process.
 
 The business is **losing money**. Time to act.
 
-## Mission 6 — Optimize the Business  (+50 XP)
+## 🧭 Operation 6 — Optimize the Business  (+50 XP)
 You discover a smoking gun:
 
 \`\`\`
@@ -815,7 +815,7 @@ Rightsize it to a medium SKU:
 - **New monthly cost:** $2,100
 - **Savings:** **$7,500 / month**
 
-## Mission 7 — Recalculate Unit Economics  (+50 XP)
+## 🧭 Operation 7 — Recalculate Unit Economics  (+50 XP)
 
 | Metric | Before | After |
 |--------|--------|-------|
@@ -827,7 +827,7 @@ Unit economics **improved** — the same customer now costs 37¢ less to serve.
 
 ---
 
-## 👑 Final Boss — Executive Dashboard
+## � Executive Report
 
 | Metric | Value |
 |--------|-------|
@@ -838,7 +838,7 @@ Unit economics **improved** — the same customer now costs 37¢ less to serve.
 | Cost per transaction | **$0.041** |
 | Monthly savings | **$7,500** |
 
-## 🏆 Achievement Unlocked — Unit Economics Analyst · +300 XP
+## 🏆 Quest Complete — Unit Economics Analyst · +300 XP
 **Unlocked:** Quest 3 — *The Hidden Cost of Idle Resources*
 
 ## Why Unit Economics Matter
@@ -851,11 +851,11 @@ Instead of the formula **Cost ÷ Customers**, you *discovered* it by investigati
           availableCommands: ['python3', 'echo', 'cat', 'clear']
         },
         commands: [
-          { text: 'echo "SkillCloud | 20000 customers | 2.4M tx | Revenue \\$120000"', explanation: 'Mission 1 — pull the company snapshot: customers, transactions, monthly revenue.' },
-          { text: 'echo "Compute \\$52000\\nDatabase \\$24000\\nNetworking \\$15000\\nStorage \\$7000\\nMonitoring \\$6000\\nSupport \\$2000\\nTotal \\$106000"', explanation: 'Mission 2 — dump the monthly cloud bill by service. Compute dominates at $52k.' },
-          { text: 'python3 -c "cloud=106000; cust=20000; tx=2400000; print(f\'Cost/customer: \\${cloud/cust:.2f}  |  Cost/tx: \\${cloud/tx:.4f}\')"', explanation: 'Missions 3 & 4 — compute unit economics: $5.30/customer and $0.044/transaction at current spend.' },
-          { text: 'python3 -c "rev=120000; cloud=106000; other=18000; print(f\'Profit: \\${rev-cloud-other}\')"', explanation: 'Mission 5 — profit check. Revenue minus cloud minus other expenses = –$4,000. Company is bleeding.' },
-          { text: 'python3 -c "before=9600; after=2100; save=before-after; new_cloud=106000-save; print(f\'VM-Analytics savings: \\${save}/mo | New cloud spend: \\${new_cloud} | New cost/customer: \\${new_cloud/20000:.2f}\')"', explanation: 'Missions 6 & 7 — rightsize VM-Analytics (64 vCPU @ 4% util → medium): save $7,500/mo, cloud drops to $98,500, cost/customer falls from $5.30 → $4.93.' }
+          { text: 'echo "SkillCloud | 20000 customers | 2.4M tx | Revenue \\$120000"', explanation: 'Operation 1 — pull the company snapshot: customers, transactions, monthly revenue.' },
+          { text: 'echo "Compute \\$52000\\nDatabase \\$24000\\nNetworking \\$15000\\nStorage \\$7000\\nMonitoring \\$6000\\nSupport \\$2000\\nTotal \\$106000"', explanation: 'Operation 2 — dump the monthly cloud bill by service. Compute dominates at $52k.' },
+          { text: 'python3 -c "cloud=106000; cust=20000; tx=2400000; print(f\'Cost/customer: \\${cloud/cust:.2f}  |  Cost/tx: \\${cloud/tx:.4f}\')"', explanation: 'Operations 3 & 4 — compute unit economics: $5.30/customer and $0.044/transaction at current spend.' },
+          { text: 'python3 -c "rev=120000; cloud=106000; other=18000; print(f\'Profit: \\${rev-cloud-other}\')"', explanation: 'Operation 5 — profit check. Revenue minus cloud minus other expenses = –$4,000. Company is bleeding.' },
+          { text: 'python3 -c "before=9600; after=2100; save=before-after; new_cloud=106000-save; print(f\'VM-Analytics savings: \\${save}/mo | New cloud spend: \\${new_cloud} | New cost/customer: \\${new_cloud/20000:.2f}\')"', explanation: 'Operations 6 & 7 — rightsize VM-Analytics (64 vCPU @ 4% util → medium): save $7,500/mo, cloud drops to $98,500, cost/customer falls from $5.30 → $4.93.' }
         ]
       },
       {
@@ -1512,7 +1512,7 @@ Kubernetes (K8s) is the de facto operating system of the cloud. For DevOps engin
         task: 'Initialize your Kubernetes engineering context by validating the control plane health and verifying node availability.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'K8s Cluster Initialized. [Mission 1: Control Plane Verification]',
+          initialMessage: 'K8s Cluster Initialized. [Operation 1: Control Plane Verification]',
           availableCommands: ['kubectl get nodes', 'kubectl cluster-info', 'kubectl get componentstatuses', 'clear']
         },
         commands: [
@@ -1558,7 +1558,7 @@ The error budget is the inverse of your SLO. If your SLO is 99.9%, your error bu
         task: 'Validate your observability stack by checking your Prometheus configuration and querying your current SLI metrics.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'SRE Observability Stack Initialized. [Mission 1: Baseline Instrumentation]',
+          initialMessage: 'SRE Observability Stack Initialized. [Operation 1: Baseline Instrumentation]',
           availableCommands: ['prometheus --version', 'promtool check config prometheus.yml', 'alertmanager --version', 'logcli version', 'clear']
         },
         commands: [
@@ -1641,7 +1641,7 @@ A distributed trace follows a single request as it travels through multiple micr
         task: 'Initialize the observability stack by verifying all three pillars — check Prometheus metrics, query Loki logs, and inspect the Jaeger tracing endpoint.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'Observability Stack Initialized. [Mission 1: Full-Stack Instrumentation Audit]',
+          initialMessage: 'Observability Stack Initialized. [Operation 1: Full-Stack Instrumentation Audit]',
           availableCommands: ['prometheus --version', 'promtool check config prometheus.yml', 'logcli version', 'curl http://localhost:16686/api/services', 'clear']
         },
         commands: [
@@ -1725,7 +1725,7 @@ Traditional security was a gate at the end of the delivery pipeline — a final 
         task: 'Initialize your DevSecOps toolchain by verifying all scanning utilities are available and operational.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'DevSecOps Pipeline Initialized. [Mission 1: Security Toolchain Verification]',
+          initialMessage: 'DevSecOps Pipeline Initialized. [Operation 1: Security Toolchain Verification]',
           availableCommands: ['trivy --version', 'snyk --version', 'checkov --version', 'gitleaks version', 'semgrep --version', 'clear']
         },
         commands: [
@@ -1771,7 +1771,7 @@ The \`--exit-code 1\` flag ensures the pipeline **fails** if critical CVEs are f
         task: 'Run a full security scan of a container image and check the IaC manifests for misconfigurations.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'Security Scanning Pipeline Active. [Mission 2: Automated Vulnerability Audit]',
+          initialMessage: 'Security Scanning Pipeline Active. [Operation 2: Automated Vulnerability Audit]',
           availableCommands: ['trivy image nginx:latest', 'trivy fs .', 'checkov -d .', 'snyk test', 'semgrep --version', 'clear']
         },
         commands: [
@@ -1814,7 +1814,7 @@ An in-cluster agent continuously watches the Git repo and **pulls** changes into
         task: 'Initialize the GitOps control plane by verifying both ArgoCD and Flux are operational and connected to the target cluster.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'GitOps Control Plane Initialized. [Mission 1: Reconciliation Engine Verification]',
+          initialMessage: 'GitOps Control Plane Initialized. [Operation 1: Reconciliation Engine Verification]',
           availableCommands: ['argocd version --client', 'argocd app list', 'flux version', 'flux get kustomizations', 'kubectl get ns argocd', 'clear']
         },
         commands: [
@@ -1859,7 +1859,7 @@ argocd app get web-app
         task: 'List the current ArgoCD applications, identify any that are OutOfSync, and trigger a reconciliation.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'ArgoCD Application Manager. [Mission 2: Sync Reconciliation]',
+          initialMessage: 'ArgoCD Application Manager. [Operation 2: Sync Reconciliation]',
           availableCommands: ['argocd app list', 'argocd app get web-app', 'argocd app sync web-app', 'argocd app diff web-app', 'clear']
         },
         commands: [
@@ -1904,7 +1904,7 @@ Pulumi is a modern Infrastructure as Code platform that lets you define cloud re
         task: 'Initialize a new Pulumi project and verify your cloud provider credentials are configured.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'Pulumi CLI Initialized. [Mission 1: Project Bootstrapping]',
+          initialMessage: 'Pulumi CLI Initialized. [Operation 1: Project Bootstrapping]',
           availableCommands: ['pulumi version', 'pulumi new', 'pulumi stack ls', 'pulumi config', 'ls', 'clear']
         },
         commands: [
@@ -1960,7 +1960,7 @@ pulumi config
         task: 'Create a new stack, preview the infrastructure changes, and inspect the current state.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'Stack Management Console. [Mission 2: Multi-Environment Orchestration]',
+          initialMessage: 'Stack Management Console. [Operation 2: Multi-Environment Orchestration]',
           availableCommands: ['pulumi stack ls', 'pulumi stack init dev', 'pulumi preview', 'pulumi up', 'pulumi stack export', 'clear']
         },
         commands: [
