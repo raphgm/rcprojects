@@ -860,38 +860,211 @@ Instead of the formula **Cost ÷ Customers**, you *discovered* it by investigati
       },
       {
         id: 'finops-reading-bills',
-        title: 'Reading Cloud Bills Like an Engineer',
+        title: 'The Kubernetes Cost Model',
         content: `
-# Anatomy of a Cloud Invoice
+# 🚀 Quest: The Kubernetes Cost Detective
+**Quest 3 of 7 · 300 XP**
 
-## AWS Cost Structure
-AWS bills by service, region, and usage type. The Cost Explorer groups spend into:
-- **EC2**: Compute hours × instance price
-- **RDS**: Database instance hours + storage
-- **S3**: GB stored + requests + data transfer out
-- **Data Transfer**: The hidden multiplier — egress to the internet is almost always the biggest surprise
+## 🎯 Quest Briefing
+The engineering team migrated every application to Kubernetes expecting costs to decrease. Instead, the Kubernetes bill increased by **155%**. Leadership believes Kubernetes is too expensive.
 
-## Common Bill Surprises
-| Line Item | Why It Surprises |
-|-----------|-----------------|
-| Data Transfer Out | Charged per GB leaving AWS to the internet |
-| NAT Gateway | Charged per hour + per GB processed |
-| CloudWatch Logs | Charged for ingestion + storage + queries |
-| Elastic IP (unused) | Charged when *not* attached to a running instance |
+Your assignment: investigate the cluster, identify where money is being spent, determine whether resources are being wasted, and prepare an **Executive Cost Assessment**.
 
-## How to Read a Bill Forensically
-1. Sort by cost descending — focus on the top 5 line items first
-2. Compare month-over-month — identify what changed
-3. Check data transfer separately — it hides in many services
+## 📖 Background — Learning Objectives
+By the end of this quest you will be able to:
+- Explain the Kubernetes cost model
+- Identify where Kubernetes costs originate
+- Understand nodes, pods, namespaces and workloads
+- Distinguish **requests** from **actual usage**
+- Analyze cluster utilization
+- Explain why idle capacity still incurs costs
+
+---
+
+## 🧭 Operation 1 — Establish Situational Awareness  (+20 XP)
+Inspect the cluster:
+\`\`\`bash
+kubectl get nodes
+\`\`\`
+You should see \`master\` plus \`worker-01\`, \`worker-02\`, \`worker-03\` all **Ready**.
+
+**Investigation Questions:**
+- How many worker nodes exist?  →  **3**
+- Which node acts as the control plane?  →  **master**
+- Which resources are billed even when applications are idle?  →  **All nodes** (compute is billed by uptime, not by workload).
+
+## 🧭 Operation 2 — Discover Every Running Workload  (+20 XP)
+\`\`\`bash
+kubectl get pods -A
+\`\`\`
+You'll find: \`frontend\`, \`backend\`, \`payments\`, \`orders\`, \`inventory\`, \`redis\`, \`prometheus\`, \`grafana\`, \`logging\`.
+
+- **Business workloads:** frontend, backend, payments, orders, inventory
+- **Data services:** redis
+- **Platform / observability:** prometheus, grafana, logging
+
+## 🧭 Operation 3 — Map the Cluster Architecture  (+25 XP)
+\`\`\`bash
+kubectl get all -A
+\`\`\`
+The Kubernetes object hierarchy:
+\`\`\`
+Cluster
+  └── Nodes
+       └── Namespaces
+            └── Deployments
+                 └── ReplicaSets
+                      └── Pods
+                           └── Containers
+\`\`\`
+
+## 🧭 Operation 4 — Investigate Resource Requests  (+30 XP)
+\`\`\`bash
+kubectl describe pod payments
+\`\`\`
+
+| Field | Value |
+|-------|-------|
+| CPU Request | **500m** |
+| CPU Limit | 2 |
+| Memory Request | **1Gi** |
+| Memory Limit | 4Gi |
+
+**Intel:** The **scheduler** places pods based on **requests**, not limits. If every pod over-requests, the cluster will scale out unnecessarily — you pay for CPU that is *reserved* but never used.
+
+## 🧭 Operation 5 — Measure Actual Usage  (+35 XP)
+\`\`\`bash
+kubectl top pod payments
+\`\`\`
+
+| Metric | Value |
+|--------|-------|
+| Requested CPU | 500m |
+| **Actual CPU** | **92m** |
+| **Unused Reserved CPU** | **408m** (82% of request!) |
+
+The payments pod is holding **~5x** the CPU it actually uses. Multiply by every over-requested pod and this is where the 155% bill hike lives.
+
+## 🧭 Operation 6 — Investigate Node Utilization  (+35 XP)
+\`\`\`bash
+kubectl top nodes
+\`\`\`
+
+| Node | Utilization |
+|------|-------------|
+| worker-01 | 78% |
+| worker-02 | 18% |
+| **worker-03** | **11%** |
+
+worker-03 is idle. Workloads on 02 + 03 could be consolidated onto a single node — **removing one node cuts VM cost immediately**.
+
+## 🧭 Operation 7 — Explore Namespace Spending  (+35 XP)
+\`\`\`bash
+kubectl cost namespace
+\`\`\`
+
+| Namespace | Cost |
+|-----------|------|
+| **payments** | **$320** |
+| monitoring | $185 |
+| logging | $130 |
+| frontend | $96 |
+| orders | $88 |
+
+**Intel:** Monitoring often costs more than expected because Prometheus scrapes at high frequency and stores time-series long-term. Retention policy is a cost lever.
+
+## 🧭 Operation 8 — Identify Idle Capacity  (+40 XP)
+\`\`\`bash
+kubectl cost idle
+\`\`\`
+
+| Resource | Idle % |
+|----------|--------|
+| **Idle CPU** | **41%** |
+| Idle Memory | 36% |
+| Idle Storage | 12% |
+| **Estimated Waste** | **$287 / month** |
+
+CPU is the biggest leak. Rightsize requests → bin-pack pods → drain worker-03.
+
+## 🧭 Operation 9 — Compare Requested vs Allocated Resources  (+40 XP)
+\`\`\`bash
+kubectl cost allocation
+\`\`\`
+
+| Metric | vCPU |
+|--------|------|
+| Allocated (node capacity) | 12 |
+| Requested (by pods) | 8 |
+| **Actually used** | **2.4** |
+
+**Cost math:**
+- Allocation efficiency: **8 / 12 = 67%** (33% of the node is unschedulable overhead)
+- Utilization: **2.4 / 8 = 30%** (70% of requested CPU is wasted)
+- Reserved-but-unused: **5.6 vCPU** — enough to shrink the cluster by ~1 node
+
+## 🧭 Operation 10 — Analyze Storage Consumption  (+30 XP)
+\`\`\`bash
+kubectl get pvc
+\`\`\`
+
+| PVC | Size |
+|-----|------|
+| payments-db | 100Gi |
+| monitoring-data | 80Gi |
+| redis-cache | 20Gi |
+
+**Intel:** Persistent volumes are billed by **provisioned size**, not usage. A 100Gi PVC with 5Gi of data still bills for 100Gi. And storage keeps billing even when the pod is idle or deleted (unless the PVC's reclaim policy is \`Delete\`).
+
+## 🧭 Operation 11 — Build the Kubernetes Cost Model  (+40 XP)
+\`\`\`
+Cloud Provider
+     │
+     ▼
+Virtual Machines (Nodes)
+     │
+     ▼
+CPU • Memory • Storage • Network
+     │
+     ▼
+Namespaces → Deployments → Pods → Containers
+     │
+     ▼
+Business Applications
+\`\`\`
+
+Every layer inherits cost from the one above. You don't pay Kubernetes — you pay for the **VMs, disks, and network** the pods reserve.
+
+## 📝 Operation 12 — Executive Cost Assessment
+
+| Finding | Value |
+|---------|-------|
+| Worker Nodes | **3** |
+| Highest-cost namespace | **payments** ($320) |
+| Idle CPU | **41%** |
+| Idle Memory | **36%** |
+| Most expensive platform workload | **monitoring** ($185) |
+| Biggest optimization opportunity | **Rightsize requests + drain worker-03** |
+| Estimated monthly savings | **~$287** |
+
+---
+
+## 🏆 Quest Complete — Kubernetes Cost Investigator
+**Rewards:** ⭐ 300 XP · 🏅 Kubernetes Cost Investigator Badge · 🔓 Unlocks *Resource Requests vs. Limits* · 📊 Executive Cost Report added to your learner portfolio.
         `,
-        task: 'Given this sample bill, identify the top cost driver and one item that represents likely waste.',
+        task: 'Investigate the SkillCloud K8s cluster: count nodes, compare payments-pod requests vs actual usage, find idle CPU/memory %, and prepare the Executive Cost Assessment.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'AWS Bill Analysis Sandbox.',
-          availableCommands: ['cat', 'grep', 'sort', 'awk', 'python3', 'clear']
+          initialMessage: 'SkillCloud K8s Cost Console — bill up 155%. Start with `kubectl get nodes` and follow the Operations.',
+          availableCommands: ['kubectl', 'python3', 'echo', 'cat', 'clear']
         },
         commands: [
-          { text: 'echo "EC2: $8200\\nS3: $900\\nEBS: $3700\\nCloudWatch: $1100\\nData Transfer: $2500" | sort -t$ -k2 -rn', explanation: 'Sorts the simulated bill by cost descending to immediately identify the highest-impact line item.' }
+          { text: 'kubectl get nodes', explanation: 'Operation 1 — enumerate the control plane + 3 worker nodes. All nodes bill continuously regardless of pod activity.' },
+          { text: 'kubectl get pods -A', explanation: 'Operation 2 — list every workload across all namespaces. Separates business apps (payments, orders) from platform services (prometheus, grafana, logging).' },
+          { text: 'kubectl describe pod payments', explanation: 'Operation 4 — read the payments pod\'s CPU/memory requests + limits. Requests drive scheduling and cost reservation.' },
+          { text: 'kubectl top pod payments', explanation: 'Operation 5 — actual usage: 92m CPU vs 500m requested = 408m reserved but unused. Multiply across the fleet to see the waste.' },
+          { text: 'kubectl top nodes', explanation: 'Operation 6 — worker-01 at 78%, worker-02 at 18%, worker-03 at 11%. Consolidate → drain worker-03 → cut a full VM from the bill.' },
+          { text: 'python3 -c "alloc=12; req=8; used=2.4; print(f\'Alloc eff: {req/alloc*100:.0f}% | Utilization: {used/req*100:.0f}% | Wasted vCPU: {req-used:.1f}\')"', explanation: 'Operation 9 — compute allocation efficiency (67%), utilization (30%), and the 5.6 wasted vCPU that could shrink the cluster.' }
         ]
       }
     ]

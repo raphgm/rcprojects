@@ -466,16 +466,24 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Cost Optimization & Security — hosting multiple sites on one instance reduces infrastructure overhead; removing version banners limits attacker reconnaissance.',
         commands: [
           {
-            text: 'echo -e "ServerTokens Prod\\nServerSignature Off" | sudo tee -a /etc/apache2/conf-available/security.conf && sudo a2enconf security',
-            explanation: 'Disables the version banner in HTTP response headers and error pages — a basic but important hardening step.'
+            text: 'echo -e "ServerTokens Prod\\nServerSignature Off" | sudo tee -a /etc/apache2/conf-available/security.conf',
+            explanation: 'Append two hardening directives to the security config so Apache stops advertising its version in HTTP responses and error pages.'
+          },
+          {
+            text: 'sudo a2enconf security',
+            explanation: 'Enable the security config we just edited so Apache picks up the ServerTokens and ServerSignature settings on the next reload.'
           },
           {
             text: 'sudo bash -c \'cat > /etc/apache2/sites-available/cloudlabs.conf <<EOF\n<VirtualHost *:80>\n    ServerName cloudlabs.local\n    DocumentRoot /var/www/html\n    ErrorLog ${APACHE_LOG_DIR}/cloudlabs-error.log\n    CustomLog ${APACHE_LOG_DIR}/cloudlabs-access.log combined\n</VirtualHost>\nEOF\'',
             explanation: 'Creates a complete Virtual Host config with a ServerName and DocumentRoot instead of just copying the default blank template.'
           },
           {
-            text: 'sudo a2ensite cloudlabs.conf && sudo systemctl reload apache2',
-            explanation: 'Enables the new site and reloads Apache to apply the configuration without downtime.'
+            text: 'sudo a2ensite cloudlabs.conf',
+            explanation: 'Enable the new cloudlabs virtual host — this creates a symlink in sites-enabled/ so Apache will load it.'
+          },
+          {
+            text: 'sudo systemctl reload apache2',
+            explanation: 'Reload Apache to apply the new site configuration without dropping any active connections.'
           }
         ],
         checkCommand: 'ls /etc/apache2/sites-enabled/ | grep cloudlabs.conf',
@@ -492,7 +500,8 @@ const linuxLabs: LabContent[] = [
           { text: 'sudo a2enmod ssl', explanation: 'Enables the Apache SSL module (mod_ssl).' },
           { text: 'sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/apache-selfsigned.key -out /etc/ssl/certs/apache-selfsigned.crt -subj "/CN=localhost"', explanation: 'Generates a 2048-bit RSA private key and a self-signed X.509 certificate valid for one year.' },
           { text: 'sudo bash -c \'cat > /etc/apache2/sites-available/cloudlabs-ssl.conf <<EOF\n<VirtualHost *:443>\n    ServerName cloudlabs.local\n    DocumentRoot /var/www/html\n    SSLEngine on\n    SSLCertificateFile /etc/ssl/certs/apache-selfsigned.crt\n    SSLCertificateKeyFile /etc/ssl/private/apache-selfsigned.key\n</VirtualHost>\nEOF\'', explanation: 'Creates an HTTPS VirtualHost that references the generated certificate and key — this is the step that actually enables HTTPS.' },
-          { text: 'sudo a2ensite cloudlabs-ssl.conf && sudo systemctl reload apache2', explanation: 'Activates the SSL VHost and reloads Apache to start serving HTTPS on port 443.' }
+          { text: 'sudo a2ensite cloudlabs-ssl.conf', explanation: 'Enable the SSL virtual host so Apache will start serving it.' },
+          { text: 'sudo systemctl reload apache2', explanation: 'Reload Apache so it starts serving HTTPS on port 443.' }
         ],
         checkCommand: 'curl -sk https://localhost | grep -o "Welcome to Cloud Labs"',
         expectedOutput: 'Welcome to Cloud Labs'
@@ -538,8 +547,12 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Performance Efficiency — utilizing modern network protocols ensures the lowest possible latency for global users.',
         commands: [
           {
-            text: 'sudo a2dismod mpm_prefork && sudo a2enmod mpm_event',
-            explanation: 'Switches from the single-threaded prefork MPM to the event-driven event MPM, which is required for HTTP/2 support.'
+            text: 'sudo a2dismod mpm_prefork',
+            explanation: 'Disable the default prefork MPM. HTTP/2 does not work with prefork, so we must turn it off first.'
+          },
+          {
+            text: 'sudo a2enmod mpm_event',
+            explanation: 'Enable the event MPM. This is the modern worker model that supports HTTP/2 multiplexing.'
           },
           {
             text: 'sudo a2enmod http2',
@@ -723,8 +736,12 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Operational Excellence — using configuration management tools like Ansible ensures environment consistency and reduces configuration drift.',
         commands: [
           {
-            text: 'sudo apt update && sudo apt install ansible -y',
-            explanation: 'Updates repositories and installs the latest stable version of Ansible.'
+            text: 'sudo apt update',
+            explanation: 'Refresh the list of available packages so apt sees the latest Ansible version.'
+          },
+          {
+            text: 'sudo apt install ansible -y',
+            explanation: 'Install Ansible. The -y flag auto-answers yes to the confirmation prompt.'
           }
         ],
         checkCommand: 'ansible --version',
@@ -2393,8 +2410,12 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Operational Excellence — GitOps provides a single source of truth for both infrastructure and applications, making deployments observable and reproducible.',
         commands: [
           {
-            text: 'kubectl create namespace argocd && kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml',
-            explanation: 'Creates a dedicated namespace and applies the full suite of ArgoCD controllers and services.'
+            text: 'kubectl create namespace argocd',
+            explanation: 'Create a dedicated namespace called argocd. Putting ArgoCD in its own namespace keeps its controllers isolated from other workloads.'
+          },
+          {
+            text: 'kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml',
+            explanation: 'Install every ArgoCD component (server, application controller, repo server, Redis, dex) into the argocd namespace from the official manifest.'
           }
         ],
         checkCommand: 'kubectl get pods -n argocd',
@@ -2409,8 +2430,16 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Security — securely managing administrative credentials is a critical component of cluster security.',
         commands: [
           {
-            text: 'ARCH=$(uname -m | sed \'s/x86_64/amd64/;s/aarch64/arm64/\') && curl -sSL -o argocd "https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-${ARCH}" && sudo install -m 555 argocd /usr/local/bin/argocd',
-            explanation: 'Detects the CPU architecture (amd64 for Intel/AMD, arm64 for Apple Silicon and ARM Linux) and downloads the matching binary. Hardcoding amd64 would silently install the wrong binary on ARM machines.'
+            text: 'uname -m',
+            explanation: 'Print your CPU architecture. If it says x86_64 use amd64 in the next command; if aarch64 use arm64.'
+          },
+          {
+            text: 'curl -sSL -o argocd https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64',
+            explanation: 'Download the ArgoCD CLI binary for amd64 CPUs (the common Intel/AMD case). Swap amd64 for arm64 if uname -m showed aarch64.'
+          },
+          {
+            text: 'sudo install -m 555 argocd /usr/local/bin/argocd',
+            explanation: 'Copy the binary into /usr/local/bin with execute-and-read permissions so argocd is available in your PATH.'
           },
           {
             text: 'kubectl wait --for=condition=Available deployment/argocd-server -n argocd --timeout=300s',
@@ -2421,8 +2450,12 @@ const linuxLabs: LabContent[] = [
             explanation: 'Forwards localhost:8080 to the ArgoCD server HTTPS port in the background so the CLI can reach it at localhost:8080.'
           },
           {
-            text: 'PASSWORD=$(kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d) && argocd login localhost:8080 --username admin --password "$PASSWORD" --insecure',
-            explanation: 'Decodes the auto-generated admin password from the Kubernetes secret and logs in. --insecure skips TLS verification for the self-signed cert on the local port-forward. The password is quoted to handle any special characters.'
+            text: 'kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d',
+            explanation: 'Print the auto-generated admin password. ArgoCD stores it base64-encoded in a secret; the | base64 -d decodes it to plain text so you can copy it.'
+          },
+          {
+            text: 'argocd login localhost:8080 --username admin --password <PASTE_PASSWORD> --insecure',
+            explanation: 'Log in with the admin user and the password you just printed. Replace <PASTE_PASSWORD> with the value from the previous command. --insecure skips TLS verification for the self-signed cert on the local port-forward.'
           }
         ],
         checkCommand: 'argocd account get-user-info --insecure',
@@ -2493,8 +2526,8 @@ const linuxLabs: LabContent[] = [
             explanation: 'Configures the application to automatically correct any detected drift.'
           },
           {
-            text: 'sleep 5 && argocd app sync guestbook --insecure',
-            explanation: 'Forces a sync to ensure the self-heal policy takes effect immediately.'
+            text: 'argocd app sync guestbook --insecure',
+            explanation: 'Force a sync so the automated + self-heal policy takes effect right away instead of waiting for the next reconciliation loop.'
           }
         ],
         checkCommand: 'argocd app get guestbook --insecure',
@@ -2509,8 +2542,12 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Reliability — progressive delivery reduces the blast radius of failed deployments by testing in production with small subsets of traffic.',
         commands: [
           {
-            text: 'kubectl create namespace argo-rollouts && kubectl apply -n argo-rollouts -f https://github.com/argoproj/argo-rollouts/releases/latest/download/install.yaml',
-            explanation: 'Installs the specialized controller required for managing complex deployment strategies.'
+            text: 'kubectl create namespace argo-rollouts',
+            explanation: 'Create a namespace for the Argo Rollouts controller so it lives separately from your applications.'
+          },
+          {
+            text: 'kubectl apply -n argo-rollouts -f https://github.com/argoproj/argo-rollouts/releases/latest/download/install.yaml',
+            explanation: 'Install the Argo Rollouts controller and its CRDs. This adds the Rollout resource type that supports canary and blue-green strategies.'
           }
         ],
         checkCommand: 'kubectl get pods -n argo-rollouts',
@@ -2525,8 +2562,12 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Operational Excellence — specialized tooling provides deeper visibility into complex deployment lifecycles.',
         commands: [
           {
-            text: 'ARCH=$(uname -m | sed \'s/x86_64/amd64/;s/aarch64/arm64/\') && curl -LO "https://github.com/argoproj/argo-rollouts/releases/latest/download/kubectl-argo-rollouts-linux-${ARCH}" && sudo install -m 555 "kubectl-argo-rollouts-linux-${ARCH}" /usr/local/bin/kubectl-argo-rollouts',
-            explanation: 'Detects CPU architecture and downloads the matching Argo Rollouts kubectl plugin binary. Once installed as kubectl-argo-rollouts, it integrates with kubectl so you can run "kubectl argo rollouts get rollout <name>" to monitor canary progress.'
+            text: 'curl -LO https://github.com/argoproj/argo-rollouts/releases/latest/download/kubectl-argo-rollouts-linux-amd64',
+            explanation: 'Download the Argo Rollouts kubectl plugin binary for amd64. Swap amd64 for arm64 if uname -m earlier showed aarch64.'
+          },
+          {
+            text: 'sudo install -m 555 kubectl-argo-rollouts-linux-amd64 /usr/local/bin/kubectl-argo-rollouts',
+            explanation: 'Install the binary as kubectl-argo-rollouts on your PATH so kubectl auto-discovers it as the "argo rollouts" subcommand.'
           }
         ],
         checkCommand: 'kubectl-argo-rollouts version',
@@ -3850,8 +3891,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'docker secret ls | grep db_password', expectedOutput: 'db_password' },
       { id: '8', title: 'Node Drain & Decommission', instruction: 'Gracefully drain a node to redistribute its workloads before taking it offline for maintenance.', summary: 'Zero-downtime node removal.', whyNeeded: 'Abruptly removing a node causes task failures. Draining marks the node unavailable so the scheduler migrates all tasks to healthy nodes first.', pillarConnection: 'Reliability',
         commands: [
-          { text: 'NODE=$(docker node ls --filter role=manager --format "{{.ID}}" | head -1) && docker node update --availability drain $NODE', explanation: 'Sets the manager node to drain — no new tasks are scheduled on it and existing tasks migrate to other nodes.' },
-          { text: 'NODE=$(docker node ls --filter role=manager --format "{{.ID}}" | head -1) && docker node update --availability active $NODE', explanation: 'Restores the node to active so the scheduler can assign work to it again.' }
+          { text: 'docker node ls --filter role=manager --format "{{.ID}}" | head -1', explanation: 'Print the ID of the first manager node. Copy this ID — you will use it in the next two commands.' },
+          { text: 'docker node update --availability drain <NODE_ID>', explanation: 'Mark that node as drain. New tasks are not scheduled on it and existing tasks migrate to other healthy nodes.' },
+          { text: 'docker node update --availability active <NODE_ID>', explanation: 'Return the node to active once maintenance is done so the scheduler can place work on it again.' }
         ], checkCommand: 'docker node ls', expectedOutput: 'Active' }
     ]
   },
@@ -3872,7 +3914,11 @@ const linuxLabs: LabContent[] = [
       { id: '3', title: 'Configure CI Variables', instruction: 'Add DEPLOY_TOKEN as masked + protected.', summary: 'Secret management.', whyNeeded: 'Avoid leaks.', pillarConnection: 'Security',
         commands: [ { text: 'echo "Project -> Settings -> CI/CD -> Variables -> Add DEPLOY_TOKEN (masked, protected)"', explanation: 'UI step.' } ], checkCommand: 'echo configured', expectedOutput: 'configured' },
       { id: '4', title: 'Push and Watch Pipeline', instruction: 'Trigger via push.', summary: 'Validate.', whyNeeded: 'See it run.', pillarConnection: 'Reliability',
-        commands: [ { text: 'git add . && git commit -m "ci: pipeline" && git push', explanation: 'Push.' } ], checkCommand: 'echo pushed', expectedOutput: 'pushed' },
+        commands: [
+          { text: 'git add .', explanation: 'Stage every changed file for the next commit.' },
+          { text: 'git commit -m "ci: pipeline"', explanation: 'Record the staged changes as a new commit with a short message.' },
+          { text: 'git push', explanation: 'Push the commit to GitLab. This is what triggers the CI pipeline to run.' }
+        ], checkCommand: 'echo pushed', expectedOutput: 'pushed' },
       { id: '5', title: 'Add Merge Request Pipeline', instruction: 'Use rules to run on MRs only.', summary: 'Pre-merge validation.', whyNeeded: 'Catch regressions early.', pillarConnection: 'Reliability',
         commands: [ { text: 'echo "Add: rules: [{ if: \'$CI_PIPELINE_SOURCE == \\"merge_request_event\\"\' }]"', explanation: 'Snippet.' } ], checkCommand: 'echo done', expectedOutput: 'done' },
       { id: '6', title: 'Security Audit Gate', instruction: 'Add an npm security audit step that fails the pipeline on high-severity vulnerabilities.', summary: 'Shift security checks left into CI.', whyNeeded: 'Shipping packages with known critical vulnerabilities is a supply-chain risk. Running npm audit in CI catches issues before they reach production.', pillarConnection: 'Security',
@@ -3898,9 +3944,12 @@ const linuxLabs: LabContent[] = [
     steps: [
       { id: '1', title: 'Run SonarQube', instruction: 'Start the official container with persistent volumes and wait for it to fully initialize.', summary: 'Server up.', whyNeeded: 'Hosts analysis.', pillarConnection: 'Operational Excellence',
         commands: [
-          { text: 'docker volume create sonar_data && docker volume create sonar_logs', explanation: 'Creates named volumes so analysis history and logs survive container restarts.' },
+          { text: 'docker volume create sonar_data', explanation: 'Create a named Docker volume that will hold SonarQube analysis history so it survives container restarts.' },
+          { text: 'docker volume create sonar_logs', explanation: 'Create a second named volume for SonarQube logs so they persist across restarts too.' },
           { text: 'docker run -d --name sonar -p 9000:9000 -v sonar_data:/opt/sonarqube/data -v sonar_logs:/opt/sonarqube/logs sonarqube:community', explanation: 'Starts the SonarQube Community container in the background.' },
-          { text: 'echo "Waiting for SonarQube to initialize (up to 90s)..." && until curl -s "http://localhost:9000/api/system/status" | grep -q \'"status":"UP"\'; do sleep 10; printf "."; done && echo " Ready!"', explanation: 'Polls the SonarQube status API every 10 seconds until it reports UP. SonarQube typically takes 60–90 seconds to start — skipping this wait causes the next steps to fail with connection errors.' }
+          { text: 'echo "Waiting for SonarQube to initialize (up to 90s)..."', explanation: 'Print a status message so you know the wait is starting.' },
+          { text: 'until curl -s "http://localhost:9000/api/system/status" | grep -q \'"status":"UP"\'; do sleep 10; printf "."; done', explanation: 'Poll the SonarQube status API every 10 seconds until it reports UP. SonarQube typically takes 60–90 seconds to start.' },
+          { text: 'echo " Ready!"', explanation: 'Print a confirmation that SonarQube finished starting so the next steps can run.' }
         ], checkCommand: 'curl -s "http://localhost:9000/api/system/status" | grep -o \'"status":"UP"\'', expectedOutput: '"status":"UP"' },
       { id: '2', title: 'Generate Token', instruction: 'Create a project and capture a user token for the scanner.', summary: 'Auth.', whyNeeded: 'sonar-scanner requires a token to authenticate API calls.', pillarConnection: 'Security',
         commands: [
@@ -3910,13 +3959,17 @@ const linuxLabs: LabContent[] = [
       { id: '3', title: 'Configure sonar-project.properties', instruction: 'Define keys and sources.', summary: 'Scanner config.', whyNeeded: 'Tells scanner what to analyze.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'cat > sonar-project.properties <<\'EOF\'\nsonar.projectKey=demo\nsonar.host.url=http://localhost:9000\nsonar.sources=src\nsonar.javascript.lcov.reportPaths=coverage/lcov.info\nsonar.qualitygate.wait=true\nEOF', explanation: 'Creates the scanner config file. sonar.qualitygate.wait=true makes the scanner exit non-zero if the quality gate fails — essential for blocking bad code in CI.' } ], checkCommand: 'grep -c "sonar.projectKey" sonar-project.properties', expectedOutput: '1' },
       { id: '4', title: 'Run sonar-scanner', instruction: 'Use the official Docker image to scan the project and upload results.', summary: 'Analysis.', whyNeeded: 'Pushes source metrics to SonarQube for gate evaluation.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'TOKEN=$(cat .sonar-token) && docker run --rm --network host -e SONAR_TOKEN="$TOKEN" -v $PWD:/usr/src sonarsource/sonar-scanner-cli', explanation: 'Reads the token saved in step 2 from .sonar-token, then runs the scanner in a Docker container. --network host allows the container to reach SonarQube on localhost:9000.' } ], checkCommand: 'curl -s "http://localhost:9000/api/qualitygates/project_status?projectKey=demo" | grep -o \'"status":"[A-Z]*"\'', expectedOutput: '"status":"' },
+        commands: [
+          { text: 'cat .sonar-token', explanation: 'Print the token saved in step 2 so you can copy it. In a real pipeline you would export it into a SONAR_TOKEN environment variable.' },
+          { text: 'docker run --rm --network host -e SONAR_TOKEN="$(cat .sonar-token)" -v $PWD:/usr/src sonarsource/sonar-scanner-cli', explanation: 'Run the SonarQube scanner in a container. --network host lets the scanner reach SonarQube on localhost:9000. The token is read from .sonar-token inline.' }
+        ], checkCommand: 'curl -s "http://localhost:9000/api/qualitygates/project_status?projectKey=demo" | grep -o \'"status":"[A-Z]*"\'', expectedOutput: '"status":"' },
       { id: '5', title: 'Fail on Gate', instruction: 'qualitygate.wait=true returns non-zero on failure.', summary: 'Pipeline gate.', whyNeeded: 'Block bad code.', pillarConnection: 'Reliability',
         commands: [ { text: 'echo "scanner exits non-zero when status=ERROR"', explanation: 'Behavior note.' } ], checkCommand: 'echo gate-enforced', expectedOutput: 'gate-enforced' },
       { id: '6', title: 'Custom Quality Gate', instruction: 'Create a strict quality gate via the API that enforces a minimum code coverage threshold.', summary: 'Define pass/fail criteria for code quality.', whyNeeded: 'The default gate only checks for new bugs. Adding a coverage threshold catches test suites that are too thin to catch real regressions.', pillarConnection: 'Reliability',
         commands: [
           { text: 'curl -u admin:admin -X POST "http://localhost:9000/api/qualitygates/create?name=StrictGate"', explanation: 'Creates a new quality gate named StrictGate.' },
-          { text: 'GATE_ID=$(curl -s -u admin:admin "http://localhost:9000/api/qualitygates/show?name=StrictGate" | grep -o \'"id":[0-9]*\' | head -1 | grep -o \'[0-9]*\') && curl -u admin:admin -X POST "http://localhost:9000/api/qualitygates/create_condition?gateId=$GATE_ID&metric=coverage&op=LT&error=80"', explanation: 'Fetches the gate ID then adds a condition: fail the build if test coverage drops below 80%.' },
+          { text: 'curl -s -u admin:admin "http://localhost:9000/api/qualitygates/show?name=StrictGate" | grep -o \'"id":[0-9]*\' | head -1', explanation: 'Look up the numeric ID of the StrictGate quality gate. Copy the digits after "id": for the next command.' },
+          { text: 'curl -u admin:admin -X POST "http://localhost:9000/api/qualitygates/create_condition?gateId=<GATE_ID>&metric=coverage&op=LT&error=80"', explanation: 'Add a condition to the StrictGate: fail the build when test coverage drops below 80%. Replace <GATE_ID> with the ID from the previous command.' },
           { text: 'curl -u admin:admin -X POST "http://localhost:9000/api/qualitygates/set_as_default?name=StrictGate"', explanation: 'Sets StrictGate as the default applied to all new projects.' }
         ], checkCommand: 'curl -s -u admin:admin "http://localhost:9000/api/qualitygates/show?name=StrictGate" | grep -o StrictGate', expectedOutput: 'StrictGate' },
       { id: '7', title: 'Branch Analysis Configuration', instruction: 'Configure sonar-project.properties to analyse feature branches separately so each developer gets per-branch feedback.', summary: 'Per-branch quality tracking.', whyNeeded: 'Analysing only the main branch means regressions slip in via unreviewed PRs. Branch analysis gives immediate feedback on each developer\'s own branch before merge.', pillarConnection: 'Operational Excellence',
@@ -4278,7 +4331,8 @@ const linuxLabs: LabContent[] = [
       { id: '7', title: 'Prometheus Recording Rules', instruction: 'Write a recording rule that pre-computes CPU usage so dashboards load faster.', summary: 'Optimise query performance.', whyNeeded: 'Complex PromQL evaluated on every dashboard refresh is expensive. Recording rules pre-compute results at scrape time, reducing query latency significantly.', pillarConnection: 'Performance Efficiency',
         commands: [
           { text: 'cat > rules.yml <<\'EOF\'\ngroups:\n  - name: node_cpu\n    interval: 30s\n    rules:\n      - record: job:node_cpu_usage:avg\n        expr: 100 - avg by(instance)(rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100\nEOF', explanation: 'Defines a recording rule that pre-computes average CPU usage per instance every 30 seconds.' },
-          { text: 'sed -i \'s|volumes: \\["./prom.yml:/etc/prometheus/prometheus.yml"\\]|volumes: ["./prom.yml:/etc/prometheus/prometheus.yml", "./rules.yml:/etc/prometheus/rules.yml"]|g\' docker-compose.yml && docker compose restart prom', explanation: 'Mounts rules.yml into Prometheus and restarts the container to reload the config.' }
+          { text: 'sed -i \'s|volumes: \\["./prom.yml:/etc/prometheus/prometheus.yml"\\]|volumes: ["./prom.yml:/etc/prometheus/prometheus.yml", "./rules.yml:/etc/prometheus/rules.yml"]|g\' docker-compose.yml', explanation: 'Edit docker-compose.yml so the Prometheus container also mounts the rules.yml file we just wrote.' },
+          { text: 'docker compose restart prom', explanation: 'Restart the Prometheus container so it re-reads the config and picks up the new recording rules.' }
         ], checkCommand: 'ls rules.yml', expectedOutput: 'rules.yml' },
       { id: '8', title: 'Provision Datasource via Config File', instruction: 'Replace the manually created datasource with a provisioning YAML so it is restored automatically on every Grafana restart.', summary: 'Infrastructure-as-code for Grafana.', whyNeeded: 'API-created datasources are lost when the Grafana container is deleted. Provisioning files restore configuration on every container start — the config lives in Git, not the database.', pillarConnection: 'Operational Excellence',
         commands: [
