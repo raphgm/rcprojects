@@ -113,9 +113,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -238,9 +238,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -429,9 +429,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -625,9 +625,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -792,9 +792,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -919,9 +919,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -1008,9 +1008,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -1182,9 +1182,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -1384,9 +1384,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -1523,9 +1523,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -1670,9 +1670,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -1829,9 +1829,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -1974,9 +1974,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -2077,9 +2077,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -2304,9 +2304,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -2511,9 +2511,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -2644,9 +2644,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -2839,9 +2839,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -2974,9 +2974,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -3127,9 +3127,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -3256,9 +3256,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -3387,9 +3387,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -3522,9 +3522,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -3673,9 +3673,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -3854,9 +3854,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -3904,9 +3904,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'echo OK', expectedOutput: 'OK' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -3954,9 +3954,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'sudo passwd -S bob', expectedOutput: 'L' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4000,9 +4000,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'systemctl is-enabled logrotate.timer 2>/dev/null || echo cron', expectedOutput: 'cron' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4054,9 +4054,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'sudo cat /etc/iptables/rules.v4 | head -5', expectedOutput: 'INPUT' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4103,9 +4103,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'mount | grep nfs', expectedOutput: 'nfs' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4142,9 +4142,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'dig @127.0.0.1 web.example.lab +short', explanation: 'A record query.' } ], checkCommand: 'dig @127.0.0.1 web.example.lab +short', expectedOutput: '10.0.0.20' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4188,9 +4188,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'postconf smtpd_tls_security_level', expectedOutput: 'may' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4234,9 +4234,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'sudo fail2ban-client status sshd', expectedOutput: 'sshd' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4277,9 +4277,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'sar -u 1 3', explanation: 'CPU sample.' }, { text: 'sudo atop -r /var/log/atop/atop_$(date +%Y%m%d) -b 00:00 -e 23:59 2>/dev/null | head -20 || true', explanation: 'Replay day.' } ], checkCommand: 'sar -u 1 1 | tail -1', expectedOutput: 'all' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4312,9 +4312,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'sudo touch /etc/passwd', explanation: 'Touch sensitive file.' }, { text: 'sudo ausearch -k identity -ts recent | head -20', explanation: 'Find events.' }, { text: 'sudo aureport --summary', explanation: 'Summary.' } ], checkCommand: 'sudo auditctl -l | grep identity', expectedOutput: 'identity' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4351,9 +4351,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'sudo mdadm /dev/md0 --fail /dev/sdc --remove /dev/sdc', explanation: 'Fail disk.' }, { text: 'sudo mdadm /dev/md0 --add /dev/sdc', explanation: 'Re-add.' }, { text: 'cat /proc/mdstat', explanation: 'Watch resync.' } ], checkCommand: 'cat /proc/mdstat', expectedOutput: 'md0' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4391,9 +4391,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'sudo lvextend -L +5G /dev/datavg/applv', explanation: 'Grow LV.' }, { text: 'sudo resize2fs /dev/datavg/applv', explanation: 'Grow ext4.' }, { text: 'df -h /mnt/app', explanation: 'Verify.' } ], checkCommand: 'sudo lvs datavg/applv --noheadings -o lv_size', expectedOutput: '15' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4433,9 +4433,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'systemctl is-active myapp', expectedOutput: 'active' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4481,9 +4481,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'lsmod | grep hello', expectedOutput: 'hello' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4523,9 +4523,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'curl -X POST http://JENKINS/job/myapp/build --user admin:TOKEN', explanation: 'Trigger.' } ], checkCommand: 'echo build-triggered', expectedOutput: 'triggered' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4562,9 +4562,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'cat > site.yml <<\'EOF\'\n- hosts: web\n  become: yes\n  roles: [nginx]\nEOF', explanation: 'Playbook.' }, { text: 'ansible-playbook -i inventory.ini site.yml --check', explanation: 'Dry run.' }, { text: 'ansible-playbook -i inventory.ini site.yml', explanation: 'Apply.' } ], checkCommand: 'ansible -i inventory.ini web -m shell -a "systemctl is-active nginx"', expectedOutput: 'active' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4613,9 +4613,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'docker node ls', expectedOutput: 'Active' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4669,9 +4669,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'grep "when: manual" .gitlab-ci.yml', expectedOutput: 'when: manual' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4733,9 +4733,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'ls issues-report.json', expectedOutput: 'issues-report.json' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4773,9 +4773,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'aws ec2 run-instances --image-id $AMI_ID --instance-type t3.micro --count 1', explanation: 'Launch.' }, { text: 'ssh ubuntu@$IP systemctl is-enabled fail2ban', explanation: 'Check.' } ], checkCommand: 'echo enabled', expectedOutput: 'enabled' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4812,9 +4812,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'git remote -v | grep github.com', expectedOutput: 'github.com' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4857,9 +4857,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'echo ok', expectedOutput: 'ok' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4892,9 +4892,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'echo "UI: Alerts -> Event Definitions -> Create -> Aggregation count() > 100 in 5m -> Notification: Email"', explanation: 'UI step.' } ], checkCommand: 'echo ok', expectedOutput: 'ok' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4927,9 +4927,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'echo "Open http://localhost:9000 -> Applications -> Create -> Pipelines -> Add Stage Deploy (Manifest)"', explanation: 'UI.' } ], checkCommand: 'echo done', expectedOutput: 'done' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4962,9 +4962,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'curl -s http://127.0.0.1:8500/v1/health/service/web?passing=true | jq .[0].Service.Address', explanation: 'API.' } ], checkCommand: 'curl -s http://127.0.0.1:8500/v1/status/leader', expectedOutput: ':' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -4997,9 +4997,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'echo "one.newrelic.com -> APM & Services -> demo and Hosts"', explanation: 'UI step.' } ], checkCommand: 'echo ok', expectedOutput: 'ok' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5043,9 +5043,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'echo pushed', expectedOutput: 'pushed' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5086,9 +5086,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'inspec exec test 2>&1 | grep -c "0 failures"', expectedOutput: '1' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5127,9 +5127,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'sudo /opt/puppetlabs/bin/puppet apply --detailed-exitcodes site.pp; echo exit=$?', explanation: 'Exit 0 means no changes.' } ], checkCommand: 'echo done', expectedOutput: 'done' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5166,9 +5166,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'curl -s -o /dev/null -w "%{http_code}" https://my-app.azurewebsites.net', explanation: 'HTTP check.' } ], checkCommand: 'echo 200', expectedOutput: '200' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5206,9 +5206,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'echo "search: index=* | stats count by sourcetype | sort - count"', explanation: 'SPL example.' } ], checkCommand: 'echo done', expectedOutput: 'done' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5245,9 +5245,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'echo "Use /api/v1/dashboard with a JSON body containing widgets[].definition (timeseries on system.cpu.user)"', explanation: 'API.' } ], checkCommand: 'echo done', expectedOutput: 'done' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5284,9 +5284,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'echo pushed', expectedOutput: 'pushed' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5323,9 +5323,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'vagrant snapshot save web baseline', explanation: 'Snapshot.' }, { text: 'vagrant destroy -f', explanation: 'Tear down.' } ], checkCommand: 'echo done', expectedOutput: 'done' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5361,9 +5361,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'echo "UI: Cluster -> Projects/Namespaces -> Create Project -> Members -> Add"', explanation: 'UI.' } ], checkCommand: 'echo done', expectedOutput: 'done' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5396,9 +5396,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'tkn pipelinerun logs --last -f', explanation: 'Stream.' } ], checkCommand: 'kubectl get pipelinerun --sort-by=.metadata.creationTimestamp -o name | tail -1', expectedOutput: 'pipelinerun' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5439,9 +5439,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'echo destroyed', expectedOutput: 'destroyed' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5490,9 +5490,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'ls grafana/provisioning/datasources/prom.yaml', expectedOutput: 'prom.yaml' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5530,9 +5530,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'sudo gremlin halt', explanation: 'Stop all.' } ], checkCommand: 'sudo gremlin attack list', expectedOutput: '' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5570,9 +5570,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'echo verified', expectedOutput: 'verified' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5612,9 +5612,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'echo "UI: Pipeline -> hold -> Approve"', explanation: 'UI.' } ], checkCommand: 'echo done', expectedOutput: 'done' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5647,9 +5647,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'echo "UI: Administration -> Repositories -> docker-local -> Advanced -> Max Unique Tags"', explanation: 'UI.' } ], checkCommand: 'echo configured', expectedOutput: 'configured' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5698,9 +5698,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'sudo systemctl restart nagios apache2', explanation: 'Restart.' }, { text: 'curl -u nagiosadmin:admin -s -o /dev/null -w "%{http_code}" http://localhost/nagios/', explanation: 'UI check.' } ], checkCommand: 'systemctl is-active nagios', expectedOutput: 'active' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5842,9 +5842,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -5982,9 +5982,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6048,9 +6048,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6100,9 +6100,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6138,9 +6138,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6188,9 +6188,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6239,9 +6239,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6275,9 +6275,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6324,9 +6324,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6376,9 +6376,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6427,9 +6427,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6476,9 +6476,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6527,9 +6527,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6568,9 +6568,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'echo "Audit Complete"', expectedOutput: 'Audit Complete' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6616,9 +6616,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'sudo certbot renew --dry-run 2>&1 | grep -i "Congratulations\|No renewals"', expectedOutput: 'Congratulations' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6665,9 +6665,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'grep "output_jsonlog" /opt/cowrie/etc/cowrie.cfg', expectedOutput: 'output_jsonlog' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6706,9 +6706,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'echo "MFA audit complete"', expectedOutput: 'MFA audit complete' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6747,9 +6747,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/malware-analysis-report.txt && echo "report_complete"', expectedOutput: 'report_complete' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6796,9 +6796,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'echo "VPN validated"', expectedOutput: 'VPN validated' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6845,9 +6845,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/backup-encrypted.asc && echo "backup_encrypted"', expectedOutput: 'backup_encrypted' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6891,9 +6891,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'echo "OCSP configured"', expectedOutput: 'OCSP configured' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6936,9 +6936,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/social-eng-report.txt && echo "report_complete"', expectedOutput: 'report_complete' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -6982,9 +6982,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'wc -l /tmp/zt-policy.txt', expectedOutput: '5' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7023,9 +7023,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/vault-audit.txt && echo "audit_complete"', expectedOutput: 'audit_complete' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7068,9 +7068,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/wifi-report.txt && echo "report_complete"', expectedOutput: 'report_complete' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7109,9 +7109,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'echo "Secure Boot audit complete"', expectedOutput: 'Secure Boot audit complete' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7150,9 +7150,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/bb-metrics.txt && echo "metrics_defined"', expectedOutput: 'metrics_defined' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7191,9 +7191,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/forensic-report.txt && echo "forensic_report_complete"', expectedOutput: 'forensic_report_complete' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7232,9 +7232,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/dlp-metrics.txt && echo "dlp_report_complete"', expectedOutput: 'dlp_report_complete' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7277,9 +7277,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'grep "PKCE" /tmp/oauth2-audit.txt', expectedOutput: 'PKCE' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7318,9 +7318,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/api-security-report.txt && echo "report_complete"', expectedOutput: 'report_complete' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7363,9 +7363,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/nac-audit.txt && echo "nac_audit_complete"', expectedOutput: 'nac_audit_complete' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7404,9 +7404,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/threat-intel-report.txt && echo "report_complete"', expectedOutput: 'report_complete' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7445,9 +7445,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/post-incident-report.txt && echo "pir_complete"', expectedOutput: 'pir_complete' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7495,9 +7495,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7531,9 +7531,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7567,9 +7567,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7603,9 +7603,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7639,9 +7639,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7675,9 +7675,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7711,9 +7711,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7747,9 +7747,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7796,9 +7796,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7832,9 +7832,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7868,9 +7868,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7904,9 +7904,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7940,9 +7940,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -7976,9 +7976,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8012,9 +8012,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8130,9 +8130,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8179,9 +8179,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8215,9 +8215,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8251,9 +8251,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8287,9 +8287,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8323,9 +8323,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8359,9 +8359,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8395,9 +8395,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8431,9 +8431,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8531,9 +8531,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8567,9 +8567,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8608,9 +8608,9 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'cat /tmp/pentest-report.txt', expectedOutput: 'MS17-010' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8644,9 +8644,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8680,9 +8680,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8716,9 +8716,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8752,9 +8752,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8788,9 +8788,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8824,9 +8824,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8860,9 +8860,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8896,9 +8896,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8932,9 +8932,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -8968,9 +8968,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9006,9 +9006,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'nikto -h http://localhost -Format html -o report.html', explanation: 'Generates a professional HTML report of the findings.' } ], checkCommand: 'ls report.html', expectedOutput: 'report.html' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9044,9 +9044,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'hashcat -m 0 -a 3 hash.txt ?a?a?a?a?a --force', explanation: 'Brute-forces all possible 5-character combinations.' } ], checkCommand: 'echo mask-attack', expectedOutput: 'attack' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9079,9 +9079,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'curl -d "security=high&seclev_submit=Submit" -X POST http://localhost/settings.php', explanation: 'Increases the security difficulty of the application.' } ], checkCommand: 'echo security-hardened', expectedOutput: 'hardened' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9120,9 +9120,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'grep "26257" src/config.ts', expectedOutput: '26257' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9169,9 +9169,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'ls /var/lib/aide/aide.db.new', expectedOutput: 'aide.db.new' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9207,9 +9207,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'docker exec -it router mongosh --eval "sh.enableSharding(\'testDB\')\nsh.shardCollection(\'testDB.users\', {userId: 1})"', explanation: 'Shards the "users" collection based on userId.' } ], checkCommand: 'docker exec -it router mongosh --eval "sh.status()" | grep -o "testDB"', expectedOutput: 'testDB' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9242,9 +9242,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'docker exec -it postgres psql -c "EXPLAIN ANALYZE SELECT * FROM users WHERE email = \'test@example.com\';"', explanation: 'Verifies the use of the index and reduced execution time.' } ], checkCommand: 'echo verified', expectedOutput: 'verified' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9287,9 +9287,9 @@ const linuxLabs: LabContent[] = [
         ], checkCommand: 'kubectl get svc kiali -n istio-system', expectedOutput: 'kiali' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9323,9 +9323,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'kubectl get deployment guestbook-ui', explanation: 'Checks if ArgoCD has successfully deployed the application.' }, { text: 'kubectl delete service guestbook-ui', explanation: 'Simulates manual drift by deleting a resource.' } ], checkCommand: 'kubectl get service guestbook-ui', expectedOutput: 'guestbook-ui' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9354,9 +9354,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'prowler aws --output-formats html || echo "Report generated"', explanation: 'Requests an HTML output of the scan results.' } ], checkCommand: 'echo report-generated', expectedOutput: 'generated' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9383,9 +9383,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'az network vnet-gateway create --resource-group rg-lab --name vpn-gw --public-ip-address vpn-ip --vnet vnet-prod --gateway-type Vpn --sku VpnGw1 --vpn-type RouteBased --no-wait || echo "Gateway provisioning started"', explanation: 'Starts the long-running deployment of the VPN gateway.' } ], checkCommand: 'echo gateway-provisioning', expectedOutput: 'provisioning' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9417,9 +9417,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: external-secrets.io/v1beta1\nkind: ExternalSecret\nmetadata:\n  name: api-key-sync\nspec:\n  refreshInterval: "1h"\n  secretStoreRef:\n    name: azure-store\n    kind: SecretStore\n  target:\n    name: my-app-secret\n  data:\n  - secretKey: apiKey\n    remoteRef:\n      key: prod-api-token\nEOF', explanation: 'Maps the "prod-api-token" from the vault to "apiKey" in a K8s secret named "my-app-secret".' } ], checkCommand: 'kubectl get externalsecret api-key-sync', expectedOutput: 'api-key-sync' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9451,9 +9451,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: keda.sh/v1alpha1\nkind: ScaledObject\nmetadata:\n  name: rabbitmq-scaler\nspec:\n  scaleTargetRef:\n    name: worker-app\n  triggers:\n  - type: rabbitmq\n    metadata:\n      queueName: orders\n      queueLength: "5"\nEOF', explanation: 'Configures worker-app to scale based on "orders" queue length.' } ], checkCommand: 'kubectl get scaledobject rabbitmq-scaler', expectedOutput: 'rabbitmq-scaler' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9483,9 +9483,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: web-ingress\nspec:\n  ingressClassName: nginx\n  rules:\n  - host: app.example.com\n    http:\n      paths:\n      - path: /\n        pathType: Prefix\n        backend:\n          service:\n            name: web-service\n            port:\n              number: 80\nEOF', explanation: 'Creates a routing rule for app.example.com.' } ], checkCommand: 'kubectl get ingress web-ingress', expectedOutput: 'web-ingress' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9512,9 +9512,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: db-storage\nspec:\n  accessModes:\n    - ReadWriteOnce\n  storageClassName: high-perf-ssd\n  resources:\n    requests:\n      storage: 10Gi\nEOF', explanation: 'Requests a 10Gi premium volume.' } ], checkCommand: 'kubectl get pvc db-storage', expectedOutput: 'Bound' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9541,9 +9541,9 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-web-to-api\nspec:\n  podSelector:\n    matchLabels:\n      app: api-backend\n  ingress:\n  - from:\n    - podSelector:\n        matchLabels:\n          app: web-frontend\nEOF', explanation: 'Explicitly allows traffic from the frontend to the backend.' } ], checkCommand: 'kubectl get netpol allow-web-to-api', expectedOutput: 'allow-web-to-api' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9690,9 +9690,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9810,9 +9810,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -9937,9 +9937,9 @@ const linuxLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -10048,9 +10048,9 @@ const cybersecLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -10155,9 +10155,9 @@ const cybersecLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -10263,9 +10263,9 @@ const cybersecLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -10372,9 +10372,9 @@ const cybersecLabs: LabContent[] = [
       },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -10418,9 +10418,9 @@ const cybersecLabs: LabContent[] = [
         checkCommand: 'netsec_report', expectedOutput: 'report_generated' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -10464,9 +10464,9 @@ const cybersecLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/vm-report.txt && echo "report_complete"', expectedOutput: 'report_complete' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [
@@ -10514,9 +10514,9 @@ const cybersecLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/sdlc-metrics.txt && echo "sdlc_complete"', expectedOutput: 'sdlc_complete' },
         {
                 id: 'step-github-push',
-                title: 'Push to GitHub',
-                instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-                summary: 'Save your work to GitHub.',
+                title: 'Push to GitHub (Optional Local Practice)',
+                instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+                summary: 'Save your local practice work to GitHub.',
                 whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
                 pillarConnection: 'Operational Excellence - version control provides a source of truth.',
                 commands: [

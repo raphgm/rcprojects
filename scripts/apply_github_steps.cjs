@@ -6,9 +6,9 @@ const sourceFile = project.addSourceFileAtPath('src/data/cloudLabs.ts');
 
 const githubStep = `{
         id: 'step-github-push',
-        title: 'Push to GitHub',
-        instruction: 'Initialize your repository, link it to a remote GitHub repository, and push your lab work.',
-        summary: 'Save your work to GitHub.',
+        title: 'Push to GitHub (Optional Local Practice)',
+        instruction: '(Optional) If you are trying these commands out on your own computer, you can initialize a repository, link it to GitHub, and push your work.',
+        summary: 'Save your local practice work to GitHub.',
         whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
         pillarConnection: 'Operational Excellence - version control provides a source of truth.',
         commands: [
@@ -31,7 +31,7 @@ sourceFile.forEachDescendant(node => {
             // Remove the old step if it was added previously to avoid duplicates/outdated steps
             const elements = initializer.getElements();
             const lastElement = elements[elements.length - 1];
-            if (lastElement && lastElement.getText().includes('Push to GitHub')) {
+            if (lastElement && (lastElement.getText().includes('Push to GitHub') || lastElement.getText().includes('step-github-push'))) {
                 initializer.removeElement(elements.length - 1);
             }
             
@@ -42,4 +42,4 @@ sourceFile.forEachDescendant(node => {
 });
 
 sourceFile.saveSync();
-console.log(`Added updated GitHub step to ${modifiedCount} labs in cloudLabs.ts`);
+console.log(`Updated GitHub step in ${modifiedCount} labs in cloudLabs.ts`);
