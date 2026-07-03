@@ -1137,7 +1137,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                     <div className="flex items-center justify-center gap-3 mb-7">
                       <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-50 border border-zinc-200/60">
                         <Target className="w-3.5 h-3.5 text-zinc-400" />
-                        <span className="text-zinc-600 text-[11px] font-bold">{lab.steps.length} steps</span>
+                        <span className="text-zinc-600 text-[11px] font-bold">{lab.steps.length} operations</span>
                       </div>
                       {lab.xpReward && (
                         <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200/60">
@@ -1207,11 +1207,11 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
 
               <div className="relative z-10">
 
-                {/* Mission Info & Title */}
+                {/* Operation Info & Title */}
                 <div className="flex justify-between items-center gap-4">
                   <div className="min-w-0">
                     <span className={`text-[10px] font-black ${questTheme ? activeAccentText : 'text-blue-200'} uppercase tracking-[0.2em] block mb-1.5`}>
-                      {questTheme ? questTheme.label : 'Mission'} {currentStepIndex + 1} OF {lab.steps.length}
+                      {questTheme ? questTheme.label : 'Operation'} {currentStepIndex + 1} OF {lab.steps.length}
                     </span>
                     <h2 className="text-xl font-black tracking-tight leading-tight flex items-center gap-2 truncate">
                       {questTheme ? questTheme.icon : '💻'} {questTheme?.callsign || projectTitle}
@@ -1247,7 +1247,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                       )}
                       <div className="min-w-0">
                         <h3 className={`text-[10px] font-black uppercase tracking-[0.2em] ${activeAccentText}`}>Quest Briefing</h3>
-                        <p className="text-[10px] text-zinc-500 font-bold truncate">{isQuestBriefOpen ? 'Hide mission context' : questTheme.callsign}</p>
+                        <p className="text-[10px] text-zinc-500 font-bold truncate">{isQuestBriefOpen ? 'Hide quest context' : questTheme.callsign}</p>
                       </div>
                     </div>
                     <ChevronDown className={`w-4 h-4 ${activeAccentText} transition-transform duration-200 ${isQuestBriefOpen ? 'rotate-180' : ''}`} />
@@ -1261,7 +1261,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                       </div>
                     )}
                     <div className="min-w-0">
-                      <h3 className={`text-[10px] font-black uppercase tracking-[0.2em] ${activeAccentText} mb-1 pt-4`}>Mission Context</h3>
+                      <h3 className={`text-[10px] font-black uppercase tracking-[0.2em] ${activeAccentText} mb-1 pt-4`}>Quest Context</h3>
                       <p className="text-zinc-700 text-xs leading-relaxed font-semibold mb-3">{questTheme.briefing}</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
                         <div className="bg-white/70 border border-white/60 rounded-xl p-3">
@@ -1414,7 +1414,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                     <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-brand-blue to-cyan-400 rounded-r-full" />
                     <h4 className="text-[10px] font-black text-zinc-400 uppercase tracking-[0.2em] mb-2.5 flex items-center gap-2 pl-3">
                       <BookOpen className="w-3.5 h-3.5 text-brand-blue" />
-                      {questTheme ? 'Mission Move' : 'Instruction Summary'}
+                      {questTheme ? 'Operation Move' : 'Instruction Summary'}
                     </h4>
                     <p className="text-zinc-600 text-sm leading-relaxed pl-3">
                       {currentStep.summary || currentStep.instruction}

@@ -596,7 +596,7 @@ export function SreCommandCenter({ onStartLab, completedLabs, xp }: SreCommandCe
                   <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
                     <Trophy className="w-4 h-4 text-cyan-400" /> DEVOPS QUEST DECK
                   </h3>
-                  <div className="text-[9px] text-zinc-500 mt-1 uppercase tracking-wider">Choose a mission card to upgrade the platform</div>
+                  <div className="text-[9px] text-zinc-500 mt-1 uppercase tracking-wider">Choose a quest card to upgrade the platform</div>
                 </div>
                 <div className="text-right">
                   <div className="text-[9px] text-zinc-500 uppercase font-bold">Cleared</div>

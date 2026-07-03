@@ -294,7 +294,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
 
               {/* Modal Content */}
               <div className="flex-1 overflow-hidden flex flex-col md:flex-row">
-                {/* Sandbox Area with Mission Progress */}
+                {/* Sandbox Area with Operation Progress */}
                 <div className="flex-1 p-8 overflow-hidden flex flex-col">
                   {currentLesson.demoType === 'terminal' ? (
                     <div className="flex-1 flex bg-zinc-950 rounded-2xl overflow-hidden border border-zinc-200 shadow-xl">
@@ -395,7 +395,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
                       onClick={() => isLastLesson ? onClose() : nextLesson()}
                       className="flex-1 px-3 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-colors shadow-lg bg-brand-blue hover:bg-brand-blue/90 text-white shadow-brand-blue/30"
                     >
-                      {isLastLesson ? 'Finish' : 'Next Mission'}
+                      {isLastLesson ? 'Finish' : 'Next Operation'}
                     </button>
                   </div>
                 </div>

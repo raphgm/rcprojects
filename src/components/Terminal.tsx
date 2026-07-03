@@ -1914,7 +1914,7 @@ export const Terminal: React.FC<TerminalProps> = ({
     setProgressPercentage(100);
 
     if (passed) {
-      setHistory(prev => [...prev, 'DONE: Success! All checks passed. Mission validated.']);
+      setHistory(prev => [...prev, 'DONE: Success! All checks passed. Operation validated.']);
       if (onStepComplete && currentStep) {
         onStepComplete(currentStep.id);
       }
@@ -1932,7 +1932,7 @@ export const Terminal: React.FC<TerminalProps> = ({
           <div className="flex-1 overflow-y-auto p-6 scrollbar-thin scrollbar-thumb-zinc-800">
             {allSteps.length > 0 && (
               <div className="mb-8 p-4 bg-zinc-900/50 rounded-2xl border border-white/5">
-                <h4 className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] mb-4">Mission Progress</h4>
+                <h4 className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] mb-4">Operation Progress</h4>
                 <div className="space-y-4 max-h-60 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-zinc-800 relative">
                   {/* Vertical Connection Line */}
                   <div className="absolute left-[9px] top-2 bottom-6 w-0.5 bg-zinc-800 -z-0" />
