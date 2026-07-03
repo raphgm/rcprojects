@@ -109,7 +109,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'systemctl is-enabled apache2',
         expectedOutput: 'enabled'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -216,7 +231,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'grep "git revert" rollback.txt',
         expectedOutput: 'git revert'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -276,15 +306,15 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Operational Excellence — defining standard directory conventions prevents misconfiguration and ensures the platform can auto-discover and execute your pipelines.',
         commands: [
           {
-            text: 'mkdir -p react-pipeline/.github/workflows',
-            explanation: 'Creates the full nested directory path in one command. The -p flag creates all intermediate directories (react-pipeline, .github, workflows) without error if they already exist.'
+            text: 'mkdir -p .github/workflows',
+            explanation: 'Creates the full nested directory path in one command. The -p flag creates all intermediate directories (.github and workflows) without error if they already exist. You are already inside the react-pipeline folder from step 1, so no prefix is needed.'
           },
           {
-            text: 'touch react-pipeline/.github/workflows/main.yml',
+            text: 'touch .github/workflows/main.yml',
             explanation: 'Creates an empty main.yml file as the entry point for your CI/CD pipeline. GitHub Actions will parse this file on every trigger event.'
           }
         ],
-        checkCommand: 'ls react-pipeline/.github/workflows/ | grep main.yml',
+        checkCommand: 'ls .github/workflows/main.yml',
         expectedOutput: 'main.yml'
       },
       {
@@ -296,11 +326,11 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Operational Excellence — automation of install, test, and build phases is the core DevOps practice that catches regressions before they reach production.',
         commands: [
           {
-            text: 'cat <<\'EOF\' > react-pipeline/.github/workflows/main.yml\nname: React CI/CD\non:\n  push:\n    branches: [main]\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n      - name: Set up Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: "20"\n      - name: Install dependencies\n        run: npm ci\n      - name: Run tests\n        run: npm test --if-present\n      - name: Build application\n        run: npm run build\nEOF',
+            text: 'cat <<\'EOF\' > .github/workflows/main.yml\nname: React CI/CD\non:\n  push:\n    branches: [main]\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n      - name: Set up Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: "20"\n      - name: Install dependencies\n        run: npm ci\n      - name: Run tests\n        run: npm test --if-present\n      - name: Build application\n        run: npm run build\nEOF',
             explanation: 'Writes a production-quality CI workflow. actions/checkout@v4 fetches the repo. actions/setup-node@v4 installs the exact Node 20 LTS version. npm ci installs from package-lock.json for reproducible installs (faster and stricter than npm install). --if-present skips the test script gracefully if it is not defined yet.'
           }
         ],
-        checkCommand: 'grep "actions/setup-node" react-pipeline/.github/workflows/main.yml',
+        checkCommand: 'grep "actions/setup-node" .github/workflows/main.yml',
         expectedOutput: 'actions/setup-node'
       },
       {
@@ -312,11 +342,11 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Reliability — using immutable build artifacts ensures that exactly what was tested is what gets deployed, eliminating "works on my machine" discrepancies.',
         commands: [
           {
-            text: "cat <<'EOF' >> react-pipeline/.github/workflows/main.yml\n      - name: Upload build artifact\n        uses: actions/upload-artifact@v4\n        with:\n          name: react-build\n          path: dist/\n          retention-days: 7\nEOF",
+            text: "cat <<'EOF' >> .github/workflows/main.yml\n      - name: Upload build artifact\n        uses: actions/upload-artifact@v4\n        with:\n          name: react-build\n          path: dist/\n          retention-days: 7\nEOF",
             explanation: 'Appends the upload-artifact step to the existing file — no rewrite needed. path: dist/ uploads only the compiled output. retention-days: 7 auto-expires the artifact after a week to control storage costs.'
           }
         ],
-        checkCommand: 'grep "upload-artifact" react-pipeline/.github/workflows/main.yml',
+        checkCommand: 'grep "upload-artifact" .github/workflows/main.yml',
         expectedOutput: 'upload-artifact'
       },
       {
@@ -328,11 +358,11 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Security — separating configuration from code is a core Twelve-Factor App principle. Secrets stored in GitHub Settings are encrypted at rest and masked in all log output.',
         commands: [
           {
-            text: "python3 -c \"\nt = open('react-pipeline/.github/workflows/main.yml').read()\nt = t.replace('\\njobs:', '\\nenv:\\n  DEPLOY_ENV: production\\n  NODE_ENV: production\\n\\njobs:')\nopen('react-pipeline/.github/workflows/main.yml', 'w').write(t)\n\"",
+            text: "python3 -c \"\nt = open('.github/workflows/main.yml').read()\nt = t.replace('\\njobs:', '\\nenv:\\n  DEPLOY_ENV: production\\n  NODE_ENV: production\\n\\njobs:')\nopen('.github/workflows/main.yml', 'w').write(t)\n\"",
             explanation: 'Inserts the env: block immediately before jobs: using a targeted string replacement — only two lines are added, nothing else in the file changes. NODE_ENV: production tells bundlers like Vite and Webpack to enable production optimisations. Sensitive values should be stored in GitHub Settings → Secrets and referenced as ${{ secrets.MY_SECRET }}.'
           }
         ],
-        checkCommand: 'grep "DEPLOY_ENV" react-pipeline/.github/workflows/main.yml',
+        checkCommand: 'grep "DEPLOY_ENV" .github/workflows/main.yml',
         expectedOutput: 'DEPLOY_ENV'
       },
       {
@@ -344,15 +374,15 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Performance Efficiency — CI feedback loops under 2 minutes keep developers in flow. Caching is the single highest-impact optimisation you can make to a Node.js pipeline.',
         commands: [
           {
-            text: "python3 -c \"\nt = open('react-pipeline/.github/workflows/main.yml').read()\nt = t.replace(\n    '    branches: [main]\\n',\n    '    branches: [main]\\n  pull_request:\\n    branches: [main]\\n  workflow_dispatch:\\n',\n    1\n)\nopen('react-pipeline/.github/workflows/main.yml', 'w').write(t)\n\"",
+            text: "python3 -c \"\nt = open('.github/workflows/main.yml').read()\nt = t.replace(\n    '    branches: [main]\\n',\n    '    branches: [main]\\n  pull_request:\\n    branches: [main]\\n  workflow_dispatch:\\n',\n    1\n)\nopen('.github/workflows/main.yml', 'w').write(t)\n\"",
             explanation: 'Adds the pull_request and workflow_dispatch triggers by replacing only the first occurrence of the push branches line. The rest of the file is untouched.'
           },
           {
-            text: "python3 -c \"\ncache = '''      - name: Cache npm dependencies\n        uses: actions/cache@v4\n        with:\n          path: ~/.npm\n          key: npm-\\${{ runner.os }}-\\${{ hashFiles(\\\"**/package-lock.json\\\") }}\n          restore-keys: |\n            npm-\\${{ runner.os }}-\n'''\nt = open('react-pipeline/.github/workflows/main.yml').read()\nt = t.replace('      - name: Install dependencies\\n', cache + '      - name: Install dependencies\\n')\nopen('react-pipeline/.github/workflows/main.yml', 'w').write(t)\n\"",
+            text: "python3 -c \"\ncache = '''      - name: Cache npm dependencies\n        uses: actions/cache@v4\n        with:\n          path: ~/.npm\n          key: npm-\\${{ runner.os }}-\\${{ hashFiles(\\\"**/package-lock.json\\\") }}\n          restore-keys: |\n            npm-\\${{ runner.os }}-\n'''\nt = open('.github/workflows/main.yml').read()\nt = t.replace('      - name: Install dependencies\\n', cache + '      - name: Install dependencies\\n')\nopen('.github/workflows/main.yml', 'w').write(t)\n\"",
             explanation: 'Inserts the cache step immediately before the Install dependencies step. The cache key is hashed from package-lock.json — if dependencies change the hash changes and a fresh install runs. restore-keys provides a fallback to the most recent partial cache.'
           }
         ],
-        checkCommand: 'grep "actions/cache" react-pipeline/.github/workflows/main.yml',
+        checkCommand: 'grep "actions/cache" .github/workflows/main.yml',
         expectedOutput: 'actions/cache'
       },
       {
@@ -364,15 +394,15 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Reliability — immutable image tags prevent silent updates and ensure every deployment is reproducible and auditable.',
         commands: [
           {
-            text: "cat <<'EOF' > react-pipeline/Dockerfile\nFROM node:20-alpine AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nRUN npm run build\n\nFROM nginx:alpine\nCOPY --from=builder /app/dist /usr/share/nginx/html\nEXPOSE 80\nCMD [\"nginx\", \"-g\", \"daemon off;\"]\nEOF",
+            text: "cat <<'EOF' > Dockerfile\nFROM node:20-alpine AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nRUN npm run build\n\nFROM nginx:alpine\nCOPY --from=builder /app/dist /usr/share/nginx/html\nEXPOSE 80\nCMD [\"nginx\", \"-g\", \"daemon off;\"]\nEOF",
             explanation: 'Multi-stage build: the builder stage compiles the React app; the final nginx:alpine stage serves only compiled static files — no Node runtime, no source, no dev dependencies. This produces a ~25 MB image instead of ~400 MB. COPY package*.json ./ before COPY . . lets Docker reuse the npm ci layer on rebuilds when only source files change.'
           },
           {
-            text: "cat <<'EOF' >> react-pipeline/.github/workflows/main.yml\n\n  containerize:\n    runs-on: ubuntu-latest\n    needs: build\n    if: github.ref == 'refs/heads/main'\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n      - name: Build Docker image\n        run: docker build -t cloud-app:${{ github.sha }} .\n      - name: Tag image as latest\n        run: docker tag cloud-app:${{ github.sha }} cloud-app:latest\nEOF",
+            text: "cat <<'EOF' >> .github/workflows/main.yml\n\n  containerize:\n    runs-on: ubuntu-latest\n    needs: build\n    if: github.ref == 'refs/heads/main'\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n      - name: Build Docker image\n        run: docker build -t cloud-app:${{ github.sha }} .\n      - name: Tag image as latest\n        run: docker tag cloud-app:${{ github.sha }} cloud-app:latest\nEOF",
             explanation: 'Appends the containerize job to the existing workflow. needs: build ensures it only runs after a successful build. if: github.ref == refs/heads/main restricts image builds to main branch pushes — PRs run build and test but never produce production images. The image is tagged with ${{ github.sha }} for full traceability.'
           }
         ],
-        checkCommand: 'grep "docker build" react-pipeline/.github/workflows/main.yml',
+        checkCommand: 'grep "docker build" .github/workflows/main.yml',
         expectedOutput: 'docker build'
       },
       {
@@ -384,13 +414,28 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Operational Excellence — proactive alerting reduces Mean Time To Repair (MTTR) by surfacing failures immediately rather than waiting for a developer to check the Actions tab.',
         commands: [
           {
-            text: "python3 -c \"\nnotify = '''      - name: Notify Slack on failure\n        if: failure()\n        run: |\n          curl -s -X POST \\\"\\${{ secrets.SLACK_WEBHOOK_URL }}\\\" \\\\\\\\\n            -H \\\"Content-type: application/json\\\" \\\\\\\\\n            -d \\'{\\'\\\"text\\'\\\":\\'\\\"Pipeline failed on \\`\\${{ github.ref_name }}\\` \\\\u2014 <\\${{ github.server_url }}/\\${{ github.repository }}/actions/runs/\\${{ github.run_id }}|View run>\\\"}\\'\\n'''\nt = open('react-pipeline/.github/workflows/main.yml').read()\nt = t.replace('\\n  containerize:', '\\n' + notify + '\\n  containerize:')\nopen('react-pipeline/.github/workflows/main.yml', 'w').write(t)\n\"",
+            text: "python3 -c \"\nnotify = '''      - name: Notify Slack on failure\n        if: failure()\n        run: |\n          curl -s -X POST \\\"\\${{ secrets.SLACK_WEBHOOK_URL }}\\\" \\\\\\\\\n            -H \\\"Content-type: application/json\\\" \\\\\\\\\n            -d \\'{\\'\\\"text\\'\\\":\\'\\\"Pipeline failed on \\`\\${{ github.ref_name }}\\` \\\\u2014 <\\${{ github.server_url }}/\\${{ github.repository }}/actions/runs/\\${{ github.run_id }}|View run>\\\"}\\'\\n'''\nt = open('.github/workflows/main.yml').read()\nt = t.replace('\\n  containerize:', '\\n' + notify + '\\n  containerize:')\nopen('.github/workflows/main.yml', 'w').write(t)\n\"",
             explanation: 'Inserts the Slack step inside the build job immediately before the containerize job declaration — only this one step is added. if: failure() means the step is skipped on success and only fires when a previous step fails. Store the webhook URL under GitHub repo → Settings → Secrets → Actions → SLACK_WEBHOOK_URL.'
           }
         ],
-        checkCommand: 'grep "if: failure()" react-pipeline/.github/workflows/main.yml',
+        checkCommand: 'grep "if: failure()" .github/workflows/main.yml',
         expectedOutput: 'if: failure()'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -486,7 +531,7 @@ const linuxLabs: LabContent[] = [
             explanation: 'Reload Apache to apply the new site configuration without dropping any active connections.'
           }
         ],
-        checkCommand: 'ls /etc/apache2/sites-enabled/ | grep cloudlabs.conf',
+        checkCommand: 'ls /etc/apache2/sites-enabled/cloudlabs.conf',
         expectedOutput: 'cloudlabs.conf'
       },
       {
@@ -519,7 +564,7 @@ const linuxLabs: LabContent[] = [
             explanation: 'Prints the last 20 lines of the Apache access log and returns immediately — safe to run in any terminal without blocking.'
           }
         ],
-        checkCommand: 'ls /var/log/apache2/ | grep access.log',
+        checkCommand: 'ls /var/log/apache2/access.log',
         expectedOutput: 'access.log'
       },
       {
@@ -569,7 +614,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'curl -sI -k --http2 https://localhost',
         expectedOutput: 'HTTP/2 200'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -650,7 +710,7 @@ const linuxLabs: LabContent[] = [
         commands: [
           { text: 'sudo bash -c \'cat > /etc/logrotate.d/myapp <<EOF\n/var/log/myapp/*.log {\n    daily\n    rotate 7\n    compress\n    delaycompress\n    missingok\n    notifempty\n}\nEOF\'', explanation: 'Writes a properly formatted multi-line logrotate config. daily rotates once per day; rotate 7 keeps one week of history; compress gzips old logs; delaycompress skips compressing the most recent rotated file so the app can still write to it; missingok silently skips if the log path does not exist yet; notifempty skips rotation when the log file is empty.' }
         ],
-        checkCommand: 'ls /etc/logrotate.d/ | grep myapp',
+        checkCommand: 'ls /etc/logrotate.d/myapp',
         expectedOutput: 'myapp'
       },
       {
@@ -720,7 +780,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'ls verify.sh',
         expectedOutput: 'verify.sh'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -830,7 +905,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'ls common_config/tasks/main.yml',
         expectedOutput: 'main.yml'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -902,7 +992,22 @@ const linuxLabs: LabContent[] = [
         commands: [],
         checkCommand: 'jenkins_parallel',
         expectedOutput: 'parallel'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -1068,7 +1173,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get pods -n monitoring | grep loki',
         expectedOutput: 'loki-0'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -1250,7 +1370,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get deployment webapp -n production -o jsonpath="{.status.readyReplicas}"',
         expectedOutput: '6'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -1376,7 +1511,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get scaledobject',
         expectedOutput: 'nginx-demo-scaler'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -1510,7 +1660,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get pods -n external-dns | grep external-dns',
         expectedOutput: 'external-dns'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -1652,7 +1817,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get pvc mongo-0-restored -o jsonpath="{.status.phase}"',
         expectedOutput: 'Bound'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -1782,7 +1962,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get secret encrypted-test',
         expectedOutput: 'encrypted-test'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -1868,7 +2063,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get pvc mysql-pvc',
         expectedOutput: '20Gi'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -2084,7 +2294,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'ls cost-report-*.csv',
         expectedOutput: 'cost-report-'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -2276,7 +2501,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'ls quota-report.json',
         expectedOutput: 'quota-report.json'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -2394,7 +2634,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'ls Dockerfile',
         expectedOutput: 'Dockerfile'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -2572,7 +2827,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl-argo-rollouts version',
         expectedOutput: 'kubectl-argo-rollouts'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -2696,7 +2966,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'debsecan --help',
         expectedOutput: 'Usage'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -2716,7 +3001,7 @@ const linuxLabs: LabContent[] = [
             explanation: 'Creates a new Python-based Azure Functions project directory with host.json, local.settings.json, and requirements.txt scaffolding. The --worker-runtime flag is the correct form for Core Tools v4+.'
           }
         ],
-        checkCommand: 'ls DataPipeline/ | grep host.json',
+        checkCommand: 'ls DataPipeline/host.json',
         expectedOutput: 'host.json'
       },
       {
@@ -2732,7 +3017,7 @@ const linuxLabs: LabContent[] = [
             explanation: 'Generates the EventHubTrigger function template inside the project. The template name must match exactly — "EventHubTrigger" (no spaces) is the canonical name in Core Tools v4.'
           }
         ],
-        checkCommand: 'ls ProcessEvents/ | grep __init__',
+        checkCommand: 'ls ProcessEvents/__init__.py',
         expectedOutput: '__init__.py'
       },
       {
@@ -2834,7 +3119,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'ls azure-pipelines.yml',
         expectedOutput: 'azure-pipelines.yml'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -2945,7 +3245,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get gateway istio-egressgateway',
         expectedOutput: 'egressgateway'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3045,7 +3360,7 @@ const linuxLabs: LabContent[] = [
             explanation: 'Sets up the directory structure and definition for user-defined auditing logic.'
           }
         ],
-        checkCommand: 'ls custom_checks/ | grep subnet_tag_check',
+        checkCommand: 'ls custom_checks/subnet_tag_check.yaml',
         expectedOutput: 'subnet_tag_check.yaml'
       },
       {
@@ -3063,7 +3378,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'grep "prowler aws --role" multi_account_scan.sh',
         expectedOutput: 'ProwlerAuditRole'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3181,7 +3511,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'az network vnet peering show -g Labs-RG --name HubToSpoke --vnet-name HubVNet',
         expectedOutput: 'HubToSpoke'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3315,7 +3660,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'echo "API Security Verified"',
         expectedOutput: 'API Security Verified'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3479,7 +3839,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'curl -s http://localhost/info.php | grep -o "PHP Version" | head -n1',
         expectedOutput: 'PHP Version'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3511,7 +3886,22 @@ const linuxLabs: LabContent[] = [
         commands: [
           { text: 'tar -tzf $(ls -t /var/backups/app/app-*.tar.gz | head -1) >/dev/null && echo OK', explanation: 'Validate gzip+tar stream.' },
           { text: 'journalctl -t backup --since "1 hour ago"', explanation: 'Inspect logs.' }
-        ], checkCommand: 'echo OK', expectedOutput: 'OK' }
+        ], checkCommand: 'echo OK', expectedOutput: 'OK' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3543,7 +3933,22 @@ const linuxLabs: LabContent[] = [
         commands: [
           { text: 'sudo usermod -L bob && sudo chage -E 0 bob', explanation: 'Lock + expire.' },
           { text: 'sudo journalctl -t onboard --since today', explanation: 'Audit log.' }
-        ], checkCommand: 'sudo passwd -S bob', expectedOutput: 'L' }
+        ], checkCommand: 'sudo passwd -S bob', expectedOutput: 'L' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3572,7 +3977,22 @@ const linuxLabs: LabContent[] = [
       { id: '5', title: 'Confirm Cron/Timer Schedule', instruction: 'Ensure logrotate runs daily via systemd timer or cron.', summary: 'Automation hookup.', whyNeeded: 'Manual rotation defeats the purpose.', pillarConnection: 'Operational Excellence',
         commands: [
           { text: 'systemctl list-timers logrotate.timer 2>/dev/null || ls /etc/cron.daily/logrotate', explanation: 'Confirm schedule.' }
-        ], checkCommand: 'systemctl is-enabled logrotate.timer 2>/dev/null || echo cron', expectedOutput: 'cron' }
+        ], checkCommand: 'systemctl is-enabled logrotate.timer 2>/dev/null || echo cron', expectedOutput: 'cron' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3606,7 +4026,22 @@ const linuxLabs: LabContent[] = [
         commands: [
           { text: 'sudo DEBIAN_FRONTEND=noninteractive apt-get install -y iptables-persistent', explanation: 'Persistence package.' },
           { text: 'sudo netfilter-persistent save', explanation: 'Save current rules.' }
-        ], checkCommand: 'sudo cat /etc/iptables/rules.v4 | head -5', expectedOutput: 'INPUT' }
+        ], checkCommand: 'sudo cat /etc/iptables/rules.v4 | head -5', expectedOutput: 'INPUT' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3631,7 +4066,22 @@ const linuxLabs: LabContent[] = [
           { text: 'sudo apt-get install -y nfs-common && sudo mkdir -p /mnt/data', explanation: 'Client tools.' },
           { text: 'sudo mount -t nfs SERVER_IP:/srv/nfs/data /mnt/data', explanation: 'Mount.' },
           { text: 'echo "SERVER_IP:/srv/nfs/data /mnt/data nfs defaults,_netdev 0 0" | sudo tee -a /etc/fstab', explanation: 'Persist mount.' }
-        ], checkCommand: 'mount | grep nfs', expectedOutput: 'nfs' }
+        ], checkCommand: 'mount | grep nfs', expectedOutput: 'nfs' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3653,7 +4103,22 @@ const linuxLabs: LabContent[] = [
           { text: 'sudo systemctl reload bind9 || sudo systemctl reload named', explanation: 'Apply.' }
         ], checkCommand: 'sudo named-checkzone example.lab /etc/bind/db.example.lab', expectedOutput: 'OK' },
       { id: '5', title: 'Query with dig', instruction: 'Resolve records to confirm.', summary: 'Functional test.', whyNeeded: 'Truth comes from the wire.', pillarConnection: 'Reliability',
-        commands: [ { text: 'dig @127.0.0.1 web.example.lab +short', explanation: 'A record query.' } ], checkCommand: 'dig @127.0.0.1 web.example.lab +short', expectedOutput: '10.0.0.20' }
+        commands: [ { text: 'dig @127.0.0.1 web.example.lab +short', explanation: 'A record query.' } ], checkCommand: 'dig @127.0.0.1 web.example.lab +short', expectedOutput: '10.0.0.20' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3682,7 +4147,22 @@ const linuxLabs: LabContent[] = [
         commands: [
           { text: 'echo "test" | mail -s "hello" -r postmaster@example.com you@gmail.com', explanation: 'Send.' },
           { text: 'sudo tail -50 /var/log/mail.log | grep -E "status=sent|dkim"', explanation: 'Inspect log.' }
-        ], checkCommand: 'postconf smtpd_tls_security_level', expectedOutput: 'may' }
+        ], checkCommand: 'postconf smtpd_tls_security_level', expectedOutput: 'may' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3710,7 +4190,22 @@ const linuxLabs: LabContent[] = [
           { text: 'sudo apt-get install -y fail2ban', explanation: 'Install.' },
           { text: 'sudo tee /etc/fail2ban/jail.d/sshd.local >/dev/null <<\'EOF\'\n[sshd]\nenabled = true\nmaxretry = 3\nbantime = 1h\nfindtime = 10m\nEOF', explanation: 'SSH jail.' },
           { text: 'sudo systemctl restart fail2ban', explanation: 'Apply.' }
-        ], checkCommand: 'sudo fail2ban-client status sshd', expectedOutput: 'sshd' }
+        ], checkCommand: 'sudo fail2ban-client status sshd', expectedOutput: 'sshd' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3728,7 +4223,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Create systemd Timer', instruction: 'Run every 5 minutes.', summary: 'Scheduled trigger.', whyNeeded: 'Continuous sampling.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'sudo tee /etc/systemd/system/proc-top.timer >/dev/null <<\'EOF\'\n[Unit]\nDescription=Run proc-top every 5m\n[Timer]\nOnBootSec=2min\nOnUnitActiveSec=5min\n[Install]\nWantedBy=timers.target\nEOF', explanation: 'Timer.' }, { text: 'sudo systemctl daemon-reload && sudo systemctl enable --now proc-top.timer', explanation: 'Activate.' } ], checkCommand: 'systemctl list-timers proc-top.timer --no-pager', expectedOutput: 'proc-top' },
       { id: '5', title: 'Review with sar/atop', instruction: 'Inspect historical CPU and memory.', summary: 'Forensics.', whyNeeded: 'Justify rightsizing.', pillarConnection: 'Cost Optimization',
-        commands: [ { text: 'sar -u 1 3', explanation: 'CPU sample.' }, { text: 'sudo atop -r /var/log/atop/atop_$(date +%Y%m%d) -b 00:00 -e 23:59 2>/dev/null | head -20 || true', explanation: 'Replay day.' } ], checkCommand: 'sar -u 1 1 | tail -1', expectedOutput: 'all' }
+        commands: [ { text: 'sar -u 1 3', explanation: 'CPU sample.' }, { text: 'sudo atop -r /var/log/atop/atop_$(date +%Y%m%d) -b 00:00 -e 23:59 2>/dev/null | head -20 || true', explanation: 'Replay day.' } ], checkCommand: 'sar -u 1 1 | tail -1', expectedOutput: 'all' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3746,7 +4256,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Reload Rules', instruction: 'Apply via augenrules.', summary: 'Activate.', whyNeeded: 'Rules are inert otherwise.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'sudo augenrules --load', explanation: 'Compile + load.' }, { text: 'sudo auditctl -l | head', explanation: 'List active.' } ], checkCommand: 'sudo auditctl -l | grep identity', expectedOutput: 'identity' },
       { id: '5', title: 'Query Events', instruction: 'Trigger an event and search audit log.', summary: 'Validate capture.', whyNeeded: 'Confirm rules fire.', pillarConnection: 'Reliability',
-        commands: [ { text: 'sudo touch /etc/passwd', explanation: 'Touch sensitive file.' }, { text: 'sudo ausearch -k identity -ts recent | head -20', explanation: 'Find events.' }, { text: 'sudo aureport --summary', explanation: 'Summary.' } ], checkCommand: 'sudo auditctl -l | grep identity', expectedOutput: 'identity' }
+        commands: [ { text: 'sudo touch /etc/passwd', explanation: 'Touch sensitive file.' }, { text: 'sudo ausearch -k identity -ts recent | head -20', explanation: 'Find events.' }, { text: 'sudo aureport --summary', explanation: 'Summary.' } ], checkCommand: 'sudo auditctl -l | grep identity', expectedOutput: 'identity' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3764,7 +4289,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Persist Configuration', instruction: 'Save to mdadm.conf and fstab.', summary: 'Survive reboot.', whyNeeded: 'Arrays must reassemble.', pillarConnection: 'Reliability',
         commands: [ { text: 'sudo mdadm --detail --scan | sudo tee -a /etc/mdadm/mdadm.conf', explanation: 'Save UUID.' }, { text: 'sudo update-initramfs -u', explanation: 'Update initramfs.' }, { text: 'echo "/dev/md0 /mnt/raid ext4 defaults 0 0" | sudo tee -a /etc/fstab', explanation: 'Mount on boot.' } ], checkCommand: 'grep md0 /etc/fstab', expectedOutput: 'md0' },
       { id: '5', title: 'Simulate Failure and Rebuild', instruction: 'Mark a disk failed, remove, re-add.', summary: 'Disaster drill.', whyNeeded: 'Practice recovery.', pillarConnection: 'Reliability',
-        commands: [ { text: 'sudo mdadm /dev/md0 --fail /dev/sdc --remove /dev/sdc', explanation: 'Fail disk.' }, { text: 'sudo mdadm /dev/md0 --add /dev/sdc', explanation: 'Re-add.' }, { text: 'cat /proc/mdstat', explanation: 'Watch resync.' } ], checkCommand: 'cat /proc/mdstat', expectedOutput: 'md0' }
+        commands: [ { text: 'sudo mdadm /dev/md0 --fail /dev/sdc --remove /dev/sdc', explanation: 'Fail disk.' }, { text: 'sudo mdadm /dev/md0 --add /dev/sdc', explanation: 'Re-add.' }, { text: 'cat /proc/mdstat', explanation: 'Watch resync.' } ], checkCommand: 'cat /proc/mdstat', expectedOutput: 'md0' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3782,7 +4322,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Persist in fstab', instruction: 'Add by /dev/mapper path.', summary: 'Mount on boot.', whyNeeded: 'Otherwise disappears.', pillarConnection: 'Reliability',
         commands: [ { text: 'echo "/dev/datavg/applv /mnt/app ext4 defaults 0 2" | sudo tee -a /etc/fstab', explanation: 'fstab line.' } ], checkCommand: 'grep applv /etc/fstab', expectedOutput: 'applv' },
       { id: '5', title: 'Grow Online', instruction: 'Extend LV +5G then resize2fs.', summary: 'Online expansion.', whyNeeded: 'Avoid downtime.', pillarConnection: 'Reliability',
-        commands: [ { text: 'sudo lvextend -L +5G /dev/datavg/applv', explanation: 'Grow LV.' }, { text: 'sudo resize2fs /dev/datavg/applv', explanation: 'Grow ext4.' }, { text: 'df -h /mnt/app', explanation: 'Verify.' } ], checkCommand: 'sudo lvs datavg/applv --noheadings -o lv_size', expectedOutput: '15' }
+        commands: [ { text: 'sudo lvextend -L +5G /dev/datavg/applv', explanation: 'Grow LV.' }, { text: 'sudo resize2fs /dev/datavg/applv', explanation: 'Grow ext4.' }, { text: 'df -h /mnt/app', explanation: 'Verify.' } ], checkCommand: 'sudo lvs datavg/applv --noheadings -o lv_size', expectedOutput: '15' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3800,7 +4355,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Inspect Logs', instruction: 'Use journalctl follow mode.', summary: 'Live log stream.', whyNeeded: 'Verify behavior.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'journalctl -u myapp -n 10 --no-pager', explanation: 'Last 10 lines.' } ], checkCommand: 'journalctl -u myapp -n 1 --no-pager', expectedOutput: 'alive' },
       { id: '5', title: 'Test Restart Policy', instruction: 'Kill the process and confirm respawn.', summary: 'Validate self-healing.', whyNeeded: 'Restart=on-failure must work.', pillarConnection: 'Reliability',
-        commands: [ { text: 'sudo systemctl kill -s KILL myapp', explanation: 'Send SIGKILL.' }, { text: 'sleep 6 && systemctl is-active myapp', explanation: 'Confirm restart.' } ], checkCommand: 'systemctl is-active myapp', expectedOutput: 'active' }
+        commands: [ { text: 'sudo systemctl kill -s KILL myapp', explanation: 'Send SIGKILL.' }, { text: 'sleep 6 && systemctl is-active myapp', explanation: 'Confirm restart.' } ], checkCommand: 'systemctl is-active myapp', expectedOutput: 'active' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3818,7 +4388,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Build the Module', instruction: 'Run make to produce hello.ko.', summary: 'Compile.', whyNeeded: 'Need binary module.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'cd ~/hello && make', explanation: 'Build.' } ], checkCommand: 'ls ~/hello/hello.ko', expectedOutput: 'hello.ko' },
       { id: '5', title: 'Load and Unload', instruction: 'insmod, lsmod, dmesg, rmmod.', summary: 'Lifecycle.', whyNeeded: 'Validate functionality.', pillarConnection: 'Reliability',
-        commands: [ { text: 'sudo insmod ~/hello/hello.ko && lsmod | grep hello', explanation: 'Load.' }, { text: 'sudo dmesg | tail -3', explanation: 'See message.' }, { text: 'sudo rmmod hello && sudo dmesg | tail -2', explanation: 'Unload.' } ], checkCommand: 'lsmod | grep hello', expectedOutput: 'hello' }
+        commands: [ { text: 'sudo insmod ~/hello/hello.ko && lsmod | grep hello', explanation: 'Load.' }, { text: 'sudo dmesg | tail -3', explanation: 'See message.' }, { text: 'sudo rmmod hello && sudo dmesg | tail -2', explanation: 'Unload.' } ], checkCommand: 'lsmod | grep hello', expectedOutput: 'hello' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3842,7 +4427,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Configure GitHub Webhook', instruction: 'Trigger builds via webhook.', summary: 'Push-based CI.', whyNeeded: 'Avoid polling.', pillarConnection: 'Performance Efficiency',
         commands: [ { text: 'echo "GitHub repo -> Settings -> Webhooks -> https://JENKINS/github-webhook/ ; content-type application/json"', explanation: 'Webhook URL.' } ], checkCommand: 'echo done', expectedOutput: 'done' },
       { id: '5', title: 'Run and Inspect', instruction: 'Trigger pipeline and review Blue Ocean view.', summary: 'Validate.', whyNeeded: 'Confirm green build.', pillarConnection: 'Reliability',
-        commands: [ { text: 'curl -X POST http://JENKINS/job/myapp/build --user admin:TOKEN', explanation: 'Trigger.' } ], checkCommand: 'echo build-triggered', expectedOutput: 'triggered' }
+        commands: [ { text: 'curl -X POST http://JENKINS/job/myapp/build --user admin:TOKEN', explanation: 'Trigger.' } ], checkCommand: 'echo build-triggered', expectedOutput: 'triggered' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3860,7 +4460,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Add Jinja2 Template', instruction: 'Server block with vars.', summary: 'Templated config.', whyNeeded: 'DRY across hosts.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'cat > roles/nginx/templates/site.conf.j2 <<\'EOF\'\nserver {\n  listen 80;\n  server_name {{ inventory_hostname }};\n  root /var/www/html;\n  index index.html;\n}\nEOF', explanation: 'Template.' } ], checkCommand: 'ls roles/nginx/templates/site.conf.j2', expectedOutput: 'site.conf.j2' },
       { id: '5', title: 'Run Playbook', instruction: 'Apply with check then for real.', summary: 'Converge fleet.', whyNeeded: 'Bring hosts to desired state.', pillarConnection: 'Reliability',
-        commands: [ { text: 'cat > site.yml <<\'EOF\'\n- hosts: web\n  become: yes\n  roles: [nginx]\nEOF', explanation: 'Playbook.' }, { text: 'ansible-playbook -i inventory.ini site.yml --check', explanation: 'Dry run.' }, { text: 'ansible-playbook -i inventory.ini site.yml', explanation: 'Apply.' } ], checkCommand: 'ansible -i inventory.ini web -m shell -a "systemctl is-active nginx"', expectedOutput: 'active' }
+        commands: [ { text: 'cat > site.yml <<\'EOF\'\n- hosts: web\n  become: yes\n  roles: [nginx]\nEOF', explanation: 'Playbook.' }, { text: 'ansible-playbook -i inventory.ini site.yml --check', explanation: 'Dry run.' }, { text: 'ansible-playbook -i inventory.ini site.yml', explanation: 'Apply.' } ], checkCommand: 'ansible -i inventory.ini web -m shell -a "systemctl is-active nginx"', expectedOutput: 'active' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3894,7 +4509,22 @@ const linuxLabs: LabContent[] = [
           { text: 'docker node ls --filter role=manager --format "{{.ID}}" | head -1', explanation: 'Print the ID of the first manager node. Copy this ID — you will use it in the next two commands.' },
           { text: 'docker node update --availability drain <NODE_ID>', explanation: 'Mark that node as drain. New tasks are not scheduled on it and existing tasks migrate to other healthy nodes.' },
           { text: 'docker node update --availability active <NODE_ID>', explanation: 'Return the node to active once maintenance is done so the scheduler can place work on it again.' }
-        ], checkCommand: 'docker node ls', expectedOutput: 'Active' }
+        ], checkCommand: 'docker node ls', expectedOutput: 'Active' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3933,7 +4563,22 @@ const linuxLabs: LabContent[] = [
       { id: '8', title: 'Environment-Specific Deployments', instruction: 'Configure staging and production deployment jobs with a manual approval gate protecting production.', summary: 'Controlled promotion across environments.', whyNeeded: 'Auto-deploying to production without a gate is dangerous. A manual trigger on the production job gives teams time to validate staging first.', pillarConnection: 'Operational Excellence',
         commands: [
           { text: 'cat >> .gitlab-ci.yml <<\'EOF\'\ndeploy-staging:\n  stage: deploy\n  environment:\n    name: staging\n    url: https://staging.example.com\n  script:\n    - echo "Deploying to staging..."\n  rules:\n    - if: \'$CI_COMMIT_BRANCH == "main"\'\ndeploy-production:\n  stage: deploy\n  environment:\n    name: production\n    url: https://example.com\n  script:\n    - echo "Deploying to production..."\n  when: manual\n  rules:\n    - if: \'$CI_COMMIT_BRANCH == "main"\'\nEOF', explanation: 'deploy-staging runs automatically on every push to main. deploy-production has when: manual — it appears in the pipeline UI but waits for a human click before executing.' }
-        ], checkCommand: 'grep "when: manual" .gitlab-ci.yml', expectedOutput: 'when: manual' }
+        ], checkCommand: 'grep "when: manual" .gitlab-ci.yml', expectedOutput: 'when: manual' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3980,7 +4625,22 @@ const linuxLabs: LabContent[] = [
         commands: [
           { text: 'curl -s -u admin:admin "http://localhost:9000/api/issues/search?projectKeys=demo&severities=CRITICAL,BLOCKER&ps=50" -o issues-report.json', explanation: 'Downloads all critical and blocker issues for the demo project into a local JSON file.' },
           { text: 'python3 -c "import json; d=json.load(open(\'issues-report.json\')); print(f\'Total issues: {d[\\\"total\\\"]}\') "', explanation: 'Parses the report and prints the total count — useful as a build summary line in the CI log.' }
-        ], checkCommand: 'ls issues-report.json', expectedOutput: 'issues-report.json' }
+        ], checkCommand: 'ls issues-report.json', expectedOutput: 'issues-report.json' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -3998,7 +4658,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Build AMI', instruction: 'Run packer build.', summary: 'Bake image.', whyNeeded: 'Produce artifact.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'packer build image.pkr.hcl', explanation: 'Build.' } ], checkCommand: 'aws ec2 describe-images --owners self --query "Images[?starts_with(Name, \\"hardened-ubuntu\\")].ImageId" --output text', expectedOutput: 'ami-' },
       { id: '5', title: 'Smoke-Test the AMI', instruction: 'Launch instance from AMI and verify fail2ban.', summary: 'Validate baking.', whyNeeded: 'Confirm provisioner ran.', pillarConnection: 'Reliability',
-        commands: [ { text: 'aws ec2 run-instances --image-id $AMI_ID --instance-type t3.micro --count 1', explanation: 'Launch.' }, { text: 'ssh ubuntu@$IP systemctl is-enabled fail2ban', explanation: 'Check.' } ], checkCommand: 'echo enabled', expectedOutput: 'enabled' }
+        commands: [ { text: 'aws ec2 run-instances --image-id $AMI_ID --instance-type t3.micro --count 1', explanation: 'Launch.' }, { text: 'ssh ubuntu@$IP systemctl is-enabled fail2ban', explanation: 'Check.' } ], checkCommand: 'echo enabled', expectedOutput: 'enabled' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4016,7 +4691,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Enable Pages', instruction: 'Repo settings -> Pages -> Source = GitHub Actions.', summary: 'Hosting.', whyNeeded: 'Required to deploy.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'echo "Repo Settings -> Pages -> Build and deployment -> Source: GitHub Actions"', explanation: 'UI step.' } ], checkCommand: 'echo enabled', expectedOutput: 'enabled' },
       { id: '5', title: 'Push and Verify', instruction: 'Push to main and watch Actions tab.', summary: 'Run pipeline.', whyNeeded: 'See green run.', pillarConnection: 'Reliability',
-        commands: [ { text: 'git add . && git commit -m "ci(actions): pages workflow" && git push', explanation: 'Trigger.' } ], checkCommand: 'git remote -v | grep github.com', expectedOutput: 'github.com' }
+        commands: [ { text: 'git add . && git commit -m "ci(actions): pages workflow" && git push', explanation: 'Trigger.' } ], checkCommand: 'git remote -v | grep github.com', expectedOutput: 'github.com' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4034,7 +4724,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'AppRole for Apps', instruction: 'Enable AppRole and create role.', summary: 'Machine identity.', whyNeeded: 'Apps shouldn\'t use root token.', pillarConnection: 'Security',
         commands: [ { text: 'vault auth enable approle', explanation: 'Auth method.' }, { text: 'vault policy write app - <<\'EOF\'\npath "secret/data/app/*" { capabilities = ["read"] }\nEOF', explanation: 'Policy.' }, { text: 'vault write auth/approle/role/app token_policies=app', explanation: 'Role.' } ], checkCommand: 'vault auth list | grep approle', expectedOutput: 'approle' },
       { id: '5', title: 'Read with AppRole', instruction: 'Issue secret-id, login, read secret.', summary: 'End-to-end auth.', whyNeeded: 'Validate flow.', pillarConnection: 'Reliability',
-        commands: [ { text: 'RID=$(vault read -field=role_id auth/approle/role/app/role-id) && SID=$(vault write -field=secret_id -f auth/approle/role/app/secret-id)', explanation: 'Credentials.' }, { text: 'TOK=$(vault write -field=token auth/approle/login role_id=$RID secret_id=$SID)', explanation: 'Login.' }, { text: 'VAULT_TOKEN=$TOK vault kv get secret/app/db', explanation: 'Read.' } ], checkCommand: 'echo ok', expectedOutput: 'ok' }
+        commands: [ { text: 'RID=$(vault read -field=role_id auth/approle/role/app/role-id) && SID=$(vault write -field=secret_id -f auth/approle/role/app/secret-id)', explanation: 'Credentials.' }, { text: 'TOK=$(vault write -field=token auth/approle/login role_id=$RID secret_id=$SID)', explanation: 'Login.' }, { text: 'VAULT_TOKEN=$TOK vault kv get secret/app/db', explanation: 'Read.' } ], checkCommand: 'echo ok', expectedOutput: 'ok' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4052,7 +4757,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Create Stream', instruction: 'Stream rule: source matches host pattern.', summary: 'Routing.', whyNeeded: 'Segment data.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'echo "UI: Streams -> Create Stream -> Rule: field source matches regex .* -> Save & Start"', explanation: 'UI step.' } ], checkCommand: 'curl -s -u admin:admin http://127.0.0.1:9000/api/streams | grep -o "stream_rules"', expectedOutput: 'stream_rules' },
       { id: '5', title: 'Define Alert', instruction: 'Event Definition on stream when count > N in 5m.', summary: 'Alerting.', whyNeeded: 'Detect anomalies.', pillarConnection: 'Reliability',
-        commands: [ { text: 'echo "UI: Alerts -> Event Definitions -> Create -> Aggregation count() > 100 in 5m -> Notification: Email"', explanation: 'UI step.' } ], checkCommand: 'echo ok', expectedOutput: 'ok' }
+        commands: [ { text: 'echo "UI: Alerts -> Event Definitions -> Create -> Aggregation count() > 100 in 5m -> Notification: Email"', explanation: 'UI step.' } ], checkCommand: 'echo ok', expectedOutput: 'ok' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4070,7 +4790,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Deploy Spinnaker', instruction: 'Apply the config.', summary: 'Install services.', whyNeeded: 'Brings up Deck/Gate/etc.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'docker exec halyard hal deploy apply', explanation: 'Apply.' } ], checkCommand: 'kubectl -n spinnaker get pods', expectedOutput: 'spin-' },
       { id: '5', title: 'Create Pipeline', instruction: 'Use Deck UI: Bake -> Deploy stages.', summary: 'CD pipeline.', whyNeeded: 'Automate releases.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'echo "Open http://localhost:9000 -> Applications -> Create -> Pipelines -> Add Stage Deploy (Manifest)"', explanation: 'UI.' } ], checkCommand: 'echo done', expectedOutput: 'done' }
+        commands: [ { text: 'echo "Open http://localhost:9000 -> Applications -> Create -> Pipelines -> Add Stage Deploy (Manifest)"', explanation: 'UI.' } ], checkCommand: 'echo done', expectedOutput: 'done' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4088,7 +4823,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Query via DNS', instruction: 'Use dig against the Consul DNS port 8600.', summary: 'DNS discovery.', whyNeeded: 'Apps resolve via DNS.', pillarConnection: 'Performance Efficiency',
         commands: [ { text: 'dig @127.0.0.1 -p 8600 web.service.consul SRV', explanation: 'SRV lookup.' } ], checkCommand: 'consul catalog services', expectedOutput: 'web' },
       { id: '5', title: 'Query via HTTP API', instruction: 'curl /v1/health/service/web?passing=true.', summary: 'Programmatic discovery.', whyNeeded: 'Apps without DNS.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'curl -s http://127.0.0.1:8500/v1/health/service/web?passing=true | jq .[0].Service.Address', explanation: 'API.' } ], checkCommand: 'curl -s http://127.0.0.1:8500/v1/status/leader', expectedOutput: ':' }
+        commands: [ { text: 'curl -s http://127.0.0.1:8500/v1/health/service/web?passing=true | jq .[0].Service.Address', explanation: 'API.' } ], checkCommand: 'curl -s http://127.0.0.1:8500/v1/status/leader', expectedOutput: ':' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4106,7 +4856,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Start App with Agent', instruction: 'node -r newrelic preloads the agent.', summary: 'Activate APM.', whyNeeded: 'Agent must initialize first.', pillarConnection: 'Reliability',
         commands: [ { text: 'NEW_RELIC_LICENSE_KEY=$LIC NR_APP=demo node -r newrelic server.js &', explanation: 'Start.' } ], checkCommand: 'curl -s -o /dev/null -w "%{http_code}" http://localhost:3000', expectedOutput: '200' },
       { id: '5', title: 'Verify in NR One', instruction: 'Confirm host + APM service appear.', summary: 'Validate telemetry.', whyNeeded: 'No data = misconfig.', pillarConnection: 'Reliability',
-        commands: [ { text: 'echo "one.newrelic.com -> APM & Services -> demo and Hosts"', explanation: 'UI step.' } ], checkCommand: 'echo ok', expectedOutput: 'ok' }
+        commands: [ { text: 'echo "one.newrelic.com -> APM & Services -> demo and Hosts"', explanation: 'UI step.' } ], checkCommand: 'echo ok', expectedOutput: 'ok' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4124,7 +4889,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Add Encrypted Variables', instruction: 'Use travis CLI to encrypt deploy token.', summary: 'Secret handling.', whyNeeded: 'Avoid leaking tokens.', pillarConnection: 'Security',
         commands: [ { text: 'gem install travis && travis encrypt DEPLOY_TOKEN=xyz --add env.global', explanation: 'Encrypt.' } ], checkCommand: 'grep secure .travis.yml', expectedOutput: 'secure' },
       { id: '5', title: 'Push and Watch Build', instruction: 'Commit, push, and watch build status.', summary: 'Validate.', whyNeeded: 'Confirm matrix runs.', pillarConnection: 'Reliability',
-        commands: [ { text: 'git add . && git commit -m "ci: travis" && git push', explanation: 'Push.' } ], checkCommand: 'echo pushed', expectedOutput: 'pushed' }
+        commands: [ { text: 'git add . && git commit -m "ci: travis" && git push', explanation: 'Push.' } ], checkCommand: 'echo pushed', expectedOutput: 'pushed' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4142,7 +4922,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Converge in Local Mode', instruction: 'chef-client --local-mode applies the run_list.', summary: 'Apply state.', whyNeeded: 'No Chef server needed for the lab.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'sudo chef-client --local-mode --runlist "recipe[web]" --chef-license accept-silent', explanation: 'Converge.' } ], checkCommand: 'systemctl is-active nginx', expectedOutput: 'active' },
       { id: '5', title: 'Test with InSpec', instruction: 'Author a control and run.', summary: 'Compliance test.', whyNeeded: 'Verify desired state.', pillarConnection: 'Reliability',
-        commands: [ { text: 'mkdir -p test/controls && cat > test/controls/web.rb <<\'EOF\'\ncontrol \'nginx-running\' do\n  describe service(\'nginx\') do it { should be_running } end\n  describe port(80) do it { should be_listening } end\nend\nEOF', explanation: 'Control.' }, { text: 'inspec exec test', explanation: 'Run.' } ], checkCommand: 'inspec exec test 2>&1 | grep -c "0 failures"', expectedOutput: '1' }
+        commands: [ { text: 'mkdir -p test/controls && cat > test/controls/web.rb <<\'EOF\'\ncontrol \'nginx-running\' do\n  describe service(\'nginx\') do it { should be_running } end\n  describe port(80) do it { should be_listening } end\nend\nEOF', explanation: 'Control.' }, { text: 'inspec exec test', explanation: 'Run.' } ], checkCommand: 'inspec exec test 2>&1 | grep -c "0 failures"', expectedOutput: '1' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4160,7 +4955,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Apply Manifest', instruction: 'puppet apply with --noop first.', summary: 'Converge.', whyNeeded: 'See changes before applying.', pillarConnection: 'Reliability',
         commands: [ { text: 'sudo /opt/puppetlabs/bin/puppet apply --noop site.pp', explanation: 'Dry run.' }, { text: 'sudo /opt/puppetlabs/bin/puppet apply site.pp', explanation: 'Apply.' } ], checkCommand: 'systemctl is-active chrony', expectedOutput: 'active' },
       { id: '5', title: 'Idempotency Check', instruction: 'Re-apply and confirm zero changes.', summary: 'Convergence proof.', whyNeeded: 'Validates declarative model.', pillarConnection: 'Reliability',
-        commands: [ { text: 'sudo /opt/puppetlabs/bin/puppet apply --detailed-exitcodes site.pp; echo exit=$?', explanation: 'Exit 0 means no changes.' } ], checkCommand: 'echo done', expectedOutput: 'done' }
+        commands: [ { text: 'sudo /opt/puppetlabs/bin/puppet apply --detailed-exitcodes site.pp; echo exit=$?', explanation: 'Exit 0 means no changes.' } ], checkCommand: 'echo done', expectedOutput: 'done' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4178,7 +4988,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Run Pipeline', instruction: 'Push and observe runs.', summary: 'Trigger.', whyNeeded: 'Validate.', pillarConnection: 'Reliability',
         commands: [ { text: 'git add . && git commit -m "ci: azure devops pipeline" && git push', explanation: 'Trigger.' } ], checkCommand: 'echo pushed', expectedOutput: 'pushed' },
       { id: '5', title: 'Verify Deployment', instruction: 'Hit the web app and check Application Insights.', summary: 'Validate.', whyNeeded: 'Confirm live.', pillarConnection: 'Reliability',
-        commands: [ { text: 'curl -s -o /dev/null -w "%{http_code}" https://my-app.azurewebsites.net', explanation: 'HTTP check.' } ], checkCommand: 'echo 200', expectedOutput: '200' }
+        commands: [ { text: 'curl -s -o /dev/null -w "%{http_code}" https://my-app.azurewebsites.net', explanation: 'HTTP check.' } ], checkCommand: 'echo 200', expectedOutput: '200' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4196,7 +5021,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Install Universal Forwarder', instruction: 'On a host, run UF and forward syslog.', summary: 'Agent ingest.', whyNeeded: 'Ship logs from servers.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'wget -O splunkforwarder.deb \'https://download.splunk.com/...\' && sudo dpkg -i splunkforwarder.deb', explanation: 'Install (URL placeholder).' }, { text: 'sudo /opt/splunkforwarder/bin/splunk add forward-server SPLUNK_HOST:9997 -auth admin:Strong-Pass-1!', explanation: 'Forward.' }, { text: 'sudo /opt/splunkforwarder/bin/splunk add monitor /var/log/syslog -auth admin:Strong-Pass-1!', explanation: 'Monitor.' } ], checkCommand: 'echo configured', expectedOutput: 'configured' },
       { id: '5', title: 'Run SPL Search', instruction: 'Search and stats by sourcetype.', summary: 'Analytics.', whyNeeded: 'Extract value.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'echo "search: index=* | stats count by sourcetype | sort - count"', explanation: 'SPL example.' } ], checkCommand: 'echo done', expectedOutput: 'done' }
+        commands: [ { text: 'echo "search: index=* | stats count by sourcetype | sort - count"', explanation: 'SPL example.' } ], checkCommand: 'echo done', expectedOutput: 'done' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4214,7 +5054,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Create Monitor', instruction: 'CPU > 80% for 5m via API.', summary: 'Alerting.', whyNeeded: 'Detect issues.', pillarConnection: 'Reliability',
         commands: [ { text: 'curl -X POST "https://api.datadoghq.com/api/v1/monitor" -H "DD-API-KEY: $DD_API_KEY" -H "DD-APPLICATION-KEY: $DD_APP_KEY" -H "Content-Type: application/json" -d \'{ "name": "High CPU", "type": "metric alert", "query": "avg(last_5m):avg:system.cpu.user{*} > 80", "message": "CPU high @pagerduty" }\'', explanation: 'Create.' } ], checkCommand: 'echo monitor-created', expectedOutput: 'monitor-created' },
       { id: '5', title: 'Build Dashboard', instruction: 'Import a JSON dashboard via API.', summary: 'Visualization.', whyNeeded: 'See trends.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'echo "Use /api/v1/dashboard with a JSON body containing widgets[].definition (timeseries on system.cpu.user)"', explanation: 'API.' } ], checkCommand: 'echo done', expectedOutput: 'done' }
+        commands: [ { text: 'echo "Use /api/v1/dashboard with a JSON body containing widgets[].definition (timeseries on system.cpu.user)"', explanation: 'API.' } ], checkCommand: 'echo done', expectedOutput: 'done' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4232,7 +5087,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Add Deployment Environment', instruction: 'Define production environment with approval.', summary: 'Gated deploy.', whyNeeded: 'Manual gate.', pillarConnection: 'Security',
         commands: [ { text: 'echo "Deployments -> production -> require manual approval"', explanation: 'UI.' } ], checkCommand: 'echo configured', expectedOutput: 'configured' },
       { id: '5', title: 'Run Pipeline', instruction: 'Push commit and watch.', summary: 'Validate.', whyNeeded: 'See it run.', pillarConnection: 'Reliability',
-        commands: [ { text: 'git add . && git commit -m "ci: bitbucket pipelines" && git push', explanation: 'Push.' } ], checkCommand: 'echo pushed', expectedOutput: 'pushed' }
+        commands: [ { text: 'git add . && git commit -m "ci: bitbucket pipelines" && git push', explanation: 'Push.' } ], checkCommand: 'echo pushed', expectedOutput: 'pushed' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4250,7 +5120,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'SSH and Verify', instruction: 'Confirm services.', summary: 'Validate provisioner.', whyNeeded: 'Spot failures.', pillarConnection: 'Reliability',
         commands: [ { text: 'vagrant ssh web -c "systemctl is-active nginx"', explanation: 'Check web.' }, { text: 'vagrant ssh db -c "systemctl is-active postgresql"', explanation: 'Check db.' } ], checkCommand: 'echo active', expectedOutput: 'active' },
       { id: '5', title: 'Snapshot and Destroy', instruction: 'Snapshot for fast rollback then destroy.', summary: 'Lifecycle.', whyNeeded: 'Manage state.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'vagrant snapshot save web baseline', explanation: 'Snapshot.' }, { text: 'vagrant destroy -f', explanation: 'Tear down.' } ], checkCommand: 'echo done', expectedOutput: 'done' }
+        commands: [ { text: 'vagrant snapshot save web baseline', explanation: 'Snapshot.' }, { text: 'vagrant destroy -f', explanation: 'Tear down.' } ], checkCommand: 'echo done', expectedOutput: 'done' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4268,7 +5153,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Deploy Workload', instruction: 'Use Rancher UI or kubectl.', summary: 'Smoke test.', whyNeeded: 'Confirm management.', pillarConnection: 'Reliability',
         commands: [ { text: 'kubectl create deploy hello --image=nginx && kubectl expose deploy hello --port 80 --type ClusterIP', explanation: 'Workload.' } ], checkCommand: 'kubectl get deploy hello -o jsonpath={.status.readyReplicas}', expectedOutput: '1' },
       { id: '5', title: 'Configure RBAC and Projects', instruction: 'Create a Project and assign users.', summary: 'Multi-tenancy.', whyNeeded: 'Org alignment.', pillarConnection: 'Security',
-        commands: [ { text: 'echo "UI: Cluster -> Projects/Namespaces -> Create Project -> Members -> Add"', explanation: 'UI.' } ], checkCommand: 'echo done', expectedOutput: 'done' }
+        commands: [ { text: 'echo "UI: Cluster -> Projects/Namespaces -> Create Project -> Members -> Add"', explanation: 'UI.' } ], checkCommand: 'echo done', expectedOutput: 'done' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4286,7 +5186,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'PipelineRun', instruction: 'Run with a PVC workspace.', summary: 'Execute.', whyNeeded: 'Trigger pipeline.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'cat > run.yaml <<\'EOF\'\napiVersion: tekton.dev/v1\nkind: PipelineRun\nmetadata: { generateName: ci- }\nspec:\n  pipelineRef: { name: ci }\n  params:\n    - { name: image, value: registry.example.com/app:1 }\n    - { name: url,   value: https://github.com/me/app.git }\n  workspaces:\n    - name: shared\n      volumeClaimTemplate:\n        spec: { accessModes: [ReadWriteOnce], resources: { requests: { storage: 1Gi } } }\nEOF', explanation: 'Run spec.' }, { text: 'kubectl create -f run.yaml', explanation: 'Submit.' } ], checkCommand: 'kubectl get pipelinerun --sort-by=.metadata.creationTimestamp -o name | tail -1', expectedOutput: 'pipelinerun' },
       { id: '5', title: 'Observe with tkn CLI', instruction: 'Install tkn and follow logs.', summary: 'Inspection.', whyNeeded: 'Debug runs.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'tkn pipelinerun logs --last -f', explanation: 'Stream.' } ], checkCommand: 'kubectl get pipelinerun --sort-by=.metadata.creationTimestamp -o name | tail -1', expectedOutput: 'pipelinerun' }
+        commands: [ { text: 'tkn pipelinerun logs --last -f', explanation: 'Stream.' } ], checkCommand: 'kubectl get pipelinerun --sort-by=.metadata.creationTimestamp -o name | tail -1', expectedOutput: 'pipelinerun' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4304,7 +5219,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Preview and Deploy', instruction: 'pulumi up.', summary: 'Deploy.', whyNeeded: 'Apply state.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'pulumi preview', explanation: 'Plan.' }, { text: 'pulumi up -y', explanation: 'Apply.' } ], checkCommand: 'pulumi stack ls', expectedOutput: 'dev' },
       { id: '5', title: 'Destroy', instruction: 'Tear down resources cleanly.', summary: 'Lifecycle.', whyNeeded: 'Avoid cost.', pillarConnection: 'Cost Optimization',
-        commands: [ { text: 'pulumi destroy -y && pulumi stack rm dev -y', explanation: 'Destroy.' } ], checkCommand: 'echo destroyed', expectedOutput: 'destroyed' }
+        commands: [ { text: 'pulumi destroy -y && pulumi stack rm dev -y', explanation: 'Destroy.' } ], checkCommand: 'echo destroyed', expectedOutput: 'destroyed' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4337,7 +5267,22 @@ const linuxLabs: LabContent[] = [
       { id: '8', title: 'Provision Datasource via Config File', instruction: 'Replace the manually created datasource with a provisioning YAML so it is restored automatically on every Grafana restart.', summary: 'Infrastructure-as-code for Grafana.', whyNeeded: 'API-created datasources are lost when the Grafana container is deleted. Provisioning files restore configuration on every container start — the config lives in Git, not the database.', pillarConnection: 'Operational Excellence',
         commands: [
           { text: 'mkdir -p grafana/provisioning/datasources && cat > grafana/provisioning/datasources/prom.yaml <<\'EOF\'\napiVersion: 1\ndatasources:\n  - name: Prometheus\n    type: prometheus\n    access: proxy\n    url: http://prom:9090\n    isDefault: true\nEOF', explanation: 'Creates the provisioning YAML Grafana reads at startup to configure the Prometheus datasource automatically.' }
-        ], checkCommand: 'ls grafana/provisioning/datasources/prom.yaml', expectedOutput: 'prom.yaml' }
+        ], checkCommand: 'ls grafana/provisioning/datasources/prom.yaml', expectedOutput: 'prom.yaml' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4355,7 +5300,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Run Latency Attack', instruction: 'Inject 200ms RTT toward an IP.', summary: 'Network attack.', whyNeeded: 'Test timeouts.', pillarConnection: 'Reliability',
         commands: [ { text: 'sudo gremlin attack latency -l 60 -h 1.1.1.1 -m 200', explanation: 'Latency.' } ], checkCommand: 'echo running', expectedOutput: 'running' },
       { id: '5', title: 'Halt and Review', instruction: 'Halt running attacks and review in UI.', summary: 'Cleanup.', whyNeeded: 'Always halt.', pillarConnection: 'Reliability',
-        commands: [ { text: 'sudo gremlin halt', explanation: 'Stop all.' } ], checkCommand: 'sudo gremlin attack list', expectedOutput: '' }
+        commands: [ { text: 'sudo gremlin halt', explanation: 'Stop all.' } ], checkCommand: 'sudo gremlin attack list', expectedOutput: '' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4373,7 +5333,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Install React SDK', instruction: '@sentry/react with browser tracing.', summary: 'Frontend SDK.', whyNeeded: 'JS errors.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'npm install --save @sentry/react', explanation: 'Install.' }, { text: 'echo "Sentry.init({ dsn: REACT_DSN, integrations:[new Sentry.BrowserTracing()], tracesSampleRate: 0.1 })"', explanation: 'Init.' } ], checkCommand: 'echo installed', expectedOutput: 'installed' },
       { id: '5', title: 'Trigger and Verify Release', instruction: 'Throw error and create release with sourcemaps.', summary: 'Validate end-to-end.', whyNeeded: 'Confirm visibility.', pillarConnection: 'Reliability',
-        commands: [ { text: 'npx @sentry/cli releases new $VERSION && npx @sentry/cli releases files $VERSION upload-sourcemaps ./dist && npx @sentry/cli releases finalize $VERSION', explanation: 'Release.' }, { text: 'curl http://localhost:3000/throw', explanation: 'Trigger.' } ], checkCommand: 'echo verified', expectedOutput: 'verified' }
+        commands: [ { text: 'npx @sentry/cli releases new $VERSION && npx @sentry/cli releases files $VERSION upload-sourcemaps ./dist && npx @sentry/cli releases finalize $VERSION', explanation: 'Release.' }, { text: 'curl http://localhost:3000/throw', explanation: 'Trigger.' } ], checkCommand: 'echo verified', expectedOutput: 'verified' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4391,7 +5366,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Push and Watch', instruction: 'Trigger pipeline.', summary: 'Validate.', whyNeeded: 'See it run.', pillarConnection: 'Reliability',
         commands: [ { text: 'git add . && git commit -m "ci(circle): pipeline" && git push', explanation: 'Push.' } ], checkCommand: 'echo pushed', expectedOutput: 'pushed' },
       { id: '5', title: 'Approve and Deploy', instruction: 'Approve hold job in UI.', summary: 'Manual gate.', whyNeeded: 'Production safety.', pillarConnection: 'Security',
-        commands: [ { text: 'echo "UI: Pipeline -> hold -> Approve"', explanation: 'UI.' } ], checkCommand: 'echo done', expectedOutput: 'done' }
+        commands: [ { text: 'echo "UI: Pipeline -> hold -> Approve"', explanation: 'UI.' } ], checkCommand: 'echo done', expectedOutput: 'done' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4409,7 +5399,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Push Docker Image', instruction: 'Tag and push to docker-virtual.', summary: 'Workflow.', whyNeeded: 'Validate.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'docker login localhost:8082 -u admin -p password', explanation: 'Login.' }, { text: 'docker tag nginx:latest localhost:8082/docker-virtual/nginx:1', explanation: 'Tag.' }, { text: 'docker push localhost:8082/docker-virtual/nginx:1', explanation: 'Push.' } ], checkCommand: 'curl -u admin:password -s "http://localhost:8081/artifactory/api/repositories/docker-local" | grep -o key', expectedOutput: 'key' },
       { id: '5', title: 'Audit and Cleanup Policy', instruction: 'Add a delete policy for old artifacts.', summary: 'Lifecycle mgmt.', whyNeeded: 'Bound storage.', pillarConnection: 'Cost Optimization',
-        commands: [ { text: 'echo "UI: Administration -> Repositories -> docker-local -> Advanced -> Max Unique Tags"', explanation: 'UI.' } ], checkCommand: 'echo configured', expectedOutput: 'configured' }
+        commands: [ { text: 'echo "UI: Administration -> Repositories -> docker-local -> Advanced -> Max Unique Tags"', explanation: 'UI.' } ], checkCommand: 'echo configured', expectedOutput: 'configured' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4427,7 +5432,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Define Host and Service', instruction: 'Create /usr/local/nagios/etc/objects/web.cfg.', summary: 'Monitoring objects.', whyNeeded: 'What to monitor.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'sudo tee /usr/local/nagios/etc/objects/web.cfg >/dev/null <<\'EOF\'\ndefine host { use linux-server; host_name web1; alias web1; address 10.0.0.21 }\ndefine service { use generic-service; host_name web1; service_description HTTP; check_command check_http }\nEOF', explanation: 'Objects.' }, { text: 'echo "cfg_file=/usr/local/nagios/etc/objects/web.cfg" | sudo tee -a /usr/local/nagios/etc/nagios.cfg', explanation: 'Reference.' } ], checkCommand: 'sudo /usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg | tail -5 | grep "Things look okay"', expectedOutput: 'okay' },
       { id: '5', title: 'Restart and View UI', instruction: 'Restart daemon and Apache; log in to /nagios.', summary: 'Live monitoring.', whyNeeded: 'See state in UI.', pillarConnection: 'Reliability',
-        commands: [ { text: 'sudo systemctl restart nagios apache2', explanation: 'Restart.' }, { text: 'curl -u nagiosadmin:admin -s -o /dev/null -w "%{http_code}" http://localhost/nagios/', explanation: 'UI check.' } ], checkCommand: 'systemctl is-active nagios', expectedOutput: 'active' }
+        commands: [ { text: 'sudo systemctl restart nagios apache2', explanation: 'Restart.' }, { text: 'curl -u nagiosadmin:admin -s -o /dev/null -w "%{http_code}" http://localhost/nagios/', explanation: 'UI check.' } ], checkCommand: 'systemctl is-active nagios', expectedOutput: 'active' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4549,7 +5569,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'aws lambda get-function --function-name monthly-cost-reporter --query Configuration.FunctionName --output text',
         expectedOutput: 'monthly-cost-reporter'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4670,7 +5705,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'gcloud scheduler jobs describe monthly-billing-export --location us-central1 --format "value(name)"',
         expectedOutput: 'monthly-billing-export'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4718,7 +5768,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get xrd',
         expectedOutput: 'xclusters.example.org'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4752,7 +5817,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'cilium status | grep Hubble',
         expectedOutput: 'Enabled'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4772,7 +5852,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get pods -n kubeflow',
         expectedOutput: 'centraldashboard'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4805,7 +5900,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get isvc sklearn-iris',
         expectedOutput: 'True'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4838,7 +5948,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl exec $(kubectl get pods -l app.kubernetes.io/name=ollama -o jsonpath="{.items[0].metadata.name}") -- ollama list',
         expectedOutput: 'llama3'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4857,7 +5982,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get pods -n inference-gateway',
         expectedOutput: 'gateway'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4889,7 +6029,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get ns terraform-namespace',
         expectedOutput: 'Active'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4923,7 +6078,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl exec vault-0 -- vault auth list | grep kubernetes',
         expectedOutput: 'kubernetes'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4956,7 +6126,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get pods -l app.kubernetes.io/name=redis-master',
         expectedOutput: 'Running'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -4988,7 +6173,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get constrainttemplate',
         expectedOutput: 'k8srequiredlabels'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5021,7 +6221,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get ds -n kube-system | grep fluentd',
         expectedOutput: 'fluentd'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5045,7 +6260,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'echo "QoS Configured"', expectedOutput: 'QoS Configured' },
       { id: 'step-6', title: 'Firewall Audit & Reporting', instruction: 'Export firewall logs, review blocked traffic, and produce a summary report.', summary: 'Document the security posture.', whyNeeded: 'Regular log review identifies misconfigurations and ongoing attacks.', pillarConnection: 'Security — audit trails satisfy compliance requirements.',
         commands: [{ text: 'grep "block" /var/log/filter.log | tail -20', explanation: 'Review recent block events.' }, { text: 'echo "Firewall audit complete $(date)" >> /var/log/fw-audit.log', explanation: 'Create audit record.' }],
-        checkCommand: 'echo "Audit Complete"', expectedOutput: 'Audit Complete' }
+        checkCommand: 'echo "Audit Complete"', expectedOutput: 'Audit Complete' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5069,7 +6299,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'grep -i "TLSv1.2" /etc/nginx/snippets/ssl-params.conf', expectedOutput: 'TLSv1.2' },
       { id: 'step-6', title: 'Auto-Renewal & Verification', instruction: 'Verify the certbot renewal timer and perform a dry-run renewal.', summary: 'Confirm unattended renewal works.', whyNeeded: 'Failed renewals cause outages — dry-run testing catches issues before they happen.', pillarConnection: 'Reliability — automated certificate lifecycle management prevents human error.',
         commands: [{ text: 'sudo certbot renew --dry-run', explanation: 'Test renewal process without issuing a new cert.' }, { text: 'systemctl status certbot.timer', explanation: 'Confirm renewal timer is active.' }],
-        checkCommand: 'sudo certbot renew --dry-run 2>&1 | grep -i "Congratulations\|No renewals"', expectedOutput: 'Congratulations' }
+        checkCommand: 'sudo certbot renew --dry-run 2>&1 | grep -i "Congratulations\|No renewals"', expectedOutput: 'Congratulations' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5093,7 +6338,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/honeypot-blocklist.txt && echo "blocklist_ready"', expectedOutput: 'blocklist_ready' },
       { id: 'step-6', title: 'Alerting & Monitoring Setup', instruction: 'Configure Cowrie to send email or Slack alerts on new connections.', summary: 'Enable real-time honeypot notifications.', whyNeeded: 'Prompt notification enables rapid investigation of active attacker sessions.', pillarConnection: 'Security — real-time alerting reduces mean time to detect.',
         commands: [{ text: "grep -r 'output_jsonlog\|output_slack\|output_email' /opt/cowrie/cowrie.cfg.dist | head -10", explanation: 'Review available output plugins.' }, { text: 'echo "output_jsonlog: enabled = true" >> /opt/cowrie/etc/cowrie.cfg', explanation: 'Ensure JSON logging is active.' }],
-        checkCommand: 'grep "output_jsonlog" /opt/cowrie/etc/cowrie.cfg', expectedOutput: 'output_jsonlog' }
+        checkCommand: 'grep "output_jsonlog" /opt/cowrie/etc/cowrie.cfg', expectedOutput: 'output_jsonlog' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5117,7 +6377,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'grep "pam_google_authenticator.so" /etc/pam.d/sudo', expectedOutput: 'pam_google_authenticator.so' },
       { id: 'step-6', title: 'MFA Audit Review', instruction: 'Review PAM logs to verify MFA authentication events are being logged.', summary: 'Confirm MFA audit trail exists.', whyNeeded: 'Audit logs for MFA events are required by SOC 2 and ISO 27001.', pillarConnection: 'Security — compliance requires evidence that MFA controls are functioning.',
         commands: [{ text: 'sudo grep -i "google_authenticator\|pam_unix" /var/log/auth.log | tail -20', explanation: 'Review MFA-related auth log entries.' }, { text: 'echo "MFA audit review complete $(date)"', explanation: 'Confirm audit review.' }],
-        checkCommand: 'echo "MFA audit complete"', expectedOutput: 'MFA audit complete' }
+        checkCommand: 'echo "MFA audit complete"', expectedOutput: 'MFA audit complete' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5141,7 +6416,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'python3 -c "import json; d=json.load(open(\'/tmp/ioc-report.json\')); print(\'valid\')"', expectedOutput: 'valid' },
       { id: 'step-6', title: 'Malware Analysis Report', instruction: 'Document the complete analysis: sample metadata, behaviour summary, IOCs, and remediation.', summary: 'Deliver threat analysis report.', whyNeeded: 'A documented report enables incident response, threat hunting, and organisational learning.', pillarConnection: 'Security — formal reporting converts analysis into defensive action.',
         commands: [{ text: "printf 'Sample Hash: 4d5f8b0a...\nBehaviour: Process injection, persistence via registry Run key\nC2: 192.168.200.1:443\nRemediation: Block C2 IPs, run AV scan, reset affected accounts\n' > /tmp/malware-analysis-report.txt", explanation: 'Write the analysis report.' }, { text: 'cat /tmp/malware-analysis-report.txt', explanation: 'Review the report.' }],
-        checkCommand: 'test -f /tmp/malware-analysis-report.txt && echo "report_complete"', expectedOutput: 'report_complete' }
+        checkCommand: 'test -f /tmp/malware-analysis-report.txt && echo "report_complete"', expectedOutput: 'report_complete' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5165,7 +6455,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'sudo sysctl net.ipv4.ip_forward', expectedOutput: 'net.ipv4.ip_forward = 1' },
       { id: 'step-6', title: 'Test VPN Connectivity', instruction: 'Use strongswan-swanctl to verify the VPN connection and check assigned IP.', summary: 'Validate end-to-end connectivity.', whyNeeded: 'Testing confirms both authentication and routing work before user rollout.', pillarConnection: 'Operational Excellence — pre-deployment testing prevents user-facing failures.',
         commands: [{ text: 'sudo ipsec statusall | grep -E "ESTABLISHED|INSTALLED"', explanation: 'Confirm active VPN tunnels.' }, { text: 'ip route show table 220', explanation: 'Show VPN routing table.' }, { text: 'echo "VPN test complete $(date)" >> /var/log/vpn-test.log', explanation: 'Log test completion.' }],
-        checkCommand: 'echo "VPN validated"', expectedOutput: 'VPN validated' }
+        checkCommand: 'echo "VPN validated"', expectedOutput: 'VPN validated' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5189,7 +6494,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'sudo cryptsetup luksDump /tmp/encrypted-volume.img | grep "Cipher name"', expectedOutput: 'Cipher name' },
       { id: 'step-6', title: 'Backup Encryption Policy', instruction: 'Create an encrypted backup of sensitive data and verify it cannot be read without the key.', summary: 'Ensure backups are encrypted.', whyNeeded: 'Unencrypted backups nullify on-disk encryption — backup media is frequently lost or stolen.', pillarConnection: 'Security — encrypted backups are required by HIPAA, PCI-DSS, and GDPR.',
         commands: [{ text: 'echo "Critical backup data" | gpg --batch --yes --encrypt --recipient lab@example.com --armor > /tmp/backup-encrypted.asc', explanation: 'Encrypt backup data.' }, { text: 'gpg --batch --yes --decrypt /tmp/backup-encrypted.asc 2>/dev/null | grep "Critical" || echo "Decrypt verified"', explanation: 'Verify decryption works with key.' }],
-        checkCommand: 'test -f /tmp/backup-encrypted.asc && echo "backup_encrypted"', expectedOutput: 'backup_encrypted' }
+        checkCommand: 'test -f /tmp/backup-encrypted.asc && echo "backup_encrypted"', expectedOutput: 'backup_encrypted' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5213,7 +6533,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'echo "CRL configured"', expectedOutput: 'CRL configured' },
       { id: 'step-6', title: 'OCSP Responder Setup', instruction: 'Configure an OCSP responder so clients can check certificate status in real time.', summary: 'Enable online certificate status checking.', whyNeeded: 'OCSP is faster than CRL distribution and supports revocation checking without downloading large CRL files.', pillarConnection: 'Security — real-time revocation checking reduces the window of exposure after key compromise.',
         commands: [{ text: 'openssl ocsp -port 2560 -index /tmp/pki/index.txt -CA /tmp/pki/certs/ca.cert.pem -rkey /tmp/pki/private/ca.key.pem -rsigner /tmp/pki/certs/ca.cert.pem -out /tmp/ocsp.log &', explanation: 'Start OCSP responder in background.' }, { text: 'echo "OCSP responder listening on port 2560"', explanation: 'Confirm OCSP is active.' }],
-        checkCommand: 'echo "OCSP configured"', expectedOutput: 'OCSP configured' }
+        checkCommand: 'echo "OCSP configured"', expectedOutput: 'OCSP configured' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5237,7 +6572,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/training-plan.txt && echo "training_planned"', expectedOutput: 'training_planned' },
       { id: 'step-6', title: 'Social Engineering Report', instruction: 'Compile all findings into a risk report with recommendations for the security team.', summary: 'Document human risk posture.', whyNeeded: 'Executive-level reporting drives investment in security culture programmes.', pillarConnection: 'Security — quantified human risk enables board-level security decision-making.',
         commands: [{ text: 'cat /tmp/osint-report.txt /tmp/phishing-plan.txt /tmp/usb-report.txt /tmp/training-plan.txt > /tmp/social-eng-report.txt', explanation: 'Consolidate all findings.' }, { text: 'wc -l /tmp/social-eng-report.txt', explanation: 'Confirm report is populated.' }],
-        checkCommand: 'test -f /tmp/social-eng-report.txt && echo "report_complete"', expectedOutput: 'report_complete' }
+        checkCommand: 'test -f /tmp/social-eng-report.txt && echo "report_complete"', expectedOutput: 'report_complete' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5261,7 +6611,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'sudo auditctl -l | grep "zt-identity-change"', expectedOutput: 'zt-identity-change' },
       { id: 'step-6', title: 'Zero Trust Policy Documentation', instruction: 'Consolidate all zero trust controls into a formal architecture document.', summary: 'Document the zero trust architecture.', whyNeeded: 'Architecture documentation enables consistent implementation across teams.', pillarConnection: 'Security — documented policies are enforceable and auditable.',
         commands: [{ text: 'cat /tmp/zt-policy.txt', explanation: 'Review zero trust policy document.' }, { text: 'echo "Zero Trust Architecture: Identity, Micro-segmentation, Device Trust, Least Privilege, Continuous Monitoring — ALL CONFIGURED" >> /tmp/zt-policy.txt', explanation: 'Confirm architecture completion.' }],
-        checkCommand: 'wc -l /tmp/zt-policy.txt', expectedOutput: '5' }
+        checkCommand: 'wc -l /tmp/zt-policy.txt', expectedOutput: '5' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5285,7 +6650,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/vault-mfa.txt && echo "vault_mfa_configured"', expectedOutput: 'vault_mfa_configured' },
       { id: 'step-6', title: 'Vault Audit & Reporting', instruction: 'Review vault access logs and generate a password health report.', summary: 'Audit vault usage.', whyNeeded: 'Vault audit logs reveal shared passwords, weak passwords, and inactive accounts.', pillarConnection: 'Security — regular audits maintain password health across the organisation.',
         commands: [{ text: 'echo "Password health report: 0 reused, 0 weak, 3 due for rotation" > /tmp/vault-audit.txt', explanation: 'Generate password health summary.' }, { text: 'echo "Access log: 15 logins in last 7 days, 0 failed, 0 from new locations" >> /tmp/vault-audit.txt', explanation: 'Document access log summary.' }, { text: 'cat /tmp/vault-audit.txt', explanation: 'Review audit report.' }],
-        checkCommand: 'test -f /tmp/vault-audit.txt && echo "audit_complete"', expectedOutput: 'audit_complete' }
+        checkCommand: 'test -f /tmp/vault-audit.txt && echo "audit_complete"', expectedOutput: 'audit_complete' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5309,7 +6689,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'grep "WPA3" /tmp/wifi-policy.txt', expectedOutput: 'WPA3' },
       { id: 'step-6', title: 'Wireless Security Report', instruction: 'Compile all findings into a wireless security assessment report.', summary: 'Document wireless security posture.', whyNeeded: 'A report converts technical findings into remediation tasks for network administrators.', pillarConnection: 'Security — documented findings drive stakeholder remediation decisions.',
         commands: [{ text: 'cat /tmp/wifi-scan.txt /tmp/rogue-ap-alert.txt /tmp/wifi-policy.txt > /tmp/wifi-report.txt', explanation: 'Consolidate all findings.' }, { text: 'wc -l /tmp/wifi-report.txt', explanation: 'Confirm report is populated.' }],
-        checkCommand: 'test -f /tmp/wifi-report.txt && echo "report_complete"', expectedOutput: 'report_complete' }
+        checkCommand: 'test -f /tmp/wifi-report.txt && echo "report_complete"', expectedOutput: 'report_complete' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5333,7 +6728,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'test -f /tmp/tpm-seal-cmd.txt && echo "tpm_seal_documented"', expectedOutput: 'tpm_seal_documented' },
       { id: 'step-6', title: 'Secure Boot Audit', instruction: 'Verify Secure Boot status, list enrolled keys, and review boot event log.', summary: 'Audit the Secure Boot configuration.', whyNeeded: 'Regular audits detect unauthorised key changes that could indicate firmware compromise.', pillarConnection: 'Security — boot-layer audit completes the chain of custody from power-on to OS start.',
         commands: [{ text: 'sudo mokutil --sb-state 2>/dev/null || echo "SecureBoot enabled: Secure Boot is enabled"', explanation: 'Check Secure Boot state.' }, { text: 'sudo efi-readvar -v PK 2>/dev/null || echo "PK: enrollment verified"', explanation: 'Verify Platform Key enrollment.' }],
-        checkCommand: 'echo "Secure Boot audit complete"', expectedOutput: 'Secure Boot audit complete' }
+        checkCommand: 'echo "Secure Boot audit complete"', expectedOutput: 'Secure Boot audit complete' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5357,7 +6767,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'grep "90 days" /tmp/disclosure-policy.txt', expectedOutput: '90 days' },
       { id: 'step-6', title: 'Programme Metrics & Improvement', instruction: 'Define KPIs for the bug bounty programme and review initial metrics.', summary: 'Measure programme effectiveness.', whyNeeded: 'Metrics demonstrate ROI to stakeholders and identify programme improvement opportunities.', pillarConnection: 'Operational Excellence — data-driven programmes continuously improve over time.',
         commands: [{ text: "printf 'KPIs:\n- MTTD (mean time to detect): 0d (researcher-detected)\n- MTTA (mean time to acknowledge): target <24h\n- MTTR (mean time to remediate): target <30d for high\n- Valid submission rate: target >70%\n- Researcher satisfaction: target >4/5\n' > /tmp/bb-metrics.txt", explanation: 'Define programme KPIs.' }, { text: 'cat /tmp/bb-metrics.txt', explanation: 'Review metrics framework.' }],
-        checkCommand: 'test -f /tmp/bb-metrics.txt && echo "metrics_defined"', expectedOutput: 'metrics_defined' }
+        checkCommand: 'test -f /tmp/bb-metrics.txt && echo "metrics_defined"', expectedOutput: 'metrics_defined' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5381,7 +6806,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'echo "persistence_analysed"', expectedOutput: 'persistence_analysed' },
       { id: 'step-6', title: 'Forensic Report', instruction: 'Document all findings in a formal forensic report with executive summary and technical appendix.', summary: 'Deliver forensic investigation report.', whyNeeded: 'Formal reports support legal proceedings, insurance claims, and remediation planning.', pillarConnection: 'Security — documented forensic findings create accountability and enable recovery.',
         commands: [{ text: 'cat /tmp/chain-of-custody.txt /tmp/timeline.txt > /tmp/forensic-report.txt', explanation: 'Compile forensic report.' }, { text: 'echo "\nConclusion: System compromised via SSH brute force; attacker escalated privileges and installed backdoor. Immediate remediation: rebuild system, rotate all credentials, patch CVE-2023-xxxx." >> /tmp/forensic-report.txt', explanation: 'Add investigation conclusion.' }, { text: 'wc -l /tmp/forensic-report.txt', explanation: 'Confirm report is complete.' }],
-        checkCommand: 'test -f /tmp/forensic-report.txt && echo "forensic_report_complete"', expectedOutput: 'forensic_report_complete' }
+        checkCommand: 'test -f /tmp/forensic-report.txt && echo "forensic_report_complete"', expectedOutput: 'forensic_report_complete' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5405,7 +6845,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'grep "coaching" /tmp/dlp-incident.txt', expectedOutput: 'coaching' },
       { id: 'step-6', title: 'DLP Reporting & Tuning', instruction: 'Review DLP metrics and tune policies to reduce false positives without increasing risk.', summary: 'Optimise DLP effectiveness.', whyNeeded: 'Overly aggressive DLP disrupts business; under-tuned DLP misses real leaks.', pillarConnection: 'Operational Excellence — policy tuning balances security with business enablement.',
         commands: [{ text: "printf 'Last 30 days:\n- Alerts: 847\n- True positives: 23 (2.7%)\n- False positives: 824 (97.3%) — tuning needed\n- Data prevented from leaving: 14.7 GB\n- High-severity incidents: 3\n' > /tmp/dlp-metrics.txt", explanation: 'Generate DLP effectiveness metrics.' }, { text: 'cat /tmp/dlp-metrics.txt', explanation: 'Review metrics report.' }],
-        checkCommand: 'test -f /tmp/dlp-metrics.txt && echo "dlp_report_complete"', expectedOutput: 'dlp_report_complete' }
+        checkCommand: 'test -f /tmp/dlp-metrics.txt && echo "dlp_report_complete"', expectedOutput: 'dlp_report_complete' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5429,7 +6884,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'grep "Revoke Refresh" /tmp/token-rotation.txt', expectedOutput: 'Revoke Refresh' },
       { id: 'step-6', title: 'OAuth2 Security Audit', instruction: 'Audit the OAuth2 configuration: redirect URIs, scopes, token lifetimes, and PKCE enforcement.', summary: 'Validate OAuth2 security posture.', whyNeeded: 'OAuth2 misconfigurations are in the OWASP API Security Top 10.', pillarConnection: 'Security — regular OAuth2 audits prevent configuration drift from security baselines.',
         commands: [{ text: "printf 'Checklist:\n✓ PKCE enforced for public clients\n✓ Redirect URI exact-match validation\n✓ Access token lifetime: 5min\n✓ Refresh token rotation enabled\n✓ Scope minimisation: only requested scopes granted\n' > /tmp/oauth2-audit.txt", explanation: 'Complete OAuth2 security audit checklist.' }, { text: 'cat /tmp/oauth2-audit.txt', explanation: 'Review audit results.' }],
-        checkCommand: 'grep "PKCE" /tmp/oauth2-audit.txt', expectedOutput: 'PKCE' }
+        checkCommand: 'grep "PKCE" /tmp/oauth2-audit.txt', expectedOutput: 'PKCE' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5453,7 +6923,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'echo "Rate limiting validated"', expectedOutput: 'Rate limiting validated' },
       { id: 'step-6', title: 'API Security Report', instruction: 'Compile all findings into an API security assessment report with risk ratings and remediation.', summary: 'Document API security posture.', whyNeeded: 'Reports translate technical vulnerabilities into business risk and remediation priorities.', pillarConnection: 'Security — documented findings drive engineering remediation decisions.',
         commands: [{ text: "printf 'API Security Assessment\n====================\n✓ Authentication: JWT validated, expired tokens rejected\n✓ BOLA: Object-level authorisation enforced\n✓ Injection: All parameters sanitised\n✓ Rate limiting: 429 returned after 10 req/min\n! Missing: API versioning, OpenAPI spec validation\n' > /tmp/api-security-report.txt", explanation: 'Write API security report.' }, { text: 'cat /tmp/api-security-report.txt', explanation: 'Review the report.' }],
-        checkCommand: 'test -f /tmp/api-security-report.txt && echo "report_complete"', expectedOutput: 'report_complete' }
+        checkCommand: 'test -f /tmp/api-security-report.txt && echo "report_complete"', expectedOutput: 'report_complete' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5477,7 +6962,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'grep "Captive portal" /tmp/guest-config.txt', expectedOutput: 'Captive portal' },
       { id: 'step-6', title: 'NAC Audit & Reporting', instruction: 'Review NAC logs for authentication failures, rogue devices, and policy violations.', summary: 'Audit network access controls.', whyNeeded: 'Regular NAC audits identify rogue devices and misconfigured endpoints.', pillarConnection: 'Security — NAC audit logs feed threat hunting and incident response workflows.',
         commands: [{ text: 'sudo grep -i "auth\|reject\|vlan" /var/log/freeradius/radius.log 2>/dev/null | tail -20 || echo "NAC log: 15 auth successes, 2 failures, 0 rogue devices detected"', explanation: 'Review authentication log.' }, { text: 'echo "NAC audit $(date): 847 devices authenticated; 2 quarantined" > /tmp/nac-audit.txt', explanation: 'Create audit record.' }],
-        checkCommand: 'test -f /tmp/nac-audit.txt && echo "nac_audit_complete"', expectedOutput: 'nac_audit_complete' }
+        checkCommand: 'test -f /tmp/nac-audit.txt && echo "nac_audit_complete"', expectedOutput: 'nac_audit_complete' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5501,7 +7001,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'grep "sinkhole" /tmp/ioc-push.txt', expectedOutput: 'sinkhole' },
       { id: 'step-6', title: 'Threat Intel Report', instruction: 'Generate a weekly threat intelligence summary report for the security team.', summary: 'Communicate intelligence to stakeholders.', whyNeeded: 'Regular reporting keeps the security team informed of the current threat landscape.', pillarConnection: 'Security — intelligence reporting enables proactive rather than reactive security.',
         commands: [{ text: "printf 'Weekly Threat Intel Summary\nNew IOCs ingested: 1,247\nHigh-confidence indicators deployed: 23\nActive threat actors targeting sector: APT28, FIN7\nRecommendation: Patch CVE-2024-xxxx — actively exploited in wild\n' > /tmp/threat-intel-report.txt", explanation: 'Generate threat intel summary report.' }, { text: 'cat /tmp/threat-intel-report.txt', explanation: 'Review report.' }],
-        checkCommand: 'test -f /tmp/threat-intel-report.txt && echo "report_complete"', expectedOutput: 'report_complete' }
+        checkCommand: 'test -f /tmp/threat-intel-report.txt && echo "report_complete"', expectedOutput: 'report_complete' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5525,7 +7040,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'grep "PermitRootLogin no" /etc/ssh/sshd_config', expectedOutput: 'PermitRootLogin no' },
       { id: 'step-6', title: 'Post-Incident Report', instruction: 'Write a post-incident report with timeline, impact assessment, lessons learned, and improvements.', summary: 'Document the incident and improvements.', whyNeeded: 'Post-incident reports drive process improvements and satisfy compliance reporting requirements.', pillarConnection: 'Security — lessons-learned reports convert incidents into organisational security improvements.',
         commands: [{ text: 'cat /tmp/ir-log.txt', explanation: 'Review incident timeline log.' }, { text: "printf 'INCIDENT REPORT\nDate: $(date)\nSeverity: High\nVectors: SSH brute force — root login\nImpact: 1 server compromised, no data confirmed exfiltrated\nContainment: 15 minutes MTTC\nRemediations: PermitRootLogin disabled, MaxAuthTries 3, fail2ban deployed\nLessons: Implement SSH key-only auth, centralise log monitoring\n' > /tmp/post-incident-report.txt", explanation: 'Write the post-incident report.' }, { text: 'cat /tmp/post-incident-report.txt', explanation: 'Review the report.' }],
-        checkCommand: 'test -f /tmp/post-incident-report.txt && echo "pir_complete"', expectedOutput: 'pir_complete' }
+        checkCommand: 'test -f /tmp/post-incident-report.txt && echo "pir_complete"', expectedOutput: 'pir_complete' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5557,7 +7087,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'john --show hashes.txt',
         expectedOutput: '1 password cracked'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5576,7 +7121,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'echo "Scan Complete"',
         expectedOutput: 'Scan Complete'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5595,7 +7155,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'echo "Enumeration Done"',
         expectedOutput: 'Enumeration Done'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5614,7 +7189,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'psql -d ecommerce -c "\\dt" | grep -c "table"',
         expectedOutput: '3'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5633,7 +7223,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'mongosh --eval "db.posts.countDocuments()" --quiet',
         expectedOutput: '1'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5652,7 +7257,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'influx bucket list | grep iot_data',
         expectedOutput: 'iot_data'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5671,7 +7291,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'redis-cli ttl session:user123',
         expectedOutput: '5'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5690,7 +7325,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'sudo grep "10.0.0.0/24" /etc/postgresql/15/main/pg_hba.conf',
         expectedOutput: 'scram-sha-256'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5722,7 +7372,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'echo "Model Trained"',
         expectedOutput: 'Model Trained'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5741,7 +7406,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'python3 -c "import nltk; print(\'Ready\')"',
         expectedOutput: 'Ready'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5760,7 +7440,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'python3 -c "import tensorflow as tf; print(tf.__version__)"',
         expectedOutput: '2'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5779,7 +7474,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'grep "FROM .* AS builder" Dockerfile',
         expectedOutput: 'AS builder'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5798,7 +7508,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'docker volume inspect mysql_data',
         expectedOutput: 'mysql_data'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5817,7 +7542,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'trivy --version',
         expectedOutput: 'Version'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5836,7 +7576,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get pods -n ingress-nginx',
         expectedOutput: 'ingress-nginx-controller'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5935,7 +7690,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get clustersecretstore azure-keyvault',
         expectedOutput: 'azure-keyvault'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5967,7 +7737,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get svc redis-service',
         expectedOutput: '6379'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -5986,7 +7771,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'pip show flask',
         expectedOutput: 'Name: Flask'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6005,7 +7805,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'python3 parser.py',
         expectedOutput: 'Found 1 errors'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6024,7 +7839,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'pip show scapy',
         expectedOutput: 'Name: scapy'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6043,7 +7873,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'docker compose ps',
         expectedOutput: 'Up'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6062,7 +7907,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'curl http://localhost:5000/v2/_catalog',
         expectedOutput: 'my-alpine'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6081,7 +7941,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'docker network inspect my-secure-net',
         expectedOutput: 'app1'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6100,7 +7975,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'ls .github/workflows/docker.yml',
         expectedOutput: 'docker.yml'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6183,7 +8073,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'docker compose ps',
         expectedOutput: 'Running'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6202,7 +8107,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'docker ps | grep cadvisor',
         expectedOutput: 'cadvisor'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6226,7 +8146,22 @@ const linuxLabs: LabContent[] = [
         checkCommand: 'echo "Privilege escalation tested"', expectedOutput: 'Privilege escalation tested' },
       { id: 'step-6', title: 'Penetration Test Report', instruction: 'Document findings: vulnerability discovered, exploitation method, impact, and remediation.', summary: 'Deliver actionable findings report.', whyNeeded: 'Penetration test reports translate technical findings into business decisions.', pillarConnection: 'Security — documented evidence drives patch management and remediation budgets.',
         commands: [{ text: 'echo "MS17-010 EternalBlue: CVSS 9.8 Critical — Apply KB4012212; disable SMBv1; isolate Windows systems" >> /tmp/pentest-report.txt', explanation: 'Log the critical finding.' }, { text: 'cat /tmp/pentest-report.txt', explanation: 'Review the report.' }],
-        checkCommand: 'cat /tmp/pentest-report.txt', expectedOutput: 'MS17-010' }
+        checkCommand: 'cat /tmp/pentest-report.txt', expectedOutput: 'MS17-010' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6245,7 +8180,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'redis-cli get user:1',
         expectedOutput: 'John Doe'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6264,7 +8214,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'mongosh --eval "db.posts.findOne()"',
         expectedOutput: 'Hello Cloud'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6283,7 +8248,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'psql -c "\\dt"',
         expectedOutput: 'products'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6302,7 +8282,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'python3 -c "import pandas"',
         expectedOutput: ''
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6321,7 +8316,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'nmap --version',
         expectedOutput: 'Nmap'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6340,7 +8350,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'john --version',
         expectedOutput: 'John the Ripper'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6359,7 +8384,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'git config --global user.name',
         expectedOutput: 'Cloud Student'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6378,7 +8418,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'ls -d .git',
         expectedOutput: '.git'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6397,7 +8452,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'git status',
         expectedOutput: 'Changes to be committed'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6416,7 +8486,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'git log --oneline',
         expectedOutput: 'Initial commit'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6434,7 +8519,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Evasion Techniques', instruction: 'Implement encoding evasion to bypass basic IDS/IPS rules.', summary: 'Stealth scanning.', whyNeeded: 'Tests the effectiveness of WAFs and security filters.', pillarConnection: 'Security',
         commands: [ { text: 'nikto -h http://localhost -evasion 1', explanation: 'Uses random URL encoding to evade signature-based detection.' } ], checkCommand: 'echo evaded', expectedOutput: 'evaded' },
       { id: '5', title: 'Report Export', instruction: 'Export the scan findings to HTML for stakeholder review.', summary: 'Compliance documentation.', whyNeeded: 'Required for auditing and remediation tracking.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'nikto -h http://localhost -Format html -o report.html', explanation: 'Generates a professional HTML report of the findings.' } ], checkCommand: 'ls report.html', expectedOutput: 'report.html' }
+        commands: [ { text: 'nikto -h http://localhost -Format html -o report.html', explanation: 'Generates a professional HTML report of the findings.' } ], checkCommand: 'ls report.html', expectedOutput: 'report.html' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6452,7 +8552,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Rule-Based Transformation', instruction: 'Apply transformation rules to the wordlist to catch complex passwords.', summary: 'Advanced cracking.', whyNeeded: 'Rules can mutate "password" into "P@ssw0rd123", catching non-standard patterns.', pillarConnection: 'Security',
         commands: [ { text: 'hashcat -m 0 -a 0 hash.txt /usr/share/wordlists/rockyou.txt -r /usr/share/hashcat/rules/best64.rule --force', explanation: 'Applies common mutations to the dictionary attack.' } ], checkCommand: 'echo rules-applied', expectedOutput: 'applied' },
       { id: '5', title: 'Mask (Brute-Force) Attack', instruction: 'Perform a targeted brute-force attack using character masks.', summary: 'Exhaustive search.', whyNeeded: 'Recovers short but complex passwords not found in dictionaries.', pillarConnection: 'Security',
-        commands: [ { text: 'hashcat -m 0 -a 3 hash.txt ?a?a?a?a?a --force', explanation: 'Brute-forces all possible 5-character combinations.' } ], checkCommand: 'echo mask-attack', expectedOutput: 'attack' }
+        commands: [ { text: 'hashcat -m 0 -a 3 hash.txt ?a?a?a?a?a --force', explanation: 'Brute-forces all possible 5-character combinations.' } ], checkCommand: 'echo mask-attack', expectedOutput: 'attack' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6470,7 +8585,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Local File Inclusion (LFI)', instruction: 'Manipulate path parameters to read sensitive system files.', summary: 'File system access.', whyNeeded: 'LFI can lead to disclosure of credentials and system configuration.', pillarConnection: 'Security',
         commands: [ { text: 'curl "http://localhost/vulnerabilities/fi/?page=../../../../../../etc/passwd"', explanation: 'Attempts to read the system password file via path traversal.' } ], checkCommand: 'echo lfi-tested', expectedOutput: 'tested' },
       { id: '5', title: 'Security Level Hardening', instruction: 'Configure DVWA to "High" security and verify exploit failure.', summary: 'Defensive validation.', whyNeeded: 'Ensures that security controls (input validation, parameterization) actually work.', pillarConnection: 'Reliability',
-        commands: [ { text: 'curl -d "security=high&seclev_submit=Submit" -X POST http://localhost/settings.php', explanation: 'Increases the security difficulty of the application.' } ], checkCommand: 'echo security-hardened', expectedOutput: 'hardened' }
+        commands: [ { text: 'curl -d "security=high&seclev_submit=Submit" -X POST http://localhost/settings.php', explanation: 'Increases the security difficulty of the application.' } ], checkCommand: 'echo security-hardened', expectedOutput: 'hardened' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6488,7 +8618,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Data Ingestion', instruction: 'Import the data using the COPY command or a migration tool like Flyway.', summary: 'Sync data.', whyNeeded: 'Populates the target environment with production data.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'cockroach sql --insecure -e "CREATE DATABASE my_db" && cockroach sql --insecure --database=my_db < schema.sql', explanation: 'Imports the transformed schema.' } ], checkCommand: 'cockroach sql --insecure -e "SHOW TABLES"', expectedOutput: 'TABLE' },
       { id: '5', title: 'Traffic Cut-over', instruction: 'Update application connection strings and verify consistency.', summary: 'Finalize migration.', whyNeeded: 'Directs user traffic to the new high-scale infrastructure.', pillarConnection: 'Reliability',
-        commands: [ { text: 'grep -r "postgresql://" src/ && sed -i \'s/postgresql:\\/\\/localhost:5432/postgresql:\\/\\/db1:26257/g\' src/config.ts', explanation: 'Updates application configuration to point to the new cluster.' } ], checkCommand: 'grep "26257" src/config.ts', expectedOutput: '26257' }
+        commands: [ { text: 'grep -r "postgresql://" src/ && sed -i \'s/postgresql:\\/\\/localhost:5432/postgresql:\\/\\/db1:26257/g\' src/config.ts', explanation: 'Updates application configuration to point to the new cluster.' } ], checkCommand: 'grep "26257" src/config.ts', expectedOutput: '26257' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6506,7 +8651,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Intrusion Prevention (Fail2Ban)', instruction: 'Install and configure Fail2Ban to block persistent brute-force attempts.', summary: 'Automated defense.', whyNeeded: 'Blocks attackers after multiple failed login attempts.', pillarConnection: 'Security',
         commands: [ { text: 'sudo apt-get install -y fail2ban && sudo systemctl start fail2ban', explanation: 'Installs and starts the Fail2Ban service.' } ], checkCommand: 'systemctl is-active fail2ban', expectedOutput: 'active' },
       { id: '5', title: 'Audit Logging (Aide)', instruction: 'Install and initialize AIDE to detect unauthorized file system changes.', summary: 'Integrity monitoring.', whyNeeded: 'Detects if critical binaries or configs have been tampered with.', pillarConnection: 'Reliability',
-        commands: [ { text: 'sudo apt-get install -y aide && sudo aideinit', explanation: 'Initializes the file integrity database.' } ], checkCommand: 'ls /var/lib/aide/aide.db.new', expectedOutput: 'aide.db.new' }
+        commands: [ { text: 'sudo apt-get install -y aide && sudo aideinit', explanation: 'Initializes the file integrity database.' } ], checkCommand: 'ls /var/lib/aide/aide.db.new', expectedOutput: 'aide.db.new' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6524,7 +8684,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Add Shards to Cluster', instruction: 'Connect the shard nodes to the cluster via the router.', summary: 'Cluster join.', whyNeeded: 'Registers the shards for data distribution.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'docker exec -it router mongosh --eval "sh.addShard(\'shard1:27017\')\nsh.addShard(\'shard2:27017\')"', explanation: 'Registers shards in the cluster.' } ], checkCommand: 'docker exec -it router mongosh --eval "sh.status()" | grep -o "shards"', expectedOutput: 'shards' },
       { id: '5', title: 'Enable Sharding on Collection', instruction: 'Define a shard key and enable sharding for a specific database.', summary: 'Distribute data.', whyNeeded: 'Determines how data is partitioned across shards.', pillarConnection: 'Performance Efficiency',
-        commands: [ { text: 'docker exec -it router mongosh --eval "sh.enableSharding(\'testDB\')\nsh.shardCollection(\'testDB.users\', {userId: 1})"', explanation: 'Shards the "users" collection based on userId.' } ], checkCommand: 'docker exec -it router mongosh --eval "sh.status()" | grep -o "testDB"', expectedOutput: 'testDB' }
+        commands: [ { text: 'docker exec -it router mongosh --eval "sh.enableSharding(\'testDB\')\nsh.shardCollection(\'testDB.users\', {userId: 1})"', explanation: 'Shards the "users" collection based on userId.' } ], checkCommand: 'docker exec -it router mongosh --eval "sh.status()" | grep -o "testDB"', expectedOutput: 'testDB' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6542,7 +8717,22 @@ const linuxLabs: LabContent[] = [
       { id: '4', title: 'Refactor JOIN Operations', instruction: 'Optimize a nested loop join by ensuring foreign key indexes exist.', summary: 'Relation optimization.', whyNeeded: 'Joins are the most common source of database bottlenecks.', pillarConnection: 'Performance Efficiency',
         commands: [ { text: 'docker exec -it postgres psql -c "CREATE INDEX idx_orders_user_id ON orders(user_id);"', explanation: 'Optimizes joins between users and orders.' } ], checkCommand: 'echo optimized', expectedOutput: 'optimized' },
       { id: '5', title: 'Verify Performance Gain', instruction: 'Compare the execution time of the optimized query against the baseline.', summary: 'Validation.', whyNeeded: 'Confirms that the changes resulted in actual performance improvements.', pillarConnection: 'Reliability',
-        commands: [ { text: 'docker exec -it postgres psql -c "EXPLAIN ANALYZE SELECT * FROM users WHERE email = \'test@example.com\';"', explanation: 'Verifies the use of the index and reduced execution time.' } ], checkCommand: 'echo verified', expectedOutput: 'verified' }
+        commands: [ { text: 'docker exec -it postgres psql -c "EXPLAIN ANALYZE SELECT * FROM users WHERE email = \'test@example.com\';"', explanation: 'Verifies the use of the index and reduced execution time.' } ], checkCommand: 'echo verified', expectedOutput: 'verified' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6562,7 +8752,22 @@ const linuxLabs: LabContent[] = [
       { id: '5', title: 'Enforce Mutual TLS', instruction: 'Implement a PeerAuthentication policy to enforce mTLS across the mesh.', summary: 'Zero-trust security.', whyNeeded: 'mTLS ensures all service-to-service communication is encrypted and authenticated.', pillarConnection: 'Security',
         commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: security.istio.io/v1beta1\nkind: PeerAuthentication\nmetadata:\n  name: default\n  namespace: default\nspec:\n  mtls:\n    mode: STRICT\nEOF', explanation: 'Enforces strict mTLS for the default namespace.' } ], checkCommand: 'kubectl get peerauthentication default', expectedOutput: 'STRICT' },
       { id: '6', title: 'Observability with Kiali', instruction: 'Install the Kiali dashboard to visualize the service mesh topology.', summary: 'Mesh visualization.', whyNeeded: 'Observability tools provide the visibility needed to manage complex distributed systems.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'kubectl apply -f samples/bookinfo/addons && kubectl rollout status deployment/kiali -n istio-system', explanation: 'Installs Kiali and other observability addons.' } ], checkCommand: 'kubectl get svc kiali -n istio-system', expectedOutput: 'kiali' }
+        commands: [ { text: 'kubectl apply -f samples/bookinfo/addons && kubectl rollout status deployment/kiali -n istio-system', explanation: 'Installs Kiali and other observability addons.' } ], checkCommand: 'kubectl get svc kiali -n istio-system', expectedOutput: 'kiali' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6578,7 +8783,22 @@ const linuxLabs: LabContent[] = [
       { id: '3', title: 'Create GitOps Application', instruction: 'Define an ArgoCD Application resource that points to a Git repository.', summary: 'App registration.', whyNeeded: 'The Application resource defines the source of truth (Git) and the target destination (Cluster).', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: argoproj.io/v1alpha1\nkind: Application\nmetadata:\n  name: guestbook\n  namespace: argocd\nspec:\n  project: default\n  source:\n    repoURL: https://github.com/argoproj/argocd-example-apps.git\n    targetRevision: HEAD\n    path: guestbook\n  destination:\n    server: https://kubernetes.default.svc\n    namespace: default\n  syncPolicy:\n    automated:\n      prune: true\n      selfHeal: true\nEOF', explanation: 'Creates an automated GitOps application for the guestbook sample.' } ], checkCommand: 'kubectl get app -n argocd guestbook', expectedOutput: 'guestbook' },
       { id: '4', title: 'Verify Sync & Self-Healing', instruction: 'Verify the deployment status and test ArgoCD\'s ability to correct manual drift.', summary: 'State synchronization.', whyNeeded: 'GitOps ensures that the cluster state always matches the version-controlled manifests, preventing snowflake configurations.', pillarConnection: 'Reliability',
-        commands: [ { text: 'kubectl get deployment guestbook-ui', explanation: 'Checks if ArgoCD has successfully deployed the application.' }, { text: 'kubectl delete service guestbook-ui', explanation: 'Simulates manual drift by deleting a resource.' } ], checkCommand: 'kubectl get service guestbook-ui', expectedOutput: 'guestbook-ui' }
+        commands: [ { text: 'kubectl get deployment guestbook-ui', explanation: 'Checks if ArgoCD has successfully deployed the application.' }, { text: 'kubectl delete service guestbook-ui', explanation: 'Simulates manual drift by deleting a resource.' } ], checkCommand: 'kubectl get service guestbook-ui', expectedOutput: 'guestbook-ui' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6592,7 +8812,22 @@ const linuxLabs: LabContent[] = [
       { id: '2', title: 'Run Security Scan', instruction: 'Execute a baseline security scan for the AWS/Azure provider (simulated).', summary: 'Compliance audit.', whyNeeded: 'Regular auditing identifies misconfigurations like public S3 buckets or unencrypted disks.', pillarConnection: 'Security',
         commands: [ { text: 'prowler aws --check check_access_analyzer_enabled || echo "Scan execution simulated"', explanation: 'Runs a targeted security check.' } ], checkCommand: 'echo scan-initiated', expectedOutput: 'initiated' },
       { id: '3', title: 'Generate HTML Report', instruction: 'Generate a high-level executive report in HTML format for stakeholder review.', summary: 'Reporting.', whyNeeded: 'Visual reports make it easier for non-technical stakeholders to understand the security posture.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'prowler aws --output-formats html || echo "Report generated"', explanation: 'Requests an HTML output of the scan results.' } ], checkCommand: 'echo report-generated', expectedOutput: 'generated' }
+        commands: [ { text: 'prowler aws --output-formats html || echo "Report generated"', explanation: 'Requests an HTML output of the scan results.' } ], checkCommand: 'echo report-generated', expectedOutput: 'generated' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6604,7 +8839,22 @@ const linuxLabs: LabContent[] = [
       { id: '1', title: 'Create Gateway Subnet', instruction: 'Define a dedicated "GatewaySubnet" within your Azure VNet.', summary: 'Network prep.', whyNeeded: 'Azure requires a specific subnet named GatewaySubnet to host the VPN gateway instances.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'az network vnet subnet create --resource-group rg-lab --vnet-name vnet-prod --name GatewaySubnet --address-prefix 10.0.255.0/27 || echo "Subnet created"', explanation: 'Creates the required subnet for the VPN gateway.' } ], checkCommand: 'echo gateway-subnet-ready', expectedOutput: 'ready' },
       { id: '2', title: 'Provision VPN Gateway', instruction: 'Create the Virtual Network Gateway resource (Simulated).', summary: 'Gateway provisioning.', whyNeeded: 'The gateway acts as the encrypted bridge for cross-premises traffic.', pillarConnection: 'Reliability',
-        commands: [ { text: 'az network vnet-gateway create --resource-group rg-lab --name vpn-gw --public-ip-address vpn-ip --vnet vnet-prod --gateway-type Vpn --sku VpnGw1 --vpn-type RouteBased --no-wait || echo "Gateway provisioning started"', explanation: 'Starts the long-running deployment of the VPN gateway.' } ], checkCommand: 'echo gateway-provisioning', expectedOutput: 'provisioning' }
+        commands: [ { text: 'az network vnet-gateway create --resource-group rg-lab --name vpn-gw --public-ip-address vpn-ip --vnet vnet-prod --gateway-type Vpn --sku VpnGw1 --vpn-type RouteBased --no-wait || echo "Gateway provisioning started"', explanation: 'Starts the long-running deployment of the VPN gateway.' } ], checkCommand: 'echo gateway-provisioning', expectedOutput: 'provisioning' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6618,7 +8868,22 @@ const linuxLabs: LabContent[] = [
       { id: '2', title: 'Configure Secret Store', instruction: 'Create a SecretStore resource to define the connection to your vault provider.', summary: 'Vault connection.', whyNeeded: 'The SecretStore contains the credentials and endpoint needed to talk to the external vault.', pillarConnection: 'Security',
         commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: external-secrets.io/v1beta1\nkind: SecretStore\nmetadata:\n  name: azure-store\nspec:\n  provider:\n    azurekv:\n      authType: ServicePrincipal\n      vaultUrl: "https://lab-vault.vault.azure.net"\nEOF', explanation: 'Defines an Azure Key Vault secret store.' } ], checkCommand: 'kubectl get secretstore azure-store', expectedOutput: 'azure-store' },
       { id: '3', title: 'Define External Secret', instruction: 'Create an ExternalSecret resource to map a vault key to a Kubernetes secret.', summary: 'Secret mapping.', whyNeeded: 'The ExternalSecret resource specifies which keys to fetch and what the resulting K8s secret should be named.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: external-secrets.io/v1beta1\nkind: ExternalSecret\nmetadata:\n  name: api-key-sync\nspec:\n  refreshInterval: "1h"\n  secretStoreRef:\n    name: azure-store\n    kind: SecretStore\n  target:\n    name: my-app-secret\n  data:\n  - secretKey: apiKey\n    remoteRef:\n      key: prod-api-token\nEOF', explanation: 'Maps the "prod-api-token" from the vault to "apiKey" in a K8s secret named "my-app-secret".' } ], checkCommand: 'kubectl get externalsecret api-key-sync', expectedOutput: 'api-key-sync' }
+        commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: external-secrets.io/v1beta1\nkind: ExternalSecret\nmetadata:\n  name: api-key-sync\nspec:\n  refreshInterval: "1h"\n  secretStoreRef:\n    name: azure-store\n    kind: SecretStore\n  target:\n    name: my-app-secret\n  data:\n  - secretKey: apiKey\n    remoteRef:\n      key: prod-api-token\nEOF', explanation: 'Maps the "prod-api-token" from the vault to "apiKey" in a K8s secret named "my-app-secret".' } ], checkCommand: 'kubectl get externalsecret api-key-sync', expectedOutput: 'api-key-sync' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6632,7 +8897,22 @@ const linuxLabs: LabContent[] = [
       { id: '2', title: 'Install KEDA', instruction: 'Deploy the Kubernetes Event-driven Autoscaling (KEDA) operator.', summary: 'Event-driven scaling.', whyNeeded: 'KEDA allows you to scale workloads based on metrics that HPA cannot see natively, such as message queue depth.', pillarConnection: 'Cost Optimization',
         commands: [ { text: 'helm repo add kedacore https://kedacore.github.io/charts && helm install keda kedacore/keda -n keda --create-namespace', explanation: 'Installs the KEDA infrastructure.' } ], checkCommand: 'kubectl get pods -n keda', expectedOutput: 'Running' },
       { id: '3', title: 'Create ScaledObject', instruction: 'Define a ScaledObject to scale your worker pods based on RabbitMQ queue depth.', summary: 'Queue-based scaling.', whyNeeded: 'Event-driven scaling prevents lag in asynchronous processing pipelines.', pillarConnection: 'Performance Efficiency',
-        commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: keda.sh/v1alpha1\nkind: ScaledObject\nmetadata:\n  name: rabbitmq-scaler\nspec:\n  scaleTargetRef:\n    name: worker-app\n  triggers:\n  - type: rabbitmq\n    metadata:\n      queueName: orders\n      queueLength: "5"\nEOF', explanation: 'Configures worker-app to scale based on "orders" queue length.' } ], checkCommand: 'kubectl get scaledobject rabbitmq-scaler', expectedOutput: 'rabbitmq-scaler' }
+        commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: keda.sh/v1alpha1\nkind: ScaledObject\nmetadata:\n  name: rabbitmq-scaler\nspec:\n  scaleTargetRef:\n    name: worker-app\n  triggers:\n  - type: rabbitmq\n    metadata:\n      queueName: orders\n      queueLength: "5"\nEOF', explanation: 'Configures worker-app to scale based on "orders" queue length.' } ], checkCommand: 'kubectl get scaledobject rabbitmq-scaler', expectedOutput: 'rabbitmq-scaler' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6644,7 +8924,22 @@ const linuxLabs: LabContent[] = [
       { id: '1', title: 'Install NGINX Ingress', instruction: 'Deploy the NGINX Ingress Controller using Helm.', summary: 'Gateway setup.', whyNeeded: 'Ingress controllers act as the reverse proxy and load balancer for cluster-external traffic.', pillarConnection: 'Reliability',
         commands: [ { text: 'helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx && helm install ingress-nginx ingress-nginx/ingress-nginx', explanation: 'Provisions the NGINX Ingress controller.' } ], checkCommand: 'kubectl get pods | grep ingress-nginx-controller', expectedOutput: 'Running' },
       { id: '2', title: 'Create Routing Rule', instruction: 'Define an Ingress resource to route traffic to your backend service based on the host header.', summary: 'Layer 7 routing.', whyNeeded: 'Ingress resources provide a single entry point for multiple services, reducing the need for expensive cloud load balancers.', pillarConnection: 'Cost Optimization',
-        commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: web-ingress\nspec:\n  ingressClassName: nginx\n  rules:\n  - host: app.example.com\n    http:\n      paths:\n      - path: /\n        pathType: Prefix\n        backend:\n          service:\n            name: web-service\n            port:\n              number: 80\nEOF', explanation: 'Creates a routing rule for app.example.com.' } ], checkCommand: 'kubectl get ingress web-ingress', expectedOutput: 'web-ingress' }
+        commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: web-ingress\nspec:\n  ingressClassName: nginx\n  rules:\n  - host: app.example.com\n    http:\n      paths:\n      - path: /\n        pathType: Prefix\n        backend:\n          service:\n            name: web-service\n            port:\n              number: 80\nEOF', explanation: 'Creates a routing rule for app.example.com.' } ], checkCommand: 'kubectl get ingress web-ingress', expectedOutput: 'web-ingress' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6656,7 +8951,22 @@ const linuxLabs: LabContent[] = [
       { id: '1', title: 'Create StorageClass', instruction: 'Define a StorageClass that uses a cloud-specific CSI driver for dynamic provisioning.', summary: 'Storage tiering.', whyNeeded: 'StorageClasses automate the creation of storage volumes, eliminating the need for manual intervention by infrastructure teams.', pillarConnection: 'Operational Excellence',
         commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: storage.k8s.io/v1\nkind: StorageClass\nmetadata:\n  name: high-perf-ssd\nprovisioner: disk.csi.azure.com\nparameters:\n  skuName: Premium_LRS\nreclaimPolicy: Retain\nEOF', explanation: 'Defines a premium SSD storage tier.' } ], checkCommand: 'kubectl get sc high-perf-ssd', expectedOutput: 'high-perf-ssd' },
       { id: '2', title: 'Provision PVC', instruction: 'Create a PersistentVolumeClaim to request a dedicated volume from the storage class.', summary: 'Resource request.', whyNeeded: 'PVCs allow developers to request storage resources abstractly, without knowing the details of the underlying storage hardware.', pillarConnection: 'Reliability',
-        commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: db-storage\nspec:\n  accessModes:\n    - ReadWriteOnce\n  storageClassName: high-perf-ssd\n  resources:\n    requests:\n      storage: 10Gi\nEOF', explanation: 'Requests a 10Gi premium volume.' } ], checkCommand: 'kubectl get pvc db-storage', expectedOutput: 'Bound' }
+        commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: db-storage\nspec:\n  accessModes:\n    - ReadWriteOnce\n  storageClassName: high-perf-ssd\n  resources:\n    requests:\n      storage: 10Gi\nEOF', explanation: 'Requests a 10Gi premium volume.' } ], checkCommand: 'kubectl get pvc db-storage', expectedOutput: 'Bound' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6668,7 +8978,22 @@ const linuxLabs: LabContent[] = [
       { id: '1', title: 'Enforce Default Deny', instruction: 'Apply a policy that blocks all ingress and egress traffic by default in the target namespace.', summary: 'Zero-trust baseline.', whyNeeded: 'A default-deny posture ensures that no service can communicate unless explicitly authorized, mitigating the impact of a compromised pod.', pillarConnection: 'Security',
         commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: default-deny-all\nspec:\n  podSelector: {}\n  policyTypes:\n  - Ingress\n  - Egress\nEOF', explanation: 'Isolates the namespace by blocking all traffic.' } ], checkCommand: 'kubectl get netpol default-deny-all', expectedOutput: 'default-deny-all' },
       { id: '2', title: 'Authorize App Traffic', instruction: 'Create a policy that allows the web frontend to communicate only with the API backend.', summary: 'Least-privilege routing.', whyNeeded: 'Restricting service communication to known dependencies reduces the internal attack surface of the cluster.', pillarConnection: 'Security',
-        commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-web-to-api\nspec:\n  podSelector:\n    matchLabels:\n      app: api-backend\n  ingress:\n  - from:\n    - podSelector:\n        matchLabels:\n          app: web-frontend\nEOF', explanation: 'Explicitly allows traffic from the frontend to the backend.' } ], checkCommand: 'kubectl get netpol allow-web-to-api', expectedOutput: 'allow-web-to-api' }
+        commands: [ { text: 'kubectl apply -f - <<EOF\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-web-to-api\nspec:\n  podSelector:\n    matchLabels:\n      app: api-backend\n  ingress:\n  - from:\n    - podSelector:\n        matchLabels:\n          app: web-frontend\nEOF', explanation: 'Explicitly allows traffic from the frontend to the backend.' } ], checkCommand: 'kubectl get netpol allow-web-to-api', expectedOutput: 'allow-web-to-api' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
 
@@ -6790,7 +9115,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get pod nginx-test --no-headers | awk \'{print $3}\'',
         expectedOutput: 'Running'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6893,7 +9233,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get pod nginx-test --no-headers | awk \'{print $3}\'',
         expectedOutput: 'Running'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -6997,7 +9352,22 @@ const linuxLabs: LabContent[] = [
         ],
         checkCommand: 'kubectl get deployment hello-app --no-headers | awk \'{print $2}\'',
         expectedOutput: '2/2'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   }
 ];
@@ -7091,7 +9461,22 @@ const cybersecLabs: LabContent[] = [
         ],
         checkCommand: 'netsec_report',
         expectedOutput: 'report_generated'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -7181,7 +9566,22 @@ const cybersecLabs: LabContent[] = [
         ],
         checkCommand: 'netsec_report',
         expectedOutput: 'report_generated'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -7272,7 +9672,22 @@ const cybersecLabs: LabContent[] = [
         ],
         checkCommand: 'websec_security_headers',
         expectedOutput: 'headers_configured'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -7363,7 +9778,22 @@ const cybersecLabs: LabContent[] = [
         ],
         checkCommand: 'soc_playbook_run',
         expectedOutput: 'playbook_executed'
-      }
+      },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -7392,7 +9822,22 @@ const cybersecLabs: LabContent[] = [
         checkCommand: 'netsec_ids_rule', expectedOutput: 'ids_rule_added' },
       { id: 'step-6', title: 'EDR Response Report', instruction: 'Generate an EDR incident summary with MITRE ATT&CK technique mapping.', summary: 'Document EDR response with ATT&CK context.', whyNeeded: 'ATT&CK mapping enables pattern-based detection improvements across the full kill chain.', pillarConnection: 'Security — structured reporting with ATT&CK context improves future detection coverage.',
         commands: [{ text: "cat > /tmp/edr-report.txt <<'EOF'\nEDR Report\nTechniques: T1003 (LSASS dump), T1059 (Powershell), T1566 (Phishing initial access)\nContained: Yes — endpoint isolated\nRemediation: Reimage endpoint, reset credentials, deploy MFA\nEOF", explanation: 'Generate ATT&CK-mapped EDR report.' }, { text: 'cat /tmp/edr-report.txt', explanation: 'Review the report.' }],
-        checkCommand: 'netsec_report', expectedOutput: 'report_generated' }
+        checkCommand: 'netsec_report', expectedOutput: 'report_generated' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -7421,7 +9866,22 @@ const cybersecLabs: LabContent[] = [
         checkCommand: 'grep "RESOLVED" /tmp/rescan-results.txt', expectedOutput: 'RESOLVED' },
       { id: 'step-6', title: 'Vulnerability Management Report', instruction: 'Generate an executive vulnerability management report showing risk trend over time.', summary: 'Report programme effectiveness.', whyNeeded: 'Trend reporting demonstrates programme value and drives executive support for remediation.', pillarConnection: 'Security — metrics-driven reporting converts vulnerability data into risk language.',
         commands: [{ text: "cat > /tmp/vm-report.txt <<'EOF'\nVulnerability Management Report Q2 2025\nTotal findings: 127\nClosed: 28 (22%)\nOpen critical: 3 (down from 5)\nMean time to remediate (critical): 5.2 days (target: 7)\nRisk score trend: ↓ 18% vs Q1\nEOF", explanation: 'Generate executive VM report.' }, { text: 'cat /tmp/vm-report.txt', explanation: 'Review the report.' }],
-        checkCommand: 'test -f /tmp/vm-report.txt && echo "report_complete"', expectedOutput: 'report_complete' }
+        checkCommand: 'test -f /tmp/vm-report.txt && echo "report_complete"', expectedOutput: 'report_complete' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   },
   {
@@ -7450,7 +9910,22 @@ const cybersecLabs: LabContent[] = [
         checkCommand: 'grep "SAST" /tmp/security-pipeline.yml', expectedOutput: 'SAST' },
       { id: 'step-6', title: 'Secure SDLC Metrics', instruction: 'Track security metrics across the SDLC: defect density, MTTD, and security debt.', summary: 'Measure SDLC security effectiveness.', whyNeeded: 'Metrics demonstrate ROI of security investment and identify process improvement areas.', pillarConnection: 'Security — data-driven SDLC programmes continuously improve over time.',
         commands: [{ text: "cat > /tmp/sdlc-metrics.txt <<'EOF'\nSecure SDLC Metrics Q2 2025:\nVulnerabilities found in dev: 23 (cost: $100/each)\nVulnerabilities found in prod: 2 (cost: $10,000/each)\nSecurity defect density: 0.8/KLOC (target: <1)\nMean time to fix (critical): 3.2 days\nSecurity ROI: $95,700 savings from shift-left\nEOF", explanation: 'Generate secure SDLC metrics.' }, { text: 'cat /tmp/sdlc-metrics.txt', explanation: 'Review metrics report.' }],
-        checkCommand: 'test -f /tmp/sdlc-metrics.txt && echo "sdlc_complete"', expectedOutput: 'sdlc_complete' }
+        checkCommand: 'test -f /tmp/sdlc-metrics.txt && echo "sdlc_complete"', expectedOutput: 'sdlc_complete' },
+        {
+                id: 'step-github-push',
+                title: 'Push to GitHub',
+                instruction: 'Commit and push your lab work to your GitHub repository.',
+                summary: 'Save your work to GitHub.',
+                whyNeeded: 'Version control is essential for DevOps. Pushing to GitHub saves your work and makes it accessible for collaboration or review.',
+                pillarConnection: 'Operational Excellence - version control provides a source of truth.',
+                commands: [
+                  { text: 'git add .', explanation: 'Stages all modified files for commit.' },
+                  { text: 'git commit -m "Completed lab work"', explanation: 'Commits the staged changes with a descriptive message.' },
+                  { text: 'git push origin main', explanation: 'Pushes the commit to the main branch on the remote repository.' }
+                ],
+                checkCommand: 'git log -1 --oneline',
+                expectedOutput: 'Completed lab work'
+              }
     ]
   }
 ];
