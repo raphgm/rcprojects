@@ -329,19 +329,19 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ onStartLab, completedL
       </div>
 
       {/* Cybersecurity Quest Panel */}
-      <div className="mb-12 rounded-[2rem] border border-zinc-200 bg-white p-4 sm:p-6 shadow-sm relative z-10 overflow-hidden">
-        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-rose-500 via-orange-500 to-amber-400" />
+      <div className="mb-12 rounded-[2rem] border border-rose-100 bg-white p-4 sm:p-6 shadow-sm relative z-10 overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-rose-600 via-orange-500 to-amber-400" />
         <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.4fr] gap-6 lg:gap-8 items-stretch">
-          <div className="flex flex-col justify-between gap-6 rounded-3xl bg-zinc-950 p-6 text-white min-h-[300px]">
+          <div className="flex flex-col justify-between gap-6 rounded-3xl p-6 text-white min-h-[300px]" style={{background: 'linear-gradient(135deg, #1a0a0a 0%, #3b0a0a 50%, #1f0505 100%)'}}>
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-rose-200 border border-white/10">
-                <ShieldAlert className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-rose-200 border border-rose-500/30">
+                <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
                 Cybersecurity Quest Stack
               </div>
               <h2 className="mt-6 text-3xl sm:text-4xl font-black tracking-tight leading-none">
-                Pick the threat. Run the response.
+                Pick the threat.<br />Run the response.
               </h2>
-              <p className="mt-4 text-sm leading-6 text-zinc-300">
+              <p className="mt-4 text-sm leading-6 text-rose-100/70">
                 Ten scenario-driven security quests — from network recon to zero-trust audits. Each card maps to a hands-on lab with real tools.
               </p>
             </div>
@@ -349,7 +349,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ onStartLab, completedL
               type="button"
               onClick={() => selectedCyberProject && onStartLab(selectedCyberProject.id, selectedCyberProject.title)}
               disabled={!selectedCyberProject}
-              className="w-full sm:w-fit inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-black text-zinc-950 hover:bg-rose-100 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full sm:w-fit inline-flex items-center justify-center gap-2 rounded-xl bg-rose-500 px-5 py-3 text-sm font-black text-white hover:bg-rose-400 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
             >
               Start Selected Quest
               <ArrowUpRight className="w-4 h-4" />
@@ -357,8 +357,8 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ onStartLab, completedL
           </div>
 
           <div className="relative min-h-[340px] lg:min-h-[360px]">
-            <div className="absolute left-4 right-4 top-5 h-[300px] rounded-3xl bg-zinc-100 border border-zinc-200 rotate-[-2deg]" />
-            <div className="absolute left-8 right-2 top-10 h-[300px] rounded-3xl bg-rose-50 border border-rose-100 rotate-[2deg]" />
+            <div className="absolute left-4 right-4 top-5 h-[300px] rounded-3xl bg-rose-50 border border-rose-100 rotate-[-2deg]" />
+            <div className="absolute left-8 right-2 top-10 h-[300px] rounded-3xl bg-orange-50 border border-orange-100 rotate-[2deg]" />
             <div className="relative grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 max-h-[360px] overflow-y-auto pr-1">
               {cyberQuests.map((quest, index) => {
                 const project = projects.find(item => item.id === quest.projectId);
@@ -375,23 +375,24 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ onStartLab, completedL
                     onDoubleClick={() => project && onStartLab(project.id, project.title)}
                     className={`text-left rounded-2xl border p-4 min-h-[168px] flex flex-col justify-between transition-all shadow-sm ${
                       isSelected
-                        ? 'bg-zinc-950 text-white border-zinc-950 shadow-xl shadow-zinc-900/15 scale-[1.01]'
-                        : 'bg-white text-zinc-900 border-zinc-200 hover:border-rose-300 hover:-translate-y-0.5'
+                        ? 'text-white border-rose-900 shadow-xl shadow-rose-900/20 scale-[1.01]'
+                        : 'bg-white text-zinc-900 border-zinc-200 hover:border-rose-200 hover:-translate-y-0.5'
                     }`}
+                    style={isSelected ? {background: 'linear-gradient(135deg, #3b0a0a 0%, #7f1d1d 100%)'} : {}}
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3 mb-3">
-                        <span className={`rounded-full px-2.5 py-1 text-[9px] font-black uppercase tracking-wider ${isSelected ? 'bg-rose-400 text-zinc-950' : 'bg-rose-50 text-rose-700'}`}>
+                        <span className={`rounded-full px-2.5 py-1 text-[9px] font-black uppercase tracking-wider ${isSelected ? 'bg-rose-400 text-white' : 'bg-rose-50 text-rose-700'}`}>
                           {quest.signal}
                         </span>
                         {isCompleted && <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />}
                       </div>
                       <h3 className="text-base font-black leading-tight">{quest.title}</h3>
-                      <p className={`mt-2 text-xs leading-5 line-clamp-3 ${isSelected ? 'text-zinc-300' : 'text-zinc-500'}`}>
+                      <p className={`mt-2 text-xs leading-5 line-clamp-3 ${isSelected ? 'text-rose-100/80' : 'text-zinc-500'}`}>
                         {quest.prompt}
                       </p>
                     </div>
-                    <div className={`mt-4 text-[10px] font-black uppercase tracking-wider ${isSelected ? 'text-rose-200' : 'text-zinc-400'}`}>
+                    <div className={`mt-4 text-[10px] font-black uppercase tracking-wider ${isSelected ? 'text-rose-300' : 'text-zinc-400'}`}>
                       {quest.pressure}
                     </div>
                   </motion.button>
@@ -403,27 +404,27 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ onStartLab, completedL
       </div>
 
       {/* FinOps Quest Panel */}
-      <div className="mb-12 rounded-[2rem] border border-zinc-200 bg-white p-4 sm:p-6 shadow-sm relative z-10 overflow-hidden">
-        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-400 via-teal-500 to-cyan-400" />
+      <div className="mb-12 rounded-[2rem] border border-emerald-100 bg-white p-4 sm:p-6 shadow-sm relative z-10 overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400" />
         <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.4fr] gap-6 lg:gap-8 items-stretch">
-          <div className="flex flex-col justify-between gap-6 rounded-3xl bg-zinc-950 p-6 text-white min-h-[300px]">
+          <div className="flex flex-col justify-between gap-6 rounded-3xl p-6 text-white min-h-[300px]" style={{background: 'linear-gradient(135deg, #022c22 0%, #064e3b 50%, #065f46 100%)'}}>
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200 border border-white/10">
-                <DollarSign className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200 border border-emerald-500/30">
+                <DollarSign className="w-3.5 h-3.5 text-emerald-400" />
                 FinOps Quest Stack
               </div>
               <h2 className="mt-6 text-3xl sm:text-4xl font-black tracking-tight leading-none">
-                Find the waste. Reclaim the budget.
+                Find the waste.<br />Reclaim the budget.
               </h2>
-              <p className="mt-4 text-sm leading-6 text-zinc-300">
-                Four high-stakes cost optimisation quests across Kubernetes, AWS, and GCP. Every card is a real FinOps scenario with a measurable outcome.
+              <p className="mt-4 text-sm leading-6 text-emerald-100/70">
+                Four high-stakes cost optimisation quests across Kubernetes, AWS, and GCP — each with a measurable financial outcome.
               </p>
             </div>
             <button
               type="button"
               onClick={() => selectedFinopsProject && onStartLab(selectedFinopsProject.id, selectedFinopsProject.title)}
               disabled={!selectedFinopsProject}
-              className="w-full sm:w-fit inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-black text-zinc-950 hover:bg-emerald-100 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full sm:w-fit inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-3 text-sm font-black text-emerald-950 hover:bg-emerald-300 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
             >
               Start Selected Quest
               <ArrowUpRight className="w-4 h-4" />
@@ -431,8 +432,8 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ onStartLab, completedL
           </div>
 
           <div className="relative min-h-[260px]">
-            <div className="absolute left-4 right-4 top-5 h-[220px] rounded-3xl bg-zinc-100 border border-zinc-200 rotate-[-2deg]" />
-            <div className="absolute left-8 right-2 top-10 h-[220px] rounded-3xl bg-emerald-50 border border-emerald-100 rotate-[2deg]" />
+            <div className="absolute left-4 right-4 top-5 h-[220px] rounded-3xl bg-emerald-50 border border-emerald-100 rotate-[-2deg]" />
+            <div className="absolute left-8 right-2 top-10 h-[220px] rounded-3xl bg-teal-50 border border-teal-100 rotate-[2deg]" />
             <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-3 pr-1">
               {finopsQuests.map((quest, index) => {
                 const project = projects.find(item => item.id === quest.projectId);
@@ -449,23 +450,24 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ onStartLab, completedL
                     onDoubleClick={() => project && onStartLab(project.id, project.title)}
                     className={`text-left rounded-2xl border p-4 min-h-[168px] flex flex-col justify-between transition-all shadow-sm ${
                       isSelected
-                        ? 'bg-zinc-950 text-white border-zinc-950 shadow-xl shadow-zinc-900/15 scale-[1.01]'
-                        : 'bg-white text-zinc-900 border-zinc-200 hover:border-emerald-300 hover:-translate-y-0.5'
+                        ? 'text-white border-emerald-900 shadow-xl shadow-emerald-900/20 scale-[1.01]'
+                        : 'bg-white text-zinc-900 border-zinc-200 hover:border-emerald-200 hover:-translate-y-0.5'
                     }`}
+                    style={isSelected ? {background: 'linear-gradient(135deg, #022c22 0%, #064e3b 100%)'} : {}}
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3 mb-3">
-                        <span className={`rounded-full px-2.5 py-1 text-[9px] font-black uppercase tracking-wider ${isSelected ? 'bg-emerald-400 text-zinc-950' : 'bg-emerald-50 text-emerald-700'}`}>
+                        <span className={`rounded-full px-2.5 py-1 text-[9px] font-black uppercase tracking-wider ${isSelected ? 'bg-emerald-400 text-emerald-950' : 'bg-emerald-50 text-emerald-700'}`}>
                           {quest.signal}
                         </span>
                         {isCompleted && <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />}
                       </div>
                       <h3 className="text-base font-black leading-tight">{quest.title}</h3>
-                      <p className={`mt-2 text-xs leading-5 line-clamp-3 ${isSelected ? 'text-zinc-300' : 'text-zinc-500'}`}>
+                      <p className={`mt-2 text-xs leading-5 line-clamp-3 ${isSelected ? 'text-emerald-100/80' : 'text-zinc-500'}`}>
                         {quest.prompt}
                       </p>
                     </div>
-                    <div className={`mt-4 text-[10px] font-black uppercase tracking-wider ${isSelected ? 'text-emerald-200' : 'text-zinc-400'}`}>
+                    <div className={`mt-4 text-[10px] font-black uppercase tracking-wider ${isSelected ? 'text-emerald-300' : 'text-zinc-400'}`}>
                       {quest.pressure}
                     </div>
                   </motion.button>
