@@ -1140,7 +1140,7 @@ export const learningPaths: LearningPath[] = [
     icon: 'DollarSign',
     skills: 120,
     coursesCount: 3,
-    projectsCount: 15,
+    projectsCount: 4,
     description: 'Cloud bills can spiral out of control without the right discipline — FinOps fixes that. You\'ll learn how to analyse cloud spend across AWS, Azure, and GCP, right-size resources, implement tagging strategies, and build the collaborative culture between engineering, finance, and operations that keeps costs predictable and accountable.',
     color: 'bg-emerald-500',
     courses: [
