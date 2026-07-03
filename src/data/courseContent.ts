@@ -551,55 +551,532 @@ Prompt Engineering is the process of structuring text that can be interpreted an
     ]
   },
   {
+    courseId: 'finops-fundamentals',
+    lessons: [
+      {
+        id: 'finops-what-is',
+        title: 'What Is FinOps?',
+        content: `
+# FinOps: The Operating Model for Cloud Finance
+FinOps is a cultural practice and operational framework that brings financial accountability to the variable-spend model of cloud. It is not a tool — it is the discipline that makes cloud spending visible, predictable, and intentional.
+
+## The Three Personas
+- **Engineering**: Builds features, makes infrastructure decisions, often owns the most spend.
+- **Finance**: Needs predictable budgets, accruals, and forecasts. Speaks in cost centres and P&L.
+- **Business**: Cares about unit economics — cost per transaction, cost per customer, margin per product.
+
+FinOps is the bridge between these three worlds.
+
+## The FinOps Lifecycle
+Every FinOps practice operates in a continuous loop:
+1. **Inform** — Make costs visible. Who spent what, on what, when?
+2. **Optimise** — Reduce waste. Right-size, reserve, schedule, architect smarter.
+3. **Operate** — Embed cost awareness into daily workflows. Budgets, alerts, rituals.
+
+## Why It Matters
+Without FinOps, cloud bills grow faster than revenue. With FinOps, every dollar spent is a conscious business decision.
+        `,
+        task: 'Identify the three FinOps personas in your organisation and map one cloud cost decision each persona owns.',
+        demoType: 'terminal',
+        demoConfig: {
+          initialMessage: 'FinOps Fundamentals Sandbox. Explore cloud billing concepts.',
+          availableCommands: ['echo', 'cat', 'clear']
+        },
+        commands: [
+          { text: 'echo "FinOps Lifecycle: Inform → Optimise → Operate"', explanation: 'The three phases repeat continuously — there is no end state, only continuous improvement.' }
+        ]
+      },
+      {
+        id: 'finops-cloud-economics',
+        title: 'Cloud Economics and Unit Costs',
+        content: `
+# From Total Cost to Unit Economics
+Raw cloud bills tell you how much you spent. Unit economics tell you whether that spend was worth it.
+
+## Unit Cost Formula
+\`\`\`
+Unit Cost = Total Infrastructure Cost ÷ Business Units Produced
+\`\`\`
+Examples:
+- **SaaS**: Cost per active user per month
+- **E-commerce**: Cost per order processed
+- **API business**: Cost per 1,000 API calls
+
+## Total Cost of Ownership (TCO)
+TCO includes more than the cloud bill:
+- Compute + Storage + Networking
+- Engineering time to build and maintain
+- Licensing (databases, monitoring tools)
+- Support contracts
+
+## Shared Responsibility for Cost
+Cloud providers charge for what you use. But **what you use** is entirely your team's decision. Every architecture choice is a cost decision.
+        `,
+        task: 'Calculate the unit cost for a hypothetical service: $20,000/month compute, 500,000 transactions/month.',
+        demoType: 'terminal',
+        demoConfig: {
+          initialMessage: 'Unit Economics Calculator. Use Python or shell arithmetic.',
+          availableCommands: ['python3', 'echo', 'clear']
+        },
+        commands: [
+          { text: 'python3 -c "total=20000; units=500000; print(f\'Unit cost: ${total/units*1000:.4f} per 1,000 transactions\')"', explanation: 'Calculates the cost per 1,000 transactions from total monthly spend and transaction volume.' }
+        ]
+      },
+      {
+        id: 'finops-reading-bills',
+        title: 'Reading Cloud Bills Like an Engineer',
+        content: `
+# Anatomy of a Cloud Invoice
+
+## AWS Cost Structure
+AWS bills by service, region, and usage type. The Cost Explorer groups spend into:
+- **EC2**: Compute hours × instance price
+- **RDS**: Database instance hours + storage
+- **S3**: GB stored + requests + data transfer out
+- **Data Transfer**: The hidden multiplier — egress to the internet is almost always the biggest surprise
+
+## Common Bill Surprises
+| Line Item | Why It Surprises |
+|-----------|-----------------|
+| Data Transfer Out | Charged per GB leaving AWS to the internet |
+| NAT Gateway | Charged per hour + per GB processed |
+| CloudWatch Logs | Charged for ingestion + storage + queries |
+| Elastic IP (unused) | Charged when *not* attached to a running instance |
+
+## How to Read a Bill Forensically
+1. Sort by cost descending — focus on the top 5 line items first
+2. Compare month-over-month — identify what changed
+3. Check data transfer separately — it hides in many services
+        `,
+        task: 'Given this sample bill, identify the top cost driver and one item that represents likely waste.',
+        demoType: 'terminal',
+        demoConfig: {
+          initialMessage: 'AWS Bill Analysis Sandbox.',
+          availableCommands: ['cat', 'grep', 'sort', 'awk', 'python3', 'clear']
+        },
+        commands: [
+          { text: 'echo "EC2: $8200\\nS3: $900\\nEBS: $3700\\nCloudWatch: $1100\\nData Transfer: $2500" | sort -t$ -k2 -rn', explanation: 'Sorts the simulated bill by cost descending to immediately identify the highest-impact line item.' }
+        ]
+      }
+    ]
+  },
+  {
+    courseId: 'cloud-cost-optimization',
+    lessons: [
+      {
+        id: 'cco-finding-waste',
+        title: 'Module 1 — Finding Cloud Waste',
+        content: `
+# The Seven Categories of Cloud Waste
+
+Waste is not accidental — it is the natural consequence of moving fast without cost visibility. Understanding waste categories is the first step to eliminating them.
+
+## The Waste Taxonomy
+| Category | Description | Typical % of Bill |
+|----------|-------------|------------------|
+| **Idle VMs** | Instances running with <5% CPU utilisation | 15–25% |
+| **Zombie Storage** | EBS volumes, S3 buckets with zero reads for 30+ days | 8–12% |
+| **Old Snapshots** | Snapshots older than 90 days from deleted instances | 3–6% |
+| **Unattached Disks** | EBS volumes not attached to any instance | 4–8% |
+| **Orphaned Load Balancers** | ALBs/NLBs with no registered targets | 2–4% |
+| **Idle Elastic IPs** | EIPs not attached to a running instance | 1–2% |
+| **Oversized Kubernetes Nodes** | Node pools with consistent <30% utilisation | 10–20% |
+
+## Real-World Example
+A startup launched 45 EC2 instances for a Black Friday traffic spike. Traffic returned to normal within 72 hours, but only 8 instances were actually needed. The remaining 37 kept running.
+
+**Monthly waste: $5,800**
+**Annual waste: $69,600**
+
+This is the most common FinOps finding across organisations of every size.
+
+## The Detection Toolkit
+- **AWS**: Cost Explorer + Trusted Advisor + Compute Optimizer
+- **Azure**: Cost Management + Advisor Recommendations
+- **GCP**: Cloud Billing + Recommender API
+- **Multi-cloud**: Kubecost, Infracost, CloudHealth
+        `,
+        task: 'Use AWS CLI to list EC2 instances with CPU utilisation below 5% over the last 7 days.',
+        demoType: 'terminal',
+        demoConfig: {
+          initialMessage: 'Cloud Waste Detection Sandbox. Query AWS for idle resources.',
+          availableCommands: ['aws', 'python3', 'jq', 'clear']
+        },
+        commands: [
+          { text: 'aws ec2 describe-instances --filters "Name=instance-state-name,Values=running" --query "Reservations[*].Instances[*].{ID:InstanceId,Type:InstanceType,Launch:LaunchTime}" --output table', explanation: 'Lists all running EC2 instances with their ID, type, and launch date — the starting point for an idle resource audit.' },
+          { text: 'aws cloudwatch get-metric-statistics --metric-name CPUUtilization --namespace AWS/EC2 --period 86400 --statistics Average --start-time $(date -d "-7 days" +%Y-%m-%dT%H:%M:%S) --end-time $(date +%Y-%m-%dT%H:%M:%S) --dimensions Name=InstanceId,Value=i-EXAMPLE', explanation: 'Retrieves 7-day average CPU utilisation for a specific instance. Replace i-EXAMPLE with a real instance ID from the previous command.' }
+        ]
+      },
+      {
+        id: 'cco-rightsizing',
+        title: 'Module 2 — Rightsizing Compute',
+        content: `
+# Rightsizing: Paying for What You Use
+
+Over-provisioning is the most universal cloud cost problem. Teams request large instances "just in case" — and the instances run at 10% utilisation for years.
+
+## The Rightsizing Process
+1. **Measure** — Collect 2–4 weeks of CPU, memory, and network metrics
+2. **Analyse** — Identify p95 utilisation (not average — you need headroom for spikes)
+3. **Recommend** — Select the smallest instance that satisfies the p95 + 20% headroom rule
+4. **Test** — Deploy the smaller instance to staging, run load tests
+5. **Implement** — Replace production instances during a maintenance window
+
+## Instance Family Guidance
+| Workload | Recommended Family | Why |
+|----------|-------------------|-----|
+| Web servers | t3/t4g (burstable) | Low baseline, burst on demand |
+| Databases | r6i (memory-optimised) | High RAM-to-CPU ratio |
+| Data processing | c6i (compute-optimised) | High CPU-to-RAM ratio |
+| ML inference | g4dn (GPU) | GPU throughput |
+
+## AWS Compute Optimizer
+AWS Compute Optimizer uses ML to analyse CloudWatch metrics and recommend optimal instance types. It automatically considers CPU, memory, disk, and network utilisation patterns.
+        `,
+        task: 'Enable AWS Compute Optimizer and retrieve rightsizing recommendations for EC2.',
+        demoType: 'terminal',
+        demoConfig: {
+          initialMessage: 'Rightsizing Analysis Sandbox.',
+          availableCommands: ['aws', 'python3', 'jq', 'clear']
+        },
+        commands: [
+          { text: 'aws compute-optimizer opt-in --status Active', explanation: 'Enables Compute Optimizer for the account. It begins collecting CloudWatch metrics and generates recommendations within 12–24 hours.' },
+          { text: 'aws compute-optimizer get-ec2-instance-recommendations --query "instanceRecommendations[*].{Instance:instanceArn,Finding:finding,CurrentType:currentInstanceType,Recommended:recommendationOptions[0].instanceType,MonthlySavings:recommendationOptions[0].estimatedMonthlySavings.value}" --output table', explanation: 'Retrieves EC2 rightsizing recommendations showing current type, recommended type, and monthly savings estimate.' }
+        ]
+      },
+      {
+        id: 'cco-reserved-savings',
+        title: 'Module 3 — Reserved Instances and Savings Plans',
+        content: `
+# Commitment-Based Discounts: The Biggest Lever in AWS Cost Optimisation
+
+On-Demand pricing is the most expensive way to run stable workloads. AWS, Azure, and GCP all offer significant discounts for committing to use resources.
+
+## AWS Discount Options Compared
+| Option | Discount | Flexibility | Best For |
+|--------|----------|-------------|---------|
+| **Savings Plans (Compute)** | Up to 66% | Highest — any EC2 family, region, OS | Variable workloads |
+| **Savings Plans (EC2)** | Up to 72% | Medium — specific family, region | Stable workloads |
+| **Reserved Instances (Standard)** | Up to 72% | Low — specific instance type | Predictable databases |
+| **Reserved Instances (Convertible)** | Up to 54% | Medium — can exchange type | Growing workloads |
+| **Spot Instances** | Up to 90% | None — can be interrupted | Batch, stateless, CI/CD |
+
+## The 3-Step Commitment Strategy
+1. **Identify your baseline** — What is the minimum compute you will always need? (Use the bottom of your cost graph)
+2. **Cover the baseline with 1-year Savings Plans** — Safe commitment with high discount
+3. **Cover spikes with On-Demand or Spot** — Pay full price only for variable capacity
+
+## Common Mistake: Over-Committing
+Buying 3-year RIs for workloads that get migrated or shut down within 18 months is worse than On-Demand. Always start with 1-year commitments.
+        `,
+        task: 'Use the AWS CLI to check your current Savings Plans utilisation and identify unused capacity.',
+        demoType: 'terminal',
+        demoConfig: {
+          initialMessage: 'Savings Plans Analysis Sandbox.',
+          availableCommands: ['aws', 'python3', 'jq', 'clear']
+        },
+        commands: [
+          { text: 'aws savingsplans describe-savings-plans --query "savingsPlans[*].{ID:savingsPlanId,Type:savingsPlanType,Commitment:commitment,Status:status,End:end}" --output table', explanation: 'Lists all active Savings Plans with their type, hourly commitment, and expiry date.' },
+          { text: 'aws ce get-savings-plans-utilization --time-period Start=$(date -d "-30 days" +%Y-%m-%d),End=$(date +%Y-%m-%d) --query "total.utilization"', explanation: 'Returns the utilisation percentage for all Savings Plans over the last 30 days. Below 80% means you over-committed.' }
+        ]
+      },
+      {
+        id: 'cco-tagging-strategy',
+        title: 'Module 4 — Tagging Strategy for Cost Allocation',
+        content: `
+# Tags: The Foundation of Cost Accountability
+
+Without tags, cloud costs are a black box. With a consistent tagging strategy, you can answer "which team, product, and environment is driving this cost?" down to the individual resource.
+
+## The Minimum Viable Tag Set
+| Tag Key | Example Values | Purpose |
+|---------|---------------|---------|
+| \`team\` | platform, backend, data | Owner accountability |
+| \`environment\` | prod, staging, dev, sandbox | Cost isolation by env |
+| \`product\` | checkout, recommendations, auth | Product-level P&L |
+| \`cost-centre\` | CC-1234 | Finance chargeback |
+| \`managed-by\` | terraform, helm, manual | Lifecycle management |
+
+## Enforcing Tags with AWS Config
+AWS Config Rules can detect and alert on resources missing required tags — preventing the untagged resource problem from accumulating.
+
+## Tag Policies in AWS Organizations
+AWS Organizations supports Tag Policies that define allowed values per tag key, preventing typos and inconsistencies that break cost allocation queries.
+
+## The Untagged Resource Problem
+Untagged resources appear as \`__unallocated__\` in Kubecost and as "No Tag" in AWS Cost Explorer. In most organisations, 20–40% of spend is unallocated on day one of a FinOps engagement.
+        `,
+        task: 'Audit your AWS environment for EC2 instances missing the "team" tag.',
+        demoType: 'terminal',
+        demoConfig: {
+          initialMessage: 'Tag Compliance Audit Sandbox.',
+          availableCommands: ['aws', 'python3', 'jq', 'clear']
+        },
+        commands: [
+          { text: 'aws ec2 describe-instances --query "Reservations[*].Instances[*].{ID:InstanceId,Tags:Tags}" --output json | python3 -c "import sys,json; instances=json.load(sys.stdin); untagged=[i[\'ID\'] for i in [item for sub in instances for item in sub] if not any(t[\'Key\']==\'team\' for t in (i[\'Tags\'] or []))]; print(f\'{len(untagged)} instances missing team tag:\'); [print(\' \',i) for i in untagged]"', explanation: 'Lists all EC2 instances that are missing the required "team" tag — the starting point for a tag remediation project.' }
+        ]
+      },
+      {
+        id: 'cco-budgets-alerts',
+        title: 'Module 5 — AWS Budgets and Cost Alerts',
+        content: `
+# Budgets: Turning Spend Visibility into Spend Control
+
+Cost dashboards are passive — you have to remember to look at them. Budgets are active — they alert you the moment you are on track to exceed a threshold.
+
+## AWS Budgets Types
+- **Cost Budget**: Alert when total spend exceeds $X
+- **Usage Budget**: Alert when EC2 hours or S3 GB exceeds a limit
+- **Reservation Budget**: Alert when RI utilisation drops below 80%
+- **Savings Plans Budget**: Alert when SP coverage drops below a target
+
+## Alert Thresholds Best Practice
+Configure alerts at three levels:
+1. **50% of budget** — Early warning. Something unexpected may be starting.
+2. **80% of budget** — Action required. Review and investigate.
+3. **100% of budget** — Breach. Escalate immediately.
+
+## Forecast-Based Alerts
+AWS Budgets can alert based on forecasted spend — not just actual spend. If AWS predicts you will spend $12,000 this month and your budget is $10,000, you get an alert on day 15 rather than day 31.
+
+## Integrating with Slack
+Use SNS + Lambda to forward budget breach emails to a Slack channel, putting cost alerts in the same channel as deployment alerts.
+        `,
+        task: 'Create an AWS Budget that alerts at 80% and 100% of a $10,000 monthly threshold.',
+        demoType: 'terminal',
+        demoConfig: {
+          initialMessage: 'AWS Budgets Configuration Sandbox.',
+          availableCommands: ['aws', 'cat', 'clear']
+        },
+        commands: [
+          { text: 'aws budgets create-budget --account-id $(aws sts get-caller-identity --query Account --output text) --budget \'{"BudgetName":"monthly-total","BudgetLimit":{"Amount":"10000","Unit":"USD"},"TimeUnit":"MONTHLY","BudgetType":"COST"}\' --notifications-with-subscribers \'[{"Notification":{"NotificationType":"ACTUAL","ComparisonOperator":"GREATER_THAN","Threshold":80},"Subscribers":[{"SubscriptionType":"EMAIL","Address":"finops@company.com"}]}]\'', explanation: 'Creates a $10,000 monthly budget with an 80% alert sent to finops@company.com. Add a second notification entry for 100% threshold.' }
+        ]
+      }
+    ]
+  },
+  {
     courseId: 'k8s-finops-mastery',
     lessons: [
       {
-        id: 'k8s-cost-visibility',
-        title: 'Kubernetes Cost Visibility',
+        id: 'kfm-cost-model',
+        title: 'Module 1 — The Kubernetes Cost Model',
         content: `
-# Visibility: The First Step in FinOps
-In Kubernetes, costs are often hidden behind shared resources. Gaining visibility is the "Inform" phase of the FinOps lifecycle.
+# How Kubernetes Costs Accumulate
 
-## Why Visibility Matters
-- **Accountability**: Assign costs to specific teams or projects.
-- **Budgeting**: Predict future spending based on current trends.
-- **Optimization**: Identify where resources are being wasted.
+Kubernetes introduces a fundamentally different cost model from traditional VMs. Understanding it is the prerequisite for every other FinOps action in a Kubernetes environment.
 
-## Tools for Visibility
-- **Kubecost**: Real-time cost monitoring and allocation.
-- **Cloud Provider Billing**: Azure Cost Management, Azure Advisor.
-- **Prometheus/Grafana**: Custom dashboards for resource usage.
+## The Cost Stack
+\`\`\`
+Cloud Bill
+  └── Node Pools (EC2, GKE nodes, AKS node pools)
+        └── Pods (scheduled onto nodes by the scheduler)
+              └── Containers (each with CPU/memory requests and limits)
+\`\`\`
+
+## The Three Cost Drivers
+1. **Node capacity purchased** — You pay for every node regardless of whether pods use it
+2. **Pod resource requests** — Requests determine scheduling; over-requesting wastes node capacity
+3. **Actual usage** — CPU and memory actually consumed, which is often far below requests
+
+## The Waste Gap
+\`\`\`
+Waste = (Requests - Actual Usage) × Node Price Per CPU-Hour
+\`\`\`
+In a typical cluster, requests are 3–5× actual usage. This means 60–80% of compute spend is wasted in an unoptimised cluster.
+
+## Why Kubernetes Costs Are Hard to See
+- One pod can consume resources from multiple nodes
+- Shared system pods (kube-proxy, coredns) have no clear owner
+- Network and storage costs attach to pods but bill at the node or account level
         `,
-        task: 'Explore the Kubecost dashboard in the lab to see cost allocation by namespace.',
+        task: 'Query your cluster\'s total allocatable CPU and memory, then compare to actual requests.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'Kubecost API Sandbox. Try querying for cost data.',
-          availableCommands: ['curl', 'kubectl', 'helm', 'clear']
-        }
+          initialMessage: 'Kubernetes Cost Model Sandbox.',
+          availableCommands: ['kubectl', 'python3', 'clear']
+        },
+        commands: [
+          { text: 'kubectl describe nodes | grep -A 5 "Allocated resources"', explanation: 'Shows the requested vs allocatable CPU and memory for every node — the key metrics for understanding cluster utilisation efficiency.' },
+          { text: 'kubectl top nodes', explanation: 'Shows actual real-time CPU and memory consumption per node, enabling comparison with the allocated (requested) values.' }
+        ]
       },
       {
-        id: 'k8s-resource-optimization',
-        title: 'Optimizing Kubernetes Resources',
+        id: 'kfm-namespaces',
+        title: 'Module 2 — Namespaces as Cost Boundaries',
         content: `
-# Optimization: Reducing Waste
-Once you have visibility, the next step is the "Optimize" phase. This involves adjusting resources to match actual demand.
+# Namespaces: The Primary Unit of Cost Allocation
 
-## Key Optimization Techniques
-1. **Right-sizing**: Adjusting CPU/Memory requests and limits based on actual usage.
-2. **Autoscaling**: Using HPA and VPA to scale pods dynamically.
-3. **Resource Quotas**: Enforcing boundaries at the namespace level.
-4. **Spot Instances**: Using cheaper, preemptible nodes for non-critical workloads.
+In Kubernetes, the namespace is the natural boundary for cost ownership. Every FinOps chargeback model starts by assigning costs to namespaces and then mapping namespaces to teams or products.
 
-## Resource Quotas and LimitRanges
-- **ResourceQuotas**: Limit the total resources a namespace can consume.
-- **LimitRanges**: Enforce default and max/min resource settings for individual pods.
+## Namespace Cost Isolation
+- One namespace per team enables per-team cost reporting
+- One namespace per product enables per-product P&L
+- Combining both with labels enables multi-dimensional analysis
+
+## Namespace-Level Controls
+| Control | Purpose | FinOps Impact |
+|---------|---------|---------------|
+| ResourceQuota | Hard ceiling on total namespace resources | Prevents overspend |
+| LimitRange | Default requests/limits per container | Prevents unguarded pods |
+| NetworkPolicy | Controls egress (data transfer costs) | Reduces networking waste |
+
+## Cost Allocation Hierarchy
+\`\`\`
+Organisation
+  └── Business Unit (label: division)
+        └── Team (namespace)
+              └── Service (deployment)
+                    └── Container
+\`\`\`
         `,
-        task: 'Apply a ResourceQuota to the "dev" namespace and verify it is enforced.',
+        task: 'Create two namespaces (production, staging) with ResourceQuotas and verify they are active.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'Kubernetes Optimization Sandbox. Try applying quotas.',
-          availableCommands: ['kubectl', 'apply', 'describe', 'clear']
-        }
+          initialMessage: 'Namespace Cost Allocation Sandbox.',
+          availableCommands: ['kubectl', 'cat', 'clear']
+        },
+        commands: [
+          { text: 'kubectl create namespace production && kubectl create namespace staging', explanation: 'Creates both namespaces. In a real cluster, these would be provisioned through GitOps (ArgoCD or Flux) with quotas applied as part of the namespace manifest.' },
+          { text: 'kubectl get namespaces --show-labels', explanation: 'Lists all namespaces with their labels — the metadata that drives cost allocation queries in tools like Kubecost.' }
+        ]
+      },
+      {
+        id: 'kfm-kubecost',
+        title: 'Module 9 — Kubecost Deep Dive',
+        content: `
+# Kubecost: Real-Time Kubernetes Cost Visibility
+
+Kubecost is the industry-standard open-source tool for Kubernetes cost monitoring. It gives you per-namespace, per-deployment, per-pod, and per-container cost data in real time.
+
+## Architecture
+\`\`\`
+Kubecost Cost Analyzer
+  ├── Prometheus (metrics collection)
+  ├── Cloud Billing Integration (AWS Cost Explorer / Azure Billing API)
+  ├── Allocation Engine (maps metrics to cost)
+  └── API Server (HTTP API for querying cost data)
+\`\`\`
+
+## Key API Endpoints
+| Endpoint | Purpose |
+|----------|---------|
+| \`/model/allocation\` | Cost by namespace, label, deployment |
+| \`/model/savings/requestSizingV2\` | Rightsizing recommendations |
+| \`/model/savings/abandonedWorkloads\` | Idle workload detection |
+| \`/model/assets\` | Node and disk cost breakdown |
+
+## The Three FinOps Phases in Kubecost
+- **Inform**: Allocation dashboard — who spent what
+- **Optimise**: Savings recommendations — rightsizing, idle workloads
+- **Operate**: Budget alerts and anomaly detection
+        `,
+        task: 'Install Kubecost and query the allocation API to get namespace costs for the last 7 days.',
+        demoType: 'terminal',
+        demoConfig: {
+          initialMessage: 'Kubecost Installation Sandbox.',
+          availableCommands: ['helm', 'kubectl', 'curl', 'python3', 'clear']
+        },
+        commands: [
+          { text: 'helm repo add kubecost https://kubecost.github.io/cost-analyzer/ && helm repo update', explanation: 'Adds the official Kubecost Helm repository.' },
+          { text: 'helm install kubecost kubecost/cost-analyzer --namespace kubecost --create-namespace --set prometheus.server.retention=15d', explanation: 'Installs Kubecost with 15-day metric retention for historical cost analysis.' },
+          { text: 'kubectl wait --for=condition=Ready pod -l app=cost-analyzer -n kubecost --timeout=180s', explanation: 'Waits for the cost-analyzer pod to be fully ready before querying the API.' },
+          { text: 'kubectl port-forward deployment/kubecost-cost-analyzer 9090 -n kubecost &', explanation: 'Opens a background port-forward so the Kubecost HTTP API is reachable at localhost:9090.' },
+          { text: 'curl -s "http://localhost:9090/model/allocation?window=7d&aggregate=namespace&accumulate=true" | python3 -m json.tool | head -40', explanation: 'Queries 7 days of cost data aggregated by namespace and pretty-prints the first 40 lines of the JSON response.' }
+        ]
+      },
+      {
+        id: 'kfm-rightsizing',
+        title: 'Module 17 — Rightsizing Kubernetes Workloads',
+        content: `
+# Rightsizing: The Highest-ROI FinOps Action in Kubernetes
+
+The average Kubernetes cluster over-provisions CPU by 5× and memory by 2×. Rightsizing requests is the single action with the highest savings-to-effort ratio.
+
+## Why Over-Provisioning Happens
+- Developers set requests conservatively to avoid OOMKills
+- Once set, requests are rarely revisited
+- No feedback loop between billing and development teams
+- "It's in the cloud — it's cheap" cultural assumption
+
+## The Rightsizing Workflow
+1. Install VPA in recommendation mode (\`updateMode: Off\`)
+2. Wait 7+ days for usage histograms to stabilise
+3. Query VPA recommendations: \`kubectl describe vpa\`
+4. Or query Kubecost: \`/model/savings/requestSizingV2\`
+5. Apply recommendations via GitOps PR for review
+6. Monitor for 48h post-change, watching for CPU throttling or OOMKills
+
+## Target Utilisation
+Set requests targeting 65% utilisation:
+- Below 65%: Pod is over-provisioned, pay for unused capacity
+- Above 65%: Pod is right-sized, using most of what it requested
+- Above 85%: Pod is under-provisioned, risk of throttling
+
+## The Savings Formula
+\`\`\`
+Monthly Savings = (Current Requests - Target Requests) × CPU Price/hr × 730
+\`\`\`
+        `,
+        task: 'Apply a VPA in recommendation mode to a deployment and read the suggested resource values.',
+        demoType: 'terminal',
+        demoConfig: {
+          initialMessage: 'VPA Rightsizing Sandbox.',
+          availableCommands: ['kubectl', 'cat', 'clear']
+        },
+        commands: [
+          { text: 'kubectl apply -f - <<\'EOF\'\napiVersion: autoscaling.k8s.io/v1\nkind: VerticalPodAutoscaler\nmetadata:\n  name: my-app-vpa\nspec:\n  targetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: my-app\n  updatePolicy:\n    updateMode: "Off"\nEOF', explanation: 'Creates a VPA in Off mode. It analyses usage and emits recommendations without restarting pods.' },
+          { text: 'kubectl describe vpa my-app-vpa', explanation: 'Shows the VPA status including the recommendation section with suggested CPU request, CPU limit, memory request, and memory limit values.' }
+        ]
+      },
+      {
+        id: 'kfm-chargeback',
+        title: 'Module 14 — Chargeback and Showback',
+        content: `
+# Chargeback vs Showback: The Accountability Spectrum
+
+## Showback
+Show teams their cloud costs without financial consequences. The goal is awareness and behaviour change through visibility.
+- Low friction to implement
+- Does not require finance system integration
+- Best starting point for organisations new to FinOps
+
+## Chargeback
+Actually charge teams for their cloud consumption, typically by adjusting internal budget allocations or inter-department billing.
+- High accountability — teams feel costs directly
+- Requires label/namespace compliance (untagged resources can't be charged)
+- Needs finance system integration
+- FinOps maturity level: Crawl → Walk → **Run**
+
+## Building a Showback Report with Kubecost
+\`\`\`bash
+curl -s "http://localhost:9090/model/allocation?window=1M&aggregate=label:team&accumulate=true" \\
+  | python3 -c "
+import sys, json, csv
+data = json.load(sys.stdin)['data'][0]
+writer = csv.writer(open('showback.csv','w'))
+writer.writerow(['team','totalCost','cpuCost','ramCost'])
+for team, v in data.items():
+    writer.writerow([team, v['totalCost'], v['cpuCost'], v['ramCost']])
+print('Showback report written to showback.csv')
+"
+\`\`\`
+
+## The Business Value of Chargeback
+When teams receive a monthly invoice for their cloud consumption, engineering decisions change:
+- Developers delete test environments after use
+- Teams review idle workloads before sprints
+- Architecture reviews include cost as a first-class concern
+        `,
+        task: 'Generate a showback CSV report from Kubecost allocation data grouped by the "team" label.',
+        demoType: 'terminal',
+        demoConfig: {
+          initialMessage: 'Chargeback/Showback Report Sandbox.',
+          availableCommands: ['curl', 'python3', 'cat', 'clear']
+        },
+        commands: [
+          { text: 'curl -s "http://localhost:9090/model/allocation?window=7d&aggregate=label:team&accumulate=true" -o team-costs.json', explanation: 'Pulls 7-day cost data aggregated by the team label — the input for chargeback reporting.' },
+          { text: 'curl -s "http://localhost:9090/model/allocation?window=7d&aggregate=label:team&accumulate=true" -o team-costs.json && python3 -c "import json; d=json.load(open(\'team-costs.json\')); [print(f\'{t}: ${round(v[\'totalCost\'],2)}\') for t,v in d.get(\'data\',[{}])[0].items()]" 2>/dev/null || echo "Query allocation API first"', explanation: 'Prints a ranked team cost list from the saved allocation data.' }
+        ]
       }
     ]
   },
