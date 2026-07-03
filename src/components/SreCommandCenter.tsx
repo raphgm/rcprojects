@@ -33,6 +33,8 @@ export function SreCommandCenter({ onStartLab, completedLabs, xp }: SreCommandCe
   const [shake, setShake] = useState(false);
   const [activeQuestIndex, setActiveQuestIndex] = useState(0);
   const [activeDataQuestIndex, setActiveDataQuestIndex] = useState(0);
+  const [activeCyberQuestIndex, setActiveCyberQuestIndex] = useState(0);
+  const [activeFinOpsQuestIndex, setActiveFinOpsQuestIndex] = useState(0);
 
   // Live Terminal Logs
   const [logs, setLogs] = useState<string[]>([
@@ -290,15 +292,45 @@ export function SreCommandCenter({ onStartLab, completedLabs, xp }: SreCommandCe
     { id: 'pbi-dax-fund', title: 'KPI Engine Room', labTitle: 'DAX Fundamentals', signal: 'The dashboard needs reliable measures instead of static totals.', reward: '+ KPI velocity', accent: 'purple' }
   ];
 
+  const cyberQuests = [
+    { id: 'cyber-nmap-recon', title: 'Recon Operative', labTitle: 'Network Vulnerability Assessment with Nmap', signal: 'Security team needs a full port scan before the pen test window closes.', reward: '+ threat visibility', accent: 'rose' },
+    { id: 'cyber-snort-ids', title: 'Intrusion Watchdog', labTitle: 'Intrusion Detection with Snort IDS', signal: 'Anomalous packets are flowing through the perimeter with no detection coverage.', reward: '+ IDS coverage', accent: 'amber' },
+    { id: 'cyber-waf-config', title: 'WAF Firewall Setup', labTitle: 'Web Application Firewall Configuration', signal: 'The web tier has no WAF rules. SQL injection probes are already in the logs.', reward: '+ application defence', accent: 'purple' },
+    { id: 'cyber-siem-splunk', title: 'SIEM Command Post', labTitle: 'SIEM Setup with Splunk', signal: 'Logs are scattered across 12 services. Security team cannot correlate events.', reward: '+ log correlation', accent: 'cyan' },
+    { id: 'cyber-soc-playbook', title: 'SOC Incident Response', labTitle: 'SOC Analyst Playbook', signal: 'Incident response is ad hoc. A formal playbook is required before audit week.', reward: '+ response speed', accent: 'rose' },
+    { id: 'cyber-vuln-scan', title: 'Vulnerability Sweep', labTitle: 'OpenVAS Vulnerability Scanner', signal: 'Compliance team needs a full CVE scan report before the quarterly review.', reward: '+ compliance score', accent: 'emerald' },
+    { id: 'cyber-ssh-hardening', title: 'SSH Fortress', labTitle: 'SSH Hardening and Key Management', signal: 'Password auth is still enabled on 8 production servers. Close the gap now.', reward: '+ access control', accent: 'amber' },
+    { id: 'cyber-container-sec', title: 'Container Lockdown', labTitle: 'Container Security with Falco', signal: 'Runtime threats in the container layer are invisible without a syscall monitor.', reward: '+ runtime defence', accent: 'purple' }
+  ];
+
+  const finopsQuests = [
+    { id: '139', title: 'Cost Visibility Mission', labTitle: 'Kubernetes Cost Visibility with Kubecost', signal: 'SkillCloud Ltd. has zero K8s cost visibility. Deploy Kubecost before the board review.', reward: '+ cost transparency', accent: 'emerald' },
+    { id: '140', title: 'Quota Governance Run', labTitle: 'Optimizing Kubernetes Resource Quotas', signal: 'Dev namespace is running unconstrained. Apply quotas before the next sprint ships.', reward: '+ spend control', accent: 'cyan' },
+    { id: 'aws-cost-explorer', title: 'AWS Billing Audit', labTitle: 'AWS Cost Explorer Automation', signal: 'Finance needs a scripted monthly AWS cost breakdown — dashboards are not enough.', reward: '+ billing clarity', accent: 'amber' },
+    { id: 'gcp-billing-export', title: 'GCP BigQuery Export', labTitle: 'GCP Billing Export to BigQuery', signal: 'GCP costs are not queryable. Export to BigQuery before the FinOps review.', reward: '+ multi-cloud insight', accent: 'purple' },
+    { id: '139', title: 'Rightsizing Sprint', labTitle: 'CPU and Memory Rightsizing with Kubecost API', signal: 'Cluster is over-provisioned by 5x. Run the Kubecost requestSizingV2 API now.', reward: '+ $48/month saved', accent: 'rose' },
+    { id: '140', title: 'LimitRange Sweep', labTitle: 'LimitRange Default Injection', signal: 'Developers are shipping pods with no resource requests. Inject safe defaults.', reward: '+ cost predictability', accent: 'emerald' }
+  ];
+
   const activeQuest = devOpsQuests[activeQuestIndex];
   const activeDataQuest = dataQuests[activeDataQuestIndex];
+  const activeCyberQuest = cyberQuests[activeCyberQuestIndex];
+  const activeFinOpsQuest = finopsQuests[activeFinOpsQuestIndex];
   const completedQuestCount = devOpsQuests.filter(quest => completedLabs.includes(quest.id)).length;
   const completedDataQuestCount = dataQuests.filter(quest => completedLabs.includes(quest.id)).length;
+  const completedCyberQuestCount = cyberQuests.filter(quest => completedLabs.includes(quest.id)).length;
+  const completedFinOpsQuestCount = finopsQuests.filter(quest => completedLabs.includes(quest.id)).length;
   const browseQuest = (direction: -1 | 1) => {
     setActiveQuestIndex((currentIndex) => (currentIndex + direction + devOpsQuests.length) % devOpsQuests.length);
   };
   const browseDataQuest = (direction: -1 | 1) => {
     setActiveDataQuestIndex((currentIndex) => (currentIndex + direction + dataQuests.length) % dataQuests.length);
+  };
+  const browseCyberQuest = (direction: -1 | 1) => {
+    setActiveCyberQuestIndex((currentIndex) => (currentIndex + direction + cyberQuests.length) % cyberQuests.length);
+  };
+  const browseFinOpsQuest = (direction: -1 | 1) => {
+    setActiveFinOpsQuestIndex((currentIndex) => (currentIndex + direction + finopsQuests.length) % finopsQuests.length);
   };
   const accentClasses: Record<string, { border: string; text: string; bg: string; button: string; glow: string }> = {
     cyan: { border: 'border-cyan-500/40', text: 'text-cyan-400', bg: 'bg-cyan-950/20', button: 'bg-cyan-500 hover:bg-cyan-400', glow: 'shadow-cyan-500/20' },
@@ -747,8 +779,11 @@ export function SreCommandCenter({ onStartLab, completedLabs, xp }: SreCommandCe
         </div>
 
         {/* Analytics Quest Section */}
-        <div className="mt-10 border border-emerald-500/10 bg-[#0a0d14]/75 rounded-2xl p-6 backdrop-blur-md overflow-hidden">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div className="mt-10 relative border border-emerald-500/10 bg-[#0a0d14]/75 rounded-2xl p-6 backdrop-blur-md overflow-hidden">
+          {/* Ambient glow */}
+          <div aria-hidden className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-32 -right-24 w-96 h-96 rounded-full bg-cyan-500/10 blur-3xl" />
+          <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
                 <Database className="w-4 h-4 text-emerald-400" /> EXCEL & POWER BI QUESTS
@@ -771,7 +806,7 @@ export function SreCommandCenter({ onStartLab, completedLabs, xp }: SreCommandCe
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-5">
               <div className="relative min-h-72">
                 {[3, 2, 1].map((depth) => (
@@ -847,6 +882,226 @@ export function SreCommandCenter({ onStartLab, completedLabs, xp }: SreCommandCe
                 </div>
                 <button onClick={() => onStartLab(activeDataQuest.id, activeDataQuest.labTitle)} className={`px-5 py-2.5 ${accentClasses[activeDataQuest.accent].button} text-zinc-950 rounded-xl text-xs font-black hover:shadow-lg ${accentClasses[activeDataQuest.accent].glow} transition-all flex items-center justify-center gap-1 cursor-pointer uppercase tracking-wider`}>
                   Launch Analytics Quest <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Cybersecurity Quest Section */}
+        <div className="mt-10 relative border border-rose-500/15 rounded-2xl p-6 backdrop-blur-md overflow-hidden" style={{background: 'linear-gradient(135deg, #1a0a0a 0%, #12060a 50%, #0a0505 100%)'}}>
+          {/* Ambient glow */}
+          <div aria-hidden className="pointer-events-none absolute -top-24 -left-20 w-96 h-96 rounded-full bg-rose-500/20 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-32 -right-20 w-96 h-96 rounded-full bg-orange-500/10 blur-3xl" />
+          <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
+                <Shield className="w-4 h-4 text-rose-400" /> CYBERSECURITY QUESTS
+              </h3>
+              <div className="text-[9px] text-zinc-500 mt-1 uppercase tracking-wider">Threat detection, hardening, IDS, WAF, SIEM, and container security</div>
+            </div>
+            <div className="flex items-center gap-4">
+              <div className="text-right">
+                <div className="text-[9px] text-zinc-500 uppercase font-bold">Cleared</div>
+                <div className="text-xs font-black text-rose-400">{completedCyberQuestCount}/{cyberQuests.length}</div>
+              </div>
+              <div className="flex items-center gap-2">
+                <button type="button" onClick={() => browseCyberQuest(-1)} className="h-9 w-9 rounded-xl border border-zinc-800 bg-zinc-950/80 text-zinc-400 hover:text-rose-400 hover:border-rose-500/40 transition-colors flex items-center justify-center cursor-pointer" aria-label="Previous cyber quest card">
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button type="button" onClick={() => browseCyberQuest(1)} className="h-9 w-9 rounded-xl border border-zinc-800 bg-zinc-950/80 text-zinc-400 hover:text-rose-400 hover:border-rose-500/40 transition-colors flex items-center justify-center cursor-pointer" aria-label="Next cyber quest card">
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-5">
+              <div className="relative min-h-72">
+                {[3, 2, 1].map((depth) => (
+                  <div key={depth} className="absolute left-4 right-4 h-full rounded-2xl border border-rose-500/10 bg-zinc-950/50" style={{ top: `${depth * 9}px`, transform: `scale(${1 - depth * 0.022})`, opacity: 0.34 - depth * 0.07, zIndex: 3 - depth }} />
+                ))}
+                <AnimatePresence mode="wait">
+                  <motion.div key={activeCyberQuest.id} initial={{ opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -12, scale: 0.98 }} transition={{ duration: 0.18 }} className={`relative z-10 rounded-2xl border p-6 min-h-72 ${accentClasses[activeCyberQuest.accent].border} ${accentClasses[activeCyberQuest.accent].bg} shadow-2xl ${accentClasses[activeCyberQuest.accent].glow} ring-1 ring-rose-400/20`}>
+                    <div className="flex items-start justify-between gap-3 mb-5">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className={`w-12 h-12 rounded-2xl border ${accentClasses[activeCyberQuest.accent].border} ${accentClasses[activeCyberQuest.accent].bg} flex items-center justify-center shrink-0`}>
+                          {completedLabs.includes(activeCyberQuest.id) ? <CheckCircle className="w-5 h-5 text-emerald-400" /> : <Shield className={`w-5 h-5 ${accentClasses[activeCyberQuest.accent].text}`} />}
+                        </div>
+                        <div className="min-w-0">
+                          <div className={`text-[10px] font-black uppercase tracking-wider ${accentClasses[activeCyberQuest.accent].text}`}>Cyber Quest {activeCyberQuestIndex + 1}</div>
+                          <div className="text-xl font-black text-zinc-100 leading-tight">{activeCyberQuest.title}</div>
+                        </div>
+                      </div>
+                      <span className={`text-[8px] uppercase font-black px-2 py-1 rounded-full border ${completedLabs.includes(activeCyberQuest.id) ? 'border-emerald-500/30 text-emerald-400 bg-emerald-950/20' : 'border-zinc-700 text-zinc-500 bg-zinc-900/60'}`}>
+                        {completedLabs.includes(activeCyberQuest.id) ? 'Cleared' : 'Open'}
+                      </span>
+                    </div>
+
+                    <div className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider mb-1">Target Lab</div>
+                    <div className="text-sm text-zinc-200 font-black leading-snug mb-4">{activeCyberQuest.labTitle}</div>
+                    <p className="text-xs text-zinc-400 leading-relaxed mb-6">{activeCyberQuest.signal}</p>
+
+                    <div className="mt-auto pt-4 border-t border-zinc-800 flex items-center justify-between gap-3">
+                      <span className="text-[9px] text-zinc-500 uppercase font-bold">Reward: <span className={accentClasses[activeCyberQuest.accent].text}>{activeCyberQuest.reward}</span></span>
+                      <span className="text-[9px] text-rose-400 uppercase font-black">Selected</span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {cyberQuests.map((quest, index) => {
+                  const isActive = index === activeCyberQuestIndex;
+                  const isCompleted = completedLabs.includes(quest.id);
+                  const accent = accentClasses[quest.accent];
+
+                  return (
+                    <button key={quest.id} type="button" onClick={() => setActiveCyberQuestIndex(index)} aria-pressed={isActive} className={`text-left rounded-xl border px-3 py-2.5 transition-all duration-200 cursor-pointer ${isActive ? `${accent.border} bg-rose-950/20` : 'border-zinc-800 bg-zinc-950/60 hover:border-rose-500/25 hover:bg-zinc-900/80'}`}>
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <div className={`w-8 h-8 rounded-lg border ${accent.border} ${accent.bg} flex items-center justify-center shrink-0`}>
+                            {isCompleted ? <CheckCircle className="w-3.5 h-3.5 text-emerald-400" /> : <Shield className={`w-3.5 h-3.5 ${accent.text}`} />}
+                          </div>
+                          <div className="min-w-0">
+                            <div className={`text-[8px] font-black uppercase tracking-wider ${accent.text}`}>Cyber Quest {index + 1}</div>
+                            <div className="text-[10px] font-black text-zinc-200 truncate">{quest.title}</div>
+                          </div>
+                        </div>
+                        <span className={`text-[8px] uppercase font-black px-2 py-1 rounded-full border ${isCompleted ? 'border-emerald-500/30 text-emerald-400 bg-emerald-950/20' : 'border-zinc-700 text-zinc-500 bg-zinc-900/60'}`}>
+                          {isCompleted ? 'Cleared' : 'Open'}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center justify-center gap-1.5">
+                  {cyberQuests.map((quest, index) => {
+                    const isActive = index === activeCyberQuestIndex;
+                    const isCompleted = completedLabs.includes(quest.id);
+                    return (
+                      <button key={`${quest.id}-dot`} type="button" onClick={() => setActiveCyberQuestIndex(index)} className={`h-2 rounded-full transition-all cursor-pointer ${isActive ? 'w-6 bg-rose-400' : isCompleted ? 'w-2 bg-emerald-400/70 hover:bg-emerald-400' : 'w-2 bg-zinc-700 hover:bg-zinc-500'}`} aria-label={`Select cyber quest ${index + 1}`} />
+                    );
+                  })}
+                </div>
+                <button onClick={() => onStartLab(activeCyberQuest.id, activeCyberQuest.labTitle)} className={`px-5 py-2.5 ${accentClasses[activeCyberQuest.accent].button} text-zinc-950 rounded-xl text-xs font-black hover:shadow-lg ${accentClasses[activeCyberQuest.accent].glow} transition-all flex items-center justify-center gap-1 cursor-pointer uppercase tracking-wider`}>
+                  Launch Cyber Quest <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* FinOps Quest Section */}
+        <div className="mt-10 relative border border-emerald-500/15 rounded-2xl p-6 backdrop-blur-md overflow-hidden" style={{background: 'linear-gradient(135deg, #022c22 0%, #051f18 50%, #03110c 100%)'}}>
+          {/* Ambient glow */}
+          <div aria-hidden className="pointer-events-none absolute -top-24 -left-20 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-32 -right-20 w-96 h-96 rounded-full bg-teal-500/10 blur-3xl" />
+          <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                <DollarSign className="w-4 h-4 text-emerald-400" /> FINOPS COST QUESTS
+              </h3>
+              <div className="text-[9px] text-zinc-500 mt-1 uppercase tracking-wider">Kubecost, quotas, AWS Cost Explorer, GCP BigQuery billing exports</div>
+            </div>
+            <div className="flex items-center gap-4">
+              <div className="text-right">
+                <div className="text-[9px] text-zinc-500 uppercase font-bold">Cleared</div>
+                <div className="text-xs font-black text-emerald-400">{completedFinOpsQuestCount}/{finopsQuests.length}</div>
+              </div>
+              <div className="flex items-center gap-2">
+                <button type="button" onClick={() => browseFinOpsQuest(-1)} className="h-9 w-9 rounded-xl border border-zinc-800 bg-zinc-950/80 text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/40 transition-colors flex items-center justify-center cursor-pointer" aria-label="Previous finops quest card">
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button type="button" onClick={() => browseFinOpsQuest(1)} className="h-9 w-9 rounded-xl border border-zinc-800 bg-zinc-950/80 text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/40 transition-colors flex items-center justify-center cursor-pointer" aria-label="Next finops quest card">
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-5">
+              <div className="relative min-h-72">
+                {[3, 2, 1].map((depth) => (
+                  <div key={depth} className="absolute left-4 right-4 h-full rounded-2xl border border-emerald-500/10 bg-zinc-950/50" style={{ top: `${depth * 9}px`, transform: `scale(${1 - depth * 0.022})`, opacity: 0.34 - depth * 0.07, zIndex: 3 - depth }} />
+                ))}
+                <AnimatePresence mode="wait">
+                  <motion.div key={`${activeFinOpsQuest.id}-${activeFinOpsQuestIndex}`} initial={{ opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -12, scale: 0.98 }} transition={{ duration: 0.18 }} className={`relative z-10 rounded-2xl border p-6 min-h-72 ${accentClasses[activeFinOpsQuest.accent].border} ${accentClasses[activeFinOpsQuest.accent].bg} shadow-2xl ${accentClasses[activeFinOpsQuest.accent].glow} ring-1 ring-emerald-400/20`}>
+                    <div className="flex items-start justify-between gap-3 mb-5">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className={`w-12 h-12 rounded-2xl border ${accentClasses[activeFinOpsQuest.accent].border} ${accentClasses[activeFinOpsQuest.accent].bg} flex items-center justify-center shrink-0`}>
+                          {completedLabs.includes(activeFinOpsQuest.id) ? <CheckCircle className="w-5 h-5 text-emerald-400" /> : <DollarSign className={`w-5 h-5 ${accentClasses[activeFinOpsQuest.accent].text}`} />}
+                        </div>
+                        <div className="min-w-0">
+                          <div className={`text-[10px] font-black uppercase tracking-wider ${accentClasses[activeFinOpsQuest.accent].text}`}>FinOps Quest {activeFinOpsQuestIndex + 1}</div>
+                          <div className="text-xl font-black text-zinc-100 leading-tight">{activeFinOpsQuest.title}</div>
+                        </div>
+                      </div>
+                      <span className={`text-[8px] uppercase font-black px-2 py-1 rounded-full border ${completedLabs.includes(activeFinOpsQuest.id) ? 'border-emerald-500/30 text-emerald-400 bg-emerald-950/20' : 'border-zinc-700 text-zinc-500 bg-zinc-900/60'}`}>
+                        {completedLabs.includes(activeFinOpsQuest.id) ? 'Cleared' : 'Open'}
+                      </span>
+                    </div>
+
+                    <div className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider mb-1">Target Lab</div>
+                    <div className="text-sm text-zinc-200 font-black leading-snug mb-4">{activeFinOpsQuest.labTitle}</div>
+                    <p className="text-xs text-zinc-400 leading-relaxed mb-6">{activeFinOpsQuest.signal}</p>
+
+                    <div className="mt-auto pt-4 border-t border-zinc-800 flex items-center justify-between gap-3">
+                      <span className="text-[9px] text-zinc-500 uppercase font-bold">Reward: <span className={accentClasses[activeFinOpsQuest.accent].text}>{activeFinOpsQuest.reward}</span></span>
+                      <span className="text-[9px] text-emerald-400 uppercase font-black">Selected</span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {finopsQuests.map((quest, index) => {
+                  const isActive = index === activeFinOpsQuestIndex;
+                  const isCompleted = completedLabs.includes(quest.id);
+                  const accent = accentClasses[quest.accent];
+
+                  return (
+                    <button key={`${quest.id}-${index}`} type="button" onClick={() => setActiveFinOpsQuestIndex(index)} aria-pressed={isActive} className={`text-left rounded-xl border px-3 py-2.5 transition-all duration-200 cursor-pointer ${isActive ? `${accent.border} bg-emerald-950/25` : 'border-zinc-800 bg-zinc-950/60 hover:border-emerald-500/25 hover:bg-zinc-900/80'}`}>
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <div className={`w-8 h-8 rounded-lg border ${accent.border} ${accent.bg} flex items-center justify-center shrink-0`}>
+                            {isCompleted ? <CheckCircle className="w-3.5 h-3.5 text-emerald-400" /> : <DollarSign className={`w-3.5 h-3.5 ${accent.text}`} />}
+                          </div>
+                          <div className="min-w-0">
+                            <div className={`text-[8px] font-black uppercase tracking-wider ${accent.text}`}>FinOps Quest {index + 1}</div>
+                            <div className="text-[10px] font-black text-zinc-200 truncate">{quest.title}</div>
+                          </div>
+                        </div>
+                        <span className={`text-[8px] uppercase font-black px-2 py-1 rounded-full border ${isCompleted ? 'border-emerald-500/30 text-emerald-400 bg-emerald-950/20' : 'border-zinc-700 text-zinc-500 bg-zinc-900/60'}`}>
+                          {isCompleted ? 'Cleared' : 'Open'}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center justify-center gap-1.5">
+                  {finopsQuests.map((quest, index) => {
+                    const isActive = index === activeFinOpsQuestIndex;
+                    const isCompleted = completedLabs.includes(quest.id);
+                    return (
+                      <button key={`${quest.id}-${index}-dot`} type="button" onClick={() => setActiveFinOpsQuestIndex(index)} className={`h-2 rounded-full transition-all cursor-pointer ${isActive ? 'w-6 bg-emerald-400' : isCompleted ? 'w-2 bg-emerald-400/70 hover:bg-emerald-400' : 'w-2 bg-zinc-700 hover:bg-zinc-500'}`} aria-label={`Select finops quest ${index + 1}`} />
+                    );
+                  })}
+                </div>
+                <button onClick={() => onStartLab(activeFinOpsQuest.id, activeFinOpsQuest.labTitle)} className={`px-5 py-2.5 ${accentClasses[activeFinOpsQuest.accent].button} text-zinc-950 rounded-xl text-xs font-black hover:shadow-lg ${accentClasses[activeFinOpsQuest.accent].glow} transition-all flex items-center justify-center gap-1 cursor-pointer uppercase tracking-wider`}>
+                  Launch FinOps Quest <ArrowUpRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>

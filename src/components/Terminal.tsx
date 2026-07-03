@@ -232,19 +232,68 @@ const simulateLabCommand = (cmd: string, args: string[]): string | null => {
       return `[kubectl ${sub}] completed.`;
     }
     case 'helm': {
-      if (sub === 'install') return `NAME: ${rest[0] || 'release'}\nLAST DEPLOYED: ${new Date().toUTCString()}\nSTATUS: deployed\nREVISION: 1`;
+      if (sub === 'create') return `Creating ${rest[0] || 'chart'}`;
+      if (sub === 'install') return `NAME: ${rest[0] || 'release'}\nLAST DEPLOYED: ${new Date().toUTCString()}\nNAMESPACE: default\nSTATUS: deployed\nREVISION: 1\nTEST SUITE: None`;
       if (sub === 'upgrade') return `Release "${rest[0] || 'release'}" has been upgraded. Happy Helming!`;
       if (sub === 'uninstall' || sub === 'delete') return `release "${rest[0] || 'release'}" uninstalled`;
+      if (sub === 'lint') return `==> Linting ${rest[0] || 'chart/'}
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed`;
+      if (sub === 'template') return `---\n# Source: webapp-chart/templates/deployment.yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: my-release-webapp-chart\nspec:\n  replicas: 2\n---\n# Source: webapp-chart/templates/service.yaml\napiVersion: v1\nkind: Service\nmetadata:\n  name: my-release-webapp-chart`;
+      if (sub === 'package') return `Successfully packaged chart and saved it to: ${rest[0]?.replace(/\/$/, '') || 'chart'}-0.1.0.tgz`;
       if (sub === 'repo') {
         if (rest[0] === 'add') return `"${rest[1] || 'repo'}" has been added to your repositories`;
         if (rest[0] === 'update') return 'Hang tight while we grab the latest from your chart repositories...\n...Successfully got an update from all repositories\nUpdate Complete.';
         if (rest[0] === 'list') return 'NAME             URL\nstable           https://charts.helm.sh/stable';
       }
-      if (sub === 'list' || sub === 'ls') return 'NAME    NAMESPACE   REVISION   STATUS    CHART';
+      if (sub === 'list' || sub === 'ls') return 'NAME    NAMESPACE   REVISION   STATUS     CHART              APP VERSION\nweb     default     1          deployed   webapp-chart-0.1.0 1.0.0';
       if (sub === 'version') return 'version.BuildInfo{Version:"v3.13.0"}';
       return '';
     }
+    case 'flux': {
+      if (sub === 'bootstrap') return '► connecting to git repository...\n✔ repository cloned\n✔ components are up to date\n✔ install completed\n✔ bootstrap finished';
+      if (sub === 'reconcile') return '► annotating Kustomization flux-system in flux-system namespace\n✔ Kustomization reconciliation completed\n✔ applied revision main@sha1:abc1234def5678';
+      if (sub === 'get') {
+        if (rest[0] === 'kustomizations' || rest[0] === 'ks') return 'NAME          REVISION          SUSPENDED  READY  MESSAGE\nflux-system   main@sha1:abc1234  False      True   Applied revision: main@sha1:abc1234';
+        if (rest[0] === 'sources') return 'NAME          REVISION          SUSPENDED  READY  MESSAGE\nflux-system   main@sha1:abc1234  False      True   stored artifact for revision';
+        return '';
+      }
+      if (sub === 'create') return '✔ source created\n✔ waiting for reconciliation';
+      if (sub === 'check') return '► checking prerequisites\n✔ Kubernetes 1.29.0 >=1.25.0-0\n✔ prerequisites are satisfied';
+      if (sub === 'install') return '✔ install finished';
+      return '';
+    }
     case 'docker': {
+      if (sub === 'swarm') {
+        if (rest[0] === 'init') return 'Swarm initialized: current node (abc123def456) is now a manager.\n\nTo add a worker to this swarm, run the following command:\n    docker swarm join --token SWMTKN-1-3pu6hszjas19xyp7ghgosyx9k8atbfcr8p2is99znpy26u2lkl-7p73s1dx5in4tatdymyhg9hu2 127.0.0.1:2377';
+        if (rest[0] === 'join') return 'This node joined a swarm as a worker.';
+        if (rest[0] === 'leave') return 'Node left the swarm.';
+        return '';
+      }
+      if (sub === 'service') {
+        if (rest[0] === 'create') return 'abc123def456\noverall progress: 3 out of 3 tasks\n1/3: running   [==================================================>]\n2/3: running   [==================================================>]\n3/3: running   [==================================================>]\nverify: Service converged';
+        if (rest[0] === 'ls') return 'ID             NAME   MODE         REPLICAS   IMAGE          PORTS\nabc123def456   web    replicated   3/3        nginx:alpine   *:80->80/tcp';
+        if (rest[0] === 'ps') return 'ID             NAME    IMAGE          NODE             DESIRED STATE   CURRENT STATE\nabc123def4     web.1   nginx:alpine   realcloud-w-1    Running         Running 2 minutes ago\ndef456ghi7     web.2   nginx:alpine   realcloud-w-2    Running         Running 2 minutes ago\nghi789jkl0     web.3   nginx:alpine   realcloud-cp-1   Running         Running 2 minutes ago';
+        if (rest[0] === 'scale') return `${rest[1]?.split('=')[0] || 'service'} scaled to ${rest[1]?.split('=')[1] || '5'}\noverall progress: ${rest[1]?.split('=')[1] || '5'} out of ${rest[1]?.split('=')[1] || '5'} tasks`;
+        if (rest[0] === 'rm' || rest[0] === 'remove') return rest[1] || 'web';
+        return '';
+      }
+      if (sub === 'node') {
+        if (rest[0] === 'ls') return 'ID                            HOSTNAME         STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION\nabc123def456 *                realcloud-cp-1   Ready     Active         Leader           24.0.7\ndef456ghi789                  realcloud-w-1    Ready     Active                          24.0.7\nghi789jkl012                  realcloud-w-2    Ready     Active                          24.0.7';
+        return '';
+      }
+      if (sub === 'stack') {
+        if (rest[0] === 'deploy') return `Creating network ${rest[rest.length-1] || 'myapp'}_default\nCreating service ${rest[rest.length-1] || 'myapp'}_web\nCreating service ${rest[rest.length-1] || 'myapp'}_redis`;
+        if (rest[0] === 'services') return 'ID             NAME          MODE         REPLICAS   IMAGE          PORTS\nabc123def456   myapp_web     replicated   3/3        nginx:alpine   *:80->80/tcp\ndef456ghi789   myapp_redis   replicated   1/1        redis:alpine';
+        if (rest[0] === 'rm' || rest[0] === 'remove') return 'Removing service myapp_web\nRemoving service myapp_redis\nRemoving network myapp_default';
+        return '';
+      }
+      if (sub === 'network') {
+        if (rest[0] === 'create') return 'abc123def456789abcdef';
+        if (rest[0] === 'ls') return 'NETWORK ID     NAME      DRIVER    SCOPE\nabc123def456   bridge    bridge    local\ndef456ghi789   host      host      local\nghi789jkl012   app-net   overlay   swarm';
+        return '';
+      }
       if (sub === 'build') return 'Sending build context to Docker daemon...\nSuccessfully built abc123def456\nSuccessfully tagged ' + (args.find(a => a.startsWith('-t='))?.split('=')[1] || 'image:latest');
       if (sub === 'run') return 'Container started: ' + Math.random().toString(36).slice(2, 14);
       if (sub === 'ps') return 'CONTAINER ID   IMAGE     COMMAND   STATUS         PORTS     NAMES\nabc123def456   nginx     "nginx"   Up 2 minutes   80/tcp    web';
@@ -1564,6 +1613,9 @@ export const Terminal: React.FC<TerminalProps> = ({
         case 'ansible':
         case 'ansible-playbook':
           output = 'ansible-playbook [core 2.12.3]\n  config file = /etc/ansible/ansible.cfg\n  configured module search path = [\'/home/user/.ansible/plugins/modules\']';
+          if (baseCmd === 'ansible-playbook') {
+            output = '\nPLAY [Configure webservers] ****************************************************\n\nTASK [Gathering Facts] *********************************************************\nok: [localhost]\n\nTASK [Create managed config marker] ********************************************\nchanged: [localhost]\n\nTASK [Verify config exists] ****************************************************\nok: [localhost]\n\nTASK [Report status] ***********************************************************\nok: [localhost] => {\n    "msg": "Config present: true"\n}\n\nPLAY RECAP *********************************************************************\nlocalhost                  : ok=4    changed=1    unreachable=0    failed=0    skipped=0';
+          }
           if (baseCmd === 'ansible' && args.includes('-m') && args.includes('ping')) {
             output = 'localhost | SUCCESS => {\n    "changed": false, \n    "ping": "pong"\n}';
           }
@@ -1599,7 +1651,11 @@ export const Terminal: React.FC<TerminalProps> = ({
         case 'promtool':
           output = 'promtool, version 2.33.1';
           if (args.includes('check') && args.includes('config')) {
-            output = 'Checking prometheus.yml\n  SUCCESS: 1 rule files found';
+            const configFile = args.find(a => a.endsWith('.yml') || a.endsWith('.yaml')) || 'prometheus.yml';
+            output = `Checking ${configFile}\n  SUCCESS: ${configFile} is valid prometheus config file\n\nSUCCESS: 1 rule files found\n  Checking monitoring/rules/alerts.yml\n    SUCCESS: 2 rules found`;
+          } else if (args.includes('check') && args.includes('rules')) {
+            const rulesFile = args.find(a => a.endsWith('.yml') || a.endsWith('.yaml')) || 'rules.yml';
+            output = `Checking ${rulesFile}\n  SUCCESS: 2 rules found`;
           } else if (args.includes('query')) {
             output = 'prometheus_http_requests_total{code="200",handler="/api/v1/query"} 42\nnode_cpu_seconds_total{mode="idle"} 3456.78';
           }
@@ -1805,25 +1861,68 @@ export const Terminal: React.FC<TerminalProps> = ({
     setProgressPercentage(0);
     setHistory(prev => [...prev, `[USER_ACTION] Initiating manual check for: ${currentStep.title}...`]);
 
-    const steps = [
+    const animSteps = [
       { p: 10, msg: '[SYSTEM] Initializing validation engine...' },
-      { p: 30, msg: '[SYSTEM] Scanning cluster environment...' },
-      { p: 50, msg: `[SYSTEM] Verifying resources in namespace: ${flavor === 'ubuntu' ? 'default' : 'monitoring'}...` },
+      { p: 30, msg: '[SYSTEM] Scanning environment state...' },
+      { p: 50, msg: `[SYSTEM] Verifying resources in workspace: ${currentDirRef.current}...` },
       { p: 70, msg: '[SYSTEM] Comparing current state vs expected output...' },
       { p: 90, msg: '[SYSTEM] Finalizing verification reports...' },
-      { p: 100, msg: 'DONE: Success! All checks passed. Mission validated.' }
     ];
 
-    for (const step of steps) {
+    for (const step of animSteps) {
       await new Promise(resolve => setTimeout(resolve, 300 + Math.random() * 500));
       setProgressPercentage(step.p);
       setHistory(prev => [...prev, step.msg]);
     }
 
-    setIsCheckingProgress(false);
-    if (onStepComplete && currentStep) {
-      onStepComplete(currentStep.id);
+    let passed = true;
+    const checkCmd = (currentStep as any).checkCommand;
+    const expectedOut = (currentStep as any).expectedOutput;
+
+    if (checkCmd && expectedOut) {
+      const grepMatch = checkCmd.match(/grep\s+["']?([^"']+)["']?\s+([^\s|]+)/);
+      const lsMatch = checkCmd.match(/^ls\s+(.+)$/);
+      const catGrepMatch = checkCmd.match(/cat\s+([^\s|]+)/);
+
+      if (grepMatch) {
+        const pattern = grepMatch[1];
+        const file = grepMatch[2];
+        const resolvedPath = file.startsWith('/') ? file : (currentDirRef.current === '/' ? `/${file}` : `${currentDirRef.current}/${file}`);
+        const content = virtualFilesRef.current[resolvedPath];
+        if (!content || !content.includes(pattern)) {
+          passed = false;
+        }
+      } else if (lsMatch) {
+        const file = lsMatch[1].trim();
+        const resolvedPath = file.startsWith('/') ? file : (currentDirRef.current === '/' ? `/${file}` : `${currentDirRef.current}/${file}`);
+        const parentDir = resolvedPath.substring(0, resolvedPath.lastIndexOf('/')) || '/';
+        const baseName = resolvedPath.substring(resolvedPath.lastIndexOf('/') + 1);
+        if (!fileSystemRef.current[parentDir]?.includes(baseName) && virtualFilesRef.current[resolvedPath] === undefined) {
+          passed = false;
+        }
+      } else if (catGrepMatch) {
+        const file = catGrepMatch[1];
+        const resolvedPath = file.startsWith('/') ? file : (currentDirRef.current === '/' ? `/${file}` : `${currentDirRef.current}/${file}`);
+        const content = virtualFilesRef.current[resolvedPath];
+        if (!content || !content.includes(expectedOut)) {
+          passed = false;
+        }
+      }
     }
+
+    await new Promise(resolve => setTimeout(resolve, 300));
+    setProgressPercentage(100);
+
+    if (passed) {
+      setHistory(prev => [...prev, 'DONE: Success! All checks passed. Mission validated.']);
+      if (onStepComplete && currentStep) {
+        onStepComplete(currentStep.id);
+      }
+    } else {
+      setHistory(prev => [...prev, 'FAIL: Expected output not found. Complete the step commands first, then check again.']);
+    }
+
+    setIsCheckingProgress(false);
   };
 
   return (
