@@ -557,69 +557,305 @@ Prompt Engineering is the process of structuring text that can be interpreted an
         id: 'finops-what-is',
         title: 'What Is FinOps?',
         content: `
-# FinOps: The Operating Model for Cloud Finance
-FinOps is a cultural practice and operational framework that brings financial accountability to the variable-spend model of cloud. It is not a tool — it is the discipline that makes cloud spending visible, predictable, and intentional.
+# 🚨 Quest: Cloud Cost Emergency
+**Quest 2 of 7 · 300 XP · 🟢 Beginner · ⏱ 20 minutes**
 
-## The Three Personas
-- **Engineering**: Builds features, makes infrastructure decisions, often owns the most spend.
-- **Finance**: Needs predictable budgets, accruals, and forecasts. Speaks in cost centres and P&L.
-- **Business**: Cares about unit economics — cost per transaction, cost per customer, margin per product.
+## Story
+It's Monday morning. Your engineering team receives an alert.
 
-FinOps is the bridge between these three worlds.
+Yesterday's cloud bill jumped from **$210/day** to **$1,480/day**.
 
-## The FinOps Lifecycle
-Every FinOps practice operates in a continuous loop:
-1. **Inform** — Make costs visible. Who spent what, on what, when?
-2. **Optimise** — Reduce waste. Right-size, reserve, schedule, architect smarter.
-3. **Operate** — Embed cost awareness into daily workflows. Budgets, alerts, rituals.
+The CFO is demanding answers. Your mission is to identify the cost issue before more money is wasted.
 
-## Why It Matters
-Without FinOps, cloud bills grow faster than revenue. With FinOps, every dollar spent is a conscious business decision.
+## Mission Objectives
+- ✅ Learn what FinOps is
+- ✅ Understand who participates in FinOps
+- ✅ Find expensive cloud resources
+- ✅ Make your first optimization
+
+---
+
+## 📖 Scenario
+You have just joined **AcmeCloud** as a Junior Cloud FinOps Engineer. The finance team has reported an unexpected increase in cloud spending. You must investigate the environment. Every decision you make affects the company's cloud budget.
+
+Your goal is **not just to reduce costs**. Your goal is to balance:
+- Performance
+- Reliability
+- Business Value
+- Cost
+
+Exactly what FinOps is about.
+
+## 🧪 Lab Environment (auto-provisioned)
+- Azure Subscription
+- Resource Group \`FinOps-RG\`
+- 3 Virtual Machines (\`VM-Web01\`, \`VM-Test01\`, \`VM-Analytics\`)
+- Storage Account \`StorageAccount01\`
+- SQL Database \`SQL-Production\`
+- Azure Cost Management + Cloud Shell
+
+---
+
+## Mission 1 — Connect to Azure  (+25 XP)
+**Objective:** Access the cloud environment.
+
+Open Cloud Shell and verify your account:
+\`\`\`bash
+az account show
+\`\`\`
+
+**Expected output:**
+\`\`\`json
+{
+  "name": "SkillSch-Lab",
+  "state": "Enabled"
+}
+\`\`\`
+
+## Mission 2 — Discover Your Resources  (+30 XP)
+**Objective:** Find what is consuming money.
+
+\`\`\`bash
+az resource list --output table
+\`\`\`
+
+You should see \`VM-Web01\`, \`VM-Test01\`, \`VM-Analytics\`, \`StorageAccount01\`, and \`SQL-Production\`.
+
+## Mission 3 — Meet the FinOps Team  (+40 XP)
+Match each responsibility to the correct team:
+
+| Team | Responsibility |
+|------|----------------|
+| **Engineering** | Builds workloads |
+| **Finance** | Reviews spending |
+| **Leadership** | Sets business priorities |
+| **Platform Team** | Optimizes infrastructure |
+
+FinOps is the shared operating model that ties all four together.
+
+## Mission 4 — Identify Cost Drivers  (+50 XP)
+Open Cost Explorer. You discover:
+
+| Resource | Daily Cost |
+|----------|-----------|
+| VM-Web01 | $18 |
+| **VM-Test01** | **$320** |
+| SQL | $55 |
+| Storage | $4 |
+
+**Question:** Which resource should you investigate first?
+- ⬜ Storage
+- ⬜ SQL
+- ✅ **VM-Test01**
+
+## Mission 5 — Investigate the VM
+Inspect the suspect VM:
+\`\`\`bash
+az vm show --resource-group FinOps-RG --name VM-Test01
+\`\`\`
+
+Notice the size:
+\`\`\`
+Size: Standard_D16s_v5
+\`\`\`
+
+**Question:** Is this oversized for a development VM?  →  **Yes.** A 16-vCPU class SKU is production-grade — a dev box rarely needs more than 2 vCPUs.
+
+## Mission 6 — Rightsize the VM  (+60 XP)
+\`\`\`bash
+az vm resize --resource-group FinOps-RG --name VM-Test01 --size Standard_B2ms
+\`\`\`
+
+**Expected output:**
+\`\`\`
+Updating VM...
+Succeeded
+\`\`\`
+
+## Mission 7 — Measure the Savings  (+70 XP)
+
+| Metric | Value |
+|--------|-------|
+| Before | $320/day |
+| After | $42/day |
+| **Daily savings** | **$278/day** |
+| **Annual savings** | **$101,470** |
+
+## Mission 8 — FinOps Decision
+**Question:** Did we optimize cost while maintaining business value?  →  **Yes.**
+
+FinOps is not about making everything cheap. It is about making cloud spending **intentional** and delivering **maximum business value**.
+
+---
+
+## 👑 Final Boss — Executive Report
+
+| Line | Answer |
+|------|--------|
+| Cloud spend yesterday | **$1,480** |
+| Most expensive resource | **VM-Test01** |
+| Optimization performed | **Rightsized VM** |
+| Estimated annual savings | **$101,470** |
+
+## 🏆 Mission Accomplished — 300 XP Earned
+**Unlocked:** Quest 3 — *The Hidden Cost of Idle Resources*
+**Badge:** 🏅 First FinOps Investigation
+
+## 🎁 Bonus Challenge (Optional)
+Find **three additional cost optimization opportunities** — each worth **+25 XP**:
+- An unattached managed disk
+- An idle public IP address
+- An overprovisioned SQL database
         `,
-        task: 'Identify the three FinOps personas in your organisation and map one cloud cost decision each persona owns.',
+        task: 'Complete Missions 1 through 8: connect to Azure, discover resources, identify the cost driver, and rightsize VM-Test01 to Standard_B2ms.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'FinOps Fundamentals Sandbox. Explore cloud billing concepts.',
-          availableCommands: ['echo', 'cat', 'clear']
+          initialMessage: 'AcmeCloud FinOps Lab — Cloud Shell ready. Yesterday: $210/day. Today: $1,480/day. Start with `az account show`.',
+          availableCommands: ['az', 'echo', 'cat', 'clear']
         },
         commands: [
-          { text: 'echo "FinOps Lifecycle: Inform → Optimise → Operate"', explanation: 'The three phases repeat continuously — there is no end state, only continuous improvement.' }
+          { text: 'az account show', explanation: 'Mission 1 — verify you are connected to the SkillSch-Lab Azure subscription before touching any resource.' },
+          { text: 'az resource list --output table', explanation: 'Mission 2 — enumerate everything in the resource group so you can see what is consuming money.' },
+          { text: 'az vm show --resource-group FinOps-RG --name VM-Test01', explanation: 'Mission 5 — inspect the suspect VM and confirm it is running a production-grade SKU (Standard_D16s_v5) for a dev workload.' },
+          { text: 'az vm resize --resource-group FinOps-RG --name VM-Test01 --size Standard_B2ms', explanation: 'Mission 6 — rightsize the oversized VM to a burstable dev-appropriate SKU. Saves ~$278/day (~$101,470/year).' }
         ]
       },
       {
         id: 'finops-cloud-economics',
         title: 'Cloud Economics and Unit Costs',
         content: `
-# From Total Cost to Unit Economics
-Raw cloud bills tell you how much you spent. Unit economics tell you whether that spend was worth it.
+# 🚀 Quest: Cloud Economics Crisis
+**Quest 2 of 7 · 300 XP · Module: FinOps Fundamentals**
 
-## Unit Cost Formula
+## Story
+You're the new FinOps Engineer at **SkillCloud**, a fast-growing SaaS startup. Yesterday everything looked great. Today your CEO messages you:
+
+> "We gained 2,000 new customers, but somehow we're losing money on every user."
+
+Your mission is to discover **why**.
+
+## Learning Objectives
+- ✅ Cloud Economics
+- ✅ Fixed vs Variable Costs
+- ✅ Cost per Customer
+- ✅ Cost per Transaction
+- ✅ Gross Margin
+- ✅ Unit Economics
+- ✅ Why FinOps matters
+
+## SaaS Architecture
 \`\`\`
-Unit Cost = Total Infrastructure Cost ÷ Business Units Produced
+Customers → Load Balancer → Web Servers → API Servers → Database → Storage → Monitoring
 \`\`\`
-Examples:
-- **SaaS**: Cost per active user per month
-- **E-commerce**: Cost per order processed
-- **API business**: Cost per 1,000 API calls
 
-## Total Cost of Ownership (TCO)
-TCO includes more than the cloud bill:
-- Compute + Storage + Networking
-- Engineering time to build and maintain
-- Licensing (databases, monitoring tools)
-- Support contracts
+---
 
-## Shared Responsibility for Cost
-Cloud providers charge for what you use. But **what you use** is entirely your team's decision. Every architecture choice is a cost decision.
+## Mission 1 — Explore the Business  (+20 XP)
+Get the company snapshot:
+
+| Metric | Value |
+|--------|-------|
+| Company | SkillCloud |
+| Monthly Customers | 20,000 |
+| Transactions | 2,400,000 |
+| Monthly Revenue | **$120,000** |
+
+## Mission 2 — Inspect Cloud Costs  (+30 XP)
+Pull the monthly cloud bill:
+
+| Service | Cost |
+|---------|------|
+| **Compute** | **$52,000** |
+| Database | $24,000 |
+| Networking | $15,000 |
+| Storage | $7,000 |
+| Monitoring | $6,000 |
+| Support | $2,000 |
+| **Total** | **$106,000** |
+
+**Question:** Which service contributes the most to cloud spend?  →  **Compute.**
+
+## Mission 3 — Cost per Customer  (+35 XP)
+\`\`\`
+Cost Per Customer = Cloud Cost ÷ Customers
+                  = $106,000 ÷ 20,000
+                  = $5.30
+\`\`\`
+
+## Mission 4 — Cost per Transaction  (+40 XP)
+\`\`\`
+Cost Per Transaction = Cloud Cost ÷ Transactions
+                     = $106,000 ÷ 2,400,000
+                     = $0.044
+\`\`\`
+Every payment costs **$0.044** to process.
+
+## Mission 5 — Is the Business Profitable?  (+40 XP)
+
+| Line | Value |
+|------|-------|
+| Revenue | $120,000 |
+| Cloud Cost | –$106,000 |
+| Other Expenses | –$18,000 |
+| **Profit** | **–$4,000** ❌ |
+
+The business is **losing money**. Time to act.
+
+## Mission 6 — Optimize the Business  (+50 XP)
+You discover a smoking gun:
+
+\`\`\`
+VM-Analytics
+  vCPUs:            64
+  CPU Utilization:  4 %
+  Monthly Cost:     $9,600
+\`\`\`
+
+Rightsize it to a medium SKU:
+- **New monthly cost:** $2,100
+- **Savings:** **$7,500 / month**
+
+## Mission 7 — Recalculate Unit Economics  (+50 XP)
+
+| Metric | Before | After |
+|--------|--------|-------|
+| Cloud Cost | $106,000 | **$98,500** |
+| Cost / Customer | $5.30 | **$4.93** |
+| Cost / Transaction | $0.044 | **$0.041** |
+
+Unit economics **improved** — the same customer now costs 37¢ less to serve.
+
+---
+
+## 👑 Final Boss — Executive Dashboard
+
+| Metric | Value |
+|--------|-------|
+| Revenue | $120,000 |
+| Cloud spend before | $106,000 |
+| Cloud spend after | $98,500 |
+| Cost per customer | **$4.93** |
+| Cost per transaction | **$0.041** |
+| Monthly savings | **$7,500** |
+
+## 🏆 Achievement Unlocked — Unit Economics Analyst · +300 XP
+**Unlocked:** Quest 3 — *The Hidden Cost of Idle Resources*
+
+## Why Unit Economics Matter
+Instead of the formula **Cost ÷ Customers**, you *discovered* it by investigating a live SaaS business — pulling the bill, finding the oversized VM, resizing it, and watching cost-per-customer drop in real time. That is exactly what a FinOps engineer does day-to-day.
         `,
-        task: 'Calculate the unit cost for a hypothetical service: $20,000/month compute, 500,000 transactions/month.',
+        task: 'Run the SkillCloud investigation: compute total cloud spend, cost/customer, cost/transaction, then apply the VM-Analytics rightsizing and recompute the metrics.',
         demoType: 'terminal',
         demoConfig: {
-          initialMessage: 'Unit Economics Calculator. Use Python or shell arithmetic.',
-          availableCommands: ['python3', 'echo', 'clear']
+          initialMessage: 'SkillCloud FinOps Console — SaaS in the red. Revenue $120k, cloud spend $106k, profit –$4k. Find the leak.',
+          availableCommands: ['python3', 'echo', 'cat', 'clear']
         },
         commands: [
-          { text: 'python3 -c "total=20000; units=500000; print(f\'Unit cost: ${total/units*1000:.4f} per 1,000 transactions\')"', explanation: 'Calculates the cost per 1,000 transactions from total monthly spend and transaction volume.' }
+          { text: 'echo "SkillCloud | 20000 customers | 2.4M tx | Revenue \\$120000"', explanation: 'Mission 1 — pull the company snapshot: customers, transactions, monthly revenue.' },
+          { text: 'echo "Compute \\$52000\\nDatabase \\$24000\\nNetworking \\$15000\\nStorage \\$7000\\nMonitoring \\$6000\\nSupport \\$2000\\nTotal \\$106000"', explanation: 'Mission 2 — dump the monthly cloud bill by service. Compute dominates at $52k.' },
+          { text: 'python3 -c "cloud=106000; cust=20000; tx=2400000; print(f\'Cost/customer: \\${cloud/cust:.2f}  |  Cost/tx: \\${cloud/tx:.4f}\')"', explanation: 'Missions 3 & 4 — compute unit economics: $5.30/customer and $0.044/transaction at current spend.' },
+          { text: 'python3 -c "rev=120000; cloud=106000; other=18000; print(f\'Profit: \\${rev-cloud-other}\')"', explanation: 'Mission 5 — profit check. Revenue minus cloud minus other expenses = –$4,000. Company is bleeding.' },
+          { text: 'python3 -c "before=9600; after=2100; save=before-after; new_cloud=106000-save; print(f\'VM-Analytics savings: \\${save}/mo | New cloud spend: \\${new_cloud} | New cost/customer: \\${new_cloud/20000:.2f}\')"', explanation: 'Missions 6 & 7 — rightsize VM-Analytics (64 vCPU @ 4% util → medium): save $7,500/mo, cloud drops to $98,500, cost/customer falls from $5.30 → $4.93.' }
         ]
       },
       {

@@ -778,6 +778,116 @@ export function SreCommandCenter({ onStartLab, completedLabs, xp }: SreCommandCe
 
         </div>
 
+        {/* DevOps Quest Section */}
+        <div className="mt-10 relative border border-cyan-500/15 rounded-2xl p-6 backdrop-blur-md overflow-hidden" style={{background: 'linear-gradient(135deg, #04121c 0%, #050b14 50%, #030710 100%)'}}>
+          {/* Ambient glow */}
+          <div aria-hidden className="pointer-events-none absolute -top-24 -left-20 w-96 h-96 rounded-full bg-cyan-500/15 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-32 -right-20 w-96 h-96 rounded-full bg-blue-500/10 blur-3xl" />
+          <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                <GitBranch className="w-4 h-4 text-cyan-400" /> DEVOPS QUESTS
+              </h3>
+              <div className="text-[9px] text-zinc-500 mt-1 uppercase tracking-wider">Choose the outage, then fix the system — CI/CD, GitOps, config drift, observability</div>
+            </div>
+            <div className="flex items-center gap-4">
+              <div className="text-right">
+                <div className="text-[9px] text-zinc-500 uppercase font-bold">Cleared</div>
+                <div className="text-xs font-black text-cyan-400">{completedQuestCount}/{devOpsQuests.length}</div>
+              </div>
+              <div className="flex items-center gap-2">
+                <button type="button" onClick={() => browseQuest(-1)} className="h-9 w-9 rounded-xl border border-zinc-800 bg-zinc-950/80 text-zinc-400 hover:text-cyan-400 hover:border-cyan-500/40 transition-colors flex items-center justify-center cursor-pointer" aria-label="Previous devops quest card">
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button type="button" onClick={() => browseQuest(1)} className="h-9 w-9 rounded-xl border border-zinc-800 bg-zinc-950/80 text-zinc-400 hover:text-cyan-400 hover:border-cyan-500/40 transition-colors flex items-center justify-center cursor-pointer" aria-label="Next devops quest card">
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-5">
+              <div className="relative min-h-72">
+                {[3, 2, 1].map((depth) => (
+                  <div key={depth} className="absolute left-4 right-4 h-full rounded-2xl border border-cyan-500/10 bg-zinc-950/50" style={{ top: `${depth * 9}px`, transform: `scale(${1 - depth * 0.022})`, opacity: 0.34 - depth * 0.07, zIndex: 3 - depth }} />
+                ))}
+                <AnimatePresence mode="wait">
+                  <motion.div key={`devops-hero-${activeQuest.id}`} initial={{ opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -12, scale: 0.98 }} transition={{ duration: 0.18 }} className={`relative z-10 rounded-2xl border p-6 min-h-72 ${accentClasses[activeQuest.accent].border} ${accentClasses[activeQuest.accent].bg} shadow-2xl ${accentClasses[activeQuest.accent].glow} ring-1 ring-cyan-400/20`}>
+                    <div className="flex items-start justify-between gap-3 mb-5">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className={`w-12 h-12 rounded-2xl border ${accentClasses[activeQuest.accent].border} ${accentClasses[activeQuest.accent].bg} flex items-center justify-center shrink-0`}>
+                          {completedLabs.includes(activeQuest.id) ? <CheckCircle className="w-5 h-5 text-emerald-400" /> : <GitBranch className={`w-5 h-5 ${accentClasses[activeQuest.accent].text}`} />}
+                        </div>
+                        <div className="min-w-0">
+                          <div className={`text-[10px] font-black uppercase tracking-wider ${accentClasses[activeQuest.accent].text}`}>DevOps Quest {activeQuestIndex + 1}</div>
+                          <div className="text-xl font-black text-zinc-100 leading-tight">{activeQuest.title}</div>
+                        </div>
+                      </div>
+                      <span className={`text-[8px] uppercase font-black px-2 py-1 rounded-full border ${completedLabs.includes(activeQuest.id) ? 'border-emerald-500/30 text-emerald-400 bg-emerald-950/20' : 'border-zinc-700 text-zinc-500 bg-zinc-900/60'}`}>
+                        {completedLabs.includes(activeQuest.id) ? 'Cleared' : 'Open'}
+                      </span>
+                    </div>
+
+                    <div className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider mb-1">Target Lab</div>
+                    <div className="text-sm text-zinc-200 font-black leading-snug mb-4">{activeQuest.labTitle}</div>
+                    <p className="text-xs text-zinc-400 leading-relaxed mb-6">{activeQuest.signal}</p>
+
+                    <div className="mt-auto pt-4 border-t border-zinc-800 flex items-center justify-between gap-3">
+                      <span className="text-[9px] text-zinc-500 uppercase font-bold">Reward: <span className={accentClasses[activeQuest.accent].text}>{activeQuest.reward}</span></span>
+                      <span className="text-[9px] text-cyan-400 uppercase font-black">Selected</span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {devOpsQuests.map((quest, index) => {
+                  const isActive = index === activeQuestIndex;
+                  const isCompleted = completedLabs.includes(quest.id);
+                  const accent = accentClasses[quest.accent];
+
+                  return (
+                    <button key={`devops-grid-${quest.id}`} type="button" onClick={() => setActiveQuestIndex(index)} aria-pressed={isActive} className={`text-left rounded-xl border px-3 py-2.5 transition-all duration-200 cursor-pointer ${isActive ? `${accent.border} bg-cyan-950/20` : 'border-zinc-800 bg-zinc-950/60 hover:border-cyan-500/25 hover:bg-zinc-900/80'}`}>
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <div className={`w-8 h-8 rounded-lg border ${accent.border} ${accent.bg} flex items-center justify-center shrink-0`}>
+                            {isCompleted ? <CheckCircle className="w-3.5 h-3.5 text-emerald-400" /> : <GitBranch className={`w-3.5 h-3.5 ${accent.text}`} />}
+                          </div>
+                          <div className="min-w-0">
+                            <div className={`text-[8px] font-black uppercase tracking-wider ${accent.text}`}>DevOps Quest {index + 1}</div>
+                            <div className="text-[10px] font-black text-zinc-200 truncate">{quest.title}</div>
+                          </div>
+                        </div>
+                        <span className={`text-[8px] uppercase font-black px-2 py-1 rounded-full border ${isCompleted ? 'border-emerald-500/30 text-emerald-400 bg-emerald-950/20' : 'border-zinc-700 text-zinc-500 bg-zinc-900/60'}`}>
+                          {isCompleted ? 'Cleared' : 'Open'}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center justify-center gap-1.5">
+                  {devOpsQuests.map((quest, index) => {
+                    const isActive = index === activeQuestIndex;
+                    const isCompleted = completedLabs.includes(quest.id);
+                    return (
+                      <button key={`devops-dot-${quest.id}`} type="button" onClick={() => setActiveQuestIndex(index)} className={`h-2 rounded-full transition-all cursor-pointer ${isActive ? 'w-6 bg-cyan-400' : isCompleted ? 'w-2 bg-emerald-400/70 hover:bg-emerald-400' : 'w-2 bg-zinc-700 hover:bg-zinc-500'}`} aria-label={`Select devops quest ${index + 1}`} />
+                    );
+                  })}
+                </div>
+                <button onClick={() => onStartLab(activeQuest.id, activeQuest.labTitle)} className={`px-5 py-2.5 ${accentClasses[activeQuest.accent].button} text-zinc-950 rounded-xl text-xs font-black hover:shadow-lg ${accentClasses[activeQuest.accent].glow} transition-all flex items-center justify-center gap-1 cursor-pointer uppercase tracking-wider`}>
+                  Launch DevOps Quest <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Analytics Quest Section */}
         <div className="mt-10 relative border border-emerald-500/10 bg-[#0a0d14]/75 rounded-2xl p-6 backdrop-blur-md overflow-hidden">
           {/* Ambient glow */}

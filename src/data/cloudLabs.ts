@@ -1056,155 +1056,183 @@ const linuxLabs: LabContent[] = [
   },
   {
     projectId: '19',
-    environment: 'linux',
+    environment: 'azure',
+    description: 'Pipeline Fire Drill — build a highly available AKS cluster, deploy a replicated web app, expose it to the internet, and prove it survives a node failure without customer downtime.',
+    objective: 'Provision a 3-node AKS cluster, deploy nginx with readiness/liveness probes, expose via LoadBalancer, drain a node, and verify self-healing.',
     steps: [
       {
         id: 'step-1',
-        title: 'System Pre-requisites',
-        instruction: 'Disable swap, load kernel modules (overlay, br_netfilter), and enable IPv4 forwarding.',
-        summary: 'Prepare the OS for Kubernetes.',
-        whyNeeded: 'Kubernetes requires swap to be disabled for predictable resource management. Kernel modules and IP forwarding are essential for bridge networking and container communication.',
-        pillarConnection: 'Reliability — a correctly tuned base OS prevents networking failures and memory mismanagement in the cluster.',
+        title: 'Login to Azure',
+        instruction: 'Authenticate the Azure CLI so you can provision the cluster.',
+        summary: 'Authenticate with Azure.',
+        whyNeeded: 'Every Azure resource operation requires an authenticated session. Without az login, all subsequent commands fail with authentication errors.',
+        pillarConnection: 'Security — least-privilege access to the subscription is the foundation for all cloud operations.',
         commands: [
-          {
-            text: 'sudo swapoff -a && sudo sed -i "/ swap / s/^\\(.*\\)$/#\\1/g" /etc/fstab',
-            explanation: 'Disables swap immediately and permanently.'
-          },
-          {
-            text: 'cat <<\'EOF\' | sudo tee /etc/modules-load.d/k8s.conf\noverlay\nbr_netfilter\nEOF\nsudo modprobe overlay && sudo modprobe br_netfilter',
-            explanation: 'Loads modules required for the bridge network to work correctly with iptables.'
-          },
-          {
-            text: 'cat <<\'EOF\' | sudo tee /etc/sysctl.d/k8s.conf\nnet.bridge.bridge-nf-call-iptables  = 1\nnet.bridge.bridge-nf-call-ip6tables = 1\nnet.ipv4.ip_forward                 = 1\nEOF\nsudo sysctl --system',
-            explanation: 'Applies system parameters to enable bridging and packet forwarding.'
-          }
+          { text: 'az login', explanation: 'Opens the browser for interactive login. On success the CLI prints the active subscription (SkillSch Subscription).' }
         ],
-        checkCommand: 'sysctl net.ipv4.ip_forward',
-        expectedOutput: '1'
+        checkCommand: 'az account show --query state -o tsv',
+        expectedOutput: 'Enabled'
       },
       {
         id: 'step-2',
-        title: 'Container Runtime (containerd)',
-        instruction: 'Install containerd and configure it to use the systemd cgroup driver.',
-        summary: 'Provision the container runtime engine.',
-        whyNeeded: 'Kubelet needs a runtime to manage containers. The systemd cgroup driver ensures that both the OS and Kubernetes use the same mechanism to manage resource slices.',
-        pillarConnection: 'Performance Efficiency — systemd cgroup integration provides better resource isolation and overall system stability.',
+        title: 'Create Resource Group',
+        instruction: 'Create a dedicated resource group in East US for the AKS cluster.',
+        summary: 'Provision the infrastructure location.',
+        whyNeeded: 'A resource group is the deployment boundary in Azure. Putting the lab in its own group keeps costs, RBAC, and cleanup contained.',
+        pillarConnection: 'Operational Excellence — grouping resources by lifecycle makes tear-down a single command.',
         commands: [
-          {
-            text: 'sudo apt-get update && sudo apt-get install -y containerd',
-            explanation: 'Installs the containerd package.'
-          },
-          {
-            text: 'sudo mkdir -p /etc/containerd && containerd config default | sudo tee /etc/containerd/config.toml > /dev/null\nsudo sed -i "s/SystemdCgroup = false/SystemdCgroup = true/g" /etc/containerd/config.toml\nsudo systemctl restart containerd',
-            explanation: 'Generates default config and enables systemd cgroup driver, which is mandatory for production clusters.'
-          }
+          { text: 'az group create --name rg-devops-lab --location eastus', explanation: 'Creates rg-devops-lab in eastus. Returns provisioningState: Succeeded on success.' }
         ],
-        checkCommand: 'systemctl is-active containerd',
-        expectedOutput: 'active'
+        checkCommand: 'az group show --name rg-devops-lab --query properties.provisioningState -o tsv',
+        expectedOutput: 'Succeeded'
       },
       {
         id: 'step-3',
-        title: 'Kubernetes Binaries',
-        instruction: 'Add the Kubernetes APT repository and install kubeadm, kubelet, and kubectl.',
-        summary: 'Install cluster management tools.',
-        whyNeeded: 'These are the three standard tools for any Kubernetes administrator. Kubelet runs on every node, Kubeadm bootstraps, and Kubectl controls.',
-        pillarConnection: 'Operational Excellence — using the official repository ensures you receive signed, verified binaries and timely security updates.',
+        title: 'Create the Highly Available AKS Cluster',
+        instruction: 'Provision a 3-node AKS cluster called aks-firedrill. Three nodes give Kubernetes room to reschedule pods when one fails.',
+        summary: 'Spin up a 3-node AKS cluster.',
+        whyNeeded: 'With replicas spread across 3 nodes, the loss of any single node still leaves 2 healthy nodes running your workload — that is the definition of HA at the infra layer.',
+        pillarConnection: 'Reliability — multiple nodes eliminate single points of failure at the worker layer.',
         commands: [
-          {
-            text: 'sudo mkdir -p /etc/apt/keyrings && curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.30/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg',
-            explanation: 'Downloads and installs the public signing key for the Kubernetes package repository.'
-          },
-          {
-            text: 'echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.30/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list',
-            explanation: 'Adds the official Kubernetes community-hosted deb repository.'
-          },
-          {
-            text: 'sudo apt-get update && sudo apt-get install -y kubelet kubeadm kubectl && sudo apt-mark hold kubelet kubeadm kubectl',
-            explanation: 'Installs the tools and locks their versions to prevent accidental rolling updates.'
-          }
+          { text: 'az aks create --resource-group rg-devops-lab --name aks-firedrill --node-count 3 --generate-ssh-keys', explanation: 'Provisions a managed control plane plus a 3-node system pool. Takes 5-10 minutes.' }
         ],
-        checkCommand: 'kubeadm version',
-        expectedOutput: 'v1.30'
+        checkCommand: 'az aks show --resource-group rg-devops-lab --name aks-firedrill --query provisioningState -o tsv',
+        expectedOutput: 'Succeeded'
       },
       {
         id: 'step-4',
-        title: 'Pre-pull Images',
-        instruction: 'Use kubeadm to download the required container images (Etcd, CoreDNS, API Server) before initialization.',
-        summary: 'Download control plane images.',
-        whyNeeded: 'Pulling images ahead of time reduces the risk of "kubeadm init" failing due to network timeouts or registry issues during the sensitive bootstrap phase.',
-        pillarConnection: 'Reliability — pre-verifying image availability reduces the blast radius of network-related install failures.',
+        title: 'Connect kubectl to the Cluster',
+        instruction: 'Merge the AKS credentials into your local kubeconfig and verify the 3 nodes are Ready.',
+        summary: 'Wire kubectl to aks-firedrill.',
+        whyNeeded: 'az aks get-credentials pulls the cluster CA cert, API endpoint, and admin token so kubectl can talk to the API server.',
+        pillarConnection: 'Operational Excellence — a working kubectl context is the primary tool for every subsequent operation.',
         commands: [
-          {
-            text: 'sudo kubeadm config images pull',
-            explanation: 'Fetches all required system images from the registry.'
-          }
-        ],
-        checkCommand: 'sudo crictl images | grep kube-apiserver',
-        expectedOutput: 'kube-apiserver'
-      },
-      {
-        id: 'step-5',
-        title: 'Control Plane Initialization',
-        instruction: 'Initialize the master node with a specified Pod Network CIDR for network plugins.',
-        summary: 'Bootstrap the master node.',
-        whyNeeded: 'This creates the certificate authority, generates keys, and starts the core services. The CIDR parameter is vital for CNI plugins to assign IP addresses to pods.',
-        pillarConnection: 'Security — Kubeadm automatically generates unique, encrypted certificates for all control plane components.',
-        commands: [
-          {
-            text: 'sudo kubeadm init --pod-network-cidr=192.168.0.0/16',
-            explanation: 'Starts the initialization process. Note down the join command provided at the end of the output.'
-          }
-        ],
-        checkCommand: 'ls /etc/kubernetes/ | grep admin',
-        expectedOutput: 'admin.conf'
-      },
-      {
-        id: 'step-6',
-        title: 'Kubeconfig Setup',
-        instruction: 'Configure the local user to access the cluster using the administrative credentials.',
-        summary: 'Configure cluster access.',
-        whyNeeded: 'To run kubectl commands as a non-root user, you must copy the cluster configuration to your home directory.',
-        pillarConnection: 'Operational Excellence — providing scoped administrative access without requiring root password usage is a standard security practice.',
-        commands: [
-          {
-            text: 'mkdir -p $HOME/.kube && sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config && sudo chown $(id -u):$(id -g) $HOME/.kube/config',
-            explanation: 'Copies the secure config file to your local directory and sets the correct ownership.'
-          }
-        ],
-        checkCommand: 'kubectl get nodes',
-        expectedOutput: 'NotReady'
-      },
-      {
-        id: 'step-7',
-        title: 'Pod Network (CNI - Calico)',
-        instruction: 'Deploy the Calico CNI to enable networking between your pods.',
-        summary: 'Establish the virtual network fabric.',
-        whyNeeded: 'Without a CNI, pods cannot communicate with each other, and the control plane cannot manage them across nodes. Calico is a high-performance, industry-standard choice.',
-        pillarConnection: 'Reliability — a robust CNI ensures high-availability networking for distributed microservices.',
-        commands: [
-          {
-            text: 'kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.28.0/manifests/calico.yaml',
-            explanation: 'Installs the Calico networking agents on all nodes. v3.28 is the current stable release and supports Kubernetes 1.27–1.30.'
-          }
-        ],
-        checkCommand: 'kubectl get pods -n kube-system',
-        expectedOutput: 'calico-node'
-      },
-      {
-        id: 'step-8',
-        title: 'Worker Node Integration',
-        instruction: 'Simulate joining a worker node and verify the cluster status.',
-        summary: 'Expand the cluster and verify health.',
-        whyNeeded: 'Verifying that the cluster has reached a "Ready" state is the final step in confirming a successful production-grade bootstrap.',
-        pillarConnection: 'Operational Excellence — automated cluster health verification closing the installation loop.',
-        commands: [
-          {
-            text: 'kubectl get nodes -o wide',
-            explanation: 'Lists all available nodes and their networking status.'
-          }
+          { text: 'az aks get-credentials --resource-group rg-devops-lab --name aks-firedrill', explanation: 'Merges aks-firedrill into ~/.kube/config and sets it as the current context.' },
+          { text: 'kubectl get nodes', explanation: 'Should list aks-node-001, aks-node-002, aks-node-003 all in Ready state.' }
         ],
         checkCommand: 'kubectl get nodes',
         expectedOutput: 'Ready'
+      },
+      {
+        id: 'step-5',
+        title: 'Create the Production Namespace',
+        instruction: 'Isolate the workload in a namespace called production.',
+        summary: 'Create a namespace for the app.',
+        whyNeeded: 'Namespaces isolate workloads, quotas, and RBAC. Putting production apps in their own namespace prevents dev/test drift from taking down prod.',
+        pillarConnection: 'Security — namespace boundaries enable per-team RBAC and network policies.',
+        commands: [
+          { text: 'kubectl create namespace production', explanation: 'Creates the production namespace. All subsequent deployments target -n production.' }
+        ],
+        checkCommand: 'kubectl get namespace production',
+        expectedOutput: 'production'
+      },
+      {
+        id: 'step-6',
+        title: 'Deploy the Replicated Application',
+        instruction: 'Write deployment.yaml with 3 nginx replicas plus readiness and liveness probes, then apply it.',
+        summary: 'Deploy nginx with 3 replicas + probes.',
+        whyNeeded: 'Replicas give Kubernetes multiple pods to route traffic to. Readiness probes tell the Service which pods can accept traffic. Liveness probes tell the kubelet when to restart a hung container.',
+        pillarConnection: 'Reliability — probes are how Kubernetes knows a pod is truly healthy, not just running.',
+        commands: [
+          { text: 'cat <<EOF > deployment.yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: webapp\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: webapp\n  template:\n    metadata:\n      labels:\n        app: webapp\n    spec:\n      containers:\n      - name: nginx\n        image: nginx\n        ports:\n        - containerPort: 80\n        readinessProbe:\n          httpGet:\n            path: /\n            port: 80\n        livenessProbe:\n          httpGet:\n            path: /\n            port: 80\nEOF', explanation: 'Writes the Deployment manifest with 3 replicas, an nginx container, and both HTTP probes on port 80.' },
+          { text: 'kubectl apply -f deployment.yaml -n production', explanation: 'Creates the Deployment. Kubernetes will schedule 3 pods across the 3 worker nodes.' },
+          { text: 'kubectl get pods -n production', explanation: 'Should show 3 webapp-* pods, each READY 1/1.' }
+        ],
+        checkCommand: 'kubectl get deployment webapp -n production',
+        expectedOutput: 'webapp'
+      },
+      {
+        id: 'step-7',
+        title: 'Expose the Application to the Internet',
+        instruction: 'Create a LoadBalancer Service on port 80 to receive traffic from the Azure Load Balancer.',
+        summary: 'Publish the webapp externally.',
+        whyNeeded: 'A LoadBalancer Service tells AKS to provision an Azure Load Balancer with a public IP that fronts the healthy replicas. Without this, the app is unreachable from the internet.',
+        pillarConnection: 'Reliability — the cloud LB terminates traffic and only forwards to Ready pods, giving you seamless failover.',
+        commands: [
+          { text: 'kubectl expose deployment webapp --type=LoadBalancer --port=80 -n production', explanation: 'Creates a Service of type LoadBalancer. Azure provisions a public IP within 30-60 seconds.' },
+          { text: 'kubectl get svc -n production', explanation: 'Watch for EXTERNAL-IP to change from <pending> to a public IPv4 address (20.x.x.x).' }
+        ],
+        checkCommand: 'kubectl get svc webapp -n production',
+        expectedOutput: 'LoadBalancer'
+      },
+      {
+        id: 'step-8',
+        title: 'Test the Application',
+        instruction: 'Hit the public IP and confirm the nginx welcome page loads.',
+        summary: 'Verify end-to-end reachability.',
+        whyNeeded: 'A successful curl to the external IP proves the full path works: Internet → Azure LB → Service → Pod → nginx.',
+        pillarConnection: 'Operational Excellence — never trust that a deployment is live until you test the actual user path.',
+        commands: [
+          { text: 'EXTERNAL_IP=$(kubectl get svc webapp -n production -o jsonpath="{.status.loadBalancer.ingress[0].ip}") && curl -s http://$EXTERNAL_IP', explanation: 'Fetches the LB IP and curls it. Should return the nginx welcome HTML.' }
+        ],
+        checkCommand: 'curl -s http://$(kubectl get svc webapp -n production -o jsonpath="{.status.loadBalancer.ingress[0].ip}") | grep -o "Welcome to nginx"',
+        expectedOutput: 'Welcome to nginx'
+      },
+      {
+        id: 'step-9',
+        title: 'Verify Replica Distribution Across Nodes',
+        instruction: 'Confirm the 3 pods are spread across the 3 worker nodes, not stacked on one.',
+        summary: 'Check pod-to-node placement.',
+        whyNeeded: 'HA only works if replicas live on different nodes. If all 3 pods happened to land on one node, losing that node would kill the whole app.',
+        pillarConnection: 'Reliability — anti-affinity across nodes is what makes node failure survivable.',
+        commands: [
+          { text: 'kubectl get pods -o wide -n production', explanation: 'Shows each pod with its NODE column. Expect one pod on each of aks-node-001, aks-node-002, aks-node-003.' }
+        ],
+        checkCommand: 'kubectl get pods -o wide -n production',
+        expectedOutput: 'aks-'
+      },
+      {
+        id: 'step-10',
+        title: 'Simulate a Node Failure',
+        instruction: 'Drain one of the worker nodes to evict its pods and mark it unschedulable — this simulates a real node crash.',
+        summary: 'Take a node out of service.',
+        whyNeeded: 'kubectl drain is the safe way to reproduce a node outage in a lab. It cordons the node and evicts its pods so we can observe how the cluster reacts.',
+        pillarConnection: 'Reliability — chaos engineering: you only trust HA if you have tested it under real failure conditions.',
+        commands: [
+          { text: 'NODE=$(kubectl get pods -n production -o jsonpath="{.items[0].spec.nodeName}") && kubectl drain $NODE --ignore-daemonsets --delete-emptydir-data', explanation: 'Picks the node running the first webapp pod and drains it. Existing pods are evicted; new pods will be rescheduled elsewhere.' }
+        ],
+        checkCommand: 'kubectl get nodes',
+        expectedOutput: 'SchedulingDisabled'
+      },
+      {
+        id: 'step-11',
+        title: 'Observe Self-Healing',
+        instruction: 'Watch Kubernetes recreate the evicted pod on a healthy node.',
+        summary: 'Confirm automatic pod rescheduling.',
+        whyNeeded: 'The ReplicaSet controller continuously reconciles desired state (3 replicas) with actual state. When a pod dies, it schedules a new one on a healthy node — no human action required.',
+        pillarConnection: 'Reliability — the reconciliation loop is the core self-healing mechanism of Kubernetes.',
+        commands: [
+          { text: 'kubectl get pods -o wide -n production', explanation: 'You will see one pod Terminating and a fresh pod Running on one of the remaining Ready nodes. Within ~30s you are back to 3 Ready replicas.' }
+        ],
+        checkCommand: 'kubectl get pods -n production --field-selector=status.phase=Running',
+        expectedOutput: 'Running'
+      },
+      {
+        id: 'step-12',
+        title: 'Verify Zero Downtime',
+        instruction: 'Curl the public IP again — the app must still return the nginx welcome page despite the drained node.',
+        summary: 'Prove customers saw no outage.',
+        whyNeeded: 'This is the customer-facing proof of HA. If the app answered during the whole failover, thousands of customers never noticed the failure.',
+        pillarConnection: 'Reliability — the ultimate success criterion for HA is zero user-visible impact during infra failure.',
+        commands: [
+          { text: 'EXTERNAL_IP=$(kubectl get svc webapp -n production -o jsonpath="{.status.loadBalancer.ingress[0].ip}") && curl -s http://$EXTERNAL_IP | grep -o "Welcome to nginx"', explanation: 'The same curl as Step 8. Still returns Welcome to nginx — mission accomplished, no downtime observed.' }
+        ],
+        checkCommand: 'curl -s http://$(kubectl get svc webapp -n production -o jsonpath="{.status.loadBalancer.ingress[0].ip}") | grep -o "Welcome to nginx"',
+        expectedOutput: 'Welcome to nginx'
+      },
+      {
+        id: 'step-13',
+        title: 'Bonus — Scale Under Load',
+        instruction: 'Double the replica count to 6 and confirm all pods come up Running.',
+        summary: 'Scale the deployment horizontally.',
+        whyNeeded: 'Manual scaling is the foundation for autoscaling. Prove the deployment can grow before wiring an HPA.',
+        pillarConnection: 'Performance Efficiency — matching capacity to demand is how you keep latency low without over-provisioning.',
+        commands: [
+          { text: 'kubectl scale deployment webapp --replicas=6 -n production', explanation: 'Updates the desired replica count to 6. The controller schedules 3 new pods on top of the existing 3.' },
+          { text: 'kubectl get pods -n production', explanation: 'Confirm 6 pods are Running.' }
+        ],
+        checkCommand: 'kubectl get deployment webapp -n production -o jsonpath="{.status.readyReplicas}"',
+        expectedOutput: '6'
       }
     ]
   },
@@ -6523,22 +6551,6 @@ const linuxLabs: LabContent[] = [
         commands: [ { text: 'az network vnet subnet create --resource-group rg-lab --vnet-name vnet-prod --name GatewaySubnet --address-prefix 10.0.255.0/27 || echo "Subnet created"', explanation: 'Creates the required subnet for the VPN gateway.' } ], checkCommand: 'echo gateway-subnet-ready', expectedOutput: 'ready' },
       { id: '2', title: 'Provision VPN Gateway', instruction: 'Create the Virtual Network Gateway resource (Simulated).', summary: 'Gateway provisioning.', whyNeeded: 'The gateway acts as the encrypted bridge for cross-premises traffic.', pillarConnection: 'Reliability',
         commands: [ { text: 'az network vnet-gateway create --resource-group rg-lab --name vpn-gw --public-ip-address vpn-ip --vnet vnet-prod --gateway-type Vpn --sku VpnGw1 --vpn-type RouteBased --no-wait || echo "Gateway provisioning started"', explanation: 'Starts the long-running deployment of the VPN gateway.' } ], checkCommand: 'echo gateway-provisioning', expectedOutput: 'provisioning' }
-    ]
-  },
-  {
-    projectId: '19',
-    environment: 'linux',
-    description: 'Bootstrap a production-grade Kubernetes cluster from scratch using the Kubeadm toolchain.',
-    objective: 'Configure the container runtime, initialize the control plane, and join worker nodes to the cluster.',
-    steps: [
-      { id: '1', title: 'Install Container Runtime', instruction: 'Install containerd and configure the system for containerized workloads.', summary: 'Runtime setup.', whyNeeded: 'Kubernetes requires a Container Runtime Interface (CRI) compatible engine like containerd to manage pod lifecycles.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'sudo apt-get update && sudo apt-get install -y containerd', explanation: 'Installs the containerd runtime.' }, { text: 'sudo mkdir -p /etc/containerd && containerd config default | sudo tee /etc/containerd/config.toml', explanation: 'Generates the default configuration.' } ], checkCommand: 'systemctl is-active containerd', expectedOutput: 'active' },
-      { id: '2', title: 'Install Kubeadm Toolset', instruction: 'Add the Kubernetes repository and install kubeadm, kubelet, and kubectl.', summary: 'Cluster binaries.', whyNeeded: 'These tools are required to bootstrap and interact with the Kubernetes cluster.', pillarConnection: 'Operational Excellence',
-        commands: [ { text: 'sudo apt-get install -y kubelet kubeadm kubectl && sudo apt-mark hold kubelet kubeadm kubectl', explanation: 'Installs the core K8s binaries and prevents accidental updates.' } ], checkCommand: 'kubeadm version', expectedOutput: 'kubeadm' },
-      { id: '3', title: 'Initialize Control Plane', instruction: 'Execute kubeadm init to bootstrap the first master node.', summary: 'Cluster initialization.', whyNeeded: 'This step starts the API server, controller manager, and scheduler.', pillarConnection: 'Reliability',
-        commands: [ { text: 'sudo kubeadm init --pod-network-cidr=10.244.0.0/16 || echo "K8s Init Simulated"', explanation: 'Bootstraps the control plane components.' } ], checkCommand: 'ls /etc/kubernetes/admin.conf || echo "Simulated"', expectedOutput: 'admin.conf' },
-      { id: '4', title: 'Install CNI Plugin', instruction: 'Deploy the Cilium CNI to provide pod-to-pod networking and security.', summary: 'Network fabric.', whyNeeded: 'CNI plugins are responsible for assigning IPs to pods and managing network traffic.', pillarConnection: 'Reliability',
-        commands: [ { text: 'kubectl apply -f https://raw.githubusercontent.com/cilium/cilium/v1.14/install.yaml || echo "CNI Applied"', explanation: 'Installs the Cilium network layer.' } ], checkCommand: 'echo cni-ready', expectedOutput: 'ready' }
     ]
   },
   {

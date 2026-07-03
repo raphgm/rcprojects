@@ -413,7 +413,7 @@ export const learningPaths: LearningPath[] = [
       { id: 'k8s-ops', title: 'Kubernetes in Production', duration: '12h', level: 'Advanced', lessons: 100 }
     ],
     projects: [
-      { id: '19', title: 'Highly Available K8s Cluster', difficulty: 'Advanced', estimatedTime: '10h' },
+      { id: '19', title: 'Highly Available K8s Cluster', difficulty: 'Intermediate', estimatedTime: '90 min' },
       { id: 'multi-tier-app', title: 'Deploy a Multi-tier Application', difficulty: 'Intermediate', estimatedTime: '4h' },
       { id: '22', title: 'NGINX Ingress Controllers', difficulty: 'Intermediate', estimatedTime: '3h' },
       { id: '21', title: 'Implement Horizontal Pod Autoscaling', difficulty: 'Intermediate', estimatedTime: '2h' },

@@ -1384,12 +1384,12 @@ const staticProjects: Project[] = [
   },
   {
     id: '19',
-    title: 'Kubernetes Cluster Setup with Kubeadm',
-    description: 'Learn to bootstrap a production-ready Kubernetes cluster from scratch using Kubeadm on Linux nodes.',
+    title: 'Highly Available Kubernetes Cluster',
+    description: 'Pipeline Fire Drill — build a highly available AKS cluster, deploy a replicated app, expose it to the internet, and prove it survives a node failure without customer downtime.',
     category: 'Kubernetes',
     difficulty: 'Intermediate',
-    duration: '2.5 hours',
-    tags: ['Kubeadm', 'Linux', 'Cluster', 'K8s', 'DevOps Deep Dive'],
+    duration: '90 min',
+    tags: ['AKS', 'Azure', 'Kubernetes', 'High Availability', 'Self-Healing', 'LoadBalancer', 'DevOps Deep Dive'],
     image: 'https://picsum.photos/seed/kubernetes-cluster/800/600'
   },
   {
