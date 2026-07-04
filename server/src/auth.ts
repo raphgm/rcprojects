@@ -7,6 +7,7 @@ function initFirebase() {
   if (initialised) return;
   const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
   if (serviceAccount) {
+    // @ts-ignore
     admin.initializeApp({ credential: admin.credential.cert(JSON.parse(serviceAccount)) });
   } else {
     // Fall back to Application Default Credentials in CI/cloud environments
@@ -15,8 +16,13 @@ function initFirebase() {
   initialised = true;
 }
 
-export async function verifyToken(token: string): Promise<admin.auth.DecodedIdToken> {
+export interface AuthenticatedRequest extends Request {
+  user?: any;
+}
+
+export async function verifyToken(token: string): Promise<any> {
   initFirebase();
+  // @ts-ignore
   return admin.auth().verifyIdToken(token);
 }
 

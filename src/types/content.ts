@@ -3,21 +3,12 @@ export interface Lesson {
   title: string;
   content: string;
   task?: string;
-  flavorContent?: {
-    ubuntu?: { content?: string; task?: string };
-    centos?: { content?: string; task?: string };
-    alpine?: { content?: string; task?: string };
-    rhel?: { content?: string; task?: string };
-  };
-  cloudContent?: {
-    azure?: { content?: string; task?: string };
-  };
-  demoType: 'terminal' | 'cloud-console' | 'code-editor';
+  flavorContent?: any;
+  cloudContent?: any;
+  demoType?: 'terminal' | 'cloud-console' | 'code-editor' | string;
   demoConfig?: any;
-  commands?: {
-    text: string;
-    explanation: string;
-  }[];
+  commands?: any[];
+  [key: string]: any;
 }
 
 export interface CourseContent {
@@ -32,40 +23,29 @@ export interface LabStep {
   summary?: string;
   whyNeeded?: string;
   pillarConnection?: string;
-  repository?: {
-    name: string;
-    url: string;
-    explanation: string;
-  };
-  detailedSteps?: {
-    title: string;
-    description: string;
-  }[];
-  commands?: {
-    text: string;
-    explanation: string;
-  }[];
+  repository?: any;
+  detailedSteps?: any[];
+  commands?: any[];
   hint?: string;
   command?: string;
   feedback?: string;
   checkCommand?: string;
   expectedOutput?: string;
-  languageInstructions?: {
-    python?: string;
-    nodejs?: string;
-    csharp?: string;
-  };
+  languageInstructions?: any;
+  [key: string]: any;
 }
 
 export interface LabContent {
   projectId: string;
-  environment: 'linux' | 'azure' | 'kubernetes' | 'aks' | 'eks';
+  environment: 'linux' | 'azure' | 'kubernetes' | 'aks' | 'eks' | string;
   description?: string;
   objective?: string;
   missionNumber?: number;
   totalMissions?: number;
   xpReward?: number;
+  questTheme?: any;
   steps: LabStep[];
+  [key: string]: any;
 }
 
 export type LinuxFlavor = 'ubuntu' | 'centos' | 'alpine' | 'rhel';

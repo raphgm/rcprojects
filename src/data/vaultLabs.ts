@@ -197,7 +197,7 @@ export const vaultLabs: LabContent[] = [
     },
     {
       projectId: "secret-leases",
-      environment: "k8s-vault",
+      environment: "kubernetes",
       description: "Configure Secret Leases, Renewals and Revocation in a Kubernetes environment using HashiCorp Vault.",
       objective: "Understand how to configure secret leases, renewals, and revocation in a Kubernetes environment using HashiCorp Vault.",
       missionNumber: 1,

@@ -346,7 +346,7 @@ export const grafanaLabs: LabContent[] = [
     },
     {
       projectId: "error-rate-alert-rule",
-      environment: "k8s-grafana",
+      environment: 'kubernetes',
       description: "Configure a Grafana Alert Rule for High Error Rate in a Kubernetes environment.",
       objective: "Create a Grafana alert rule to notify when the error rate exceeds a specified threshold.",
       missionNumber: 1,
@@ -693,7 +693,7 @@ export const grafanaLabs: LabContent[] = [
     },
     {
       projectId: "full-observability-platform",
-      environment: "k8s-grafana",
+      environment: 'kubernetes',
       description: "This lab will guide you through setting up a full observability platform using metrics, logs, and traces in one dashboard.",
       objective: "To configure a Kubernetes cluster with Grafana, Prometheus, and Loki for full observability.",
       missionNumber: 1,

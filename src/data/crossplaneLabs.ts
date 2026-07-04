@@ -110,7 +110,7 @@ export const crossplaneLabs: LabContent[] = [
     },
     {
       projectId: "aws-rds-postgresql",
-      environment: "k8s-crossplane",
+      environment: 'kubernetes',
       description: "Provision an RDS PostgreSQL instance on AWS using Crossplane.",
       objective: "Create a PostgreSQL database instance on AWS using Crossplane and Kubernetes.",
       missionNumber: 1,
@@ -580,7 +580,7 @@ export const crossplaneLabs: LabContent[] = [
     },
     {
       projectId: "argocd-integration",
-      environment: "k8s-crossplane",
+      environment: 'kubernetes',
       description: "Integrate ArgoCD with Crossplane for GitOps Infrastructure",
       objective: "Configure ArgoCD to manage infrastructure using Crossplane",
       missionNumber: 1,

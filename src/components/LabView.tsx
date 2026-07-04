@@ -368,14 +368,15 @@ const TAG_STYLES: Record<Comment['tag'], string> = {
 
 const QUEST_THEMES: Record<string, {
   label: string;
-  callsign: string;
-  briefing: string;
-  winCondition: string;
-  icon: string;
-  accentText: string;
-  accentBg: string;
-  accentBorder: string;
-  headerBg: string;
+  callsign?: string;
+  briefing?: string;
+  winCondition?: string;
+  icon?: string;
+  accentText?: string;
+  accentBg?: string;
+  accentBorder?: string;
+  headerBg?: string;
+  [key: string]: any;
 }> = {
   '5': { label: 'DevOps Quest', callsign: 'Pipeline Fire Drill', briefing: 'Release traffic is backing up. Restore the CI/CD path before the deploy window closes.', winCondition: 'Ship a repeatable GitHub Actions workflow and prove the build path is green.', icon: '', accentText: 'text-cyan-600', accentBg: 'bg-cyan-500/10', accentBorder: 'border-cyan-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.22),transparent_34%),linear-gradient(135deg,#06111f,#101935)]' },
   '83': { label: 'DevOps Quest', callsign: 'Jenkins War Room', briefing: 'The controller is waiting for pipeline-as-code discipline. Turn the release room from manual clicks into versioned automation.', winCondition: 'Author the Jenkins pipeline flow and validate agent-ready delivery.', icon: '', accentText: 'text-amber-600', accentBg: 'bg-amber-500/10', accentBorder: 'border-amber-400/30', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(251,191,36,0.24),transparent_34%),linear-gradient(135deg,#1c1206,#101935)]' },
@@ -398,15 +399,16 @@ const QUEST_THEMES: Record<string, {
   'pbi-getdata': { label: 'Power BI Quest', callsign: 'Connector Scramble', briefing: 'Data is scattered across sources. Bring ingestion under control before stale inputs corrupt the dashboard.', winCondition: 'Connect, refresh, and resolve the target source path.', icon: '', accentText: 'text-emerald-700', accentBg: 'bg-emerald-50', accentBorder: 'border-emerald-200', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(52,211,153,0.22),transparent_34%),linear-gradient(135deg,#07301e,#101935)]' },
   'pbi-modeling': { label: 'Power BI Lab', callsign: 'Star Schema Forge', briefing: 'The semantic model is the battlefield map. Shape facts and dimensions before measures become unreliable.', winCondition: 'Define the relationship model that gives reports trustworthy filter behavior.', icon: '', accentText: 'text-gray-700', accentBg: 'bg-gray-50', accentBorder: 'border-gray-200', headerBg: 'bg-white' },
   'pbi-dax-fund': { label: 'Power BI Quest', callsign: 'KPI Engine Room', briefing: 'Static totals are not enough. Build the DAX measure layer that powers live decisions.', winCondition: 'Create the target measure and validate the KPI calculation path.', icon: '', accentText: 'text-purple-700', accentBg: 'bg-purple-50', accentBorder: 'border-purple-200', headerBg: 'bg-[radial-gradient(circle_at_top_right,rgba(192,132,252,0.22),transparent_34%),linear-gradient(135deg,#24103f,#101935)]' },
-  '87': { emoji: '🐳', label: 'Docker Swarm', accentText: 'text-blue-600', accentBg: 'bg-blue-500/10', accentBorder: 'border-blue-500/30', gradient: 'from-blue-600 to-cyan-500' },
-  '101': { emoji: '🔄', label: 'FluxCD', accentText: 'text-purple-600', accentBg: 'bg-purple-500/10', accentBorder: 'border-purple-500/30', gradient: 'from-purple-600 to-indigo-500' },
-  '102': { emoji: '⎈', label: 'Helm', accentText: 'text-sky-600', accentBg: 'bg-sky-500/10', accentBorder: 'border-sky-500/30', gradient: 'from-sky-600 to-blue-500' },
-  '105': { emoji: '🏗️', label: 'Kaniko', accentText: 'text-orange-600', accentBg: 'bg-orange-500/10', accentBorder: 'border-orange-500/30', gradient: 'from-orange-600 to-amber-500' },
-  '107': { emoji: '🔥', label: 'Prometheus', accentText: 'text-red-600', accentBg: 'bg-red-500/10', accentBorder: 'border-red-500/30', gradient: 'from-red-600 to-orange-500' },
-  '109': { emoji: '🔍', label: 'ELK Stack', accentText: 'text-teal-600', accentBg: 'bg-teal-500/10', accentBorder: 'border-teal-500/30', gradient: 'from-teal-600 to-emerald-500' },
+  '87': { icon: '🐳', label: 'Docker Swarm', accentText: 'text-blue-600', accentBg: 'bg-blue-500/10', accentBorder: 'border-blue-500/30', gradient: 'from-blue-600 to-cyan-500' },
+  '101': { icon: '🔄', label: 'FluxCD', accentText: 'text-purple-600', accentBg: 'bg-purple-500/10', accentBorder: 'border-purple-500/30', gradient: 'from-purple-600 to-indigo-500' },
+  '102': { icon: '⎈', label: 'Helm', accentText: 'text-sky-600', accentBg: 'bg-sky-500/10', accentBorder: 'border-sky-500/30', gradient: 'from-sky-600 to-blue-500' },
+  '105': { icon: '🏗️', label: 'Kaniko', accentText: 'text-orange-600', accentBg: 'bg-orange-500/10', accentBorder: 'border-orange-500/30', gradient: 'from-orange-600 to-amber-500' },
+  '107': { icon: '🔥', label: 'Prometheus', accentText: 'text-red-600', accentBg: 'bg-red-500/10', accentBorder: 'border-red-500/30', gradient: 'from-red-600 to-orange-500' },
+  '109': { icon: '🔍', label: 'ELK Stack', accentText: 'text-teal-600', accentBg: 'bg-teal-500/10', accentBorder: 'border-teal-500/30', gradient: 'from-teal-600 to-emerald-500' },
 };
 
 const getExcelHint = (check: string, currentStep?: any): string => {
+  if (currentStep?.hint) return currentStep.hint;
   if (currentStep?.instruction) return currentStep.instruction;
   switch (check) {
     // Excel Fundamentals Hints

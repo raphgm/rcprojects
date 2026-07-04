@@ -3,7 +3,7 @@ import { LabContent } from '../types/content';
 export const istioLabs: LabContent[] = [
     {
       projectId: "linux-server-setup",
-      environment: "k8s-istio",
+      environment: 'kubernetes',
       description: "This lab will guide you through installing Istio with istioctl and verifying the control plane.",
       objective: "Install Istio with istioctl and verify the control plane.",
       missionNumber: 1,
@@ -122,7 +122,7 @@ export const istioLabs: LabContent[] = [
     },
     {
       projectId: "canary-release",
-      environment: "k8s-istio",
+      environment: 'kubernetes',
       description: "Run a canary release using VirtualService weight splits in a Kubernetes cluster.",
       objective: "Configure a canary release using VirtualService weight splits in a Kubernetes cluster.",
       missionNumber: 1,

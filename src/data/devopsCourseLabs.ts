@@ -8891,5 +8891,169 @@ export const devopsCourseLabs: LabContent[] = [
           ]
         }
       ]
+    },
+    {
+      projectId: "pulumi-automation-fallback-7",
+      environment: "linux",
+      description: "In this lab, you will learn the basics of troubleshooting in a DevOps/Container environment. You will practice identifying and resolving common issues related to container orchestration and automation.",
+      objective: "Troubleshoot common issues in a DevOps/Container environment using Docker, Kubernetes, and Terraform.",
+      missionNumber: 1,
+      totalMissions: 1,
+      xpReward: 100,
+      steps: [
+        {
+          id: "step-1",
+          title: "Verify Docker Container Status",
+          instruction: "Verify the status of a Docker container to identify any issues.",
+          summary: "Check the status of a Docker container to ensure it is running as expected.",
+          whyNeeded: "To identify any issues with the container and take corrective action.",
+          pillarConnection: "Reliability",
+          commands: [
+            {
+              text: "docker ps -a",
+              explanation: "List all Docker containers, including those that are not running. This will help you identify any issues with the container."
+            },
+            {
+              text: "docker logs <container_id>",
+              explanation: "View the logs of a specific container to identify any errors or issues. Replace <container_id> with the actual ID of the container."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Kubernetes Deployment YAML File",
+          instruction: "Create a YAML file for a Kubernetes deployment to automate the deployment process.",
+          summary: "Create a YAML file that defines a Kubernetes deployment to automate the deployment process.",
+          whyNeeded: "To automate the deployment process and ensure consistency across environments.",
+          pillarConnection: "Automation",
+          commands: [
+            {
+              text: "cat <<EOF > deployment.yaml",
+              explanation: "Create a new file called deployment.yaml using the cat command. This will allow you to define a Kubernetes deployment in YAML format."
+            },
+            {
+              text: "apiVersion: apps/v1",
+              explanation: "Define the API version for the Kubernetes deployment. This should be set to apps/v1 for most modern Kubernetes clusters."
+            },
+            {
+              text: "kind: Deployment",
+              explanation: "Define the type of Kubernetes resource, which in this case is a Deployment."
+            },
+            {
+              text: "metadata:",
+              explanation: "Define the metadata for the deployment, including the name and namespace."
+            },
+            {
+              text: "spec:",
+              explanation: "Define the specification for the deployment, including the replicas and template."
+            },
+            {
+              text: "EOF",
+              explanation: "End the cat command and save the YAML file."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Apply the Kubernetes Deployment YAML File",
+          instruction: "Apply the Kubernetes deployment YAML file to create a deployment in the cluster.",
+          summary: "Apply the YAML file to create a Kubernetes deployment in the cluster.",
+          whyNeeded: "To create a deployment in the cluster and automate the deployment process.",
+          pillarConnection: "Automation",
+          commands: [
+            {
+              text: "kubectl apply -f deployment.yaml",
+              explanation: "Apply the YAML file to create a Kubernetes deployment in the cluster. This will create a deployment with the specified replicas and template."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "pulumi-automation-fallback-8",
+      environment: "linux",
+      description: "In this lab, you will learn the core concepts of Pulumi automation by creating a simple infrastructure as code (IaC) project using Pulumi and Terraform.",
+      objective: "Create a Pulumi project and deploy it to a cloud provider using Terraform.",
+      missionNumber: 1,
+      totalMissions: 1,
+      xpReward: 100,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a New Pulumi Project",
+          instruction: "Create a new directory for your project and initialize it with Pulumi.",
+          summary: "Create a new Pulumi project and initialize it with the required configuration.",
+          whyNeeded: "This step is necessary to create a new Pulumi project and set up the required configuration.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "mkdir pulumi-project && cd pulumi-project",
+              explanation: "Create a new directory for your project and navigate into it."
+            },
+            {
+              text: "pulumi new terraform",
+              explanation: "Initialize a new Pulumi project using Terraform as the infrastructure as code (IaC) provider."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Terraform Configuration File",
+          instruction: "Create a new Terraform configuration file and add the required resources.",
+          summary: "Create a new Terraform configuration file and add the required resources to deploy to your cloud provider.",
+          whyNeeded: "This step is necessary to create a Terraform configuration file and add the required resources.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "cat <<EOF > main.tf",
+              explanation: "Create a new Terraform configuration file named main.tf and add the following code:"
+            },
+            {
+              text: "provider \"aws\" {\n  region = \"us-west-2\"\n}\n\nresource \"aws_instance\" \"example\" {\n  ami           = \"ami-abc123\"\n  instance_type = \"t2.micro\"\n}\nEOF",
+              explanation: "Add the required AWS provider and instance resource to the Terraform configuration file."
+            },
+            {
+              text: "terraform init",
+              explanation: "Initialize the Terraform working directory and download the required plugins."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Deploy the Infrastructure",
+          instruction: "Deploy the infrastructure using Pulumi and Terraform.",
+          summary: "Deploy the infrastructure using Pulumi and Terraform to your cloud provider.",
+          whyNeeded: "This step is necessary to deploy the infrastructure using Pulumi and Terraform.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "pulumi up",
+              explanation: "Deploy the infrastructure using Pulumi and Terraform to your cloud provider."
+            },
+            {
+              text: "pulumi stack output -s aws_instance_example",
+              explanation: "Get the public IP address of the deployed instance."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Commit and Push Changes",
+          instruction: "Commit and push the changes to your GitHub repository.",
+          summary: "Commit and push the changes to your GitHub repository.",
+          whyNeeded: "This step is necessary to commit and push the changes to your GitHub repository.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "git add . && git commit -m \"Deployed infrastructure using Pulumi and Terraform\"",
+              explanation: "Commit the changes to your local repository."
+            },
+            {
+              text: "git push origin main",
+              explanation: "Push the changes to your GitHub repository."
+            }
+          ]
+        }
+      ]
     }
 ];

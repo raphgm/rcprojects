@@ -18,9 +18,7 @@ export const espLabs: LabContent[] = [
         summary: "Flag phishing emails to prevent unauthorized access.",
         whyNeeded: "Phishing emails can compromise sensitive information.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_inbox"
-        ],
+        commands: [{text: "esp_action_inbox", explanation: "Execute command"}],
         checkCommand: "esp_action_inbox",
         expectedOutput: "true"
       },
@@ -31,9 +29,7 @@ export const espLabs: LabContent[] = [
         summary: "Lock the terminal to prevent unauthorized access.",
         whyNeeded: "Unlocked terminals are vulnerable to unauthorized access.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "Ctrl+Alt+L"
-        ],
+        commands: [{text: "Ctrl+Alt+L", explanation: "Execute command"}],
         checkCommand: "esp_action_desk",
         expectedOutput: "true"
       },
@@ -88,9 +84,7 @@ export const espLabs: LabContent[] = [
         summary: "Configure MFA settings.",
         whyNeeded: "MFA adds an additional layer of security to prevent unauthorized access.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_mfa_setup"
-        ],
+        commands: [{text: "esp_mfa_setup", explanation: "Execute command"}],
         checkCommand: "esp_mfa_status",
         expectedOutput: "Enabled"
       },
@@ -101,9 +95,7 @@ export const espLabs: LabContent[] = [
         summary: "Remove stored passwords.",
         whyNeeded: "Storing passwords in plaintext compromises security.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_password_clear"
-        ],
+        commands: [{text: "esp_password_clear", explanation: "Execute command"}],
         checkCommand: "esp_password_list",
         expectedOutput: "No passwords stored"
       },
@@ -114,9 +106,7 @@ export const espLabs: LabContent[] = [
         summary: "Audit password policy settings.",
         whyNeeded: "A strong password policy is essential for secure password management.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_password_policy_audit"
-        ],
+        commands: [{text: "esp_password_policy_audit", explanation: "Execute command"}],
         checkCommand: "esp_password_policy_status",
         expectedOutput: "Policy is up-to-date"
       },
@@ -127,9 +117,7 @@ export const espLabs: LabContent[] = [
         summary: "Enforce password expiration settings.",
         whyNeeded: "Regular password rotation is essential for security.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_password_expiration_enforce"
-        ],
+        commands: [{text: "esp_password_expiration_enforce", explanation: "Execute command"}],
         checkCommand: "esp_password_expiration_status",
         expectedOutput: "Expiration is enforced"
       },
@@ -140,9 +128,7 @@ export const espLabs: LabContent[] = [
         summary: "Verify password security settings.",
         whyNeeded: "A secure password policy is essential for protecting against credential hijacking.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_password_security_verify"
-        ],
+        commands: [{text: "esp_password_security_verify", explanation: "Execute command"}],
         checkCommand: "esp_password_security_status",
         expectedOutput: "Security is good"
       }
@@ -164,9 +150,7 @@ export const espLabs: LabContent[] = [
         summary: "Report suspicious email to prevent phishing attacks.",
         whyNeeded: "Phishing emails often contain urgent requests from external sources, which must be reported to prevent security breaches.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_inbox"
-        ],
+        commands: [{text: "esp_action_inbox", explanation: "Execute command"}],
         checkCommand: "esp_action_inbox",
         expectedOutput: "true"
       },
@@ -177,9 +161,7 @@ export const espLabs: LabContent[] = [
         summary: "Inspect and flag suspicious URLs to prevent phishing attacks.",
         whyNeeded: "Phishing URLs often redirect to credential harvesters, which must be flagged to prevent security breaches.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_url"
-        ],
+        commands: [{text: "esp_action_url", explanation: "Execute command"}],
         checkCommand: "esp_action_url",
         expectedOutput: "true"
       },
@@ -190,9 +172,7 @@ export const espLabs: LabContent[] = [
         summary: "Enable two-factor authentication to secure user accounts.",
         whyNeeded: "Two-factor authentication provides an additional layer of security to prevent phishing attacks.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_mfa"
-        ],
+        commands: [{text: "esp_action_mfa", explanation: "Execute command"}],
         checkCommand: "esp_action_mfa",
         expectedOutput: "true"
       },
@@ -203,9 +183,7 @@ export const espLabs: LabContent[] = [
         summary: "Secure the workplace terminal to prevent unauthorized access.",
         whyNeeded: "Unlocked devices can be vulnerable to local session takeover, which must be prevented to maintain security.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_desk"
-        ],
+        commands: [{text: "esp_action_desk", explanation: "Execute command"}],
         checkCommand: "esp_action_desk",
         expectedOutput: "true"
       },
@@ -216,9 +194,7 @@ export const espLabs: LabContent[] = [
         summary: "Verify that phishing threats have been effectively mitigated.",
         whyNeeded: "Consistently following security rules and procedures is essential to preventing phishing incidents.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_desk_all"
-        ],
+        commands: [{text: "esp_action_desk_all", explanation: "Execute command"}],
         checkCommand: "esp_action_desk_all",
         expectedOutput: "true"
       }
@@ -240,9 +216,7 @@ export const espLabs: LabContent[] = [
         summary: "Flag malicious host to prevent unauthorized access.",
         whyNeeded: "Domain lookalikes can fool users during redirects, leading to security breaches.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_url"
-        ],
+        commands: [{text: "esp_action_url", explanation: "Execute command"}],
         checkCommand: "esp_action_url",
         expectedOutput: "true"
       },
@@ -253,9 +227,7 @@ export const espLabs: LabContent[] = [
         summary: "Report suspicious emails to prevent phishing attacks.",
         whyNeeded: "Deceptive emails often contain redirection links that can compromise security.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_inbox"
-        ],
+        commands: [{text: "esp_action_inbox", explanation: "Execute command"}],
         checkCommand: "esp_action_inbox",
         expectedOutput: "true"
       },
@@ -266,9 +238,7 @@ export const espLabs: LabContent[] = [
         summary: "Configure mobile authenticator to enhance browser security.",
         whyNeeded: "Enforcing MFA protects against browser session hijacking and unauthorized access.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_mfa"
-        ],
+        commands: [{text: "esp_action_mfa", explanation: "Execute command"}],
         checkCommand: "esp_action_mfa",
         expectedOutput: "true"
       },
@@ -279,9 +249,7 @@ export const espLabs: LabContent[] = [
         summary: "Lock laptop console to prevent unauthorized access.",
         whyNeeded: "Leaving active browser sessions unlocked risks account hijacking and security breaches.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_desk"
-        ],
+        commands: [{text: "esp_action_desk", explanation: "Execute command"}],
         checkCommand: "esp_action_desk",
         expectedOutput: "true"
       },
@@ -292,9 +260,7 @@ export const espLabs: LabContent[] = [
         summary: "Audit physical desk workspace to ensure security best practices.",
         whyNeeded: "Clean desks minimize target exposure and reduce the risk of security breaches.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_desk_all"
-        ],
+        commands: [{text: "esp_action_desk_all", explanation: "Execute command"}],
         checkCommand: "esp_action_desk_all",
         expectedOutput: "true"
       }
@@ -316,9 +282,7 @@ export const espLabs: LabContent[] = [
         summary: "Classify and label sensitive data.",
         whyNeeded: "Proper data classification helps prevent unauthorized access and ensures compliance with data protection regulations.",
         pillarConnection: "Data Governance",
-        commands: [
-          "esp_action_data_classification"
-        ],
+        commands: [{text: "esp_action_data_classification", explanation: "Execute command"}],
         checkCommand: "esp_action_data_classification_status",
         expectedOutput: "true"
       },
@@ -329,9 +293,7 @@ export const espLabs: LabContent[] = [
         summary: "Identify and remediate security vulnerabilities.",
         whyNeeded: "Regular security audits help prevent data breaches and ensure the confidentiality, integrity, and availability of sensitive customer data.",
         pillarConnection: "Vulnerability Management",
-        commands: [
-          "esp_action_security_audit"
-        ],
+        commands: [{text: "esp_action_security_audit", explanation: "Execute command"}],
         checkCommand: "esp_action_security_audit_status",
         expectedOutput: "true"
       },
@@ -356,9 +318,7 @@ export const espLabs: LabContent[] = [
         summary: "Develop a data breach response plan.",
         whyNeeded: "A data breach response plan helps minimize the impact of a data breach and ensures compliance with regulatory requirements.",
         pillarConnection: "Incident Response",
-        commands: [
-          "esp_action_data_breach_response"
-        ],
+        commands: [{text: "esp_action_data_breach_response", explanation: "Execute command"}],
         checkCommand: "esp_action_data_breach_response_status",
         expectedOutput: "true"
       },
@@ -369,9 +329,7 @@ export const espLabs: LabContent[] = [
         summary: "Conduct regular training and awareness.",
         whyNeeded: "Regular training and awareness programs help prevent data breaches and ensure employees understand their roles and responsibilities in protecting sensitive customer data.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_training"
-        ],
+        commands: [{text: "esp_action_training", explanation: "Execute command"}],
         checkCommand: "esp_action_training_status",
         expectedOutput: "true"
       }
@@ -528,9 +486,7 @@ export const espLabs: LabContent[] = [
         summary: "Identify potential threat domains.",
         whyNeeded: "Reporting suspicious domains helps security teams to take proactive measures to prevent attacks.",
         pillarConnection: "Threat Intelligence",
-        commands: [
-          "esp_action_url"
-        ],
+        commands: [{text: "esp_action_url", explanation: "Execute command"}],
         checkCommand: "esp_action_url",
         expectedOutput: "true"
       },
@@ -541,9 +497,7 @@ export const espLabs: LabContent[] = [
         summary: "Flag a phishing email to prevent users from falling victim to the attack.",
         whyNeeded: "Reporting phishing emails helps to prevent users from falling victim to the attack and reduces the risk of data breaches.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_inbox"
-        ],
+        commands: [{text: "esp_action_inbox", explanation: "Execute command"}],
         checkCommand: "esp_action_inbox",
         expectedOutput: "true"
       },
@@ -554,9 +508,7 @@ export const espLabs: LabContent[] = [
         summary: "Clear physical logs to prevent unauthorized access to sensitive information.",
         whyNeeded: "Securing physical logs helps to prevent unauthorized access to sensitive information and reduces the risk of data breaches.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_desk"
-        ],
+        commands: [{text: "esp_action_desk", explanation: "Execute command"}],
         checkCommand: "esp_action_desk",
         expectedOutput: "true"
       },
@@ -567,9 +519,7 @@ export const espLabs: LabContent[] = [
         summary: "Enroll MFA to secure incident response access.",
         whyNeeded: "Enrolling MFA helps to secure incident response access and reduces the risk of unauthorized access.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_mfa"
-        ],
+        commands: [{text: "esp_action_mfa", explanation: "Execute command"}],
         checkCommand: "esp_action_mfa",
         expectedOutput: "true"
       },
@@ -580,9 +530,7 @@ export const espLabs: LabContent[] = [
         summary: "Verify that incident containment procedures are in place.",
         whyNeeded: "Verifying incident containment procedures helps to ensure that the incident is contained and reduces the risk of further damage.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_desk_all"
-        ],
+        commands: [{text: "esp_action_desk_all", explanation: "Execute command"}],
         checkCommand: "esp_action_desk_all",
         expectedOutput: "true"
       }
@@ -604,9 +552,7 @@ export const espLabs: LabContent[] = [
         summary: "Ensure workspace compliance and protect sensitive information.",
         whyNeeded: "Insider threats often exploit unsecured workspaces to access sensitive information.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_desk"
-        ],
+        commands: [{text: "esp_action_desk", explanation: "Execute command"}],
         checkCommand: "esp_action_desk",
         expectedOutput: "true"
       },
@@ -617,9 +563,7 @@ export const espLabs: LabContent[] = [
         summary: "Prevent unauthorized access to unattended terminals.",
         whyNeeded: "Unlocked terminals can be exploited by insiders to gain unauthorized access to sensitive information.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_desk_all"
-        ],
+        commands: [{text: "esp_action_desk_all", explanation: "Execute command"}],
         checkCommand: "esp_action_desk_all",
         expectedOutput: "true"
       },
@@ -630,9 +574,7 @@ export const espLabs: LabContent[] = [
         summary: "Detect and prevent insider threats that exploit suspicious URLs.",
         whyNeeded: "Insiders may use suspicious URLs to harvest credentials or spread malware.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_url"
-        ],
+        commands: [{text: "esp_action_url", explanation: "Execute command"}],
         checkCommand: "esp_action_url",
         expectedOutput: "true"
       },
@@ -643,9 +585,7 @@ export const espLabs: LabContent[] = [
         summary: "Implement MFA to prevent insider threats that exploit weak authentication.",
         whyNeeded: "MFA limits the ability of insiders to gain unauthorized access to sensitive information.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_mfa"
-        ],
+        commands: [{text: "esp_action_mfa", explanation: "Execute command"}],
         checkCommand: "esp_action_mfa",
         expectedOutput: "true"
       },
@@ -656,9 +596,7 @@ export const espLabs: LabContent[] = [
         summary: "Detect and prevent insider threats that exploit suspicious email requests.",
         whyNeeded: "Insiders may use suspicious email requests to harvest credentials or spread malware.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_inbox"
-        ],
+        commands: [{text: "esp_action_inbox", explanation: "Execute command"}],
         checkCommand: "esp_action_inbox",
         expectedOutput: "true"
       }
@@ -831,9 +769,7 @@ export const espLabs: LabContent[] = [
         summary: "Verify MFA configuration.",
         whyNeeded: "MFA adds an additional layer of security to prevent unauthorized access to accounts.",
         pillarConnection: "Security Controls",
-        commands: [
-          "mfa_setup"
-        ],
+        commands: [{text: "mfa_setup", explanation: "Execute command"}],
         checkCommand: "esp_action_mfa",
         expectedOutput: "true"
       },
@@ -844,9 +780,7 @@ export const espLabs: LabContent[] = [
         summary: "Verify physical password storage security.",
         whyNeeded: "Exposing passwords on paper can compromise account security.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "clear_sticky_note"
-        ],
+        commands: [{text: "clear_sticky_note", explanation: "Execute command"}],
         checkCommand: "esp_action_desk",
         expectedOutput: "true"
       },
@@ -857,9 +791,7 @@ export const espLabs: LabContent[] = [
         summary: "Verify URL inspection and threat reporting.",
         whyNeeded: "Flagging spoofed domains helps prevent phishing attacks.",
         pillarConnection: "Security Controls",
-        commands: [
-          "flag_spoofed_domain"
-        ],
+        commands: [{text: "flag_spoofed_domain", explanation: "Execute command"}],
         checkCommand: "esp_action_url",
         expectedOutput: "true"
       },
@@ -870,9 +802,7 @@ export const espLabs: LabContent[] = [
         summary: "Verify email threat reporting.",
         whyNeeded: "Reporting suspicious emails helps protect against phishing attacks.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "report_phishing_email"
-        ],
+        commands: [{text: "report_phishing_email", explanation: "Execute command"}],
         checkCommand: "esp_action_inbox",
         expectedOutput: "true"
       },
@@ -883,9 +813,7 @@ export const espLabs: LabContent[] = [
         summary: "Verify final physical desk security.",
         whyNeeded: "A secure workspace reduces insider threats.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "verify_screen_locked"
-        ],
+        commands: [{text: "verify_screen_locked", explanation: "Execute command"}],
         checkCommand: "esp_action_desk_all",
         expectedOutput: "true"
       }
@@ -907,9 +835,7 @@ export const espLabs: LabContent[] = [
         summary: "Verify that all sensitive assets are properly secured.",
         whyNeeded: "Physical security risks can compromise sensitive information and assets.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_desk"
-        ],
+        commands: [{text: "esp_action_desk", explanation: "Execute command"}],
         checkCommand: "esp_action_desk",
         expectedOutput: "true"
       },
@@ -920,9 +846,7 @@ export const espLabs: LabContent[] = [
         summary: "Ensure that all unattended workstations are properly locked.",
         whyNeeded: "Unlocked workstations can be easily accessed by unauthorized individuals.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_desk_all"
-        ],
+        commands: [{text: "esp_action_desk_all", explanation: "Execute command"}],
         checkCommand: "esp_action_desk_all",
         expectedOutput: "true"
       },
@@ -933,9 +857,7 @@ export const espLabs: LabContent[] = [
         summary: "Verify that all suspicious emails are properly reported.",
         whyNeeded: "Phishing attempts can compromise sensitive information and assets.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_url"
-        ],
+        commands: [{text: "esp_action_url", explanation: "Execute command"}],
         checkCommand: "esp_action_url",
         expectedOutput: "true"
       },
@@ -946,9 +868,7 @@ export const espLabs: LabContent[] = [
         summary: "Ensure that all user accounts have multi-factor authentication enabled.",
         whyNeeded: "Multi-factor authentication provides an additional layer of security to prevent unauthorized access.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_mfa"
-        ],
+        commands: [{text: "esp_action_mfa", explanation: "Execute command"}],
         checkCommand: "esp_action_mfa",
         expectedOutput: "true"
       },
@@ -959,9 +879,7 @@ export const espLabs: LabContent[] = [
         summary: "Verify that all suspicious activity is properly reported.",
         whyNeeded: "Suspicious activity can compromise sensitive information and assets.",
         pillarConnection: "Security Awareness",
-        commands: [
-          "esp_action_inbox"
-        ],
+        commands: [{text: "esp_action_inbox", explanation: "Execute command"}],
         checkCommand: "esp_action_inbox",
         expectedOutput: "true"
       }

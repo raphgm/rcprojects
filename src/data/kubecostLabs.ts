@@ -129,7 +129,7 @@ export const kubecostLabs: LabContent[] = [
     },
     {
       projectId: "aws-cost-export",
-      environment: "k8s-kubecost",
+      environment: 'kubernetes',
       description: "Configure Cloud Billing Integration (AWS Cost and Usage Report) using Kubecost.",
       objective: "Export AWS cost and usage data to Kubecost for cost optimization and analysis.",
       missionNumber: 1,
@@ -793,7 +793,7 @@ export const kubecostLabs: LabContent[] = [
     },
     {
       projectId: "slack-alerts",
-      environment: "k8s-kubecost",
+      environment: 'kubernetes',
       description: "Set up Slack alerts for spend anomalies in a Kubernetes environment.",
       objective: "Configure Slack alerts for spend anomalies using Kubecost and Kubernetes.",
       missionNumber: 1,

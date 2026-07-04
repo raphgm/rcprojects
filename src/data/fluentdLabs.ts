@@ -3,7 +3,7 @@ import { LabContent } from '../types/content';
 export const fluentdLabs: LabContent[] = [
     {
       projectId: "collect-container-logs",
-      environment: "k8s-fluentd",
+      environment: 'kubernetes',
       description: "This lab will guide you through collecting all container logs from /var/log/containers in a Kubernetes environment.",
       objective: "Collect and analyze container logs in a Kubernetes environment.",
       missionNumber: 1,

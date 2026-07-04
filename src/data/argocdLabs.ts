@@ -343,7 +343,7 @@ export const argocdLabs: LabContent[] = [
     },
     {
       projectId: "notification-implementation",
-      environment: "k8s-argocd",
+      environment: 'kubernetes',
       description: "Implement notifications for sync success/failure to Slack in an Argo CD environment.",
       objective: "Configure Argo CD to send notifications to Slack upon successful or failed syncs.",
       missionNumber: 1,

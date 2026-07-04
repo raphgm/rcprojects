@@ -76,7 +76,7 @@ wss.on('connection', async (ws: WebSocket, req) => {
   }
 
   // Attach to the container's TTY stream
-  let containerStream: NodeJS.ReadWriteStream;
+  let containerStream: any;
   try {
     containerStream = await attachToContainer(session.containerId);
   } catch (err) {

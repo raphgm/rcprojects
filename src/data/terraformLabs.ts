@@ -3,7 +3,7 @@ import { LabContent } from '../types/content';
 export const terraformLabs: LabContent[] = [
     {
       projectId: "linux-server-setup",
-      environment: "k8s-terraform",
+      environment: "kubernetes",
       description: "Install Terraform and Configure the Azure Provider for Kubernetes",
       objective: "Configure Terraform to work with Azure Provider for Kubernetes",
       missionNumber: 1,
@@ -320,7 +320,7 @@ export const terraformLabs: LabContent[] = [
     },
     {
       projectId: "terraform-cloud-integration",
-      environment: "k8s-terraform",
+      environment: "kubernetes",
       description: "This lab guides you through setting up Terraform Cloud for remote runs and plan history.",
       objective: "Configure Terraform Cloud for remote runs and plan history.",
       missionNumber: 1,

@@ -248,9 +248,7 @@ export const excelLabs: LabContent[] = [
         summary: "Insert a worksheet.",
         whyNeeded: "Adding tabs allows separating raw data from reporting layers.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "sheet_insert"
-        ],
+        commands: [{text: "sheet_insert", explanation: "Execute command"}],
         checkCommand: "sheet_insert",
         expectedOutput: "Sheet Inserted"
       },
@@ -261,9 +259,7 @@ export const excelLabs: LabContent[] = [
         summary: "Rename a worksheet.",
         whyNeeded: "Proper worksheet titles help trace downstream formula links.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "sheet_rename"
-        ],
+        commands: [{text: "sheet_rename", explanation: "Execute command"}],
         checkCommand: "sheet_rename",
         expectedOutput: "Sheet Renamed"
       },
@@ -274,9 +270,7 @@ export const excelLabs: LabContent[] = [
         summary: "Copy a worksheet.",
         whyNeeded: "Copying sheets duplicates formatting layouts without data loss.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "sheet_move"
-        ],
+        commands: [{text: "sheet_move", explanation: "Execute command"}],
         checkCommand: "sheet_move",
         expectedOutput: "Sheet Copied"
       },
@@ -287,9 +281,7 @@ export const excelLabs: LabContent[] = [
         summary: "Hide a worksheet.",
         whyNeeded: "Hiding pages cleans dashboard interfaces from configuration constants.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "sheet_hide"
-        ],
+        commands: [{text: "sheet_hide", explanation: "Execute command"}],
         checkCommand: "sheet_hide",
         expectedOutput: "Sheet Hidden"
       },
@@ -300,9 +292,7 @@ export const excelLabs: LabContent[] = [
         summary: "Protect a worksheet.",
         whyNeeded: "Protecting tabs safeguards core formulas from accidental edits.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "sheet_protect"
-        ],
+        commands: [{text: "sheet_protect", explanation: "Execute command"}],
         checkCommand: "sheet_protect",
         expectedOutput: "Sheet Protected"
       },
@@ -313,9 +303,7 @@ export const excelLabs: LabContent[] = [
         summary: "Freeze panes.",
         whyNeeded: "Freezing rows retains header titles during vertical scrolling.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "sheet_freeze"
-        ],
+        commands: [{text: "sheet_freeze", explanation: "Execute command"}],
         checkCommand: "sheet_freeze",
         expectedOutput: "Freeze Panes"
       },
@@ -326,9 +314,7 @@ export const excelLabs: LabContent[] = [
         summary: "Split a window.",
         whyNeeded: "Split views display distant row segments simultaneously.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "sheet_split"
-        ],
+        commands: [{text: "sheet_split", explanation: "Execute command"}],
         checkCommand: "sheet_split",
         expectedOutput: "Split View"
       },
@@ -339,9 +325,7 @@ export const excelLabs: LabContent[] = [
         summary: "Group worksheets.",
         whyNeeded: "Grouping sheets replicates edits across identical layouts.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "sheet_group"
-        ],
+        commands: [{text: "sheet_group", explanation: "Execute command"}],
         checkCommand: "sheet_group",
         expectedOutput: "Grouped Sheets"
       }
@@ -1014,7 +998,7 @@ export const excelLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            command: "Insert > Chart > Column Chart"
+            text: "Insert > Chart > Column Chart"
           }
         ],
         checkCommand: "chart_column",
@@ -1029,7 +1013,7 @@ export const excelLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            command: "Insert > Chart > Bar Chart"
+            text: "Insert > Chart > Bar Chart"
           }
         ],
         checkCommand: "chart_bar",
@@ -1044,7 +1028,7 @@ export const excelLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            command: "Insert > Chart > Pie Chart"
+            text: "Insert > Chart > Pie Chart"
           }
         ],
         checkCommand: "chart_pie",
@@ -1059,7 +1043,7 @@ export const excelLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            command: "Insert > Chart > Line Chart"
+            text: "Insert > Chart > Line Chart"
           }
         ],
         checkCommand: "chart_line",
@@ -1074,7 +1058,7 @@ export const excelLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            command: "Insert > Chart > Area Chart"
+            text: "Insert > Chart > Area Chart"
           }
         ],
         checkCommand: "chart_area",
@@ -1089,7 +1073,7 @@ export const excelLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            command: "Insert > Chart > Scatter Plot"
+            text: "Insert > Chart > Scatter Plot"
           }
         ],
         checkCommand: "chart_scatter",
@@ -1104,7 +1088,7 @@ export const excelLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            command: "Insert > Chart > Combo Chart"
+            text: "Insert > Chart > Combo Chart"
           }
         ],
         checkCommand: "chart_combo",
@@ -1119,7 +1103,7 @@ export const excelLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            command: "Insert > Sparklines"
+            text: "Insert > Sparklines"
           }
         ],
         checkCommand: "chart_sparklines",
@@ -1134,7 +1118,7 @@ export const excelLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            command: "Right-click on chart > Format Data Series"
+            text: "Right-click on chart > Format Data Series"
           }
         ],
         checkCommand: "chart_format",
@@ -1149,7 +1133,7 @@ export const excelLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            command: "Insert > Chart > Dashboard"
+            text: "Insert > Chart > Dashboard"
           }
         ],
         checkCommand: "chart_dashboards",
@@ -1430,7 +1414,7 @@ export const excelLabs: LabContent[] = [
   },
   {
     projectId: "excel-data-validation",
-    environment: "Linux",
+    environment: 'linux',
     description: "Configure drop-down lists, custom validation limits, input tips, and error alerts to master Excel data validation workflows.",
     objective: "Master Excel data validation workflows.",
     missionNumber: 1,
@@ -2047,7 +2031,7 @@ export const excelLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            command: "macro_record",
+            text: "macro_record",
             arguments: {
               relative_references: true
             }
@@ -2065,7 +2049,7 @@ export const excelLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            command: "macro_edit",
+            text: "macro_edit",
             arguments: {}
           }
         ],
@@ -2081,7 +2065,7 @@ export const excelLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            command: "macro_vba",
+            text: "macro_vba",
             arguments: {}
           }
         ],
@@ -2097,7 +2081,7 @@ export const excelLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            command: "macro_loops",
+            text: "macro_loops",
             arguments: {}
           }
         ],
@@ -2113,7 +2097,7 @@ export const excelLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            command: "macro_vars",
+            text: "macro_vars",
             arguments: {}
           }
         ],
@@ -2129,7 +2113,7 @@ export const excelLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            command: "macro_forms",
+            text: "macro_forms",
             arguments: {}
           }
         ],
@@ -2145,7 +2129,7 @@ export const excelLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            command: "macro_events",
+            text: "macro_events",
             arguments: {}
           }
         ],
@@ -2170,9 +2154,7 @@ export const excelLabs: LabContent[] = [
         summary: "Add a comment to the workbook.",
         whyNeeded: "Log feedback and track changes.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "Open the Excel workbook in the Linux environment."
-        ],
+        commands: [{text: "Open the Excel workbook in the Linux environment.", explanation: "Execute command"}],
         checkCommand: "collab_comments",
         expectedOutput: "Feedback Added"
       },
@@ -2361,9 +2343,7 @@ export const excelLabs: LabContent[] = [
         summary: "Limit print cells to the selected range.",
         whyNeeded: "Saves page space and improves print efficiency.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "Select the range of cells you want to print."
-        ],
+        commands: [{text: "Select the range of cells you want to print.", explanation: "Execute command"}],
         checkCommand: "print_area",
         expectedOutput: "Print Range Set"
       },
@@ -2636,9 +2616,7 @@ export const excelLabs: LabContent[] = [
         summary: "Conduct linear regression to map variables' correlation.",
         whyNeeded: "Maps variables correlation.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "an_regression"
-        ],
+        commands: [{text: "an_regression", explanation: "Execute command"}],
         checkCommand: "an_regression",
         expectedOutput: "Regression OK"
       },
@@ -2649,9 +2627,7 @@ export const excelLabs: LabContent[] = [
         summary: "Predict values to find seasonal variations.",
         whyNeeded: "Finds seasonal variations.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "an_forecast"
-        ],
+        commands: [{text: "an_forecast", explanation: "Execute command"}],
         checkCommand: "an_forecast",
         expectedOutput: "Forecast OK"
       },
@@ -2662,9 +2638,7 @@ export const excelLabs: LabContent[] = [
         summary: "Map historical trends to track long-term growth.",
         whyNeeded: "Tracks long-term growth.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "an_trend"
-        ],
+        commands: [{text: "an_trend", explanation: "Execute command"}],
         checkCommand: "an_trend",
         expectedOutput: "Trend OK"
       },
@@ -2675,9 +2649,7 @@ export const excelLabs: LabContent[] = [
         summary: "Run simulation to model probability distributions.",
         whyNeeded: "Models probability distributions.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "an_monte_carlo"
-        ],
+        commands: [{text: "an_monte_carlo", explanation: "Execute command"}],
         checkCommand: "an_monte_carlo",
         expectedOutput: "Sim OK"
       },
@@ -2688,9 +2660,7 @@ export const excelLabs: LabContent[] = [
         summary: "Enable Analysis ToolPak to unlock complex ANOVA calculators.",
         whyNeeded: "Unlocks complex ANOVA calculators.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "an_toolpak"
-        ],
+        commands: [{text: "an_toolpak", explanation: "Execute command"}],
         checkCommand: "an_toolpak",
         expectedOutput: "ToolPak OK"
       },
@@ -2701,9 +2671,7 @@ export const excelLabs: LabContent[] = [
         summary: "Evaluate case matrix to help outline risk bands.",
         whyNeeded: "Helps outline risk bands.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "an_scenario"
-        ],
+        commands: [{text: "an_scenario", explanation: "Execute command"}],
         checkCommand: "an_scenario",
         expectedOutput: "Scenario OK"
       }

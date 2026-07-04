@@ -4,6 +4,7 @@ export interface Course {
   duration: string;
   level: 'Beginner' | 'Intermediate' | 'Advanced';
   lessons: number;
+  difficulty?: 'Beginner' | 'Intermediate' | 'Advanced';
 }
 
 export interface Project {
@@ -42,7 +43,7 @@ export const learningPaths: LearningPath[] = [
         title: "Introduction to Linux",
         duration: "4 hours",
         level: "Beginner",
-        difficulty: "Easy",
+        difficulty: "Beginner",
         lessons: 20
       },
       {
@@ -50,7 +51,7 @@ export const learningPaths: LearningPath[] = [
         title: "Linux System Administration",
         duration: "12 hours",
         level: "Intermediate",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         lessons: 30
       },
       {
@@ -58,7 +59,7 @@ export const learningPaths: LearningPath[] = [
         title: "Linux Security and Hardening",
         duration: "10 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 25
       },
       {
@@ -66,7 +67,7 @@ export const learningPaths: LearningPath[] = [
         title: "Linux Networking and Troubleshooting",
         duration: "10 hours",
         level: "Intermediate",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         lessons: 25
       },
       {
@@ -74,7 +75,7 @@ export const learningPaths: LearningPath[] = [
         title: "Managing Storage and File Systems",
         duration: "8 hours",
         level: "Intermediate",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         lessons: 20
       },
       {
@@ -82,7 +83,7 @@ export const learningPaths: LearningPath[] = [
         title: "Performance Tuning and Monitoring",
         duration: "12 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 30
       },
       {
@@ -90,7 +91,7 @@ export const learningPaths: LearningPath[] = [
         title: "Linux Kernel Internals",
         duration: "15 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 35
       }
     ],
@@ -98,115 +99,115 @@ export const learningPaths: LearningPath[] = [
       {
         id: "linux-server-setup",
         title: "Deploy a LAMP Stack",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         estimatedTime: "4 hours"
       },
       {
         id: "shell-script-automation",
         title: "Backup Automation Script",
-        difficulty: "Easy",
+        difficulty: "Beginner",
         estimatedTime: "2 hours"
       },
       {
         id: "user-management-system",
         title: "Automated User Onboarding",
-        difficulty: "Easy",
+        difficulty: "Beginner",
         estimatedTime: "3 hours"
       },
       {
         id: "log-rotation-configuration",
         title: "Custom Log Rotation Policy",
-        difficulty: "Easy",
+        difficulty: "Beginner",
         estimatedTime: "2 hours"
       },
       {
         id: "firewall-configuration",
         title: "Securing Servers with Iptables",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         estimatedTime: "4 hours"
       },
       {
         id: "nfs-share-configuration",
         title: "Configure Network File System",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         estimatedTime: "3 hours"
       },
       {
         id: "dns-server-configuration",
         title: "Setup BIND DNS Server",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         estimatedTime: "8 hours"
       },
       {
         id: "mail-server-configuration",
         title: "Configure Postfix Mail Server",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         estimatedTime: "10 hours"
       },
       {
         id: "ssh-hardening-configuration",
         title: "Advanced SSH Hardening",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         estimatedTime: "3 hours"
       },
       {
         id: "process-monitoring",
         title: "Real-time Process Monitor",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         estimatedTime: "4 hours"
       },
       {
         id: "linux-audit-configuration",
         title: "System Auditing with Auditd",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         estimatedTime: "6 hours"
       },
       {
         id: "raid-configuration",
         title: "Software RAID Configuration",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         estimatedTime: "4 hours"
       },
       {
         id: "lvm-management-configuration",
         title: "LVM Partition Management",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         estimatedTime: "3 hours"
       },
       {
         id: "systemd-service-creation",
         title: "Creating Custom Systemd Services",
-        difficulty: "Easy",
+        difficulty: "Beginner",
         estimatedTime: "2 hours"
       },
       {
         id: "kernel-module-development",
         title: "Simple Kernel Module Development",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         estimatedTime: "12 hours"
       },
       {
         id: "linux-performance-tuning",
         title: "Performance Tuning and Optimization",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         estimatedTime: "10 hours"
       },
       {
         id: "linux-security-audit",
         title: "Linux Security Audit and Compliance",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         estimatedTime: "12 hours"
       },
       {
         id: "linux-network-performance",
         title: "Linux Network Performance Optimization",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         estimatedTime: "12 hours"
       },
       {
         id: "linux-storage-performance",
         title: "Linux Storage Performance Optimization",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         estimatedTime: "12 hours"
       }
     ]
@@ -905,7 +906,7 @@ export const learningPaths: LearningPath[] = [
         title: "SQL Fundamentals",
         duration: "6 hours",
         level: "Beginner",
-        difficulty: "Easy",
+        difficulty: "Beginner",
         lessons: 20
       },
       {
@@ -913,7 +914,7 @@ export const learningPaths: LearningPath[] = [
         title: "NoSQL Databases with MongoDB",
         duration: "8 hours",
         level: "Intermediate",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         lessons: 18
       },
       {
@@ -921,7 +922,7 @@ export const learningPaths: LearningPath[] = [
         title: "Advanced Database Design",
         duration: "10 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 25
       },
       {
@@ -929,7 +930,7 @@ export const learningPaths: LearningPath[] = [
         title: "PostgreSQL Administration",
         duration: "12 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 30
       },
       {
@@ -937,7 +938,7 @@ export const learningPaths: LearningPath[] = [
         title: "Redis for High-Performance Caching",
         duration: "6 hours",
         level: "Intermediate",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         lessons: 15
       }
     ],
@@ -2678,7 +2679,7 @@ export const learningPaths: LearningPath[] = [
         title: "Introduction to Go",
         duration: "12 hours",
         level: "Beginner",
-        difficulty: "Easy",
+        difficulty: "Beginner",
         lessons: 35
       },
       {
@@ -2686,7 +2687,7 @@ export const learningPaths: LearningPath[] = [
         title: "Concurrency in Go",
         duration: "10 hours",
         level: "Intermediate",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         lessons: 25
       },
       {
@@ -2694,7 +2695,7 @@ export const learningPaths: LearningPath[] = [
         title: "Building Microservices with Go",
         duration: "18 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 45
       }
     ],
@@ -2734,7 +2735,7 @@ export const learningPaths: LearningPath[] = [
         title: "Java Fundamentals",
         duration: "16 hours",
         level: "Beginner",
-        difficulty: "Easy",
+        difficulty: "Beginner",
         lessons: 45
       },
       {
@@ -2742,7 +2743,7 @@ export const learningPaths: LearningPath[] = [
         title: "Building Microservices with Spring Boot",
         duration: "24 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 55
       },
       {
@@ -2750,7 +2751,7 @@ export const learningPaths: LearningPath[] = [
         title: "Advanced Java Concurrency",
         duration: "14 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 30
       },
       {
@@ -2758,7 +2759,7 @@ export const learningPaths: LearningPath[] = [
         title: "Data Persistence with Hibernate",
         duration: "12 hours",
         level: "Intermediate",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         lessons: 25
       }
     ],
@@ -2858,7 +2859,7 @@ export const learningPaths: LearningPath[] = [
         title: "React Fundamentals",
         duration: "12 hours",
         level: "Beginner",
-        difficulty: "Easy",
+        difficulty: "Beginner",
         lessons: 35
       },
       {
@@ -2866,7 +2867,7 @@ export const learningPaths: LearningPath[] = [
         title: "Advanced React Patterns",
         duration: "15 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 40
       },
       {
@@ -2874,7 +2875,7 @@ export const learningPaths: LearningPath[] = [
         title: "React Native Development",
         duration: "20 hours",
         level: "Intermediate",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         lessons: 50
       },
       {
@@ -2882,7 +2883,7 @@ export const learningPaths: LearningPath[] = [
         title: "Full-Stack Development with Next.js",
         duration: "18 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 45
       }
     ],
@@ -3082,7 +3083,7 @@ export const learningPaths: LearningPath[] = [
         title: "Data Structures Fundamentals",
         duration: "15 hours",
         level: "Beginner",
-        difficulty: "Easy",
+        difficulty: "Beginner",
         lessons: 40
       },
       {
@@ -3090,7 +3091,7 @@ export const learningPaths: LearningPath[] = [
         title: "Advanced Trees and Heaps",
         duration: "12 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 30
       },
       {
@@ -3098,7 +3099,7 @@ export const learningPaths: LearningPath[] = [
         title: "Graph Theory",
         duration: "10 hours",
         level: "Intermediate",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         lessons: 25
       },
       {
@@ -3106,7 +3107,7 @@ export const learningPaths: LearningPath[] = [
         title: "Hash Tables and Sets",
         duration: "8 hours",
         level: "Intermediate",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         lessons: 20
       }
     ],
@@ -3188,7 +3189,7 @@ export const learningPaths: LearningPath[] = [
         title: "Mathematics for Machine Learning",
         duration: "12 hours",
         level: "Intermediate",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         lessons: 30
       },
       {
@@ -3196,7 +3197,7 @@ export const learningPaths: LearningPath[] = [
         title: "Deep Learning Fundamentals",
         duration: "40 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 100
       },
       {
@@ -3204,7 +3205,7 @@ export const learningPaths: LearningPath[] = [
         title: "Natural Language Processing Foundations",
         duration: "15 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 40
       },
       {
@@ -3212,7 +3213,7 @@ export const learningPaths: LearningPath[] = [
         title: "Computer Vision with OpenCV",
         duration: "18 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 45
       }
     ],
@@ -3220,19 +3221,19 @@ export const learningPaths: LearningPath[] = [
       {
         id: "ai-chatbot",
         title: "AI-Powered Chatbot",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         estimatedTime: "25 hours"
       },
       {
         id: "real-time-face-detection",
         title: "Real-Time Face Detection",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         estimatedTime: "15 hours"
       },
       {
         id: "personalized-recommendation-system",
         title: "Personalized Recommendation System",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         estimatedTime: "10 hours"
       }
     ]
@@ -3252,7 +3253,7 @@ export const learningPaths: LearningPath[] = [
         title: "TypeScript Fundamentals",
         duration: "8 hours",
         level: "Beginner",
-        difficulty: "Easy",
+        difficulty: "Beginner",
         lessons: 25
       },
       {
@@ -3260,7 +3261,7 @@ export const learningPaths: LearningPath[] = [
         title: "Advanced TypeScript Types",
         duration: "10 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 30
       }
     ],
@@ -3294,7 +3295,7 @@ export const learningPaths: LearningPath[] = [
         title: "Node.js Fundamentals",
         duration: "10 hours",
         level: "Beginner",
-        difficulty: "Easy",
+        difficulty: "Beginner",
         lessons: 30
       },
       {
@@ -3302,7 +3303,7 @@ export const learningPaths: LearningPath[] = [
         title: "Building RESTful APIs with Express",
         duration: "12 hours",
         level: "Intermediate",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         lessons: 35
       },
       {
@@ -3310,7 +3311,7 @@ export const learningPaths: LearningPath[] = [
         title: "Securing Node.js Applications",
         duration: "8 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 20
       }
     ],
@@ -4024,7 +4025,7 @@ export const learningPaths: LearningPath[] = [
         title: "Cloud Native Fundamentals",
         duration: "6 hours",
         level: "Beginner",
-        difficulty: "Easy",
+        difficulty: "Beginner",
         lessons: 15
       },
       {
@@ -4032,7 +4033,7 @@ export const learningPaths: LearningPath[] = [
         title: "Microservices Architecture Design",
         duration: "10 hours",
         level: "Intermediate",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         lessons: 25
       },
       {
@@ -4040,7 +4041,7 @@ export const learningPaths: LearningPath[] = [
         title: "Serverless Architecture Patterns",
         duration: "8 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 20
       },
       {
@@ -4048,7 +4049,7 @@ export const learningPaths: LearningPath[] = [
         title: "Observability and Monitoring",
         duration: "7 hours",
         level: "Intermediate",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         lessons: 18
       }
     ],
@@ -4398,7 +4399,7 @@ export const learningPaths: LearningPath[] = [
         title: "Artificial Intelligence Fundamentals",
         duration: "6 hours",
         level: "Beginner",
-        difficulty: "Easy",
+        difficulty: "Beginner",
         lessons: 10
       },
       {
@@ -4406,7 +4407,7 @@ export const learningPaths: LearningPath[] = [
         title: "Advanced Prompt Engineering",
         duration: "8 hours",
         level: "Intermediate",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         lessons: 15
       },
       {
@@ -4414,7 +4415,7 @@ export const learningPaths: LearningPath[] = [
         title: "Generative AI Models",
         duration: "12 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 20
       },
       {
@@ -4422,7 +4423,7 @@ export const learningPaths: LearningPath[] = [
         title: "Building AI-Powered Agents",
         duration: "15 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 25
       },
       {
@@ -4430,7 +4431,7 @@ export const learningPaths: LearningPath[] = [
         title: "AI Ethics and Safety Principles",
         duration: "4 hours",
         level: "Beginner",
-        difficulty: "Easy",
+        difficulty: "Beginner",
         lessons: 8
       }
     ],
@@ -4476,7 +4477,7 @@ export const learningPaths: LearningPath[] = [
         title: "FinOps Fundamentals",
         duration: "4 hours",
         level: "Beginner",
-        difficulty: "Easy",
+        difficulty: "Beginner",
         lessons: 12
       },
       {
@@ -4484,7 +4485,7 @@ export const learningPaths: LearningPath[] = [
         title: "Cloud Cost Optimization Strategies",
         duration: "8 hours",
         level: "Intermediate",
-        difficulty: "Medium",
+        difficulty: "Intermediate",
         lessons: 20
       },
       {
@@ -4492,7 +4493,7 @@ export const learningPaths: LearningPath[] = [
         title: "Kubernetes FinOps Mastery and Best Practices",
         duration: "10 hours",
         level: "Advanced",
-        difficulty: "Hard",
+        difficulty: "Advanced",
         lessons: 25
       }
     ],

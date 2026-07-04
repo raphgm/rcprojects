@@ -3,7 +3,7 @@ import { LabContent } from '../types/content';
 export const helmLabs: LabContent[] = [
     {
       projectId: "linux-server-setup",
-      environment: "k8s-helm",
+      environment: 'kubernetes',
       description: "Deploy Nginx with Helm Install and Override Values",
       objective: "Configure Helm to deploy Nginx with custom values",
       missionNumber: 1,
@@ -149,7 +149,7 @@ export const helmLabs: LabContent[] = [
     },
     {
       projectId: "linux-server-setup",
-      environment: "k8s-helm",
+      environment: 'kubernetes',
       description: "This lab focuses on listing and inspecting the release history with Helm History.",
       objective: "To understand how to use Helm History to manage and track releases in a Kubernetes cluster.",
       missionNumber: 1,
@@ -520,7 +520,7 @@ export const helmLabs: LabContent[] = [
     },
     {
       projectId: "linux-server-setup",
-      environment: "k8s-helm",
+      environment: 'kubernetes',
       description: "This lab demonstrates the use of the Helm Secrets Plugin to encrypt values.yaml files in a Kubernetes environment.",
       objective: "Configure Helm Secrets Plugin to encrypt values.yaml files.",
       missionNumber: 1,
