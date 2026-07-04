@@ -24,7 +24,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "It displays your current location within the Linux filesystem.",
       whyNeeded: "Before running destructive commands, administrators first execute pwd to verify they are in the intended directory.",
       commands: [
-        { text: "pwd", explanation: "Prints the absolute path of your current working directory" }
+        { text: "pwd", explanation: "It displays your current location within the Linux filesystem." }
       ],
       expectedOutput: "/home/student",
       hint: "Hint: Type pwd (print working directory) and press Enter to see exactly where you are on the server.",
@@ -37,7 +37,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Lists the files and folders in your current directory.",
       whyNeeded: "Always run ls after changing directories so you know exactly what you are working with.",
       commands: [
-        { text: "ls", explanation: "Lists files and directories" }
+        { text: "ls", explanation: "Lists the files and folders in your current directory." }
       ],
       expectedOutput: "Desktop  Documents  Downloads  Music  Pictures  Public  Templates  Videos",
       hint: "Use the ls command to list the contents of your current directory.",
@@ -50,8 +50,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Lists files showing permissions, ownership, and size.",
       whyNeeded: "Use this to verify if you have permission to edit or execute a file.",
       commands: [
-        { text: "ls", explanation: "List files" },
-        { text: "-l", explanation: "Long format" }
+        { text: "ls -l", explanation: "Lists files showing permissions, ownership, and size." }
       ],
       expectedOutput: "total 32\ndrwxr-xr-x 2 student student 4096 Jul  4 08:00 Desktop\ndrwxr-xr-x 2 student student 4096 Jul  4 08:00 Documents\ndrwxr-xr-x 2 student student 4096 Jul  4 08:00 Downloads\ndrwxr-xr-x 2 student student 4096 Jul  4 08:00 Music\ndrwxr-xr-x 2 student student 4096 Jul  4 08:00 Pictures\ndrwxr-xr-x 2 student student 4096 Jul  4 08:00 Public\ndrwxr-xr-x 2 student student 4096 Jul  4 08:00 Templates\ndrwxr-xr-x 2 student student 4096 Jul  4 08:00 Videos",
       hint: "Add the -l flag to ls (i.e. ls -l) to see the long format with permissions and ownership.",
@@ -64,9 +63,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Shows file sizes in KB, MB, or GB instead of raw bytes.",
       whyNeeded: "When searching for large log files that are filling up the disk, -lh is essential.",
       commands: [
-        { text: "ls", explanation: "List files" },
-        { text: "-l", explanation: "Long format" },
-        { text: "-h", explanation: "Human readable" }
+        { text: "ls -lh", explanation: "Shows file sizes in KB, MB, or GB instead of raw bytes." }
       ],
       expectedOutput: "total 32K\ndrwxr-xr-x 2 student student 4.0K Jul  4 08:00 Desktop\ndrwxr-xr-x 2 student student 4.0K Jul  4 08:00 Documents\ndrwxr-xr-x 2 student student 4.0K Jul  4 08:00 Downloads\ndrwxr-xr-x 2 student student 4.0K Jul  4 08:00 Music\ndrwxr-xr-x 2 student student 4.0K Jul  4 08:00 Pictures\ndrwxr-xr-x 2 student student 4.0K Jul  4 08:00 Public\ndrwxr-xr-x 2 student student 4.0K Jul  4 08:00 Templates\ndrwxr-xr-x 2 student student 4.0K Jul  4 08:00 Videos",
       hint: "Combine flags! Type ls -lh to show the long format with human-readable file sizes (like K, M, G).",
@@ -79,9 +76,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Shows hidden files (files starting with a dot) in addition to normal files.",
       whyNeeded: "Configuration files are almost always hidden in Linux. You must use -a to see them.",
       commands: [
-        { text: "ls", explanation: "List files" },
-        { text: "-l", explanation: "Long format" },
-        { text: "-a", explanation: "All files" }
+        { text: "ls -la", explanation: "Shows hidden files (files starting with a dot) in addition to normal files." }
       ],
       expectedOutput: "total 48\ndrwxr-xr-x 14 student student 4096 Jul  4 08:10 .\ndrwxr-xr-x  3 root    root    4096 Jul  4 08:00 ..\n-rw-------  1 student student  220 Jul  4 08:00 .bash_logout\n-rw-r--r--  1 student student 3771 Jul  4 08:00 .bashrc\ndrwxr-xr-x  2 student student 4096 Jul  4 08:00 .cache\ndrwxr-xr-x  2 student student 4096 Jul  4 08:00 .config\n-rw-r--r--  1 student student  807 Jul  4 08:00 .profile",
       hint: "Type ls -la to see absolutely everything, including hidden dotfiles like .bashrc.",
@@ -94,7 +89,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Displays the directory structure as a tree diagram.",
       whyNeeded: "In deeply nested enterprise projects, tree helps visualize where things live.",
       commands: [
-        { text: "tree", explanation: "Displays directory tree" }
+        { text: "tree", explanation: "Displays the directory structure as a tree diagram." }
       ],
       expectedOutput: ".\n├── Desktop\n├── Documents\n├── Downloads\n├── Music\n├── Pictures\n├── Public\n├── Templates\n└── Videos\n\n8 directories, 0 files",
       hint: "Type tree to recursively list directories in a visual, tree-like format.",
@@ -107,8 +102,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Navigates into the specified directory using an absolute path.",
       whyNeeded: "Absolute paths always start with a / and work no matter where you are.",
       commands: [
-        { text: "cd", explanation: "Change Directory" },
-        { text: "/etc", explanation: "Absolute path to system configs" }
+        { text: "cd /etc", explanation: "Navigates into the specified directory using an absolute path." }
       ],
       hint: "Type cd /etc to navigate directly to the root configuration directory.",
       command: "cd /etc"
@@ -120,8 +114,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Moves your current location to the parent directory.",
       whyNeeded: "You can chain these together! cd ../.. moves you up two levels.",
       commands: [
-        { text: "cd", explanation: "Change Directory" },
-        { text: "..", explanation: "Parent directory" }
+        { text: "cd ..", explanation: "Moves your current location to the parent directory." }
       ],
       hint: "Type cd .. (with a space) to navigate exactly one level up to the parent directory.",
       command: "cd .."
@@ -133,8 +126,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Teleports you back to your user's home directory.",
       whyNeeded: "If you get lost, type cd ~ to instantly return to safety.",
       commands: [
-        { text: "cd", explanation: "Change Directory" },
-        { text: "~", explanation: "Current user home directory" }
+        { text: "cd ~", explanation: "Teleports you back to your user's home directory." }
       ],
       hint: "Type cd ~ (tilde) to jump instantly back to your home directory /home/student.",
       command: "cd ~"
@@ -146,8 +138,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Swaps back to the directory you were in just before this one.",
       whyNeeded: "This is a massive time saver when bouncing between two deep directories.",
       commands: [
-        { text: "cd", explanation: "Change Directory" },
-        { text: "-", explanation: "Previous directory" }
+        { text: "cd -", explanation: "Swaps back to the directory you were in just before this one." }
       ],
       expectedOutput: "/",
       hint: "Type cd - (hyphen) to quickly swap back to the directory you were just in.",
@@ -160,7 +151,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Clears the terminal output to give you a clean slate.",
       whyNeeded: "Use this before running a command with lots of output so you can find the beginning easily.",
       commands: [
-        { text: "clear", explanation: "Clears the screen" }
+        { text: "clear", explanation: "Clears the terminal output to give you a clean slate." }
       ],
       hint: "Type clear to push old output off the screen and give yourself a clean slate.",
       command: "clear"
@@ -172,7 +163,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Shows a list of the commands you have typed previously.",
       whyNeeded: "You can use the up arrow to scroll through history, or type ! followed by the number to re-run it.",
       commands: [
-        { text: "history", explanation: "Prints history" }
+        { text: "history", explanation: "Shows a list of the commands you have typed previously." }
       ],
       expectedOutput: "  1  pwd\n  2  ls\n  3  ls -l\n  4  ls -lh\n  5  ls -la\n  6  tree\n  7  cd /etc\n  8  cd ..\n  9  cd ~\n 10  cd -\n 11  clear\n 12  history",
       hint: "Type history to view the log of all commands you've executed in this session.",
@@ -185,8 +176,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Analyzes a file and tells you what kind of data it contains.",
       whyNeeded: "Linux doesn't rely on file extensions (like .txt or .exe). The file command tells you the truth about a file.",
       commands: [
-        { text: "file", explanation: "Determines type" },
-        { text: "/bin/bash", explanation: "The file to check" }
+        { text: "file /bin/bash", explanation: "Analyzes a file and tells you what kind of data it contains." }
       ],
       expectedOutput: "/bin/bash: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=..., for GNU/Linux 3.2.0, stripped",
       hint: "Type file /bin/bash to ask the OS to inspect the actual binary structure of the bash shell.",
@@ -199,8 +189,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Shows detailed information about a file, including exactly when it was last accessed or modified.",
       whyNeeded: "In security investigations, stat proves exactly when a file was tampered with.",
       commands: [
-        { text: "stat", explanation: "Displays file status" },
-        { text: "/etc/passwd", explanation: "The target file" }
+        { text: "stat /etc/passwd", explanation: "Shows detailed information about a file, including exactly when it was last accessed or modified." }
       ],
       expectedOutput: "  File: /etc/passwd\n  Size: 2824      \tBlocks: 8          IO Block: 4096   regular file\nDevice: 10302h/66306d\tInode: 1441804     Links: 1\nAccess: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)\nAccess: 2026-07-04 08:00:00.000000000 +0000\nModify: 2026-07-04 08:00:00.000000000 +0000\nChange: 2026-07-04 08:00:00.000000000 +0000\n Birth: -",
       hint: "Type stat /etc/passwd to get low-level filesystem metadata about the password file.",
@@ -213,8 +202,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Reads the entire contents of a file and prints it to the screen.",
       whyNeeded: "Never use cat on massive logs! It will flood your terminal.",
       commands: [
-        { text: "cat", explanation: "Reads files sequentially" },
-        { text: "/etc/hostname", explanation: "Target file" }
+        { text: "cat /etc/hostname", explanation: "Reads the entire contents of a file and prints it to the screen." }
       ],
       expectedOutput: "ubuntu-prod-server",
       hint: "Type cat /etc/hostname to dump the file's contents directly to your terminal.",
@@ -227,8 +215,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Opens a file in an interactive pager.",
       whyNeeded: "Press q to quit less. Press / to search for specific words.",
       commands: [
-        { text: "less", explanation: "Opens scrollable viewer" },
-        { text: "/etc/services", explanation: "Large config file" }
+        { text: "less /etc/services", explanation: "Opens a file in an interactive pager." }
       ],
       expectedOutput: "tcpmux          1/tcp                           # TCP port service multiplexer\necho            7/tcp\necho            7/udp\ndiscard         9/tcp           sink null\ndiscard         9/udp           sink null\nsystat          11/tcp          users\ndaytime         13/tcp\ndaytime         13/udp\nqotd            17/tcp          quote\nmsp             18/tcp          message         # message send protocol\nmsp             18/udp          message         # message send protocol\nchargen         19/tcp          ttytst source\nchargen         19/udp          ttytst source\nftp-data        20/tcp\nftp             21/tcp\nfsp             21/udp          fspd",
       hint: "Type less /etc/services to open the file in a scrollable viewer. Remember to press 'q' to quit when you're done!",
@@ -241,9 +228,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Prints the first few lines of a file.",
       whyNeeded: "Combine head with logs to see what happened right after a service started.",
       commands: [
-        { text: "head", explanation: "Outputs first part" },
-        { text: "-n 5", explanation: "Only 5 lines" },
-        { text: "/etc/passwd", explanation: "Target" }
+        { text: "head -n 5 /etc/passwd", explanation: "Prints the first few lines of a file." }
       ],
       expectedOutput: "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nbin:x:2:2:bin:/bin:/usr/sbin/nologin\nsys:x:3:3:sys:/dev:/usr/sbin/nologin\nsync:x:4:65534:sync:/bin:/bin/sync",
       hint: "Type head -n 5 /etc/passwd to view specifically the first 5 lines of the user database.",
@@ -256,8 +241,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Prints the last 10 lines of a file by default.",
       whyNeeded: "When an app crashes, the error is almost always at the very bottom.",
       commands: [
-        { text: "tail", explanation: "Outputs last part" },
-        { text: "/var/log/syslog", explanation: "System log" }
+        { text: "tail /var/log/syslog", explanation: "Prints the last 10 lines of a file by default." }
       ],
       expectedOutput: "Jul  4 08:00:01 ubuntu-prod-server CRON[1234]: (root) CMD ( /usr/local/bin/backup.sh)\nJul  4 08:05:01 ubuntu-prod-server systemd[1]: Started Session 42 of user student.\nJul  4 08:06:12 ubuntu-prod-server sshd[1245]: Accepted publickey for student from 192.168.1.50 port 54321 ssh2\nJul  4 08:06:12 ubuntu-prod-server sshd[1245]: pam_unix(sshd:session): session opened for user student by (uid=0)\nJul  4 08:06:13 ubuntu-prod-server systemd-logind[789]: New session 43 of user student.\nJul  4 08:10:00 ubuntu-prod-server NetworkManager[654]: <info>  [1688461800.1234] dhcp4 (eth0): state changed bound -> bound\nJul  4 08:12:01 ubuntu-prod-server CRON[1301]: (root) CMD ( /usr/local/bin/healthcheck.sh)\nJul  4 08:15:30 ubuntu-prod-server dockerd[890]: time=\"2026-07-04T08:15:30.000000000Z\" level=info msg=\"Container started\"\nJul  4 08:20:00 ubuntu-prod-server kernel: [ 1234.567890] eth0: link up, 1000Mbps, full-duplex\nJul  4 08:22:15 ubuntu-prod-server systemd[1]: webapp.service: Succeeded.",
       hint: "Type tail /var/log/syslog to view the last 10 log entries recorded by the system.",
@@ -270,8 +254,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Streams the end of the file live to your terminal.",
       whyNeeded: "Run this while triggering an action to watch for errors as they happen.",
       commands: [
-        { text: "tail", explanation: "Outputs last part" },
-        { text: "-f", explanation: "Follow appended data" }
+        { text: "tail -f /var/log/syslog", explanation: "Streams the end of the file live to your terminal." }
       ],
       expectedOutput: "Jul  4 08:22:15 ubuntu-prod-server systemd[1]: webapp.service: Succeeded.\nJul  4 08:23:00 ubuntu-prod-server kernel: [ 1234.999999] firewall: Blocked incoming TCP connection from 203.0.113.42:80\nWaiting for connections...\n(Live updating...)",
       hint: "Type tail -f /var/log/syslog to actively follow the log file as new entries are written in real-time.",
@@ -284,8 +267,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Scans the file and prints lines containing the exact text.",
       whyNeeded: "grep acts like a search engine for your files.",
       commands: [
-        { text: "grep", explanation: "Global Regular Expression Print" },
-        { text: "'ERROR'", explanation: "Target string" }
+        { text: "grep 'ERROR' /var/log/syslog", explanation: "Scans the file and prints lines containing the exact text." }
       ],
       expectedOutput: "Jul  4 06:15:02 ubuntu-prod-server webapp[2045]: [ERROR] Database connection timeout: 10.0.0.5:5432\nJul  4 07:30:11 ubuntu-prod-server webapp[2045]: [ERROR] Failed to write session to cache\nJul  4 08:01:45 ubuntu-prod-server backup[1235]: [ERROR] Target directory not found.",
       hint: "Type grep 'ERROR' /var/log/syslog to filter the log and extract only lines that contain the exact uppercase string ERROR.",
@@ -298,9 +280,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Searches for the text regardless of uppercase or lowercase.",
       whyNeeded: "Use -i when you aren't sure if the developer capitalized the error message.",
       commands: [
-        { text: "grep", explanation: "Search command" },
-        { text: "-i", explanation: "Case insensitive" },
-        { text: "'error'", explanation: "String" }
+        { text: "grep -i 'error' /var/log/syslog", explanation: "Searches for the text regardless of uppercase or lowercase." }
       ],
       expectedOutput: "Jul  4 06:15:02 ubuntu-prod-server webapp[2045]: [ERROR] Database connection timeout: 10.0.0.5:5432\nJul  4 07:30:11 ubuntu-prod-server webapp[2045]: [ERROR] Failed to write session to cache\nJul  4 07:55:00 ubuntu-prod-server systemd[1]: network.service: Main process exited, code=exited, status=1/FAILURE\nJul  4 07:55:00 ubuntu-prod-server systemd[1]: network.service: Failed with result 'exit-code'.\nJul  4 08:01:45 ubuntu-prod-server backup[1235]: [ERROR] Target directory not found.\nJul  4 08:15:20 ubuntu-prod-server auth: Authentication error for user admin",
       hint: "Type grep -i 'error' /var/log/syslog to catch Error, ERROR, and error by ignoring case.",
@@ -313,8 +293,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Searches and prepends the exact line number where the match was found.",
       whyNeeded: "Use this to find exactly where in a 10,000 line log file the error occurred.",
       commands: [
-        { text: "grep", explanation: "Search" },
-        { text: "-n", explanation: "Show line number" }
+        { text: "grep -n 'ERROR' /var/log/syslog", explanation: "Searches and prepends the exact line number where the match was found." }
       ],
       expectedOutput: "4521:Jul  4 06:15:02 ubuntu-prod-server webapp[2045]: [ERROR] Database connection timeout: 10.0.0.5:5432\n6103:Jul  4 07:30:11 ubuntu-prod-server webapp[2045]: [ERROR] Failed to write session to cache\n7045:Jul  4 08:01:45 ubuntu-prod-server backup[1235]: [ERROR] Target directory not found.",
       hint: "Type grep -n 'ERROR' /var/log/syslog to inject the file line numbers before each matching log entry.",
@@ -327,8 +306,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Counts the lines, words, and characters in a file.",
       whyNeeded: "Use wc -l to only count lines, which is useful for counting records.",
       commands: [
-        { text: "wc", explanation: "Word count" },
-        { text: "/etc/passwd", explanation: "Target" }
+        { text: "wc /etc/passwd", explanation: "Counts the lines, words, and characters in a file." }
       ],
       expectedOutput: "  45   82 2354 /etc/passwd",
       hint: "Type wc /etc/passwd to view the lines, words, and byte count of the password file.",
@@ -341,8 +319,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Prints whatever text you give it back to the terminal.",
       whyNeeded: "Echo is heavily used in scripts to print status messages or pass text into files.",
       commands: [
-        { text: "echo", explanation: "Prints text" },
-        { text: "'Hello World'", explanation: "Text to print" }
+        { text: "echo 'Hello World'", explanation: "Prints whatever text you give it back to the terminal." }
       ],
       expectedOutput: "Hello World",
       hint: "Type echo 'Hello World' to bounce that exact string back to standard output.",
@@ -355,9 +332,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Takes the output of a command and writes it into a file, overwriting existing content.",
       whyNeeded: "Be extremely careful. If the file exists, > instantly deletes the old contents.",
       commands: [
-        { text: "echo", explanation: "Prints text" },
-        { text: ">", explanation: "Redirect (overwrite)" },
-        { text: "report.txt", explanation: "Destination" }
+        { text: "echo 'Investigation started' > report.txt", explanation: "Takes the output of a command and writes it into a file, overwriting existing content." }
       ],
       hint: "Type echo 'Investigation started' > report.txt to redirect the output into a new file instead of the screen.",
       command: "echo 'Investigation started' > report.txt"
@@ -369,9 +344,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Adds the output to the bottom of the file safely.",
       whyNeeded: "Always use >> when adding notes to a log or report so you don't destroy previous work.",
       commands: [
-        { text: "echo", explanation: "Prints text" },
-        { text: ">>", explanation: "Redirect (append)" },
-        { text: "report.txt", explanation: "Destination" }
+        { text: "echo 'Found timeout error' >> report.txt", explanation: "Adds the output to the bottom of the file safely." }
       ],
       hint: "Type echo 'Found timeout error' >> report.txt to safely append a second line without overwriting the first.",
       command: "echo 'Found timeout error' >> report.txt"
@@ -383,9 +356,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Takes the output of the left command and feeds it as input to the right command.",
       whyNeeded: "Pipes are the true superpower of Linux. They let you snap small tools together.",
       commands: [
-        { text: "ls -la", explanation: "Lists files" },
-        { text: "|", explanation: "The Pipe" },
-        { text: "wc -l", explanation: "Counts lines" }
+        { text: "ls -la | wc -l", explanation: "Takes the output of the left command and feeds it as input to the right command." }
       ],
       expectedOutput: "10",
       hint: "Type ls -la | wc -l to pipe the directory listing into the word count tool and count the number of lines.",
@@ -398,9 +369,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Runs the second command ONLY if the first command succeeds without errors.",
       whyNeeded: "This is heavily used in CI/CD pipelines to ensure safe execution order.",
       commands: [
-        { text: "mkdir backup", explanation: "Create folder" },
-        { text: "&&", explanation: "Logical AND" },
-        { text: "cd backup", explanation: "Change folder" }
+        { text: "mkdir backup && cd backup", explanation: "Runs the second command ONLY if the first command succeeds without errors." }
       ],
       hint: "Type mkdir backup && cd backup to chain the commands securely, ensuring the cd only runs if the mkdir works.",
       command: "mkdir backup && cd backup"
@@ -412,9 +381,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Runs the second command ONLY if the first command FAILS.",
       whyNeeded: "Use this to print custom error messages or run a backup plan if a command fails.",
       commands: [
-        { text: "cd /fake-dir", explanation: "Command that fails" },
-        { text: "||", explanation: "Logical OR" },
-        { text: "echo", explanation: "Fallback command" }
+        { text: "cd /fake-dir || echo 'Directory missing!'", explanation: "Runs the second command ONLY if the first command FAILS." }
       ],
       expectedOutput: "bash: cd: /fake-dir: No such file or directory\nDirectory missing!",
       hint: "Type cd /fake-dir || echo 'Directory missing!' to trigger a fallback command when the initial command errors out.",
@@ -427,9 +394,7 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Runs the commands one after another, regardless of if the first one fails or succeeds.",
       whyNeeded: "Use semicolons when you just want to run multiple independent commands in one line.",
       commands: [
-        { text: "pwd", explanation: "First command" },
-        { text: ";", explanation: "Sequential separator" },
-        { text: "ls", explanation: "Second command" }
+        { text: "pwd ; ls", explanation: "Runs the commands one after another, regardless of if the first one fails or succeeds." }
       ],
       expectedOutput: "/home/student/backup\n(no files listed because directory is empty)",
       hint: "Type pwd ; ls to string two entirely independent commands together, running them blindly back-to-back.",

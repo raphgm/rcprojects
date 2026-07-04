@@ -54,10 +54,7 @@ finalOutput += "  steps: [\n";
 
 cmds.forEach((c, index) => {
   let commandsStr = "[\n";
-  c.parts.forEach((p, idx) => {
-    commandsStr += "        { text: " + JSON.stringify(p[0]) + ", explanation: " + JSON.stringify(p[1]) + " }";
-    if (idx < c.parts.length - 1) commandsStr += ",\n";
-  });
+  commandsStr += "        { text: " + JSON.stringify(c.c) + ", explanation: " + JSON.stringify(c.w) + " }";
   commandsStr += "\n      ]";
 
   finalOutput += "    {\n";
