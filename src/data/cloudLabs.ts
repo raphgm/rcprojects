@@ -4,6 +4,34 @@ import { sapLabs } from './sapLabs';
 import { powerBiLabs } from './powerBiLabs';
 import { espLabs } from './espLabs';
 
+import { aiLabs } from './aiLabs';
+import { argocdLabs } from './argocdLabs';
+import { blockchainLabs } from './blockchainLabs';
+import { ciliumLabs } from './ciliumLabs';
+import { ckaLabs } from './ckaLabs';
+import { ckadLabs } from './ckadLabs';
+import { crossplaneLabs } from './crossplaneLabs';
+import { dockerLabs } from './dockerLabs';
+import { envoyLabs } from './envoyLabs';
+import { finopsLabs } from './finopsLabs';
+import { fluentdLabs } from './fluentdLabs';
+import { grafanaLabs } from './grafanaLabs';
+import { helmLabs } from './helmLabs';
+import { inferenceGatewayLabs } from './inferenceGatewayLabs';
+import { istioLabs } from './istioLabs';
+import { kedaLabs } from './kedaLabs';
+import { kserveLabs } from './kserveLabs';
+import { kubecostLabs } from './kubecostLabs';
+import { kubeflowLabs } from './kubeflowLabs';
+import { mlflowLabs } from './mlflowLabs';
+import { nginxIngressLabs } from './nginxIngressLabs';
+import { ollamaLabs } from './ollamaLabs';
+import { opaLabs } from './opaLabs';
+import { prometheusLabs } from './prometheusLabs';
+import { terraformLabs } from './terraformLabs';
+import { vaultLabs } from './vaultLabs';
+
+
 const linuxLabs: LabContent[] = [
   {
     projectId: 'cloud-devops-foundation',
@@ -10533,4 +10561,4 @@ const cybersecLabs: LabContent[] = [
   }
 ];
 
-export const cloudLabs: LabContent[] = [...linuxLabs, ...excelLabs, ...sapLabs, ...powerBiLabs, ...espLabs, ...cybersecLabs];
+export const cloudLabs: LabContent[] = [...linuxLabs, ...excelLabs, ...sapLabs, ...powerBiLabs, ...espLabs, ...cybersecLabs, ...aiLabs, ...argocdLabs, ...blockchainLabs, ...ciliumLabs, ...ckaLabs, ...ckadLabs, ...crossplaneLabs, ...dockerLabs, ...envoyLabs, ...finopsLabs, ...fluentdLabs, ...grafanaLabs, ...helmLabs, ...inferenceGatewayLabs, ...istioLabs, ...kedaLabs, ...kserveLabs, ...kubecostLabs, ...kubeflowLabs, ...mlflowLabs, ...nginxIngressLabs, ...ollamaLabs, ...opaLabs, ...prometheusLabs, ...terraformLabs, ...vaultLabs];
