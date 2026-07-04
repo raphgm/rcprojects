@@ -23,6 +23,16 @@ const staticProjects: Project[] = [
     duration: '1-2 hours',
     tags: ['Linux', 'Filesystem', 'CLI', 'Logs'],
     image: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?q=80&w=800&auto=format&fit=crop',
+  },
+  {
+    id: 'advanced-git-lab',
+    title: 'Advanced Git: Rebase, Cherry-pick & Reflogs',
+    description: 'Master advanced Git operations: rebasing branch histories, cherry-picking specific commits across branches, and navigating Git reflogs.',
+    category: 'DevOps',
+    difficulty: 'Advanced',
+    duration: '1-2 hours',
+    tags: ['Git', 'DevOps', 'CLI', 'VCS'],
+    image: 'https://images.unsplash.com/photo-1618401471353-b98aedd07871?q=80&w=800&auto=format&fit=crop',
     createdAt: new Date().toISOString()
   },
   {
