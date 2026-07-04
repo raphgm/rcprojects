@@ -109,9 +109,39 @@ Below is the technical breakdown of the 32 target commands executed sequentially
 
 ---
 
+## 📋 Git Hooks & Pre-commit Automation: 8 Steps Command Breakdown
+
+Below is the technical breakdown of the 8 target commands executed in the lab:
+
+1. **`cd /home/user/project`**
+   - *Description*: Changes the current working directory to the project repository folder where local git is initialized.
+2. **`ls -la .git/hooks`**
+   - *Description*: Lists all files inside the local git hooks folder, showing default sample templates.
+3. **`echo '#!/bin/sh' > .git/hooks/pre-commit`**
+   - *Description*: Initializes a new pre-commit hook file starting with a standard shell shebang header.
+4. **`echo 'npm run lint || exit 1' >> .git/hooks/pre-commit`**
+   - *Description*: Appends validation command statements (lint checking) that reject commits if they fail.
+5. **`chmod +x .git/hooks/pre-commit`**
+   - *Description*: Sets execute permissions on the hook script so Git can run it.
+6. **`.git/hooks/pre-commit`**
+   - *Description*: Executes the script manually to test logic before committing.
+7. **`git commit -m "feat: user authentication"`**
+   - *Description*: Triggers the pre-commit hook which rejects the commit due to simulated lint errors.
+8. **`git commit -m "feat: user authentication" --no-verify`**
+   - *Description*: Bypasses pre-commit validations using the `--no-verify` override argument.
+
+---
+
+## 💳 Pricing & Bootcamp Pro Redirection
+
+We integrated the **Upgrade to Pro** banner action in [ProjectGrid.tsx](file:///Users/raphaelgab-momoh/rcprojects/src/components/ProjectGrid.tsx). When a user clicks the "Upgrade to Pro" action button, the application opens the main Bootcamp subscription path in a new browser tab:
+- **Target URL**: `https://skill-sch.com/pricing`
+
+---
+
 ## 🤖 Automated Verification Agent
 
-To guarantee that all 32 steps of the **Navigation Drill** run with zero errors, we built a command verification suite:
+To guarantee that all steps of the **Navigation Drill**, **Advanced Git Lab**, and **Git Hooks Lab** run with zero errors, we built a command verification suite:
 
 ### Execution Command:
 ```bash

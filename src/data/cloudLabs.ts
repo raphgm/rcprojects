@@ -33,10 +33,12 @@ import { vaultLabs } from './vaultLabs';
 import { devopsCourseLabs } from './devopsCourseLabs';
 import { linuxNavigationDrill } from './linuxNavigationDrill';
 import { gitAdvancedLab } from './gitAdvancedLab';
+import { gitHooksLab } from './gitHooksLab';
 
 const linuxLabs: LabContent[] = [
   linuxNavigationDrill,
   gitAdvancedLab,
+  gitHooksLab,
   {
     projectId: 'cloud-devops-foundation',
     environment: 'linux',

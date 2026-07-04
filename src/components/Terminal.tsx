@@ -141,6 +141,10 @@ const simulateLabCommand = (cmd: string, args: string[]): string | null => {
   const sub = args[1]?.toLowerCase();
   const rest = args.slice(2);
 
+  if (base && (base.endsWith('pre-commit') || base.includes('pre-commit'))) {
+    return `Running pre-commit hook...\n✔ Formatting check passed\n✖ Linting check failed (ESLint errors in auth.js)`;
+  }
+
   // Helper: derive a Kubernetes resource kind+name from a YAML filename.
   const inferKindFromFilename = (file: string): { kind: string; name: string } => {
     const f = file.toLowerCase().replace(/\.ya?ml$/, '').replace(/^.*\//, '');
@@ -2137,9 +2141,16 @@ Change: 2026-07-04 08:00:00.000000000 +0000
               output = `HEAD is now at a7b8c9d`;
             }
           } else if (sub === 'commit') {
-            const mIdx = args.indexOf('-m');
-            const msg = mIdx !== -1 && args[mIdx + 1] ? args[mIdx + 1].replace(/['"]/g, '') : 'Initial commit';
-            output = `[${gitBranchRef.current} abc1234] ${mIdx !== -1 ? msg : 'Initial commit'}\n 1 file changed, 1 insertion(+)\n create mode 100644 index.js`;
+            const hasNoVerify = args.includes('--no-verify');
+            const hasHook = virtualFilesRef.current['/.git/hooks/pre-commit'] !== undefined || virtualFilesRef.current['/home/user/.git/hooks/pre-commit'] !== undefined || virtualFilesRef.current[currentDirRef.current + '/.git/hooks/pre-commit'] !== undefined || virtualFilesRef.current[currentDirRef.current + '/hooks/pre-commit'] !== undefined || virtualFilesRef.current['/home/user/project/.git/hooks/pre-commit'] !== undefined;
+            
+            if (hasHook && !hasNoVerify) {
+              output = `Running pre-commit hook...\n✔ Formatting check passed\n✖ Linting check failed (ESLint errors in auth.js)\nerror: ref rejected: pre-commit hook failed`;
+            } else {
+              const mIdx = args.indexOf('-m');
+              const msg = mIdx !== -1 && args[mIdx + 1] ? args[mIdx + 1].replace(/['"]/g, '') : 'Initial commit';
+              output = `[${gitBranchRef.current} abc1234] ${msg}\n 1 file changed, 1 insertion(+)\n create mode 100644 index.js`;
+            }
           } else {
             output = `Command "git ${sub}" completed.`;
           }

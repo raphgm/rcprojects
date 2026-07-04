@@ -36,6 +36,17 @@ const staticProjects: Project[] = [
     createdAt: new Date().toISOString()
   },
   {
+    id: 'git-hooks-lab',
+    title: 'Git Hooks & Pre-commit Automation',
+    description: 'Master Git automation: write custom pre-commit validation shell checks, manage executables using chmod, and learn how to bypass pre-commit rejections.',
+    category: 'DevOps',
+    difficulty: 'Advanced',
+    duration: '1-2 hours',
+    tags: ['Git', 'DevOps', 'CLI', 'Automation'],
+    image: 'https://images.unsplash.com/photo-1607799279861-4dd421887fb3?q=80&w=800&auto=format&fit=crop',
+    createdAt: new Date().toISOString()
+  },
+  {
     id: 'esp-intro',
     title: 'Introduction to Security Awareness',
     description: 'Learn to identify business threat vectors, understand social engineering traps, and reduce enterprise risks.',

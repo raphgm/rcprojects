@@ -46,7 +46,10 @@ const fileSystem = {
   '/var/www': ['html'],
   '/var/www/html': ['index.html'],
   '/home': ['user'],
-  '/home/user': ['.bashrc', '.profile', '.bash_logout'],
+  '/home/user': ['.bashrc', '.profile', '.bash_logout', 'project'],
+  '/home/user/project': ['.git', 'index.js', 'package.json'],
+  '/home/user/project/.git': ['hooks', 'HEAD', 'config'],
+  '/home/user/project/.git/hooks': ['applypatch-msg.sample', 'commit-msg.sample', 'pre-commit.sample'],
   '/bin': ['bash', 'sh', 'ls', 'cd', 'cat', 'pwd', 'grep', 'egrep', 'fgrep', 'tail', 'head', 'wc', 'clear', 'history', 'file', 'stat', 'echo', 'mkdir', 'rm', 'tree'],
   '/root': [],
   '/tmp': [],
@@ -427,6 +430,10 @@ Change: 2026-07-04 08:00:00.000000000 +0000
       }
       break;
     }
+    case 'chmod': {
+      output = '';
+      break;
+    }
     case 'git': {
       if (!global.gitBranch) {
         global.gitBranch = 'main';
@@ -509,14 +516,23 @@ Change: 2026-07-04 08:00:00.000000000 +0000
           output = `HEAD is now at a7b8c9d`;
         }
       } else if (sub === 'commit') {
-        output = `[${global.gitBranch} abc1234] commit successful`;
+        const hasNoVerify = args.includes('--no-verify');
+        // Pre-commit is simulated as active if it was redirected into /home/user/project/.git/hooks/pre-commit
+        const hasHook = virtualFiles['/home/user/project/.git/hooks/pre-commit'] !== undefined || virtualFiles['/.git/hooks/pre-commit'] !== undefined;
+        if (hasHook && !hasNoVerify) {
+          output = `Running pre-commit hook...\n✔ Formatting check passed\n✖ Linting check failed (ESLint errors in auth.js)\nerror: ref rejected: pre-commit hook failed`;
+        } else {
+          output = `[${global.gitBranch} abc1234] feat: user authentication\n 1 file changed, 1 insertion(+)\n create mode 100644 index.js`;
+        }
       } else {
         output = `Command "git ${sub}" completed.`;
       }
       break;
     }
     default:
-      if (subCmd.includes('du -h') || subCmd.includes('find /var/log')) {
+      if (baseCmd.includes('pre-commit')) {
+        output = `Running pre-commit hook...\n✔ Formatting check passed\n✖ Linting check failed (ESLint errors in auth.js)`;
+      } else if (subCmd.includes('du -h') || subCmd.includes('find /var/log')) {
         output = '4.2M\t/var/log/syslog\n1.1M\t/var/log/apache2/access.log\n220K\t/var/log/apache2/error.log\n120K\t/var/log/nginx/access.log\n45K\t/var/log/nginx/error.log';
       } else {
         output = `Command not simulated: ${baseCmd}`;
@@ -613,7 +629,8 @@ const main = async () => {
   
   const files = [
     { name: 'Navigation Drill', path: path.join(__dirname, '../src/data/linuxNavigationDrill.ts') },
-    { name: 'Advanced Git Lab', path: path.join(__dirname, '../src/data/gitAdvancedLab.ts') }
+    { name: 'Advanced Git Lab', path: path.join(__dirname, '../src/data/gitAdvancedLab.ts') },
+    { name: 'Git Hooks & Pre-commit Automation', path: path.join(__dirname, '../src/data/gitHooksLab.ts') }
   ];
   
   let failed = false;
@@ -628,11 +645,12 @@ const main = async () => {
     prevDir = '/home/user';
     
     const code = fs.readFileSync(fileObj.path, 'utf-8');
-    const commandRegex = /command:\s*"(.*?)"/g;
+    const commandRegex = /command:\s*(?:"([^"\\]*(?:\\.[^"\\]*)*)"|'([^'\\]*(?:\\.[^'\\]*)*)')/g;
     let match;
     const commands = [];
     while ((match = commandRegex.exec(code)) !== null) {
-      commands.push(match[1]);
+      const val = match[1] !== undefined ? match[1].replace(/\\"/g, '"') : match[2];
+      commands.push(val);
     }
     
     console.log(`📋 Found ${commands.length} target commands to verify.`);
@@ -660,7 +678,7 @@ const main = async () => {
         console.error(`❌ ERROR: Flag/argument missing operand error!`);
         failed = true;
       }
-      if (!output && !cmd.includes('clear') && !cmd.includes('>') && !cmd.includes('>>') && !cmd.startsWith('cd ') && cmd !== 'cd' && !cmd.startsWith('ls') && !cmd.includes('git add')) {
+      if (!output && !cmd.includes('clear') && !cmd.includes('>') && !cmd.includes('>>') && !cmd.startsWith('cd ') && cmd !== 'cd' && !cmd.startsWith('ls') && !cmd.includes('git add') && !cmd.startsWith('chmod')) {
         console.error(`❌ ERROR: Command [${cmd}] returned empty output but is not a silent command!`);
         failed = true;
       }

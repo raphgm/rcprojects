@@ -104,7 +104,10 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ onStartLab, completedL
             <p className="text-white/90 text-sm mb-8 z-10 font-medium leading-relaxed">
               We release new projects every Tuesday<br/>for Pro members.
             </p>
-            <button className="bg-white text-[#0052cc] text-sm font-bold py-3 px-6 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all z-10">
+            <button 
+              onClick={() => window.open('https://skill-sch.com/pricing', '_blank')}
+              className="bg-white text-[#0052cc] text-sm font-bold py-3 px-6 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all z-10 cursor-pointer"
+            >
               Upgrade to Pro
             </button>
             <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-0 pointer-events-none" />
