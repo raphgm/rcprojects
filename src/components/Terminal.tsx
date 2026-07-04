@@ -1295,6 +1295,21 @@ export const Terminal: React.FC<TerminalProps> = ({
         case 'whoami':
           output = 'user';
           break;
+        case 'history': {
+          const commandLines = history
+            .filter(line => line.includes('$ '))
+            .map(line => {
+              const parts = line.split('$ ');
+              return parts.slice(1).join('$ ');
+            });
+          
+          commandLines.push('history');
+          
+          output = commandLines
+            .map((cmd, index) => `${(index + 1).toString().padStart(5)}  ${cmd}`)
+            .join('\n');
+          break;
+        }
         case 'date':
           output = new Date().toString();
           break;

@@ -1140,47 +1140,37 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                   transition={{ duration: 0.4, ease: 'easeOut' }}
                   className="flex flex-col relative z-10"
                 >
-                  {/* Premium Hero gradient header */}
-                  <div className="relative bg-[#0A0A0B] px-8 pt-12 pb-14 overflow-hidden rounded-t-[1.5rem] border-b border-white/5">
-                    {/* Animated gradient mesh background */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-[#0A0A0B] via-[#121214] to-[#0A0A0B]" />
-                    
-                    {/* Glowing Orbs */}
+                  {/* Premium Hero header with doodles */}
+                  <div className="relative bg-gradient-to-br from-zinc-50 via-slate-50 to-zinc-100 px-8 pt-12 pb-14 overflow-hidden rounded-t-[1.5rem] border-b border-zinc-200/60">
+                    {/* Cute hand-drawn doodles */}
                     <motion.div 
-                      animate={{ 
-                        scale: [1, 1.2, 1],
-                        opacity: [0.2, 0.4, 0.2],
-                        rotate: [0, 90, 0]
-                      }}
-                      transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-                      className="absolute -top-24 -left-12 w-64 h-64 bg-cyan-500/20 blur-[60px] rounded-full pointer-events-none mix-blend-screen"
-                    />
+                      animate={{ rotate: [0, 15, -15, 0] }}
+                      transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                      className="absolute top-6 left-8 pointer-events-none"
+                    >
+                      <Sparkle className="w-5 h-5 text-brand-blue/30 fill-brand-blue/10" />
+                    </motion.div>
                     <motion.div 
-                      animate={{ 
-                        scale: [1, 1.5, 1],
-                        opacity: [0.15, 0.3, 0.15],
-                        rotate: [0, -90, 0]
-                      }}
-                      transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-                      className="absolute -bottom-24 -right-12 w-80 h-80 bg-blue-600/20 blur-[80px] rounded-full pointer-events-none mix-blend-screen"
-                    />
-
-                    {/* Subtle cyber grid overlay */}
-                    <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)', backgroundSize: '30px 30px', backgroundPosition: 'center center' }} />
+                      animate={{ y: [0, -4, 0] }}
+                      transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+                      className="absolute bottom-6 right-8 pointer-events-none"
+                    >
+                      <Sparkle className="w-4 h-4 text-brand-blue/20 fill-brand-blue/5" />
+                    </motion.div>
                     
                     <div className="relative z-10 flex flex-col items-center">
                       <motion.div 
-                        className="text-6xl mb-6 drop-shadow-2xl"
+                        className="text-6xl mb-6 drop-shadow-md"
                         animate={{ y: [0, -6, 0], scale: [1, 1.02, 1] }}
                         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
                       >
                         {questTheme ? questTheme.icon : '💻'}
                       </motion.div>
                       
-                      {/* Premium Glassmorphic Badge */}
+                      {/* Premium Badge */}
                       <div className="relative group">
-                        <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full blur opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
-                        <div className="relative px-4 py-1.5 rounded-full bg-white/5 backdrop-blur-md text-white/90 text-[10px] font-black uppercase tracking-[0.3em] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+                        <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full blur opacity-10 group-hover:opacity-25 transition-opacity duration-500"></div>
+                        <div className="relative px-4 py-1.5 rounded-full bg-zinc-50/55 backdrop-blur-md text-zinc-600 text-[10px] font-black uppercase tracking-[0.3em] border border-zinc-200/60 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
                           {questTheme ? questTheme.label : 'Lab Session'}
                         </div>
                       </div>
