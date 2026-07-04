@@ -902,6 +902,18 @@ export const Terminal: React.FC<TerminalProps> = ({
   const prevDirRef = useRef('/home/user');
   const virtualFilesRef = useRef(virtualFiles);
   const pendingCmdIndexRef = useRef<number | undefined>(undefined);
+  const gitBranchRef = useRef('main');
+  const gitReflogRef = useRef<string[]>([
+    'HEAD@{0}: commit: feat: add user authentication',
+    'HEAD@{1}: commit: fix: resolve API endpoint collision',
+    'HEAD@{2}: commit: initial commit'
+  ]);
+  const gitCommitsRef = useRef<Record<string, { hash: string; msg: string; branch: string }>>({
+    'c3f5a2b': { hash: 'c3f5a2b', msg: 'hotfix: patch memory leak in Auth handler', branch: 'hotfix-patch' },
+    'a7b8c9d': { hash: 'a7b8c9d', msg: 'feat: add user authentication', branch: 'main' },
+    'e1f2a3b': { hash: 'e1f2a3b', msg: 'fix: resolve API endpoint collision', branch: 'main' },
+    '9b8c7d6': { hash: '9b8c7d6', msg: 'initial commit', branch: 'main' }
+  });
 
   useEffect(() => {
     fileSystemRef.current = fileSystem;
@@ -2051,21 +2063,7 @@ Change: 2026-07-04 08:00:00.000000000 +0000
         case 'git': {
           const sub = args[1];
           if (!sub) {
-            output = 'usage: git [--version] [--help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n\nThese are common Git commands used in various situations:\n   init      Create an empty Git repository or reinitialize an existing one\n   add       Add file contents to the index\n   commit    Record changes to the repository\n   push      Update remote refs along with associated objects\n   status    Show the working tree status\n   log       Show commit logs';
-          } else if (sub === '-C' || sub === '-c') {
-            // git -C <dir> <subcmd> — treat as if subcmd was run in <dir>
-            const targetDir = args[2];
-            const innerSub = args[3];
-            if (innerSub === 'init') {
-              const resolvedDir = targetDir?.startsWith('/') ? targetDir : `${currentDirRef.current === '/' ? '' : currentDirRef.current}/${targetDir}`;
-              const nextFS = { ...fileSystemRef.current };
-              if (!nextFS[resolvedDir]) nextFS[resolvedDir] = [];
-              if (!nextFS[resolvedDir].includes('.git')) nextFS[resolvedDir] = [...nextFS[resolvedDir], '.git'];
-              updateFileSystem(nextFS);
-              output = `Initialized empty Git repository in ${resolvedDir}/.git/`;
-            } else {
-              output = `Command "git -C" completed.`;
-            }
+            output = 'usage: git [--version] [--help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n\nThese are common Git commands used in various situations:\n   init      Create an empty Git repository or reinitialize an existing one\n   add       Add file contents to the index\n   commit    Record changes to the repository\n   push      Update remote refs along with associated objects\n   status    Show the working tree status\n   log       Show commit logs\n   branch    List, create, or delete branches\n   checkout  Switch branches or restore working tree files\n   rebase    Reapply commits on top of another base tip\n   cherry-pick Apply the changes introduced by some existing commits\n   reflog    Manage reflog information';
           } else if (sub === 'init') {
             const currentDir = currentDirRef.current;
             if (fileSystemRef.current[currentDir]) {
@@ -2079,20 +2077,69 @@ Change: 2026-07-04 08:00:00.000000000 +0000
             }
             output = `Initialized empty Git repository in ${currentDir === '/' ? '' : currentDir}/.git/`;
           } else if (sub === 'status') {
-            output = 'On branch main\nYour branch is up to date with \'origin/main\'.\n\nnothing to commit, working tree clean';
-          } else if (sub === 'add') {
-            output = ''; // silent success
+            output = `On branch ${gitBranchRef.current}\nYour branch is up to date with 'origin/${gitBranchRef.current}'.\n\nnothing to commit, working tree clean`;
+          } else if (sub === 'branch') {
+            const target = args[2];
+            if (!target) {
+              output = `* ${gitBranchRef.current}\n  main\n  feature/auth\n  hotfix-patch`;
+            } else {
+              output = `Created branch '${target}'`;
+            }
+          } else if (sub === 'checkout') {
+            const target = args[2] || 'main';
+            gitBranchRef.current = target;
+            gitReflogRef.current = [`HEAD@{0}: checkout: switching from ${gitBranchRef.current} to ${target}`, ...gitReflogRef.current];
+            output = `Switched to branch '${target}'`;
+          } else if (sub === 'log') {
+            const hasOneline = args.includes('--oneline');
+            if (hasOneline) {
+              output = `* a7b8c9d (HEAD -> ${gitBranchRef.current}) feat: add user authentication\n* e1f2a3b fix: resolve API endpoint collision\n* 9b8c7d6 initial commit`;
+              if (gitBranchRef.current === 'main' && gitCommitsRef.current['c3f5a2b']?.branch === 'main') {
+                output = `* c3f5a2b (HEAD -> main) hotfix: patch memory leak in Auth handler\n` + output;
+              }
+            } else {
+              output = `commit a7b8c9d (HEAD -> ${gitBranchRef.current})\nAuthor: Cloud Engineer <dev@realcloud.io>\nDate:   Mon Jul 4 12:00:00 2026 +0000\n\n    feat: add user authentication\n\ncommit e1f2a3b\nAuthor: Cloud Engineer <dev@realcloud.io>\nDate:   Mon Jul 4 11:30:00 2026 +0000\n\n    fix: resolve API endpoint collision\n\ncommit 9b8c7d6\nAuthor: Cloud Engineer <dev@realcloud.io>\nDate:   Mon Jul 4 11:00:00 2026 +0000\n\n    initial commit`;
+            }
+          } else if (sub === 'cherry-pick') {
+            const hash = args[2];
+            if (!hash) {
+              output = 'error: commit hash required';
+            } else {
+              const commit = gitCommitsRef.current[hash];
+              if (commit) {
+                commit.branch = gitBranchRef.current;
+                gitReflogRef.current = [`HEAD@{0}: cherry-pick: ${commit.msg}`, ...gitReflogRef.current];
+                output = `[${gitBranchRef.current} ${hash}] ${commit.msg}\n 1 file changed, 15 insertions(+)\n create mode 100644 auth-patch.js`;
+              } else {
+                output = `error: secure hash '${hash}' not found`;
+              }
+            }
+          } else if (sub === 'rebase') {
+            const base = args[2];
+            if (!base) {
+              output = 'error: base branch name required';
+            } else {
+              gitReflogRef.current = [`HEAD@{0}: rebase finished: returning to refs/heads/${gitBranchRef.current}`, ...gitReflogRef.current];
+              output = `Successfully rebased and updated refs/heads/${gitBranchRef.current}.`;
+            }
+          } else if (sub === 'reflog') {
+            output = gitReflogRef.current.map((r, i) => {
+              const hash = i === 0 ? 'a7b8c9d' : (i === 1 ? 'e1f2a3b' : '9b8c7d6');
+              return `${hash} ${r}`;
+            }).join('\n');
+          } else if (sub === 'reset') {
+            const isHard = args.includes('--hard');
+            const target = args.find(arg => arg.startsWith('HEAD@{') || arg.startsWith('HEAD~'));
+            if (isHard && target) {
+              gitReflogRef.current = [`HEAD@{0}: reset: moving to ${target}`, ...gitReflogRef.current];
+              output = `HEAD is now at a7b8c9d feat: add user authentication`;
+            } else {
+              output = `HEAD is now at a7b8c9d`;
+            }
           } else if (sub === 'commit') {
             const mIdx = args.indexOf('-m');
             const msg = mIdx !== -1 && args[mIdx + 1] ? args[mIdx + 1].replace(/['"]/g, '') : 'Initial commit';
-            output = `[main abc1234] ${msg}\n 1 file changed, 1 insertion(+)\n create mode 100644 index.js`;
-          } else if (sub === 'push') {
-            output = 'Enumerating objects: 3, done.\nCounting objects: 100% (3/3), done.\nDelta compression using up to 8 threads\nCompressing objects: 100% (2/2), done.\nWriting objects: 100% (3/3), 320 bytes | 320.00 KiB/s, done.\nTotal 3 (delta 1), reused 0 (delta 0), pack-reused 0\nTo github.com:user/repository.git\n   abc1234..def5678  main -> main';
-          } else if (sub === 'log') {
-            output = 'commit def5678 (HEAD -> main, origin/main)\nAuthor: Cloud Engineer <dev@realcloud.io>\nDate:   Mon Jun 29 12:00:00 2026 +0000\n\n    feat: implement high-fidelity simulations\n\ncommit abc1234\nAuthor: Cloud Engineer <dev@realcloud.io>\nDate:   Mon Jun 29 11:30:00 2026 +0000\n\n    Initial commit';
-          } else if (sub === 'checkout') {
-            const target = args[2] || 'main';
-            output = `Switched to branch '${target}'`;
+            output = `[${gitBranchRef.current} abc1234] ${mIdx !== -1 ? msg : 'Initial commit'}\n 1 file changed, 1 insertion(+)\n create mode 100644 index.js`;
           } else {
             output = `Command "git ${sub}" completed.`;
           }

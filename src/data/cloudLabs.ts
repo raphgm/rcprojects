@@ -32,9 +32,11 @@ import { terraformLabs } from './terraformLabs';
 import { vaultLabs } from './vaultLabs';
 import { devopsCourseLabs } from './devopsCourseLabs';
 import { linuxNavigationDrill } from './linuxNavigationDrill';
+import { gitAdvancedLab } from './gitAdvancedLab';
 
 const linuxLabs: LabContent[] = [
   linuxNavigationDrill,
+  gitAdvancedLab,
   {
     projectId: 'cloud-devops-foundation',
     environment: 'linux',

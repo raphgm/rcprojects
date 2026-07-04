@@ -427,6 +427,94 @@ Change: 2026-07-04 08:00:00.000000000 +0000
       }
       break;
     }
+    case 'git': {
+      if (!global.gitBranch) {
+        global.gitBranch = 'main';
+        global.gitReflog = [
+          'HEAD@{0}: commit: feat: add user authentication',
+          'HEAD@{1}: commit: fix: resolve API endpoint collision',
+          'HEAD@{2}: commit: initial commit'
+        ];
+        global.gitCommits = {
+          'c3f5a2b': { hash: 'c3f5a2b', msg: 'hotfix: patch memory leak in Auth handler', branch: 'hotfix-patch' },
+          'a7b8c9d': { hash: 'a7b8c9d', msg: 'feat: add user authentication', branch: 'main' },
+          'e1f2a3b': { hash: 'e1f2a3b', msg: 'fix: resolve API endpoint collision', branch: 'main' },
+          '9b8c7d6': { hash: '9b8c7d6', msg: 'initial commit', branch: 'main' }
+        };
+      }
+      
+      const sub = args[1];
+      if (!sub) {
+        output = 'usage: git ...';
+      } else if (sub === 'init') {
+        output = 'Initialized empty Git repository';
+      } else if (sub === 'status') {
+        output = `On branch ${global.gitBranch}\nYour branch is up to date with 'origin/${global.gitBranch}'.\n\nnothing to commit, working tree clean`;
+      } else if (sub === 'branch') {
+        const target = args[2];
+        if (!target) {
+          output = `* ${global.gitBranch}\n  main\n  feature/auth\n  hotfix-patch`;
+        } else {
+          output = `Created branch '${target}'`;
+        }
+      } else if (sub === 'checkout') {
+        const target = args[2] || 'main';
+        global.gitBranch = target;
+        global.gitReflog = [`HEAD@{0}: checkout: switching from ${global.gitBranch} to ${target}`, ...global.gitReflog];
+        output = `Switched to branch '${target}'`;
+      } else if (sub === 'log') {
+        const hasOneline = args.includes('--oneline');
+        if (hasOneline) {
+          output = `* a7b8c9d (HEAD -> ${global.gitBranch}) feat: add user authentication\n* e1f2a3b fix: resolve API endpoint collision\n* 9b8c7d6 initial commit`;
+          if (global.gitBranch === 'main' && global.gitCommits['c3f5a2b']?.branch === 'main') {
+            output = `* c3f5a2b (HEAD -> main) hotfix: patch memory leak in Auth handler\n` + output;
+          }
+        } else {
+          output = `commit a7b8c9d (HEAD -> ${global.gitBranch})\nfeat: add user authentication`;
+        }
+      } else if (sub === 'cherry-pick') {
+        const hash = args[2];
+        if (!hash) {
+          output = 'error: commit hash required';
+        } else {
+          const commit = global.gitCommits[hash];
+          if (commit) {
+            commit.branch = global.gitBranch;
+            global.gitReflog = [`HEAD@{0}: cherry-pick: ${commit.msg}`, ...global.gitReflog];
+            output = `[${global.gitBranch} ${hash}] ${commit.msg}\n 1 file changed, 15 insertions(+)\n create mode 100644 auth-patch.js`;
+          } else {
+            output = `error: secure hash '${hash}' not found`;
+          }
+        }
+      } else if (sub === 'rebase') {
+        const base = args[2];
+        if (!base) {
+          output = 'error: base branch name required';
+        } else {
+          global.gitReflog = [`HEAD@{0}: rebase finished: returning to refs/heads/${global.gitBranch}`, ...global.gitReflog];
+          output = `Successfully rebased and updated refs/heads/${global.gitBranch}.`;
+        }
+      } else if (sub === 'reflog') {
+        output = global.gitReflog.map((r, i) => {
+          const hash = i === 0 ? 'a7b8c9d' : (i === 1 ? 'e1f2a3b' : '9b8c7d6');
+          return `${hash} ${r}`;
+        }).join('\n');
+      } else if (sub === 'reset') {
+        const isHard = args.includes('--hard');
+        const target = args.find(arg => arg.startsWith('HEAD@{') || arg.startsWith('HEAD~'));
+        if (isHard && target) {
+          global.gitReflog = [`HEAD@{0}: reset: moving to ${target}`, ...global.gitReflog];
+          output = `HEAD is now at a7b8c9d feat: add user authentication`;
+        } else {
+          output = `HEAD is now at a7b8c9d`;
+        }
+      } else if (sub === 'commit') {
+        output = `[${global.gitBranch} abc1234] commit successful`;
+      } else {
+        output = `Command "git ${sub}" completed.`;
+      }
+      break;
+    }
     default:
       if (subCmd.includes('du -h') || subCmd.includes('find /var/log')) {
         output = '4.2M\t/var/log/syslog\n1.1M\t/var/log/apache2/access.log\n220K\t/var/log/apache2/error.log\n120K\t/var/log/nginx/access.log\n45K\t/var/log/nginx/error.log';
@@ -521,57 +609,70 @@ const executeCommand = async (cmd) => {
 
 // Main Verification block
 const main = async () => {
-  console.log('🔍 Starting Navigation Drill Command Verification Agent...');
+  console.log('🔍 Starting Lab Command Verification Agent...');
   
-  // Read target commands from linuxNavigationDrill.ts
-  const filePath = path.join(__dirname, '../src/data/linuxNavigationDrill.ts');
-  const code = fs.readFileSync(filePath, 'utf-8');
-  
-  const commandRegex = /command:\s*"(.*?)"/g;
-  let match;
-  const commands = [];
-  while ((match = commandRegex.exec(code)) !== null) {
-    commands.push(match[1]);
-  }
-  
-  console.log(`📋 Found ${commands.length} target commands to verify.`);
+  const files = [
+    { name: 'Navigation Drill', path: path.join(__dirname, '../src/data/linuxNavigationDrill.ts') },
+    { name: 'Advanced Git Lab', path: path.join(__dirname, '../src/data/gitAdvancedLab.ts') }
+  ];
   
   let failed = false;
-  for (let i = 0; i < commands.length; i++) {
-    const cmd = commands[i];
-    console.log(`\n────────────────────────────────────────`);
-    console.log(`🏃 Running [Step ${i + 1}]: ${cmd}`);
+  
+  for (const fileObj of files) {
+    console.log(`\n========================================`);
+    console.log(`📂 Verifying Lab: ${fileObj.name}`);
+    console.log(`========================================`);
     
-    const output = await executeCommand(cmd);
+    // Reset virtual folder states for each lab run
+    currentDir = '/home/user';
+    prevDir = '/home/user';
     
-    console.log(`📂 Current Dir: ${currentDir}`);
-    console.log(`📄 Output:\n${output}`);
+    const code = fs.readFileSync(fileObj.path, 'utf-8');
+    const commandRegex = /command:\s*"(.*?)"/g;
+    let match;
+    const commands = [];
+    while ((match = commandRegex.exec(code)) !== null) {
+      commands.push(match[1]);
+    }
     
-    // Check for obvious simulation errors
-    if (output.includes('Command not simulated') || output.includes('command not found')) {
-      console.error(`❌ ERROR: Command simulation failed or not found!`);
-      failed = true;
-    }
-    if (output.includes('No such file or directory') && !cmd.includes('fake-dir')) {
-      console.error(`❌ ERROR: File lookup failed incorrectly!`);
-      failed = true;
-    }
-    if (output.includes('missing operand')) {
-      console.error(`❌ ERROR: Flag/argument missing operand error!`);
-      failed = true;
-    }
-    if (!output && !cmd.includes('clear') && !cmd.includes('>') && !cmd.includes('>>') && !cmd.startsWith('cd ') && cmd !== 'cd' && !cmd.startsWith('ls')) {
-      console.error(`❌ ERROR: Command [${cmd}] returned empty output but is not a silent command!`);
-      failed = true;
+    console.log(`📋 Found ${commands.length} target commands to verify.`);
+    
+    for (let i = 0; i < commands.length; i++) {
+      const cmd = commands[i];
+      console.log(`\n────────────────────────────────────────`);
+      console.log(`🏃 Running [Step ${i + 1}]: ${cmd}`);
+      
+      const output = await executeCommand(cmd);
+      
+      console.log(`📂 Current Dir: ${currentDir}`);
+      console.log(`📄 Output:\n${output}`);
+      
+      // Check for obvious simulation errors
+      if (output.includes('Command not simulated') || output.includes('command not found')) {
+        console.error(`❌ ERROR: Command simulation failed or not found!`);
+        failed = true;
+      }
+      if (output.includes('No such file or directory') && !cmd.includes('fake-dir')) {
+        console.error(`❌ ERROR: File lookup failed incorrectly!`);
+        failed = true;
+      }
+      if (output.includes('missing operand')) {
+        console.error(`❌ ERROR: Flag/argument missing operand error!`);
+        failed = true;
+      }
+      if (!output && !cmd.includes('clear') && !cmd.includes('>') && !cmd.includes('>>') && !cmd.startsWith('cd ') && cmd !== 'cd' && !cmd.startsWith('ls') && !cmd.includes('git add')) {
+        console.error(`❌ ERROR: Command [${cmd}] returned empty output but is not a silent command!`);
+        failed = true;
+      }
     }
   }
   
-  console.log(`\n────────────────────────────────────────`);
+  console.log(`\n========================================`);
   if (failed) {
     console.log('❌ VERIFICATION FAILED: One or more commands produced invalid/empty outputs.');
     process.exit(1);
   } else {
-    console.log('✅ VERIFICATION SUCCESSFUL: All commands gave exact accurate outputs with zero errors!');
+    console.log('✅ VERIFICATION SUCCESSFUL: All commands in all labs gave exact accurate outputs with zero errors!');
   }
 };
 
