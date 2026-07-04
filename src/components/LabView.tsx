@@ -1072,27 +1072,63 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 1.1 }}
-                  className="w-full max-w-sm mx-auto p-10"
+                  className="w-full max-w-sm mx-auto p-10 flex flex-col items-center justify-center text-center"
                 >
-                  <div className="mb-8 mx-auto flex items-center justify-center">
-                    <div className="w-14 h-14 rounded-2xl bg-brand-blue/10 flex items-center justify-center">
-                      <TerminalIcon className="w-6 h-6 text-brand-blue" />
+                  <div className="relative w-28 h-28 mb-8 flex items-center justify-center">
+                    {/* Pulsing background rings */}
+                    <motion.div 
+                      className="absolute inset-0 rounded-full bg-brand-blue/5"
+                      animate={{ scale: [1, 1.4, 1], opacity: [0.8, 0, 0.8] }}
+                      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                    <motion.div 
+                      className="absolute inset-2 rounded-full bg-cyan-400/10"
+                      animate={{ scale: [1, 1.2, 1], opacity: [0.8, 0, 0.8] }}
+                      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+                    />
+                    
+                    {/* Circular Progress SVG */}
+                    <svg className="absolute inset-0 w-full h-full -rotate-90 drop-shadow-sm" viewBox="0 0 100 100">
+                      <circle 
+                        cx="50" cy="50" r="46" 
+                        fill="none" 
+                        className="stroke-zinc-50" 
+                        strokeWidth="6" 
+                      />
+                      <motion.circle 
+                        cx="50" cy="50" r="46" 
+                        fill="none" 
+                        className="stroke-brand-blue" 
+                        strokeWidth="6" 
+                        strokeLinecap="round"
+                        initial={{ strokeDasharray: "289", strokeDashoffset: "289" }}
+                        animate={{ strokeDashoffset: 289 - (289 * connectionProgress) / 100 }}
+                        transition={{ duration: 0.5, ease: "easeOut" }}
+                      />
+                    </svg>
+
+                    {/* Center Icon */}
+                    <div className="absolute inset-0 flex items-center justify-center text-brand-blue">
+                      <motion.div
+                        animate={{ y: [0, -4, 0] }}
+                        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                        className="bg-white rounded-full p-2.5 shadow-sm border border-zinc-100"
+                      >
+                        <TerminalIcon className="w-7 h-7" />
+                      </motion.div>
                     </div>
                   </div>
+
                   <h2 className="text-xl font-black mb-2 text-zinc-900 tracking-tight">
                     {questTheme ? `Loading ${questTheme.callsign}...` : 'Connecting to Cloud...'}
                   </h2>
-                  <p className="text-zinc-400 text-xs mb-6">Spinning up your environment</p>
-                  <div className="w-full h-1.5 bg-zinc-100 rounded-full overflow-hidden mb-4">
-                    <motion.div 
-                      className="h-full bg-gradient-to-r from-brand-blue to-cyan-400 rounded-full"
-                      initial={{ width: 0 }}
-                      animate={{ width: `${connectionProgress}%` }}
-                    />
+                  <p className="text-zinc-400 text-sm font-medium mb-8">Spinning up your environment 🚀</p>
+                  
+                  <div className="bg-blue-50/50 px-5 py-2.5 rounded-full border border-blue-100/50">
+                    <p className="text-brand-blue text-[10px] font-black uppercase tracking-widest animate-pulse">
+                      {connectionStatus}
+                    </p>
                   </div>
-                  <p className="text-brand-blue text-[10px] font-black uppercase tracking-widest animate-pulse">
-                    {connectionStatus}
-                  </p>
                 </motion.div>
               ) : (
                 <motion.div 
