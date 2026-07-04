@@ -1029,7 +1029,7 @@ export const Terminal: React.FC<TerminalProps> = ({
     // cat <<EOF > file  AND  cat > file <<EOF
     if (cmd.includes('\n')) {
       const heredocMatch =
-        cmd.match(/^([\s\S]*?)cat\s+<<\s*EOF\s*>\s*([^\s\n]+)\n([\s\S]*?)\nEOF\s*\n?([\s\S]*)$/) ||
+        cmd.match(/^([\s\S]*?)cat\s+<<\s*['"]?EOF['"]?\s*>\s*([^\s\n]+)\n([\s\S]*?)\n['"]?EOF['"]?\s*\n?([\s\S]*)$/) ||
         cmd.match(/^([\s\S]*?)cat\s+>\s+([^\s\n]+)\s+<<\s*['"]?EOF['"]?\n([\s\S]*?)\n['"]?EOF['"]?\s*\n?([\s\S]*)$/);
       if (heredocMatch) {
         const [, before, fileName, fileContent, after] = heredocMatch;

@@ -1577,7 +1577,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                             className="w-full text-left bg-zinc-900 p-4 rounded-2xl border border-zinc-800 hover:border-brand-blue/40 hover:shadow-lg hover:shadow-brand-blue/10 transition-all duration-200 group cursor-pointer disabled:cursor-not-allowed flex justify-between items-start gap-4"
                           >
                             <div className="flex-1 min-w-0">
-                              <div className="font-mono text-xs text-cyan-400 mb-1.5 group-hover:text-white transition-colors break-all">
+                              <div className="font-mono text-xs text-cyan-400 mb-1.5 group-hover:text-white transition-colors break-all whitespace-pre-wrap">
                                 {displayCmd}
                                 {correctedCmd && (
                                   <span className="ml-2 text-[9px] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-1.5 py-0.5 rounded-full font-sans font-bold not-italic">⚡ Auto-fixed</span>
