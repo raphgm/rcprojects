@@ -56,6 +56,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onStart, isCo
   const Icon = getProjectIcon(project.title, project.category);
   const diff = difficultyConfig[project.difficulty];
   const missionsCount = project.duration.includes('1') ? 5 : (project.duration.includes('2') ? 6 : 10);
+  const isNew = project.createdAt ? (new Date().getTime() - new Date(project.createdAt).getTime()) < 7 * 24 * 60 * 60 * 1000 : false;
 
   return (
     <motion.div
@@ -74,6 +75,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onStart, isCo
         <div className="absolute bottom-4 left-4 text-white text-[10px] font-bold tracking-wider">
           {missionsCount} missions
         </div>
+
+        {/* NEW Badge (Top Left) */}
+        {isNew && (
+          <div className="absolute top-4 left-4 bg-amber-500 text-white text-[9px] font-bold px-2 py-0.5 rounded flex items-center gap-1 uppercase tracking-widest shadow-sm shadow-amber-500/30">
+            <Sparkles className="w-3 h-3" />
+            NEW
+          </div>
+        )}
 
         {/* Free Badge (Top Right) */}
         <div className="absolute top-4 right-4 bg-emerald-500 text-white text-[9px] font-bold px-2 py-0.5 rounded flex items-center gap-1 uppercase tracking-widest">

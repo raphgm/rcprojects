@@ -31,8 +31,10 @@ import { prometheusLabs } from './prometheusLabs';
 import { terraformLabs } from './terraformLabs';
 import { vaultLabs } from './vaultLabs';
 import { devopsCourseLabs } from './devopsCourseLabs';
+import { linuxNavigationDrill } from './linuxNavigationDrill';
 
 const linuxLabs: LabContent[] = [
+  linuxNavigationDrill,
   {
     projectId: 'cloud-devops-foundation',
     environment: 'linux',

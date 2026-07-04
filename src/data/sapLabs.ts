@@ -19,8 +19,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Exploring product suites outlines resource bounds.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "ECO",
+          { text: "ECO",
             description: "Open SAP ecosystem map"
           }
         ],
@@ -35,8 +34,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "S/4HANA replaces legacy disk storage with in-memory HANA models.",
         pillarConnection: "Data Analysis",
         commands: [
-          {
-            command: "S4HANA",
+          { text: "S4HANA",
             description: "Switch database view layers"
           }
         ],
@@ -51,8 +49,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Fiori provides responsive web views; GUI offers classic transaction grids.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "Fiori",
+          { text: "Fiori",
             description: "Switch to Fiori interface"
           }
         ],
@@ -67,8 +64,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "SAP uses database, application server, and presentation client tiers.",
         pillarConnection: "Security",
         commands: [
-          {
-            command: "ARCH",
+          { text: "ARCH",
             description: "View SAP architecture"
           }
         ],
@@ -83,8 +79,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Isolating developers from production runs secures enterprise operations.",
         pillarConnection: "Security",
         commands: [
-          {
-            command: "LAND",
+          { text: "LAND",
             description: "Inspect SAP landscapes"
           }
         ],
@@ -99,8 +94,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Client boundaries isolate user configuration in single server hosts.",
         pillarConnection: "Security",
         commands: [
-          {
-            command: "CLIENT",
+          { text: "CLIENT",
             description: "Display client separation data"
           }
         ],
@@ -115,8 +109,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Transports copy configuration objects between landscape hosts.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "/NSTMS",
+          { text: "/NSTMS",
             description: "Open SAP transport organizer screen"
           }
         ],
@@ -131,8 +124,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Navigation speeds up operator workflow.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "/N",
+          { text: "/N",
             description: "Navigate back to Easy Access"
           }
         ],
@@ -158,8 +150,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "The presentation GUI layers bind user events to background servers.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "GUI_INSTALL",
+          { text: "GUI_INSTALL",
             expectedOutput: "GUI_INSTALL"
           }
         ],
@@ -173,8 +164,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "SAP requires gateway router definitions to authenticate remote clients.",
         pillarConnection: "Security",
         commands: [
-          {
-            command: "CONNECT",
+          { text: "CONNECT",
             expectedOutput: "CONNECT"
           }
         ],
@@ -188,8 +178,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Authentication gates access to corporate ledgers.",
         pillarConnection: "Security",
         commands: [
-          {
-            command: "/NSU01",
+          { text: "/NSU01",
             expectedOutput: "SU01"
           }
         ],
@@ -203,8 +192,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "User profiles bind operator parameters to active sessions.",
         pillarConnection: "Security",
         commands: [
-          {
-            command: "DEVELOPER",
+          { text: "DEVELOPER",
             expectedOutput: "DEVELOPER"
           }
         ],
@@ -218,8 +206,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Easy Access provides access to all authorized transaction trees.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "/N",
+          { text: "/N",
             expectedOutput: "EASY_ACCESS"
           }
         ],
@@ -233,8 +220,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Favorites speed up daily routines by eliminating path searching.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "FAV",
+          { text: "FAV",
             expectedOutput: "FAV"
           }
         ],
@@ -248,8 +234,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Personalization matches interface variables to user preferences.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "PERS",
+          { text: "PERS",
             expectedOutput: "PERS"
           }
         ],
@@ -263,8 +248,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Shortcuts launch transaction screens directly from the OS desktop.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "SHORTCUT",
+          { text: "SHORTCUT",
             expectedOutput: "SHORTCUT"
           }
         ],
@@ -290,7 +274,6 @@ export const sapLabs: LabContent[] = [
         pillarConnection: "Operational Excellence",
         commands: [
           {
-            type: "terminal",
             input: "SU01"
           }
         ],
@@ -306,7 +289,6 @@ export const sapLabs: LabContent[] = [
         pillarConnection: "Operational Excellence",
         commands: [
           {
-            type: "terminal",
             input: "/N"
           }
         ],
@@ -322,7 +304,6 @@ export const sapLabs: LabContent[] = [
         pillarConnection: "Data Analysis",
         commands: [
           {
-            type: "terminal",
             input: "F4"
           }
         ],
@@ -338,7 +319,6 @@ export const sapLabs: LabContent[] = [
         pillarConnection: "Operational Excellence",
         commands: [
           {
-            type: "terminal",
             input: "VARIANT"
           }
         ],
@@ -354,7 +334,6 @@ export const sapLabs: LabContent[] = [
         pillarConnection: "Operational Excellence",
         commands: [
           {
-            type: "terminal",
             input: "LAYOUT"
           }
         ],
@@ -370,7 +349,6 @@ export const sapLabs: LabContent[] = [
         pillarConnection: "Operational Excellence",
         commands: [
           {
-            type: "terminal",
             input: "/O"
           }
         ],
@@ -386,7 +364,6 @@ export const sapLabs: LabContent[] = [
         pillarConnection: "Operational Excellence",
         commands: [
           {
-            type: "terminal",
             input: "CMD"
           }
         ],
@@ -402,7 +379,6 @@ export const sapLabs: LabContent[] = [
         pillarConnection: "Operational Excellence",
         commands: [
           {
-            type: "terminal",
             input: "STATUS"
           }
         ],
@@ -705,8 +681,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Customer masters list delivery addresses and shipping instructions.",
         pillarConnection: "Data Analysis",
         commands: [
-          {
-            command: "CUST_MAST",
+          { text: "CUST_MAST",
             description: "Check customer masters"
           }
         ],
@@ -721,16 +696,13 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Sales orders log buyer commitments.",
         pillarConnection: "Data Analysis",
         commands: [
-          {
-            command: "VA01",
+          { text: "VA01",
             description: "Navigate to transaction code 'VA01'"
           },
-          {
-            command: "100240",
+          { text: "100240",
             description: "Enter '100240' in the Sold-To field"
           },
-          {
-            command: "MAT-01",
+          { text: "MAT-01",
             description: "Enter 'MAT-01' in the Material field"
           }
         ],
@@ -745,8 +717,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Pricing systems determine sales discounts.",
         pillarConnection: "Data Analysis",
         commands: [
-          {
-            command: "PRICING",
+          { text: "PRICING",
             description: "Check sales conditions"
           }
         ],
@@ -761,8 +732,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Delivery schedules shipments.",
         pillarConnection: "Data Analysis",
         commands: [
-          {
-            command: "DELIVERY",
+          { text: "DELIVERY",
             description: "Check delivery"
           }
         ],
@@ -777,8 +747,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Picking transfers stock items to loading docks.",
         pillarConnection: "Data Analysis",
         commands: [
-          {
-            command: "PICKING",
+          { text: "PICKING",
             description: "Check picking"
           }
         ],
@@ -793,8 +762,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Packing groups boxes into pallets.",
         pillarConnection: "Data Analysis",
         commands: [
-          {
-            command: "PACKING",
+          { text: "PACKING",
             description: "Check packing"
           }
         ],
@@ -809,8 +777,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Shipping verifies truck handoffs.",
         pillarConnection: "Data Analysis",
         commands: [
-          {
-            command: "SHIPPING",
+          { text: "SHIPPING",
             description: "Check shipping"
           }
         ],
@@ -825,8 +792,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Billing issues customer invoices.",
         pillarConnection: "Data Analysis",
         commands: [
-          {
-            command: "BILLING",
+          { text: "BILLING",
             description: "Check billing"
           }
         ],
@@ -841,8 +807,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Returns credit customers for damaged stock.",
         pillarConnection: "Data Analysis",
         commands: [
-          {
-            command: "RETURNS",
+          { text: "RETURNS",
             description: "Check returns"
           }
         ],
@@ -1397,9 +1362,7 @@ export const sapLabs: LabContent[] = [
         summary: "Check Launchpad access.",
         whyNeeded: "Launchpad routes access to active tiles.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "sap_fiori_gui"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "sap_fiori_gui",
         expectedOutput: "fiori"
       },
@@ -1410,9 +1373,7 @@ export const sapLabs: LabContent[] = [
         summary: "Examine Fiori tiles.",
         whyNeeded: "Tiles display real-time app notifications.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "fiori_tiles"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "fiori_tiles",
         expectedOutput: "TILES"
       },
@@ -1423,9 +1384,7 @@ export const sapLabs: LabContent[] = [
         summary: "Inspect Fiori apps.",
         whyNeeded: "Apps bind HTML5 clients to background APIs.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "fiori_apps"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "fiori_apps",
         expectedOutput: "FIORI_APPS"
       },
@@ -1436,9 +1395,7 @@ export const sapLabs: LabContent[] = [
         summary: "Group tiles into catalogs.",
         whyNeeded: "Catalogs regulate user app views.",
         pillarConnection: "Security",
-        commands: [
-          "fiori_catalogs"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "fiori_catalogs",
         expectedOutput: "CATALOGS"
       },
@@ -1449,9 +1406,7 @@ export const sapLabs: LabContent[] = [
         summary: "Form tile groups.",
         whyNeeded: "Groups arrange tiles on landing dashboards.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "fiori_groups"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "fiori_groups",
         expectedOutput: "GROUPS"
       },
@@ -1462,9 +1417,7 @@ export const sapLabs: LabContent[] = [
         summary: "Configure Fiori spaces.",
         whyNeeded: "Spaces define navigation tabs.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "fiori_spaces"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "fiori_spaces",
         expectedOutput: "SPACES"
       },
@@ -1475,9 +1428,7 @@ export const sapLabs: LabContent[] = [
         summary: "Configure Fiori pages.",
         whyNeeded: "Pages group widgets within spaces.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "fiori_pages"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "fiori_pages",
         expectedOutput: "PAGES"
       }
@@ -1655,9 +1606,7 @@ export const sapLabs: LabContent[] = [
         summary: "Load SU01 console.",
         whyNeeded: "SU01 configures master records.",
         pillarConnection: "Security",
-        commands: [
-          "Enter SU01 in the command bar"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "sec_su01_tcode",
         expectedOutput: "SU01"
       },
@@ -1668,9 +1617,7 @@ export const sapLabs: LabContent[] = [
         summary: "Check profile roles.",
         whyNeeded: "Roles define operational limits.",
         pillarConnection: "Security",
-        commands: [
-          "Type SAP_ALL in the SU01 Role field"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "sec_roles_save",
         expectedOutput: "SAP_ALL"
       },
@@ -1681,9 +1628,7 @@ export const sapLabs: LabContent[] = [
         summary: "Verify profiles table.",
         whyNeeded: "Profiles list raw parameters.",
         pillarConnection: "Security",
-        commands: [
-          "Enter PROFS in the command bar"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "sec_profs",
         expectedOutput: "PROFS"
       },
@@ -1694,9 +1639,7 @@ export const sapLabs: LabContent[] = [
         summary: "Load SU10 console.",
         whyNeeded: "SU10 creates batch users.",
         pillarConnection: "Security",
-        commands: [
-          "Enter SU10 in the command field"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "sec_su10",
         expectedOutput: "SU10"
       },
@@ -1707,9 +1650,7 @@ export const sapLabs: LabContent[] = [
         summary: "Inspect password rules.",
         whyNeeded: "Policies block weak passwords.",
         pillarConnection: "Security",
-        commands: [
-          "Enter PASS_POLICY in the command bar"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "sec_policy",
         expectedOutput: "PASS_POLICY"
       }
@@ -1732,8 +1673,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "STMS configures routes.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "/NSTMS",
+          { text: "/NSTMS",
             description: "Open the STMS manager page"
           }
         ],
@@ -1748,8 +1688,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Importing copies code updates into target QA client spaces.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "Release & Import",
+          { text: "Release & Import",
             description: "Click the 'Release & Import' button in the STMS queue panel"
           }
         ],
@@ -1764,8 +1703,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Transports package code updates.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "DEVK900124",
+          { text: "DEVK900124",
             description: "Enter the transport request number"
           }
         ],
@@ -1780,8 +1718,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "CTS tracks objects history.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "CTS_CONFIG",
+          { text: "CTS_CONFIG",
             description: "Type 'CTS_CONFIG' in the command bar"
           }
         ],
@@ -1796,8 +1733,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Routes map Dev to QA pipelines.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "ROUTES",
+          { text: "ROUTES",
             description: "Type 'ROUTES' in the command bar"
           }
         ],
@@ -1822,9 +1758,7 @@ export const sapLabs: LabContent[] = [
         summary: "Launch SM50 to view work processes.",
         whyNeeded: "SM50 helps detect stuck loops and monitor system performance.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "Enter SM50 in the command bar"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "mon_sm50",
         expectedOutput: "SM50"
       },
@@ -1835,9 +1769,7 @@ export const sapLabs: LabContent[] = [
         summary: "Launch SM66 to view active work across server nodes.",
         whyNeeded: "SM66 lists active work across server nodes for monitoring and troubleshooting.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "Enter SM66 in the command bar"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "mon_sm66",
         expectedOutput: "SM66"
       },
@@ -1848,9 +1780,7 @@ export const sapLabs: LabContent[] = [
         summary: "Launch ST22 to analyze ABAP dump data.",
         whyNeeded: "ST22 traces script compiler errors and helps resolve issues.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "Enter ST22 in the command bar"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "mon_st22",
         expectedOutput: "ST22"
       },
@@ -1861,9 +1791,7 @@ export const sapLabs: LabContent[] = [
         summary: "Launch SM21 to view system logs and database connections alerts.",
         whyNeeded: "SM21 tracks database connections alerts and helps monitor system performance.",
         pillarConnection: "Security",
-        commands: [
-          "Enter SM21 in the command bar"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "mon_sm21",
         expectedOutput: "SM21"
       },
@@ -1874,9 +1802,7 @@ export const sapLabs: LabContent[] = [
         summary: "Launch SM37 to monitor batch query execution status.",
         whyNeeded: "SM37 monitors batch query execution status and helps optimize system performance.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "Enter SM37 in the command bar"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "mon_sm37",
         expectedOutput: "SM37"
       },
@@ -1887,9 +1813,7 @@ export const sapLabs: LabContent[] = [
         summary: "Launch performance monitoring to view system metrics.",
         whyNeeded: "Monitoring system metrics prevents hardware saturation and optimizes system performance.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "Enter PERF in the command bar"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "mon_perf",
         expectedOutput: "PERF"
       }
@@ -2050,9 +1974,7 @@ export const sapLabs: LabContent[] = [
         summary: "Modularize code to avoid redundant copy-pastes.",
         whyNeeded: "Modularization helps to maintain and modify code efficiently.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "Transaction code SE38"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "ap_mod",
         expectedOutput: "SE38"
       },
@@ -2077,9 +1999,7 @@ export const sapLabs: LabContent[] = [
         summary: "Declare an ABAP class to organize code using object-oriented principles.",
         whyNeeded: "Classes help to encapsulate data and behavior, making the code more maintainable.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "Declare a new ABAP class using the \"CLASS\" keyword"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "ap_class",
         expectedOutput: "SE38"
       },
@@ -2090,9 +2010,7 @@ export const sapLabs: LabContent[] = [
         summary: "Declare class methods to execute object-oriented calculations.",
         whyNeeded: "Methods help to encapsulate behavior and improve code reusability.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "Add a new method to the class declaration using the \"METHODS\" keyword"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "ap_methods",
         expectedOutput: "SE38"
       },
@@ -2103,9 +2021,7 @@ export const sapLabs: LabContent[] = [
         summary: "Catch runtime exceptions to prevent software crash dumps (ST22).",
         whyNeeded: "Exception handling blocks help to improve code reliability and prevent crashes.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "Add a TRY... CATCH block to handle runtime exceptions"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "ap_exceptions",
         expectedOutput: "SE38"
       }
@@ -2427,8 +2343,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "CPI routes integration flows in cloud environments.",
         pillarConnection: "Data Analysis",
         commands: [
-          {
-            command: "cpi",
+          { text: "cpi",
             description: "Access Cloud Integration"
           }
         ],
@@ -2443,8 +2358,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "API proxies authenticate traffic.",
         pillarConnection: "Security",
         commands: [
-          {
-            command: "apim",
+          { text: "apim",
             description: "Access API Management"
           }
         ],
@@ -2459,8 +2373,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Event Mesh handles asynchronous notifications.",
         pillarConnection: "Data Analysis",
         commands: [
-          {
-            command: "event-mesh",
+          { text: "event-mesh",
             description: "Access Event Mesh"
           }
         ],
@@ -2475,8 +2388,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Connectors route endpoints to third-party databases.",
         pillarConnection: "Data Analysis",
         commands: [
-          {
-            command: "connectors",
+          { text: "connectors",
             description: "Access Open Connectors"
           }
         ],
@@ -2501,9 +2413,7 @@ export const sapLabs: LabContent[] = [
         summary: "Map message schemas to enable data exchange between systems.",
         whyNeeded: "Message mappings are essential for translating source XML elements to target schemas, ensuring accurate data transfer.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "po mapping"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "po_mapping",
         expectedOutput: "Mapping configured successfully."
       },
@@ -2514,9 +2424,7 @@ export const sapLabs: LabContent[] = [
         summary: "Design and configure integration interfaces to compile service descriptions.",
         whyNeeded: "Interfaces are crucial for compiling service descriptions, enabling seamless integration between systems.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "po interface"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "po_interface",
         expectedOutput: "Interface designed successfully."
       },
@@ -2527,9 +2435,7 @@ export const sapLabs: LabContent[] = [
         summary: "Inspect the integration directory to view active communication ports.",
         whyNeeded: "The directory holds active communication ports, facilitating real-time data exchange.",
         pillarConnection: "Data Analysis",
-        commands: [
-          "po directory"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "po_directory",
         expectedOutput: "Directory inspected successfully."
       },
@@ -2540,9 +2446,7 @@ export const sapLabs: LabContent[] = [
         summary: "Launch the PO monitor to register failures in integration runs.",
         whyNeeded: "The monitor registers failures in integration runs, enabling prompt issue resolution.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "po monitor"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "po_monitor",
         expectedOutput: "Monitor launched successfully."
       }
@@ -2622,8 +2526,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Warehousing groups corporate data layers, making it easier to analyze.",
         pillarConnection: "Data Analysis",
         commands: [
-          {
-            command: "bw_warehouse",
+          { text: "bw_warehouse",
             expectedOutput: "WAREHOUSE"
           }
         ]
@@ -2636,8 +2539,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "ETL pulls transactional logs, which are essential for data analysis.",
         pillarConnection: "Data Analysis",
         commands: [
-          {
-            command: "bw_etl",
+          { text: "bw_etl",
             expectedOutput: "ETL_LOAD"
           }
         ]
@@ -2650,8 +2552,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "InfoProviders store database rows, making it easier to access data.",
         pillarConnection: "Data Analysis",
         commands: [
-          {
-            command: "bw_providers",
+          { text: "bw_providers",
             expectedOutput: "INFOPROVIDERS"
           }
         ]
@@ -2664,8 +2565,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Queries feed business report views, making it easier to make informed decisions.",
         pillarConnection: "Data Analysis",
         commands: [
-          {
-            command: "bw_queries",
+          { text: "bw_queries",
             expectedOutput: "BW_QUERIES"
           }
         ]
@@ -2690,9 +2590,7 @@ export const sapLabs: LabContent[] = [
         summary: "Configure BTP global accounts.",
         whyNeeded: "Global accounts regulate enterprise licenses.",
         pillarConnection: "Security",
-        commands: [
-          "btp global"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "btp global",
         expectedOutput: "Global Accounts"
       },
@@ -2703,9 +2601,7 @@ export const sapLabs: LabContent[] = [
         summary: "Configure subaccounts.",
         whyNeeded: "Subaccounts isolate development runtimes.",
         pillarConnection: "Security",
-        commands: [
-          "btp subaccount"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "btp subaccount",
         expectedOutput: "Subaccounts"
       },
@@ -2716,9 +2612,7 @@ export const sapLabs: LabContent[] = [
         summary: "Inspect Cloud Foundry.",
         whyNeeded: "Cloud Foundry hosts custom Java/Node applets.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "btp cf"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "btp cf",
         expectedOutput: "Cloud Foundry"
       },
@@ -2729,9 +2623,7 @@ export const sapLabs: LabContent[] = [
         summary: "Inspect Kyma services.",
         whyNeeded: "Kyma provides Kubernetes runtimes.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "btp kyma"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "btp kyma",
         expectedOutput: "Kyma"
       },
@@ -2742,9 +2634,7 @@ export const sapLabs: LabContent[] = [
         summary: "Examine destinations table.",
         whyNeeded: "Destinations store credentials to connect cloud resources.",
         pillarConnection: "Security",
-        commands: [
-          "btp destinations"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "btp destinations",
         expectedOutput: "Destinations"
       }
@@ -2822,8 +2712,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Build Apps enables the creation of low-code interfaces.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "build_apps",
+          { text: "build_apps",
             description: "Launch Build Apps"
           }
         ],
@@ -2838,8 +2727,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Process Automation replaces manual invoice entry with RPA bots.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "process_auto",
+          { text: "process_auto",
             description: "Launch Process Automation"
           }
         ],
@@ -2854,8 +2742,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Workflows route manager approvals.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "workflow",
+          { text: "workflow",
             description: "Design process workflow"
           }
         ],
@@ -2870,8 +2757,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Forms capture operator details.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            command: "auto_forms",
+          { text: "auto_forms",
             description: "Design input forms"
           }
         ],
@@ -3024,9 +2910,7 @@ export const sapLabs: LabContent[] = [
         summary: "Configure active failover to ensure high availability.",
         whyNeeded: "High availability is crucial to avoid downtime when application servers crash.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "ent_ha"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "ent_ha",
         expectedOutput: "HIGH_AVAIL"
       },
@@ -3037,9 +2921,7 @@ export const sapLabs: LabContent[] = [
         summary: "Configure disaster recovery to replicate data to regional databases.",
         whyNeeded: "Disaster recovery is essential to ensure data integrity and availability.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "ent_dr"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "ent_dr",
         expectedOutput: "DISASTER_REC"
       },
@@ -3050,9 +2932,7 @@ export const sapLabs: LabContent[] = [
         summary: "Verify memory tuning parameters to optimize heap limits.",
         whyNeeded: "Performance tuning is critical to ensure optimal application performance.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "ent_tuning"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "ent_tuning",
         expectedOutput: "PERF_TUNING"
       },
@@ -3063,9 +2943,7 @@ export const sapLabs: LabContent[] = [
         summary: "Check hardware sizing to calculate RAM needs for HANA tables.",
         whyNeeded: "Sizing is essential to ensure adequate hardware resources.",
         pillarConnection: "Operational Excellence",
-        commands: [
-          "ent_sizing"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "ent_sizing",
         expectedOutput: "SIZING"
       },
@@ -3076,9 +2954,7 @@ export const sapLabs: LabContent[] = [
         summary: "Lock down system parameters to block unauthorized client access.",
         whyNeeded: "Security hardening is critical to prevent data breaches and unauthorized access.",
         pillarConnection: "Security",
-        commands: [
-          "ent_hardening"
-        ],
+        commands: [{ text: "", explanation: "Run command" }],
         checkCommand: "ent_hardening",
         expectedOutput: "HARDENING"
       }
@@ -3101,9 +2977,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "AWS hosts S/4HANA instances.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            type: "bash",
-            command: "cld_aws"
+          { text: "cld_aws"
           }
         ],
         checkCommand: "cld_aws",
@@ -3117,9 +2991,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Azure integrates Microsoft data feeds.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            type: "bash",
-            command: "cld_azure"
+          { text: "cld_azure"
           }
         ],
         checkCommand: "cld_azure",
@@ -3133,9 +3005,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Google Cloud optimizes memory footprints.",
         pillarConnection: "Operational Excellence",
         commands: [
-          {
-            type: "bash",
-            command: "cld_gcp"
+          { text: "cld_gcp"
           }
         ],
         checkCommand: "cld_gcp",
@@ -3149,9 +3019,7 @@ export const sapLabs: LabContent[] = [
         whyNeeded: "Hybrids link on-prem databases with cloud nodes.",
         pillarConnection: "Security",
         commands: [
-          {
-            type: "bash",
-            command: "cld_hybrid"
+          { text: "cld_hybrid"
           }
         ],
         checkCommand: "cld_hybrid",

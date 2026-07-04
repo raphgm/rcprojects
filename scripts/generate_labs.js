@@ -73,7 +73,9 @@ async function generateLabsForPath(apiKey, model, projectInstance, pathId, expor
 
   // Initialize file if not exists
   if (!fs.existsSync(filePath)) {
-    fs.writeFileSync(filePath, `import { LabContent } from '../types/content';\n\nexport const ${exportName}: LabContent[] = [\n];\n`);
+    fs.writeFileSync(filePath, `import { LabContent } from '../types/content';\\n\\nexport const ${exportName}: LabContent[] = [\\n];\\n`);
+  }
+  if (!projectInstance.getSourceFile(filePath)) {
     projectInstance.addSourceFileAtPath(filePath);
   }
 

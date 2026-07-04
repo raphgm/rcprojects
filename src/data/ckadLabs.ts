@@ -6341,5 +6341,4837 @@ export const ckadLabs: LabContent[] = [
           ]
         }
       ]
+    },
+    {
+      projectId: "ckad-1-10",
+      environment: "kubernetes",
+      description: "This lab demonstrates how to use an init container to wait for a dependency in a Kubernetes pod.",
+      objective: "Design and deploy a Kubernetes pod that uses an init container to wait for a dependency.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Create a Kubernetes cluster using kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes cluster to deploy the pod.",
+          whyNeeded: "To deploy the pod and test the init container.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKS Cluster --role-arn arn:aws:iam::123456789012:role/eksServiceRole",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Deployment YAML File",
+          instruction: "Create a deployment YAML file that defines the pod with an init container.",
+          summary: "Create a deployment YAML file to define the pod.",
+          whyNeeded: "To define the pod and its init container.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "nano deployment.yaml",
+              explanation: "Create a new file called deployment.yaml."
+            },
+            {
+              text: "cat deployment.yaml",
+              explanation: "View the contents of the deployment.yaml file."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Define the Init Container in the Deployment YAML File",
+          instruction: "Define the init container in the deployment YAML file.",
+          summary: "Define the init container in the deployment YAML file.",
+          whyNeeded: "To define the init container and its dependencies.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "echo \"apiVersion: apps/v1\\nkind: Deployment\\nmetadata:\\n  name: my-deployment\\nspec:\\n  replicas: 1\\n  selector:\\n    matchLabels:\\n      app: my-app\\n  template:\\n    metadata:\\n      labels:\\n        app: my-app\\n    spec:\\n      containers:\\n      - name: my-container\\n        image: my-image\\n        initContainers:\\n        - name: init-container\\n          image: init-image\\n          command: [\"sleep\", \"30\"]\" > deployment.yaml",
+              explanation: "Define the init container in the deployment YAML file."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Apply the Deployment YAML File",
+          instruction: "Apply the deployment YAML file to the Kubernetes cluster.",
+          summary: "Apply the deployment YAML file to the Kubernetes cluster.",
+          whyNeeded: "To deploy the pod and its init container.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f deployment.yaml",
+              explanation: "Apply the deployment YAML file to the Kubernetes cluster."
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Verify the Init Container",
+          instruction: "Verify that the init container has completed successfully.",
+          summary: "Verify that the init container has completed successfully.",
+          whyNeeded: "To ensure that the init container has completed successfully.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get pods",
+              explanation: "View the status of the pods in the Kubernetes cluster."
+            },
+            {
+              text: "kubectl logs init-container",
+              explanation: "View the logs of the init container."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-1-17",
+      environment: "kubernetes",
+      description: "This lab demonstrates the use of a Persistent Volume in a Pod.",
+      objective: "Create a Pod that uses a Persistent Volume to store data.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Persistent Volume (PV)",
+          instruction: "Create a Persistent Volume (PV) using the following YAML manifest. You can also use the AKS or EKS CLI to create a PV.",
+          summary: "Create a Persistent Volume (PV) for the Pod.",
+          whyNeeded: "To provide a persistent storage for the Pod.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f pv.yaml",
+              explanation: "Apply the PV YAML manifest to create the Persistent Volume."
+            },
+            {
+              text: "az aks create-pv -g <resource_group> -n <cluster_name> --pv-name <pv_name>",
+              explanation: "Create a PV using the AKS CLI (Azure Kubernetes Service).",
+              options: "Replace <resource_group>, <cluster_name>, and <pv_name> with your actual values."
+            },
+            {
+              text: "eksctl create pv --cluster <cluster_name> --pv-name <pv_name>",
+              explanation: "Create a PV using the EKS CLI (Elastic Kubernetes Service).",
+              options: "Replace <cluster_name> and <pv_name> with your actual values."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Persistent Volume Claim (PVC)",
+          instruction: "Create a Persistent Volume Claim (PVC) using the following YAML manifest. You can also use the AKS or EKS CLI to create a PVC.",
+          summary: "Create a Persistent Volume Claim (PVC) for the Pod.",
+          whyNeeded: "To request a Persistent Volume from the cluster.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f pvc.yaml",
+              explanation: "Apply the PVC YAML manifest to create the Persistent Volume Claim."
+            },
+            {
+              text: "az aks create-pvc -g <resource_group> -n <cluster_name> --pvc-name <pvc_name>",
+              explanation: "Create a PVC using the AKS CLI (Azure Kubernetes Service).",
+              options: "Replace <resource_group>, <cluster_name>, and <pvc_name> with your actual values."
+            },
+            {
+              text: "eksctl create pvc --cluster <cluster_name> --pvc-name <pvc_name>",
+              explanation: "Create a PVC using the EKS CLI (Elastic Kubernetes Service).",
+              options: "Replace <cluster_name> and <pvc_name> with your actual values."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Create a Pod that uses the PVC",
+          instruction: "Create a Pod that uses the PVC by referencing the PVC name in the Pod YAML manifest. You can also use the AKS or EKS CLI to create a Pod.",
+          summary: "Create a Pod that uses the PVC.",
+          whyNeeded: "To use the Persistent Volume Claim (PVC) in the Pod.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f pod.yaml",
+              explanation: "Apply the Pod YAML manifest to create the Pod."
+            },
+            {
+              text: "az aks create-pod -g <resource_group> -n <cluster_name> --pod-name <pod_name>",
+              explanation: "Create a Pod using the AKS CLI (Azure Kubernetes Service).",
+              options: "Replace <resource_group>, <cluster_name>, and <pod_name> with your actual values."
+            },
+            {
+              text: "eksctl create pod --cluster <cluster_name> --pod-name <pod_name>",
+              explanation: "Create a Pod using the EKS CLI (Elastic Kubernetes Service).",
+              options: "Replace <cluster_name> and <pod_name> with your actual values."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-1-28",
+      environment: "kubernetes",
+      description: "Implement Canary Image Version in a Deployment",
+      objective: "Implement a canary deployment strategy by rolling out a new image version to a subset of replicas",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a New Deployment with a Canary Strategy",
+          instruction: "Create a new deployment with a canary strategy using the following command. You can also use AKS or EKS by modifying the command accordingly.",
+          summary: "Create a new deployment with a canary strategy",
+          whyNeeded: "To implement a canary deployment strategy and roll out a new image version to a subset of replicas",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "ckad-1-28",
+            url: "https://github.com/your-username/ckad-1-28",
+            explanation: "Clone this repository to run locally or push your work to GitHub"
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/kubernetes/master/examples/deployment/canary.yaml",
+              explanation: "Apply the canary deployment YAML file to create a new deployment"
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Update the Deployment with a New Image Version",
+          instruction: "Update the deployment with a new image version using the following command. You can also use AKS or EKS by modifying the command accordingly.",
+          summary: "Update the deployment with a new image version",
+          whyNeeded: "To roll out a new image version to a subset of replicas",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "ckad-1-28",
+            url: "https://github.com/your-username/ckad-1-28",
+            explanation: "Clone this repository to run locally or push your work to GitHub"
+          },
+          commands: [
+            {
+              text: "kubectl set image deployment/my-deployment my-container=my-image:latest",
+              explanation: "Update the deployment with a new image version"
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify the Canary Deployment",
+          instruction: "Verify the canary deployment by checking the rollout status and logs using the following commands. You can also use AKS or EKS by modifying the command accordingly.",
+          summary: "Verify the canary deployment",
+          whyNeeded: "To ensure the canary deployment is successful and the new image version is rolled out correctly",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "ckad-1-28",
+            url: "https://github.com/your-username/ckad-1-28",
+            explanation: "Clone this repository to run locally or push your work to GitHub"
+          },
+          commands: [
+            {
+              text: "kubectl rollout status deployment/my-deployment",
+              explanation: "Check the rollout status of the deployment"
+            },
+            {
+              text: "kubectl logs deployment/my-deployment -c my-container",
+              explanation: "Check the logs of the deployment"
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Clean Up Resources",
+          instruction: "Clean up resources by deleting the deployment and its associated resources using the following command. You can also use AKS or EKS by modifying the command accordingly.",
+          summary: "Clean up resources",
+          whyNeeded: "To remove unnecessary resources and avoid costs",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "ckad-1-28",
+            url: "https://github.com/your-username/ckad-1-28",
+            explanation: "Clone this repository to run locally or push your work to GitHub"
+          },
+          commands: [
+            {
+              text: "kubectl delete deployment my-deployment",
+              explanation: "Delete the deployment and its associated resources"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-1-37",
+      environment: "kubernetes",
+      description: "Configure imagePullPolicy: Always vs IfNotPresent lab.",
+      objective: "Understand the difference between imagePullPolicy: Always and IfNotPresent in Kubernetes.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Create a Kubernetes cluster using kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes cluster for testing.",
+          whyNeeded: "To test the imagePullPolicy configurations.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKScluster --role-arn arn:aws:iam::123456789012:role/eks-service-role-myEKScluster",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Deploy a Pod with imagePullPolicy: Always",
+          instruction: "Deploy a pod with imagePullPolicy set to Always.",
+          summary: "Deploy a pod with Always imagePullPolicy.",
+          whyNeeded: "To test the Always imagePullPolicy.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/kubernetes/master/examples/pod/pod.yaml",
+              explanation: "Apply the pod.yaml manifest to deploy a pod."
+            },
+            {
+              text: "kubectl get pod -o yaml",
+              explanation: "Get the pod details in YAML format."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Deploy a Pod with imagePullPolicy: IfNotPresent",
+          instruction: "Deploy a pod with imagePullPolicy set to IfNotPresent.",
+          summary: "Deploy a pod with IfNotPresent imagePullPolicy.",
+          whyNeeded: "To test the IfNotPresent imagePullPolicy.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/kubernetes/master/examples/pod/pod-if-not-present.yaml",
+              explanation: "Apply the pod-if-not-present.yaml manifest to deploy a pod."
+            },
+            {
+              text: "kubectl get pod -o yaml",
+              explanation: "Get the pod details in YAML format."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Compare the Results",
+          instruction: "Compare the results of the Always and IfNotPresent imagePullPolicies.",
+          summary: "Compare the results of the Always and IfNotPresent imagePullPolicies.",
+          whyNeeded: "To understand the difference between the two imagePullPolicies.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl describe pod <pod-name>",
+              explanation: "Get the pod details in a human-readable format."
+            },
+            {
+              text: "kubectl logs <pod-name>",
+              explanation: "Get the pod logs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-27",
+      environment: "kubernetes",
+      description: "Practice using kubectl diff to review changes before applying them to a Kubernetes cluster.",
+      objective: "Understand the importance of reviewing changes before applying them to a Kubernetes cluster.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Create a Kubernetes cluster using kubeadm, AKS, or EKS. For this example, we will use kubeadm.",
+          summary: "Create a Kubernetes cluster for testing.",
+          whyNeeded: "To have a cluster to apply changes to.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "kubectl get nodes",
+              explanation: "Verify the cluster nodes are available."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Deployment YAML File",
+          instruction: "Create a deployment YAML file to apply to the cluster. You can use the following example or create your own.",
+          summary: "Create a deployment YAML file.",
+          whyNeeded: "To have a file to apply to the cluster.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "nano deployment.yaml",
+              explanation: "Create a new file called deployment.yaml."
+            },
+            {
+              text: "cat deployment.yaml",
+              explanation: "View the contents of the deployment.yaml file."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Apply the Deployment YAML File",
+          instruction: "Apply the deployment YAML file to the cluster using kubectl apply.",
+          summary: "Apply the deployment YAML file.",
+          whyNeeded: "To apply the changes to the cluster.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl apply -f deployment.yaml",
+              explanation: "Apply the deployment YAML file to the cluster."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Use kubectl diff to Review Changes",
+          instruction: "Use kubectl diff to review the changes that will be applied to the cluster.",
+          summary: "Review the changes using kubectl diff.",
+          whyNeeded: "To review the changes before applying them to the cluster.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl diff -f deployment.yaml",
+              explanation: "Review the changes that will be applied to the cluster."
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Apply the Changes with kubectl apply",
+          instruction: "Apply the changes to the cluster using kubectl apply.",
+          summary: "Apply the changes to the cluster.",
+          whyNeeded: "To apply the changes to the cluster.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl apply -f deployment.yaml",
+              explanation: "Apply the changes to the cluster."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-28",
+      environment: "kubernetes",
+      description: "Dry-run an Apply and Inspect the Planned Change lab.",
+      objective: "Understand how to perform a dry-run of an apply operation and inspect the planned change in a Kubernetes cluster.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Create a Kubernetes cluster using kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes cluster.",
+          whyNeeded: "To have a Kubernetes cluster to perform the dry-run apply operation.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKSCluster --role-arn arn:aws:iam::123456789012:role/eksServiceRole",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Apply the Configuration",
+          instruction: "Apply the configuration to the Kubernetes cluster using kubectl apply.",
+          summary: "Apply the configuration to the Kubernetes cluster.",
+          whyNeeded: "To apply the configuration to the Kubernetes cluster.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f deployment.yaml",
+              explanation: "Apply the configuration to the Kubernetes cluster using kubectl apply."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Dry-run the Apply Operation",
+          instruction: "Perform a dry-run of the apply operation using kubectl apply --dry-run.",
+          summary: "Perform a dry-run of the apply operation.",
+          whyNeeded: "To see the planned change without actually applying it.",
+          pillarConnection: "Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply --dry-run -f deployment.yaml",
+              explanation: "Perform a dry-run of the apply operation using kubectl apply --dry-run."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Inspect the Planned Change",
+          instruction: "Inspect the planned change using kubectl diff.",
+          summary: "Inspect the planned change.",
+          whyNeeded: "To see the changes that will be made to the Kubernetes cluster.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl diff -f deployment.yaml",
+              explanation: "Inspect the planned change using kubectl diff."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-29",
+      environment: "kubernetes",
+      description: "In this lab, you will learn how to deploy an application with server-side apply in a Kubernetes cluster.",
+      objective: "Deploy an application with server-side apply in a Kubernetes cluster.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Create a Kubernetes cluster using kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes cluster.",
+          whyNeeded: "To deploy an application with server-side apply, you need a Kubernetes cluster.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKS_cluster --role-arn arn:aws:iam::123456789012:role/eks-service-role-myEKS_cluster",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Deployment YAML File",
+          instruction: "Create a deployment YAML file that uses server-side apply.",
+          summary: "Create a deployment YAML file.",
+          whyNeeded: "To deploy an application with server-side apply, you need a deployment YAML file.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create deployment myapp --image=nginx:latest",
+              explanation: "Create a deployment using kubectl."
+            },
+            {
+              text: "kubectl get deployments",
+              explanation: "Get the list of deployments."
+            },
+            {
+              text: "kubectl apply -f deployment.yaml",
+              explanation: "Apply the deployment YAML file using kubectl."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Apply the Deployment YAML File",
+          instruction: "Apply the deployment YAML file to the Kubernetes cluster.",
+          summary: "Apply the deployment YAML file.",
+          whyNeeded: "To deploy an application with server-side apply, you need to apply the deployment YAML file.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f deployment.yaml",
+              explanation: "Apply the deployment YAML file using kubectl."
+            },
+            {
+              text: "kubectl get deployments",
+              explanation: "Get the list of deployments."
+            },
+            {
+              text: "kubectl get pods",
+              explanation: "Get the list of pods."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-30",
+      environment: "kubernetes",
+      description: "Implement GitOps Deploy Loop with ArgoCD App of Apps",
+      objective: "Design and implement a GitOps deploy loop using ArgoCD App of Apps",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Step 1: Set up ArgoCD",
+          instruction: "Choose your Kubernetes cluster setup: kubeadm, AKS, or EKS",
+          summary: "Set up ArgoCD on your Kubernetes cluster",
+          whyNeeded: "ArgoCD is a declarative, GitOps-based continuous delivery tool for Kubernetes.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create namespace argocd",
+              explanation: "Create the ArgoCD namespace"
+            },
+            {
+              text: "kubectl create secret generic argocd-registry --from-literal=username=<username> --from-literal=password=<password>",
+              explanation: "Create a secret for the ArgoCD registry"
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Step 2: Install ArgoCD",
+          instruction: "Choose your Kubernetes cluster setup: kubeadm, AKS, or EKS",
+          summary: "Install ArgoCD on your Kubernetes cluster",
+          whyNeeded: "ArgoCD is a declarative, GitOps-based continuous delivery tool for Kubernetes.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create namespace argocd",
+              explanation: "Create the ArgoCD namespace"
+            },
+            {
+              text: "kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml",
+              explanation: "Apply the ArgoCD installation manifest"
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Step 3: Create an App of Apps",
+          instruction: "Choose your Kubernetes cluster setup: kubeadm, AKS, or EKS",
+          summary: "Create an App of Apps in ArgoCD",
+          whyNeeded: "App of Apps is a feature in ArgoCD that allows you to manage multiple applications as a single unit.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "argocd app create my-app-of-apps --repo https://github.com/my-lab-repo --path apps/my-app",
+              explanation: "Create an App of Apps in ArgoCD"
+            },
+            {
+              text: "argocd app sync my-app-of-apps",
+              explanation: "Sync the App of Apps"
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Step 4: Configure the Deploy Loop",
+          instruction: "Choose your Kubernetes cluster setup: kubeadm, AKS, or EKS",
+          summary: "Configure the deploy loop in ArgoCD",
+          whyNeeded: "The deploy loop is a critical component of GitOps, ensuring that your applications are always up-to-date.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "argocd app set my-app-of-apps --set deploymentStrategy=bluegreen",
+              explanation: "Configure the deploy loop to use a blue-green deployment strategy"
+            },
+            {
+              text: "argocd app set my-app-of-apps --set canaryAnalysis=true",
+              explanation: "Configure the deploy loop to perform canary analysis"
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Step 5: Test the Deploy Loop",
+          instruction: "Choose your Kubernetes cluster setup: kubeadm, AKS, or EKS",
+          summary: "Test the deploy loop in ArgoCD",
+          whyNeeded: "Testing the deploy loop ensures that it is working correctly and that your applications are being updated successfully.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "argocd app sync my-app-of-apps",
+              explanation: "Sync the App of Apps to test the deploy loop"
+            },
+            {
+              text: "kubectl get deployments -n my-namespace",
+              explanation: "Verify that the deployments are being updated correctly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-31",
+      environment: "kubernetes",
+      description: "Write a Helm Chart for a Simple Web App from Scratch",
+      objective: "Create a Helm Chart for a simple web app and deploy it to a Kubernetes cluster.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Set up a Kubernetes Cluster",
+          instruction: "Choose your Kubernetes cluster setup: kubeadm (default), AKS, or EKS.",
+          summary: "Set up a Kubernetes cluster for deployment.",
+          whyNeeded: "To deploy the Helm Chart, a Kubernetes cluster is required.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKSCLuster --role-arn arn:aws:iam::123456789012:role/eksServiceRole",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Helm Chart",
+          instruction: "Create a new Helm Chart using the 'helm create' command.",
+          summary: "Create a new Helm Chart for the simple web app.",
+          whyNeeded: "To package and deploy the web app, a Helm Chart is required.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "helm create my-web-app",
+              explanation: "Create a new Helm Chart using the 'helm create' command."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Define the Web App Deployment",
+          instruction: "Update the Helm Chart to include a deployment for the web app.",
+          summary: "Define the deployment for the simple web app.",
+          whyNeeded: "To deploy the web app, a deployment must be defined in the Helm Chart.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "echo \"apiVersion: apps/v1\\nkinds: Deployment\\nmetadata:\\n  name: my-web-app\\nspec:\\n  replicas: 1\\n  selector:\\n    matchLabels:\\n      app: my-web-app\\n  template:\\n    metadata:\\n      labels:\\n        app: my-web-app\\n    spec:\\n      containers:\\n      - name: my-web-app\\n        image: nginx:latest\\n        ports:\\n        - containerPort: 80\" > values.yaml",
+              explanation: "Update the Helm Chart to include a deployment for the web app."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Define the Web App Service",
+          instruction: "Update the Helm Chart to include a service for the web app.",
+          summary: "Define the service for the simple web app.",
+          whyNeeded: "To expose the web app to the outside world, a service must be defined in the Helm Chart.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "echo \"apiVersion: v1\\nkinds: Service\\nmetadata:\\n  name: my-web-app\\nspec:\\n  selector:\\n    app: my-web-app\\n  ports:\\n  - name: http\\n    port: 80\\n    targetPort: 80\\n  type: LoadBalancer\" > values.yaml",
+              explanation: "Update the Helm Chart to include a service for the web app."
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Install the Helm Chart",
+          instruction: "Install the Helm Chart using the 'helm install' command.",
+          summary: "Install the Helm Chart for the simple web app.",
+          whyNeeded: "To deploy the web app, the Helm Chart must be installed.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "helm install my-web-app",
+              explanation: "Install the Helm Chart using the 'helm install' command."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-35",
+      environment: "kubernetes",
+      description: "In this lab, you will learn how to pin a deployment to a specific node with nodeSelector in Kubernetes.",
+      objective: "Pin a deployment to a specific node with nodeSelector.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Create a Kubernetes cluster using kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes cluster.",
+          whyNeeded: "To deploy and manage applications in a containerized environment.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKScluster --role-arn arn:aws:iam::123456789012:role/eksServiceRole",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Deployment YAML File",
+          instruction: "Create a deployment YAML file with a nodeSelector.",
+          summary: "Create a deployment YAML file.",
+          whyNeeded: "To specify the node where the deployment should run.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "cat > deployment.yaml <<EOF",
+              explanation: "Create a new file called deployment.yaml."
+            },
+            {
+              text: "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: my-deployment\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: my-app\n  template:\n    metadata:\n      labels:\n        app: my-app\n    spec:\n      containers:\n      - name: my-container\n        image: nginx:latest\n        nodeSelector:\n          kubernetes.io/hostname: my-node\nEOF",
+              explanation: "Write the deployment YAML file."
+            },
+            {
+              text: "kubectl apply -f deployment.yaml",
+              explanation: "Apply the deployment YAML file."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify the Deployment",
+          instruction: "Verify that the deployment is running on the specified node.",
+          summary: "Verify the deployment.",
+          whyNeeded: "To ensure that the deployment is running correctly.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get deployments",
+              explanation: "Get the list of deployments."
+            },
+            {
+              text: "kubectl get pods -o wide",
+              explanation: "Get the list of pods with node information."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-37",
+      environment: "kubernetes",
+      description: "Verify Deployment Readiness with rollout status in Kubernetes.",
+      objective: "In this lab, you will learn how to verify deployment readiness with rollout status in Kubernetes.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Verify Deployment Readiness with rollout status",
+          instruction: "Verify deployment readiness with rollout status using kubeadm, AKS, or EKS.",
+          summary: "Verify deployment readiness with rollout status.",
+          whyNeeded: "To ensure that the deployment is ready and stable before exposing it to users.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl rollout status deployment <deployment-name>",
+              explanation: "Verify deployment readiness with rollout status."
+            },
+            {
+              text: "kubectl describe deployment <deployment-name>",
+              explanation: "Get detailed information about the deployment."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Verify Deployment Readiness with rollout status using AKS",
+          instruction: "Verify deployment readiness with rollout status using AKS.",
+          summary: "Verify deployment readiness with rollout status using AKS.",
+          whyNeeded: "To ensure that the deployment is ready and stable before exposing it to users.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "az aks get-credentials --resource-group <resource-group-name> --name <aks-cluster-name>",
+              explanation: "Get AKS cluster credentials."
+            },
+            {
+              text: "kubectl rollout status deployment <deployment-name>",
+              explanation: "Verify deployment readiness with rollout status."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify Deployment Readiness with rollout status using EKS",
+          instruction: "Verify deployment readiness with rollout status using EKS.",
+          summary: "Verify deployment readiness with rollout status using EKS.",
+          whyNeeded: "To ensure that the deployment is ready and stable before exposing it to users.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "aws eks --region <region> update-kubeconfig --name <eks-cluster-name>",
+              explanation: "Get EKS cluster credentials."
+            },
+            {
+              text: "kubectl rollout status deployment <deployment-name>",
+              explanation: "Verify deployment readiness with rollout status."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Verify Deployment Readiness with rollout status using kubeadm",
+          instruction: "Verify deployment readiness with rollout status using kubeadm.",
+          summary: "Verify deployment readiness with rollout status using kubeadm.",
+          whyNeeded: "To ensure that the deployment is ready and stable before exposing it to users.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr <pod-network-cidr>",
+              explanation: "Initialize kubeadm with a pod network CIDR."
+            },
+            {
+              text: "kubectl rollout status deployment <deployment-name>",
+              explanation: "Verify deployment readiness with rollout status."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-39",
+      environment: "kubernetes",
+      description: "Implement a Zero-downtime Deploy with PreStop Hook",
+      objective: "Configure a Kubernetes deployment with a PreStop hook to enable zero-downtime deployments.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Deployment with a PreStop Hook",
+          instruction: "Create a Kubernetes deployment with a PreStop hook using the following command. You can use kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes deployment with a PreStop hook.",
+          whyNeeded: "A PreStop hook allows you to perform cleanup tasks before a pod is terminated, enabling zero-downtime deployments.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f deployment.yaml",
+              explanation: "Apply the deployment configuration from the deployment.yaml file."
+            },
+            {
+              text: "kubectl get deployments",
+              explanation: "Verify that the deployment has been created successfully."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a PreStop Hook",
+          instruction: "Create a PreStop hook using a container that runs a script to perform cleanup tasks before a pod is terminated.",
+          summary: "Create a PreStop hook.",
+          whyNeeded: "A PreStop hook allows you to perform cleanup tasks before a pod is terminated, enabling zero-downtime deployments.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create deployment my-deployment --image=nginx --dry-run=client -o yaml > deployment.yaml",
+              explanation: "Create a deployment configuration with a PreStop hook."
+            },
+            {
+              text: "kubectl apply -f deployment.yaml",
+              explanation: "Apply the deployment configuration from the deployment.yaml file."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify the PreStop Hook",
+          instruction: "Verify that the PreStop hook is working correctly by scaling the deployment and checking the logs.",
+          summary: "Verify the PreStop hook.",
+          whyNeeded: "Verify that the PreStop hook is working correctly to ensure zero-downtime deployments.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl scale deployment my-deployment --replicas=0",
+              explanation: "Scale the deployment to zero replicas."
+            },
+            {
+              text: "kubectl logs -f my-deployment",
+              explanation: "Check the logs of the deployment to verify that the PreStop hook is working correctly."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Implement Zero-Downtime Deployment",
+          instruction: "Implement zero-downtime deployment by using a rolling update strategy.",
+          summary: "Implement zero-downtime deployment.",
+          whyNeeded: "Implement zero-downtime deployment to ensure that the application is always available.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl rollout status deployment my-deployment",
+              explanation: "Verify that the deployment has been rolled out successfully."
+            },
+            {
+              text: "kubectl get deployments",
+              explanation: "Verify that the deployment has been rolled out successfully."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-3-01",
+      environment: "kubernetes",
+      description: "Configure a Liveness Probe (HTTP GET) to ensure the health of a containerized application.",
+      objective: "Design and implement a Liveness Probe using an HTTP GET request to monitor the health of a containerized application.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Deployment with a Liveness Probe",
+          instruction: "Create a Kubernetes Deployment with a Liveness Probe using the kubeadm, AKS, or EKS platform.",
+          summary: "Create a Deployment with a Liveness Probe to monitor the health of a containerized application.",
+          whyNeeded: "A Liveness Probe is necessary to ensure the health of a containerized application and restart it if it becomes unresponsive.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "ckad-3-01-liveness-probe",
+            url: "https://github.com/your-username/ckad-3-01-liveness-probe",
+            explanation: "Clone this repository to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create deployment liveness-probe --image=nginx:latest",
+              explanation: "Create a Deployment named liveness-probe using the nginx:latest image."
+            },
+            {
+              text: "kubectl get deployments",
+              explanation: "Verify the Deployment was created successfully."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Configure a Liveness Probe using an HTTP GET Request",
+          instruction: "Configure a Liveness Probe using an HTTP GET request to monitor the health of a containerized application.",
+          summary: "Configure a Liveness Probe to send an HTTP GET request to the application and restart it if it becomes unresponsive.",
+          whyNeeded: "A Liveness Probe is necessary to ensure the health of a containerized application and restart it if it becomes unresponsive.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "ckad-3-01-liveness-probe",
+            url: "https://github.com/your-username/ckad-3-01-liveness-probe",
+            explanation: "Clone this repository to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl set probe deployment liveness-probe --readiness --http-get --path=/ --timeout=10s",
+              explanation: "Configure a Liveness Probe to send an HTTP GET request to the application and restart it if it becomes unresponsive."
+            },
+            {
+              text: "kubectl get deployment liveness-probe -o yaml",
+              explanation: "Verify the Liveness Probe was configured successfully."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify the Liveness Probe",
+          instruction: "Verify the Liveness Probe is working correctly by simulating a failure and checking the application's status.",
+          summary: "Verify the Liveness Probe is working correctly by simulating a failure and checking the application's status.",
+          whyNeeded: "Verify the Liveness Probe is working correctly to ensure the health of a containerized application.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "ckad-3-01-liveness-probe",
+            url: "https://github.com/your-username/ckad-3-01-liveness-probe",
+            explanation: "Clone this repository to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl exec -it liveness-probe-<pod-name> -- /bin/sh -c 'while true; do echo \"Hello World\"; sleep 1; done'",
+              explanation: "Simulate a failure by running a script that will cause the application to become unresponsive."
+            },
+            {
+              text: "kubectl get pods",
+              explanation: "Verify the application was restarted successfully."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-3-03",
+      environment: "kubernetes",
+      description: "Configure a Liveness Probe (Exec Command) to ensure a container is running and responding to requests.",
+      objective: "Configure a Liveness Probe using the Exec Command to monitor the health of a container.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Deployment with a Liveness Probe using the Exec Command",
+          instruction: "Create a deployment with a liveness probe using the Exec Command on your preferred Kubernetes platform (kubeadm, AKS, or EKS).",
+          summary: "Create a deployment with a liveness probe.",
+          whyNeeded: "A liveness probe ensures a container is running and responding to requests.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-liveness-probe-repo",
+            url: "https://github.com/my-liveness-probe-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/kubernetes/master/examples/pod-network/pod-network.yaml",
+              explanation: "Apply the pod network example deployment."
+            },
+            {
+              text: "kubectl get deployments",
+              explanation: "Verify the deployment is created."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Configure the Liveness Probe using the Exec Command",
+          instruction: "Configure the liveness probe using the Exec Command on your preferred Kubernetes platform (kubeadm, AKS, or EKS).",
+          summary: "Configure the liveness probe.",
+          whyNeeded: "A liveness probe ensures a container is running and responding to requests.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-liveness-probe-repo",
+            url: "https://github.com/my-liveness-probe-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl edit deployment my-deployment",
+              explanation: "Edit the deployment to add a liveness probe."
+            },
+            {
+              text: "livenessProbe:\n  exec:\n    command: [\"/bin/echo\", \"Hello from the liveness probe\"]",
+              explanation: "Configure the liveness probe using the Exec Command."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify the Liveness Probe",
+          instruction: "Verify the liveness probe is working correctly on your preferred Kubernetes platform (kubeadm, AKS, or EKS).",
+          summary: "Verify the liveness probe.",
+          whyNeeded: "Verify the liveness probe is working correctly.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-liveness-probe-repo",
+            url: "https://github.com/my-liveness-probe-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get deployments",
+              explanation: "Verify the deployment is running."
+            },
+            {
+              text: "kubectl logs -f my-deployment",
+              explanation: "Verify the liveness probe is working correctly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-3-05",
+      environment: "kubernetes",
+      description: "Configure a Startup Probe for Slow-starting Apps",
+      objective: "Configure a startup probe to detect slow-starting applications in a Kubernetes cluster.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Deployment with a Startup Probe",
+          instruction: "Create a deployment with a startup probe using kubeadm, AKS, or EKS.",
+          summary: "Create a deployment with a startup probe.",
+          whyNeeded: "Startup probes are used to detect slow-starting applications and restart them.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create deployment myapp --image=nginx:latest",
+              explanation: "Create a deployment named myapp using the nginx:latest image."
+            },
+            {
+              text: "kubectl expose deployment myapp --type=NodePort --port=80",
+              explanation: "Expose the deployment as a NodePort service."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Configure a Startup Probe",
+          instruction: "Configure a startup probe to detect slow-starting applications using kubeadm, AKS, or EKS.",
+          summary: "Configure a startup probe.",
+          whyNeeded: "Startup probes are used to detect slow-starting applications and restart them.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl set probe deployment myapp --readiness --initial-delay-seconds=10 --period-seconds=5",
+              explanation: "Configure a readiness probe with an initial delay of 10 seconds and a period of 5 seconds."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify the Startup Probe",
+          instruction: "Verify the startup probe is working correctly using kubeadm, AKS, or EKS.",
+          summary: "Verify the startup probe.",
+          whyNeeded: "Verify the startup probe is working correctly.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get deployments myapp",
+              explanation: "Get the status of the deployment."
+            },
+            {
+              text: "kubectl get pods myapp",
+              explanation: "Get the status of the pods."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-3-08",
+      environment: "kubernetes",
+      description: "Stream Live Logs from a Running Container",
+      objective: "Stream live logs from a running container using Kubernetes",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Step 1: Create a Kubernetes Cluster",
+          instruction: "Create a Kubernetes cluster using kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes cluster for the lab.",
+          whyNeeded: "To deploy and manage containers.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKScluster --role-arn arn:aws:iam::123456789012:role/eksServiceRole",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Step 2: Deploy a Container",
+          instruction: "Deploy a container using a YAML manifest.",
+          summary: "Deploy a container for the lab.",
+          whyNeeded: "To demonstrate container deployment.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/examples/v1.24/stress/stress.yaml",
+              explanation: "Deploy a stress container using a YAML manifest."
+            },
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/examples/v1.24/nginx/nginx.yaml",
+              explanation: "Deploy an NGINX container using a YAML manifest."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Step 3: Stream Live Logs",
+          instruction: "Stream live logs from the container using kubectl.",
+          summary: "Stream live logs from the container.",
+          whyNeeded: "To monitor container activity.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl logs -f <container-name>",
+              explanation: "Stream live logs from the container using kubectl."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Step 4: Optional: Push to GitHub",
+          instruction: "Optional: Push your work to a GitHub repository.",
+          summary: "Push your work to a GitHub repository.",
+          whyNeeded: "To track changes and collaborate.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "git add . && git commit -m 'Lab commit' && git push origin main",
+              explanation: "Push your work to a GitHub repository."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-3-10",
+      environment: "kubernetes",
+      description: "In this lab, you will learn how to read logs from a specific container in a multi-container pod.",
+      objective: "Read logs from a specific container in a multi-container pod.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Step 1: Create a Multi-Container Pod",
+          instruction: "Create a pod with multiple containers using the following YAML manifest. You can use kubeadm, AKS, or EKS. For this example, we will use kubeadm.",
+          summary: "Create a pod with multiple containers.",
+          whyNeeded: "To demonstrate reading logs from a specific container in a multi-container pod.",
+          pillarConnection: "Security",
+          repository: {
+            name: "ckad-3-10-pod",
+            url: "https://github.com/your-username/ckad-3-10-pod",
+            explanation: "Clone this repository to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f pod.yaml",
+              explanation: "Apply the YAML manifest to create the pod."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Step 2: Get the Pod Name and Container Names",
+          instruction: "Get the pod name and container names using the following command. You can use kubeadm, AKS, or EKS.",
+          summary: "Get the pod name and container names.",
+          whyNeeded: "To identify the pod and container to read logs from.",
+          pillarConnection: "Reliability",
+          commands: [
+            {
+              text: "kubectl get pods",
+              explanation: "Get a list of running pods."
+            },
+            {
+              text: "kubectl get pod <pod-name> -o yaml",
+              explanation: "Get the pod details in YAML format."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Step 3: Read Logs from a Specific Container",
+          instruction: "Read logs from a specific container using the following command. You can use kubeadm, AKS, or EKS.",
+          summary: "Read logs from a specific container.",
+          whyNeeded: "To demonstrate reading logs from a specific container in a multi-container pod.",
+          pillarConnection: "Security",
+          commands: [
+            {
+              text: "kubectl logs <pod-name> -c <container-name>",
+              explanation: "Read logs from a specific container in the pod."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-3-12",
+      environment: "kubernetes",
+      description: "Use kubectl get events to trace scheduling failure in a Kubernetes cluster.",
+      objective: "Identify and troubleshoot scheduling failures in a Kubernetes cluster using kubectl get events.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Choose your Kubernetes platform: kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes cluster using your preferred platform.",
+          whyNeeded: "To have a cluster to apply the kubectl get events command.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKScluster --role-arn arn:aws:iam::123456789012:role/eksServiceRole",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Deploy a Pod",
+          instruction: "Deploy a pod to your cluster using a YAML manifest.",
+          summary: "Create a pod to test scheduling failure.",
+          whyNeeded: "To have a pod to apply the kubectl get events command.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f pod.yaml",
+              explanation: "Apply the pod YAML manifest to the cluster."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Trigger a Scheduling Failure",
+          instruction: "Trigger a scheduling failure by deleting a node.",
+          summary: "Delete a node to trigger a scheduling failure.",
+          whyNeeded: "To simulate a scheduling failure.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl delete node <node-name>",
+              explanation: "Delete a node to trigger a scheduling failure."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Get Events",
+          instruction: "Use kubectl get events to view the events related to the scheduling failure.",
+          summary: "View the events related to the scheduling failure.",
+          whyNeeded: "To identify the cause of the scheduling failure.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl get events",
+              explanation: "View the events related to the scheduling failure."
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Troubleshoot the Scheduling Failure",
+          instruction: "Use the events to troubleshoot the scheduling failure.",
+          summary: "Identify the cause of the scheduling failure.",
+          whyNeeded: "To resolve the scheduling failure.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl describe pod <pod-name>",
+              explanation: "View the pod's description to identify the cause of the scheduling failure."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-3-15",
+      environment: "kubernetes",
+      description: "Expose custom metrics via the /metrics endpoint in a Kubernetes cluster.",
+      objective: "Create a Kubernetes deployment that exposes custom metrics via the /metrics endpoint.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Choose your preferred method to create a Kubernetes cluster: kubeadm (default), AKS, or EKS.",
+          summary: "Create a Kubernetes cluster using your preferred method.",
+          whyNeeded: "To deploy and test the custom metrics endpoint.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKScluster --role-arn arn:aws:iam::123456789012:role/eks-service-role-myEKScluster",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Deployment for the Custom Metrics Endpoint",
+          instruction: "Create a deployment YAML file to expose the custom metrics endpoint.",
+          summary: "Create a deployment YAML file to expose the custom metrics endpoint.",
+          whyNeeded: "To deploy the custom metrics endpoint in the Kubernetes cluster.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create deployment custom-metrics --image=nginx:latest",
+              explanation: "Create a deployment for the custom metrics endpoint."
+            },
+            {
+              text: "kubectl expose deployment custom-metrics --type=LoadBalancer --port=80",
+              explanation: "Expose the deployment as a LoadBalancer service."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Create a Service for the Custom Metrics Endpoint",
+          instruction: "Create a service YAML file to expose the custom metrics endpoint.",
+          summary: "Create a service YAML file to expose the custom metrics endpoint.",
+          whyNeeded: "To expose the custom metrics endpoint to the outside world.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create service clusterip custom-metrics --tcp=80:80",
+              explanation: "Create a ClusterIP service for the custom metrics endpoint."
+            },
+            {
+              text: "kubectl create service nodeport custom-metrics --tcp=80:80",
+              explanation: "Create a NodePort service for the custom metrics endpoint."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Verify the Custom Metrics Endpoint",
+          instruction: "Verify that the custom metrics endpoint is exposed and accessible.",
+          summary: "Verify that the custom metrics endpoint is exposed and accessible.",
+          whyNeeded: "To ensure that the custom metrics endpoint is working correctly.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get svc custom-metrics",
+              explanation: "Get the status of the custom metrics service."
+            },
+            {
+              text: "kubectl get pods -l app=custom-metrics",
+              explanation: "Get the status of the custom metrics pod."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-3-17",
+      environment: "kubernetes",
+      description: "In this lab, you will learn how to build a Grafana dashboard for App RED metrics.",
+      objective: "Create a Grafana dashboard for App RED metrics using Kubernetes.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Create a Kubernetes cluster using kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes cluster for the lab.",
+          whyNeeded: "To deploy the Grafana dashboard and App RED metrics.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKS Cluster --role-arn arn:aws:iam::123456789012:role/eksServiceRole",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Deploy Grafana and App RED Metrics",
+          instruction: "Deploy Grafana and App RED metrics using Helm charts.",
+          summary: "Deploy Grafana and App RED metrics to the Kubernetes cluster.",
+          whyNeeded: "To visualize App RED metrics.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "helm install grafana grafana/grafana",
+              explanation: "Deploy Grafana using Helm."
+            },
+            {
+              text: "helm install app-red-metrics app-red-metrics",
+              explanation: "Deploy App RED metrics using Helm."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Create a Grafana Dashboard",
+          instruction: "Create a Grafana dashboard for App RED metrics.",
+          summary: "Create a Grafana dashboard to visualize App RED metrics.",
+          whyNeeded: "To visualize App RED metrics.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get pods -n grafana",
+              explanation: "Get the Grafana pod name."
+            },
+            {
+              text: "kubectl port-forward grafana-<pod-name> 3000:3000 -n grafana",
+              explanation: "Forward the Grafana port to local machine."
+            },
+            {
+              text: "http://localhost:3000",
+              explanation: "Access the Grafana dashboard."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Configure Grafana Dashboard",
+          instruction: "Configure the Grafana dashboard to display App RED metrics.",
+          summary: "Configure the Grafana dashboard to display App RED metrics.",
+          whyNeeded: "To display App RED metrics in the Grafana dashboard.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get svc -n grafana",
+              explanation: "Get the Grafana service name."
+            },
+            {
+              text: "kubectl get secret grafana -n grafana",
+              explanation: "Get the Grafana secret name."
+            },
+            {
+              text: "http://grafana-<service-name>.<namespace>.svc.cluster.local:3000",
+              explanation: "Access the Grafana dashboard."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-3-20",
+      environment: "kubernetes",
+      description: "In this lab, you will learn how to trace a request with OpenTelemetry in a Kubernetes pod.",
+      objective: "Configure OpenTelemetry to trace a request in a Kubernetes pod.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Install OpenTelemetry Operator",
+          instruction: "Install the OpenTelemetry Operator on your Kubernetes cluster using the following command. You can also use AKS or EKS by modifying the command accordingly.",
+          summary: "Install the OpenTelemetry Operator.",
+          whyNeeded: "The OpenTelemetry Operator is required to configure OpenTelemetry in your Kubernetes cluster.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://github.com/open-telemetry/opentelemetry-operator/releases/latest/download/opentelemetry-operator.yaml",
+              explanation: "Apply the OpenTelemetry Operator manifest to your Kubernetes cluster."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Deployment with OpenTelemetry",
+          instruction: "Create a deployment with OpenTelemetry using the following command. You can also use AKS or EKS by modifying the command accordingly.",
+          summary: "Create a deployment with OpenTelemetry.",
+          whyNeeded: "A deployment with OpenTelemetry is required to trace requests in your Kubernetes pod.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create deployment opentelemetry --image=quay.io/open-telemetry/opentelemetry-operator:latest",
+              explanation: "Create a deployment with OpenTelemetry."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Configure OpenTelemetry",
+          instruction: "Configure OpenTelemetry using the following command. You can also use AKS or EKS by modifying the command accordingly.",
+          summary: "Configure OpenTelemetry.",
+          whyNeeded: "OpenTelemetry needs to be configured to trace requests in your Kubernetes pod.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f - <<EOF",
+              explanation: "Apply the OpenTelemetry configuration manifest to your Kubernetes cluster."
+            },
+            {
+              text: "apiVersion: opentelemetry.io/v1alpha1",
+              explanation: "Specify the API version for OpenTelemetry."
+            },
+            {
+              text: "kind: OpenTelemetry",
+              explanation: "Specify the kind of OpenTelemetry configuration."
+            },
+            {
+              text: "metadata:",
+              explanation: "Specify the metadata for OpenTelemetry."
+            },
+            {
+              text: "  name: opentelemetry",
+              explanation: "Specify the name of OpenTelemetry."
+            },
+            {
+              text: "spec:",
+              explanation: "Specify the specification for OpenTelemetry."
+            },
+            {
+              text: "  serviceAccountName: opentelemetry",
+              explanation: "Specify the service account name for OpenTelemetry."
+            },
+            {
+              text: "EOF",
+              explanation: "End the OpenTelemetry configuration manifest."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Verify OpenTelemetry",
+          instruction: "Verify that OpenTelemetry is working correctly using the following command.",
+          summary: "Verify OpenTelemetry.",
+          whyNeeded: "Verify that OpenTelemetry is working correctly to ensure that requests are being traced.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl logs -f opentelemetry",
+              explanation: "Get the logs for the OpenTelemetry deployment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-3-29",
+      environment: "kubernetes",
+      description: "Verify Application Deprecation Using API Version Check",
+      objective: "Check if an application is deprecated by verifying its API version.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Choose your preferred Kubernetes distribution (kubeadm, AKS, or EKS) and create a cluster.",
+          summary: "Create a Kubernetes cluster for testing.",
+          whyNeeded: "To test the application in a Kubernetes environment.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a kubeadm cluster with a specified pod network CIDR."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster with a specified resource group, name, and node count."
+            },
+            {
+              text: "aws eks create-cluster --name myEKSCLuster --role-arn arn:aws:iam::123456789012:role/eksServiceRole",
+              explanation: "Create an EKS cluster with a specified name and role ARN."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Deploy the Application",
+          instruction: "Deploy the application to the Kubernetes cluster.",
+          summary: "Deploy the application to the cluster.",
+          whyNeeded: "To test the application in a Kubernetes environment.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f deployment.yaml",
+              explanation: "Apply the deployment configuration from the YAML file."
+            },
+            {
+              text: "az aks get-credentials --resource-group myResourceGroup --name myAKSCluster",
+              explanation: "Get the credentials for the AKS cluster."
+            },
+            {
+              text: "aws eks get-token --cluster-name myEKSCLuster",
+              explanation: "Get the token for the EKS cluster."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify API Version",
+          instruction: "Verify the API version of the application.",
+          summary: "Check the API version of the application.",
+          whyNeeded: "To determine if the application is deprecated.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get deployment --namespace default -o jsonpath='{.items[0].spec.template.spec.containers[0].image}'",
+              explanation: "Get the image of the deployment in the default namespace."
+            },
+            {
+              text: "az aks get-credentials --resource-group myResourceGroup --name myAKSCluster",
+              explanation: "Get the credentials for the AKS cluster."
+            },
+            {
+              text: "aws eks get-token --cluster-name myEKSCLuster",
+              explanation: "Get the token for the EKS cluster."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Check for Deprecation",
+          instruction: "Check if the application is deprecated based on its API version.",
+          summary: "Determine if the application is deprecated.",
+          whyNeeded: "To determine if the application is deprecated.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get deployment --namespace default -o jsonpath='{.items[0].spec.template.spec.containers[0].image}' | grep -q deprecated",
+              explanation: "Check if the image contains the word 'deprecated'."
+            },
+            {
+              text: "az aks get-credentials --resource-group myResourceGroup --name myAKSCluster",
+              explanation: "Get the credentials for the AKS cluster."
+            },
+            {
+              text: "aws eks get-token --cluster-name myEKSCLuster",
+              explanation: "Get the token for the EKS cluster."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-4-09",
+      environment: "kubernetes",
+      description: "Create a ServiceAccount and Bind a Role in Kubernetes.",
+      objective: "In this lab, you will learn how to create a ServiceAccount and bind a Role in Kubernetes.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a ServiceAccount",
+          instruction: "Create a ServiceAccount using the `kubectl create sa` command. You can also use the `az aks create` command for AKS or `aws eks create-cluster` command for EKS.",
+          summary: "Create a ServiceAccount to authenticate and authorize access to cluster resources.",
+          whyNeeded: "ServiceAccounts are used to authenticate and authorize access to cluster resources.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create sa my-sa",
+              explanation: "Create a ServiceAccount named my-sa."
+            },
+            {
+              text: "az aks create --resource-group my-rg --name my-aks --service-principal my-sp --client-secret my-sp-secret",
+              explanation: "Create an AKS cluster with a ServicePrincipal."
+            },
+            {
+              text: "aws eks create-cluster --name my-eks --role-arn arn:aws:iam::123456789012:role/my-eks-role",
+              explanation: "Create an EKS cluster with a Role."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Role",
+          instruction: "Create a Role using the `kubectl create role` command. You can also use the `az role create` command for AKS or `aws iam create-role` command for EKS.",
+          summary: "Create a Role to define permissions for a ServiceAccount.",
+          whyNeeded: "Roles define permissions for a ServiceAccount.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create role my-role --verb=get --resource=pods",
+              explanation: "Create a Role named my-role with get permission on pods."
+            },
+            {
+              text: "az role create --name my-role --description 'My Role' --permissions 'Microsoft.ContainerService/managedClusters/*'",
+              explanation: "Create an AKS Role with permissions."
+            },
+            {
+              text: "aws iam create-role --role-name my-eks-role --assume-role-policy-document file://my-eks-role-policy.json",
+              explanation: "Create an EKS Role with an assume role policy document."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Bind the Role to the ServiceAccount",
+          instruction: "Bind the Role to the ServiceAccount using the `kubectl create rolebinding` command. You can also use the `az role assignment create` command for AKS or `aws iam attach-role-policy` command for EKS.",
+          summary: "Bind the Role to the ServiceAccount to grant permissions.",
+          whyNeeded: "Roles are bound to ServiceAccounts to grant permissions.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create rolebinding my-rolebinding --role=my-role --serviceaccount=my-sa",
+              explanation: "Bind the Role my-role to the ServiceAccount my-sa."
+            },
+            {
+              text: "az role assignment create --role my-role --assignee-object-id $(az aks show --resource-group my-rg --name my-aks --query id --output tsv)",
+              explanation: "Bind the AKS Role to the ServicePrincipal."
+            },
+            {
+              text: "aws iam attach-role-policy --role-name my-eks-role --policy-arn arn:aws:iam::123456789012:policy/my-eks-policy",
+              explanation: "Attach an EKS Role policy to the Role."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-4-12",
+      environment: "kubernetes",
+      description: "Expose Pod Name and Namespace using Downward API in Kubernetes.",
+      objective: "Create a Deployment and Service that exposes Pod Name and Namespace using Downward API.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Deployment with Downward API",
+          instruction: "Create a Deployment that exposes Pod Name and Namespace using Downward API. You can use kubeadm, AKS, or EKS.",
+          summary: "Expose Pod Name and Namespace in a Deployment.",
+          whyNeeded: "To demonstrate the use of Downward API in Kubernetes.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "ckad-4-12",
+            url: "https://github.com/your-username/ckad-4-12",
+            explanation: "Clone this repository to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create deployment downward-api --image=nginx:latest",
+              explanation: "Create a Deployment named 'downward-api' with the 'nginx:latest' image."
+            },
+            {
+              text: "kubectl get deployments",
+              explanation: "Verify the Deployment has been created."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Service that Exposes Pod Name and Namespace",
+          instruction: "Create a Service that exposes Pod Name and Namespace using Downward API. You can use kubeadm, AKS, or EKS.",
+          summary: "Expose Pod Name and Namespace in a Service.",
+          whyNeeded: "To demonstrate the use of Downward API in Kubernetes.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "ckad-4-12",
+            url: "https://github.com/your-username/ckad-4-12",
+            explanation: "Clone this repository to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl expose deployment downward-api --type=ClusterIP --port=80",
+              explanation: "Create a Service that exposes the Deployment on port 80."
+            },
+            {
+              text: "kubectl get svc",
+              explanation: "Verify the Service has been created."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify Pod Name and Namespace Exposed",
+          instruction: "Verify that the Pod Name and Namespace are exposed in the Service.",
+          summary: "Verify Pod Name and Namespace exposure.",
+          whyNeeded: "To ensure the Downward API is working correctly.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "ckad-4-12",
+            url: "https://github.com/your-username/ckad-4-12",
+            explanation: "Clone this repository to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get pods -l app=downward-api",
+              explanation: "Get the Pod with the label 'app=downward-api'."
+            },
+            {
+              text: "kubectl describe pod <pod-name> | grep -i name",
+              explanation: "Verify the Pod Name is exposed in the Service."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Verify Namespace Exposed",
+          instruction: "Verify that the Namespace is exposed in the Service.",
+          summary: "Verify Namespace exposure.",
+          whyNeeded: "To ensure the Downward API is working correctly.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "ckad-4-12",
+            url: "https://github.com/your-username/ckad-4-12",
+            explanation: "Clone this repository to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get pods -l app=downward-api",
+              explanation: "Get the Pod with the label 'app=downward-api'."
+            },
+            {
+              text: "kubectl describe pod <pod-name> | grep -i namespace",
+              explanation: "Verify the Namespace is exposed in the Service."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-4-15",
+      environment: "kubernetes",
+      description: "In this lab, you will learn how to set a Pod Security Context (fsGroup) in Kubernetes.",
+      objective: "Configure a Pod Security Context to run a container with a specific fsGroup.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Create a Kubernetes cluster using kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes cluster for testing.",
+          whyNeeded: "To test the configuration of the Pod Security Context.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using the Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKScluster --role-arn arn:aws:iam::123456789012:role/eksServiceRole",
+              explanation: "Create an EKS cluster using the AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Deployment with a Pod Security Context",
+          instruction: "Create a deployment with a Pod Security Context that sets the fsGroup.",
+          summary: "Configure a deployment to run a container with a specific fsGroup.",
+          whyNeeded: "To test the configuration of the Pod Security Context.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create deployment my-deployment --image=nginx:latest",
+              explanation: "Create a deployment using the nginx image."
+            },
+            {
+              text: "kubectl get deployment my-deployment -o yaml > deployment.yaml",
+              explanation: "Get the deployment YAML and save it to a file."
+            },
+            {
+              text: "sed -i 's/  fsGroup: null/  fsGroup: 2000/' deployment.yaml",
+              explanation: "Update the deployment YAML to set the fsGroup to 2000."
+            },
+            {
+              text: "kubectl apply -f deployment.yaml",
+              explanation: "Apply the updated deployment YAML."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify the Pod Security Context",
+          instruction: "Verify that the Pod Security Context is set correctly.",
+          summary: "Verify the configuration of the Pod Security Context.",
+          whyNeeded: "To ensure that the configuration is correct.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get pod my-deployment -o yaml",
+              explanation: "Get the pod YAML and verify the fsGroup."
+            },
+            {
+              text: "kubectl describe pod my-deployment | grep fsGroup",
+              explanation: "Describe the pod and verify the fsGroup."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-4-17",
+      environment: "kubernetes",
+      description: "In this lab, you will learn how to drop all Linux capabilities from a container.",
+      objective: "Drop all Linux capabilities from a container to improve security.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Pod with a Container",
+          instruction: "Create a Pod with a Container using kubeadm, AKS, or EKS.",
+          summary: "Create a Pod with a Container.",
+          whyNeeded: "To demonstrate the container's capabilities.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl run my-container --image=ubuntu",
+              explanation: "Create a Pod with a Container using the Ubuntu image."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Verify the Container's Capabilities",
+          instruction: "Verify the container's capabilities using kubeadm, AKS, or EKS.",
+          summary: "Verify the container's capabilities.",
+          whyNeeded: "To understand the container's capabilities.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl exec -it my-container -- id -u",
+              explanation: "Verify the container's user ID."
+            },
+            {
+              text: "kubectl exec -it my-container -- getcap -r /",
+              explanation: "Verify the container's capabilities."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Drop All Linux Capabilities from the Container",
+          instruction: "Drop all Linux capabilities from the container using kubeadm, AKS, or EKS.",
+          summary: "Drop all Linux capabilities from the container.",
+          whyNeeded: "To improve security.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl exec -it my-container -- capsh --drop=CAP_ALL",
+              explanation: "Drop all Linux capabilities from the container."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Verify the Container's Capabilities After Dropping",
+          instruction: "Verify the container's capabilities after dropping using kubeadm, AKS, or EKS.",
+          summary: "Verify the container's capabilities after dropping.",
+          whyNeeded: "To confirm the capabilities were dropped.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl exec -it my-container -- getcap -r /",
+              explanation: "Verify the container's capabilities after dropping."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-4-20",
+      environment: "kubernetes",
+      description: "Configure a Pod to Run in the Baseline PSA Profile",
+      objective: "Configure a Pod to run in the Baseline PSA Profile to ensure security and reliability.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a New Namespace for the Pod",
+          instruction: "Create a new namespace for the Pod using the following command. You can also use AKS or EKS by modifying the command accordingly.",
+          summary: "Create a new namespace for the Pod.",
+          whyNeeded: "To isolate the Pod from other resources in the cluster.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create namespace baseline-psa",
+              explanation: "Create a new namespace named baseline-psa."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Deployment YAML File",
+          instruction: "Create a deployment YAML file to define the Pod configuration. You can use the following template or modify it according to your needs.",
+          summary: "Create a deployment YAML file.",
+          whyNeeded: "To define the Pod configuration and ensure it runs in the Baseline PSA Profile.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create deployment baseline-psa --image=nginx:latest --namespace=baseline-psa",
+              explanation: "Create a new deployment named baseline-psa using the nginx:latest image in the baseline-psa namespace."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Apply the Deployment YAML File",
+          instruction: "Apply the deployment YAML file to create the Pod. You can use the following command or modify it according to your needs.",
+          summary: "Apply the deployment YAML file.",
+          whyNeeded: "To create the Pod and ensure it runs in the Baseline PSA Profile.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f deployment.yaml",
+              explanation: "Apply the deployment YAML file to create the Pod."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Verify the Pod Status",
+          instruction: "Verify the Pod status to ensure it is running in the Baseline PSA Profile. You can use the following command or modify it according to your needs.",
+          summary: "Verify the Pod status.",
+          whyNeeded: "To ensure the Pod is running correctly and securely.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get pods -n baseline-psa",
+              explanation: "Get the Pod status in the baseline-psa namespace."
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Clean Up Resources",
+          instruction: "Clean up resources to avoid unnecessary costs and clutter. You can use the following command or modify it according to your needs.",
+          summary: "Clean up resources.",
+          whyNeeded: "To avoid unnecessary costs and clutter.",
+          pillarConnection: "Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl delete namespace baseline-psa",
+              explanation: "Delete the baseline-psa namespace and its resources."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-4-23",
+      environment: "kubernetes",
+      description: "In this lab, you will learn how to use LimitRange to set default resource requests in a Kubernetes cluster.",
+      objective: "Configure a Kubernetes cluster to use LimitRange to set default resource requests.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Create a Kubernetes cluster using kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes cluster.",
+          whyNeeded: "To test LimitRange in a real-world environment.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKSCLuster --role-arn arn:aws:iam::123456789012:role/eksServiceRole",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a LimitRange",
+          instruction: "Create a LimitRange to set default resource requests.",
+          summary: "Create a LimitRange.",
+          whyNeeded: "To set default resource requests for pods.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create -f limit-range.yaml",
+              explanation: "Apply the LimitRange configuration to the cluster."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify the LimitRange",
+          instruction: "Verify that the LimitRange is applied correctly.",
+          summary: "Verify the LimitRange.",
+          whyNeeded: "To ensure that the LimitRange is working as expected.",
+          pillarConnection: "Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get limitrange",
+              explanation: "List all LimitRanges in the cluster."
+            },
+            {
+              text: "kubectl describe limitrange <limit-range-name>",
+              explanation: "Describe the specified LimitRange."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-4-25",
+      environment: "kubernetes",
+      description: "Override a ConfigMap Value with a Direct Env Var Lab",
+      objective: "Override a ConfigMap Value with a Direct Env Var",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a ConfigMap",
+          instruction: "Create a ConfigMap using the following command. You can use this ConfigMap in your application to override the value.",
+          summary: "Create a ConfigMap",
+          whyNeeded: "To override the value in the ConfigMap.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create configmap my-configmap --from-literal=key=value",
+              explanation: "Create a ConfigMap named my-configmap with a key-value pair."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Pod that uses the ConfigMap",
+          instruction: "Create a Pod that uses the ConfigMap. You can use the following command. You can use this Pod to test the ConfigMap.",
+          summary: "Create a Pod",
+          whyNeeded: "To test the ConfigMap.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create deployment my-deployment --image=nginx:latest",
+              explanation: "Create a deployment named my-deployment using the nginx:latest image."
+            },
+            {
+              text: "kubectl expose deployment my-deployment --type=NodePort --port=80",
+              explanation: "Expose the deployment as a NodePort service."
+            },
+            {
+              text: "kubectl set env deployment my-deployment KEY=value",
+              explanation: "Set the environment variable KEY to value in the deployment."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Override the ConfigMap Value with a Direct Env Var",
+          instruction: "Override the ConfigMap value with a direct env var. You can use the following command. You can use this to test the override.",
+          summary: "Override the ConfigMap Value",
+          whyNeeded: "To test the override.",
+          pillarConnection: "Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl set env deployment my-deployment KEY=value",
+              explanation: "Set the environment variable KEY to value in the deployment."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Verify the Override",
+          instruction: "Verify the override by checking the environment variable in the Pod.",
+          summary: "Verify the Override",
+          whyNeeded: "To verify the override.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl exec -it my-deployment-<pod-name> -- printenv KEY",
+              explanation: "Check the environment variable KEY in the Pod."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-4-27",
+      environment: "kubernetes",
+      description: "Run a Pod in a Custom Namespace with RBAC Access",
+      objective: "Create a custom namespace, deploy a pod, and configure RBAC access.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Custom Namespace",
+          instruction: "Create a custom namespace using the `kubectl create namespace` command.",
+          summary: "Create a custom namespace for the pod.",
+          whyNeeded: "To isolate the pod from the default namespace.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create namespace my-namespace",
+              explanation: "Create a custom namespace named 'my-namespace'."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Deployment YAML Manifest",
+          instruction: "Create a deployment YAML manifest using the `kubectl create deployment` command.",
+          summary: "Create a deployment YAML manifest for the pod.",
+          whyNeeded: "To define the pod's configuration and deployment strategy.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create deployment my-deployment --image=nginx:latest --namespace=my-namespace",
+              explanation: "Create a deployment named 'my-deployment' using the 'nginx:latest' image in the 'my-namespace' namespace."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Create a Service Account and ClusterRole",
+          instruction: "Create a service account and cluster role using the `kubectl create` command.",
+          summary: "Create a service account and cluster role for RBAC access.",
+          whyNeeded: "To grant the pod access to the cluster resources.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create serviceaccount my-serviceaccount --namespace=my-namespace",
+              explanation: "Create a service account named 'my-serviceaccount' in the 'my-namespace' namespace."
+            },
+            {
+              text: "kubectl create clusterrole my-clusterrole --verb=get,watch,list --resource=pods --namespace=my-namespace",
+              explanation: "Create a cluster role named 'my-clusterrole' with get, watch, and list permissions on pods in the 'my-namespace' namespace."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Bind the ClusterRole to the Service Account",
+          instruction: "Bind the cluster role to the service account using the `kubectl create rolebinding` command.",
+          summary: "Bind the cluster role to the service account for RBAC access.",
+          whyNeeded: "To grant the service account access to the cluster resources.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create rolebinding my-rolebinding --clusterrole=my-clusterrole --serviceaccount=my-namespace:my-serviceaccount",
+              explanation: "Bind the 'my-clusterrole' cluster role to the 'my-serviceaccount' service account in the 'my-namespace' namespace."
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Verify the Pod and RBAC Access",
+          instruction: "Verify the pod and RBAC access using the `kubectl get` command.",
+          summary: "Verify the pod and RBAC access.",
+          whyNeeded: "To ensure the pod has access to the cluster resources.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get pods --namespace=my-namespace",
+              explanation: "Get the pods in the 'my-namespace' namespace."
+            },
+            {
+              text: "kubectl get clusterrolebindings --namespace=my-namespace",
+              explanation: "Get the cluster role bindings in the 'my-namespace' namespace."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-4-29",
+      environment: "kubernetes",
+      description: "Configure Admission Control with LimitRanger + Quota in Kubernetes",
+      objective: "Implement Admission Control with LimitRanger and Quota in a Kubernetes cluster",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Step 1: Create a Kubernetes Cluster",
+          instruction: "Create a Kubernetes cluster using your preferred method (kubeadm, AKS, or EKS).",
+          summary: "Create a Kubernetes cluster for testing Admission Control.",
+          whyNeeded: "To test Admission Control with LimitRanger and Quota.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKScluster --role-arn arn:aws:iam::123456789012:role/eksServiceRole",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Step 2: Create a LimitRanger Deployment",
+          instruction: "Create a LimitRanger deployment to enforce resource limits.",
+          summary: "Deploy LimitRanger to enforce resource limits.",
+          whyNeeded: "To enforce resource limits on pods.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/limit-range/master/deploy/limit-range.yaml",
+              explanation: "Apply the LimitRanger deployment."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Step 3: Create a Quota Deployment",
+          instruction: "Create a Quota deployment to enforce resource quotas.",
+          summary: "Deploy Quota to enforce resource quotas.",
+          whyNeeded: "To enforce resource quotas on namespaces.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/quotas/master/deploy/quotas.yaml",
+              explanation: "Apply the Quota deployment."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Step 4: Verify Admission Control",
+          instruction: "Verify that Admission Control is working correctly.",
+          summary: "Verify Admission Control with LimitRanger and Quota.",
+          whyNeeded: "To ensure Admission Control is working correctly.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get deployments -n default",
+              explanation: "Get deployments in the default namespace."
+            },
+            {
+              text: "kubectl get quota -n default",
+              explanation: "Get quotas in the default namespace."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-4-32",
+      environment: "kubernetes",
+      description: "This lab demonstrates how to hotload a ConfigMap change without restarting a pod in a Kubernetes cluster.",
+      objective: "Hotload a ConfigMap change without restarting a pod in a Kubernetes cluster.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a ConfigMap",
+          instruction: "Create a ConfigMap using the following command. You can use AKS, EKS, or standard kubeadm for this step.",
+          summary: "Create a ConfigMap to store configuration data.",
+          whyNeeded: "To demonstrate how to hotload a ConfigMap change without restarting a pod.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create configmap my-config --from-literal=key=value",
+              explanation: "Create a ConfigMap named 'my-config' with a key-value pair."
+            },
+            {
+              text: "az aks get-credentials --resource-group <resource_group> --name <aks_cluster_name>",
+              explanation: "Get the credentials for your AKS cluster."
+            },
+            {
+              text: "aws eks get-token --cluster-name <eks_cluster_name>",
+              explanation: "Get the token for your EKS cluster."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Pod",
+          instruction: "Create a pod that uses the ConfigMap created in the previous step. You can use AKS, EKS, or standard kubeadm for this step.",
+          summary: "Create a pod that uses the ConfigMap.",
+          whyNeeded: "To demonstrate how to hotload a ConfigMap change without restarting a pod.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create deployment my-deployment --image=nginx --configmap-name=my-config",
+              explanation: "Create a deployment named 'my-deployment' that uses the ConfigMap 'my-config'."
+            },
+            {
+              text: "az aks get-credentials --resource-group <resource_group> --name <aks_cluster_name>",
+              explanation: "Get the credentials for your AKS cluster."
+            },
+            {
+              text: "aws eks get-token --cluster-name <eks_cluster_name>",
+              explanation: "Get the token for your EKS cluster."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Update the ConfigMap",
+          instruction: "Update the ConfigMap created in the first step. You can use AKS, EKS, or standard kubeadm for this step.",
+          summary: "Update the ConfigMap.",
+          whyNeeded: "To demonstrate how to hotload a ConfigMap change without restarting a pod.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl edit configmap my-config",
+              explanation: "Edit the ConfigMap 'my-config'."
+            },
+            {
+              text: "az aks get-credentials --resource-group <resource_group> --name <aks_cluster_name>",
+              explanation: "Get the credentials for your AKS cluster."
+            },
+            {
+              text: "aws eks get-token --cluster-name <eks_cluster_name>",
+              explanation: "Get the token for your EKS cluster."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Verify the Pod",
+          instruction: "Verify that the pod has picked up the updated ConfigMap. You can use AKS, EKS, or standard kubeadm for this step.",
+          summary: "Verify that the pod has picked up the updated ConfigMap.",
+          whyNeeded: "To demonstrate how to hotload a ConfigMap change without restarting a pod.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl describe pod my-deployment-<pod_id>",
+              explanation: "Describe the pod 'my-deployment-<pod_id>' to verify that it has picked up the updated ConfigMap."
+            },
+            {
+              text: "az aks get-credentials --resource-group <resource_group> --name <aks_cluster_name>",
+              explanation: "Get the credentials for your AKS cluster."
+            },
+            {
+              text: "aws eks get-token --cluster-name <eks_cluster_name>",
+              explanation: "Get the token for your EKS cluster."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-4-35",
+      environment: "kubernetes",
+      description: "Configure a Pod with a Custom seccomp Profile",
+      objective: "Create a Pod with a custom seccomp profile to restrict the system calls made by a container.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Custom seccomp Profile",
+          instruction: "Create a custom seccomp profile to restrict the system calls made by a container. You can use the `seccomp` tool to generate a profile based on the system calls made by a container.",
+          summary: "Create a custom seccomp profile to restrict system calls.",
+          whyNeeded: "A custom seccomp profile is needed to restrict the system calls made by a container, improving the security and reliability of the Pod.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "seccomp generate default --archive=custom-profile.json",
+              explanation: "Generate a default seccomp profile and save it to a file named `custom-profile.json`."
+            },
+            {
+              text: "cat custom-profile.json",
+              explanation: "View the generated seccomp profile."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Pod with a Custom seccomp Profile",
+          instruction: "Create a Pod with a custom seccomp profile. You can use the `kubectl` command to create a Pod with a custom seccomp profile.",
+          summary: "Create a Pod with a custom seccomp profile.",
+          whyNeeded: "A Pod with a custom seccomp profile is needed to restrict the system calls made by a container, improving the security and reliability of the Pod.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create pod custom-profile-pod --image=ubuntu --securityContext.seccompProfile.name=custom-profile",
+              explanation: "Create a Pod named `custom-profile-pod` with a custom seccomp profile named `custom-profile`."
+            },
+            {
+              text: "kubectl get pod custom-profile-pod -o yaml",
+              explanation: "View the Pod configuration with the custom seccomp profile."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify the Custom seccomp Profile",
+          instruction: "Verify that the custom seccomp profile is being applied to the Pod. You can use the `kubectl` command to verify the Pod configuration.",
+          summary: "Verify the custom seccomp profile.",
+          whyNeeded: "Verifying the custom seccomp profile is needed to ensure that it is being applied correctly, improving the security and reliability of the Pod.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get pod custom-profile-pod -o yaml",
+              explanation: "View the Pod configuration with the custom seccomp profile."
+            },
+            {
+              text: "kubectl exec -it custom-profile-pod -- /bin/bash",
+              explanation: "Execute a command inside the Pod to verify the custom seccomp profile."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-4-40",
+      environment: "kubernetes",
+      description: "Audit all secret access in a namespace to ensure sensitive data is properly secured.",
+      objective: "Identify and audit all secret access in a namespace to ensure sensitive data is properly secured.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Step 1: Create a Namespace",
+          instruction: "Create a new namespace for the audit. You can use the following command for kubeadm, AKS, or EKS.",
+          summary: "Create a new namespace for the audit.",
+          whyNeeded: "To isolate the audit from other resources in the cluster.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create namespace my-namespace",
+              explanation: "Create a new namespace named my-namespace."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Step 2: Get the Secret Access List",
+          instruction: "Get the list of secrets and their access control lists (ACLs) in the namespace. You can use the following command for kubeadm, AKS, or EKS.",
+          summary: "Get the list of secrets and their ACLs in the namespace.",
+          whyNeeded: "To identify which secrets are accessible in the namespace.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get secrets -n my-namespace",
+              explanation: "Get the list of secrets in the my-namespace namespace."
+            },
+            {
+              text: "kubectl get rolebindings -n my-namespace",
+              explanation: "Get the list of rolebindings in the my-namespace namespace."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Step 3: Audit Secret Access",
+          instruction: "Audit the secret access by checking the rolebindings and service accounts in the namespace. You can use the following command for kubeadm, AKS, or EKS.",
+          summary: "Audit the secret access by checking the rolebindings and service accounts in the namespace.",
+          whyNeeded: "To ensure that only authorized users and services have access to sensitive data.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get rolebindings -n my-namespace -o yaml",
+              explanation: "Get the list of rolebindings in the my-namespace namespace in YAML format."
+            },
+            {
+              text: "kubectl get serviceaccounts -n my-namespace -o yaml",
+              explanation: "Get the list of service accounts in the my-namespace namespace in YAML format."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Step 4: Review and Remediate",
+          instruction: "Review the audit results and remediate any issues found. You can use the following command for kubeadm, AKS, or EKS.",
+          summary: "Review the audit results and remediate any issues found.",
+          whyNeeded: "To ensure that sensitive data is properly secured.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl delete rolebinding my-rolebinding -n my-namespace",
+              explanation: "Delete the rolebinding named my-rolebinding in the my-namespace namespace."
+            },
+            {
+              text: "kubectl delete serviceaccount my-serviceaccount -n my-namespace",
+              explanation: "Delete the service account named my-serviceaccount in the my-namespace namespace."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-4-46",
+      environment: "kubernetes",
+      description: "Use PodPreset-style injection via Kyverno policy to enforce security and reliability in your Kubernetes cluster.",
+      objective: "Configure Kyverno to inject a PodPreset into a pod, demonstrating the application of security and reliability best practices.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Install Kyverno",
+          instruction: "Install Kyverno on your Kubernetes cluster using the following methods: kubeadm, AKS, or EKS.",
+          summary: "Install Kyverno to enable policy management and enforcement.",
+          whyNeeded: "Kyverno is required to create and manage policies for PodPreset-style injection.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://github.com/kyverno/kyverno/releases/latest/download/kyverno.yaml",
+              explanation: "Apply the Kyverno configuration to your cluster."
+            },
+            {
+              text: "kubectl wait --for=condition=Ready pod/kyverno-<namespace>-<pod-id>",
+              explanation: "Verify the Kyverno pod is running and ready."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Kyverno Policy",
+          instruction: "Create a Kyverno policy to inject a PodPreset into a pod.",
+          summary: "Define a policy to enforce security and reliability best practices.",
+          whyNeeded: "A policy is required to specify the PodPreset to be injected.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create namespace kyverno",
+              explanation: "Create a namespace for Kyverno."
+            },
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kyverno/kyverno/master/examples/policies/podpreset-policy.yaml",
+              explanation: "Apply the policy to your cluster."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify PodPreset Injection",
+          instruction: "Verify that the PodPreset is injected into the pod.",
+          summary: "Check that the policy is enforced and the PodPreset is applied.",
+          whyNeeded: "Verification is required to ensure the policy is working as expected.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get pods -n <namespace>",
+              explanation: "List the pods in the specified namespace."
+            },
+            {
+              text: "kubectl describe pod <pod-name> -n <namespace>",
+              explanation: "Get detailed information about the pod."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-4-49",
+      environment: "kubernetes",
+      description: "Configure a Pod to run as a specific UID:GID in a Kubernetes cluster.",
+      objective: "Understand how to configure a Pod to run as a specific User ID and Group ID.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a YAML file to specify the UID:GID for the Pod",
+          instruction: "Create a YAML file named `pod-uid-gid.yaml` with the following content, or use your preferred editor to create the file.",
+          summary: "Create a YAML file to specify the UID:GID for the Pod.",
+          whyNeeded: "To configure the Pod to run as a specific UID:GID.",
+          pillarConnection: "Security",
+          repository: {
+            name: "ckad-4-49",
+            url: "https://github.com/your-username/ckad-4-49",
+            explanation: "Clone this repository to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "nano pod-uid-gid.yaml",
+              explanation: "Create a new file named `pod-uid-gid.yaml` using the `nano` editor."
+            },
+            {
+              text: "cat pod-uid-gid.yaml",
+              explanation: "View the contents of the `pod-uid-gid.yaml` file."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Specify the UID:GID in the YAML file",
+          instruction: "Add the following content to the `pod-uid-gid.yaml` file, or modify the existing content to match your requirements.",
+          summary: "Specify the UID:GID in the YAML file.",
+          whyNeeded: "To configure the Pod to run as a specific UID:GID.",
+          pillarConnection: "Security",
+          repository: {
+            name: "ckad-4-49",
+            url: "https://github.com/your-username/ckad-4-49",
+            explanation: "Clone this repository to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "echo \"apiVersion: v1\\nkind: Pod\\nmetadata:\\n  name: my-pod\\nspec:\\n  securityContext:\\n    runAsUser: 1000\\n    fsGroup: 1000\" >> pod-uid-gid.yaml",
+              explanation: "Add the content to the `pod-uid-gid.yaml` file using the `echo` command."
+            },
+            {
+              text: "cat pod-uid-gid.yaml",
+              explanation: "View the updated contents of the `pod-uid-gid.yaml` file."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Apply the YAML file to the Kubernetes cluster",
+          instruction: "Apply the `pod-uid-gid.yaml` file to the Kubernetes cluster using the following command, or use your preferred method to apply the configuration.",
+          summary: "Apply the YAML file to the Kubernetes cluster.",
+          whyNeeded: "To configure the Pod to run as a specific UID:GID.",
+          pillarConnection: "Security",
+          repository: {
+            name: "ckad-4-49",
+            url: "https://github.com/your-username/ckad-4-49",
+            explanation: "Clone this repository to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f pod-uid-gid.yaml",
+              explanation: "Apply the `pod-uid-gid.yaml` file to the Kubernetes cluster using the `kubectl` command."
+            },
+            {
+              text: "kubectl get pod my-pod -o yaml",
+              explanation: "View the configuration of the `my-pod` Pod using the `kubectl` command."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-5-02",
+      environment: "kubernetes",
+      description: "Expose a Deployment with a NodePort Service in Kubernetes.",
+      objective: "Create a NodePort Service to expose a Deployment in a Kubernetes cluster.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Deployment YAML Manifest",
+          instruction: "Create a file named `deployment.yaml` with the following content, or use your preferred method to create a Deployment YAML manifest.",
+          summary: "Create a Deployment YAML manifest.",
+          whyNeeded: "To define the Deployment configuration.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "echo \"apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: my-deployment\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: my-app\n  template:\n    metadata:\n      labels:\n        app: my-app\n    spec:\n      containers:\n      - name: my-container\n        image: nginx:latest\" > deployment.yaml",
+              explanation: "Create a Deployment YAML manifest with the specified configuration."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Apply the Deployment YAML Manifest",
+          instruction: "Apply the Deployment YAML manifest using the following command, or use your preferred method to create a Deployment in your Kubernetes cluster.",
+          summary: "Apply the Deployment YAML manifest.",
+          whyNeeded: "To create the Deployment in the Kubernetes cluster.",
+          pillarConnection: "Reliability",
+          commands: [
+            {
+              text: "kubectl apply -f deployment.yaml",
+              explanation: "Apply the Deployment YAML manifest to create the Deployment in the Kubernetes cluster."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Create a NodePort Service YAML Manifest",
+          instruction: "Create a file named `service.yaml` with the following content, or use your preferred method to create a NodePort Service YAML manifest.",
+          summary: "Create a NodePort Service YAML manifest.",
+          whyNeeded: "To define the NodePort Service configuration.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "echo \"apiVersion: v1\nkind: Service\nmetadata:\n  name: my-service\nspec:\n  selector:\n    app: my-app\n  ports:\n  - name: http\n    port: 80\n    targetPort: 80\n    nodePort: 30080\n  type: NodePort\" > service.yaml",
+              explanation: "Create a NodePort Service YAML manifest with the specified configuration."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Apply the NodePort Service YAML Manifest",
+          instruction: "Apply the NodePort Service YAML manifest using the following command, or use your preferred method to create a NodePort Service in your Kubernetes cluster.",
+          summary: "Apply the NodePort Service YAML manifest.",
+          whyNeeded: "To create the NodePort Service in the Kubernetes cluster.",
+          pillarConnection: "Reliability",
+          commands: [
+            {
+              text: "kubectl apply -f service.yaml",
+              explanation: "Apply the NodePort Service YAML manifest to create the NodePort Service in the Kubernetes cluster."
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Expose the NodePort Service",
+          instruction: "Expose the NodePort Service using the following command, or use your preferred method to expose the NodePort Service in your Kubernetes cluster.",
+          summary: "Expose the NodePort Service.",
+          whyNeeded: "To make the NodePort Service accessible from outside the Kubernetes cluster.",
+          pillarConnection: "Security",
+          commands: [
+            {
+              text: "kubectl expose deployment my-deployment --type=NodePort --port=80",
+              explanation: "Expose the NodePort Service using the specified configuration."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-5-05",
+      environment: "kubernetes",
+      description: "In this lab, you will learn how to debug a service with a wrong label selector in a Kubernetes cluster.",
+      objective: "Debug a service with a wrong label selector in a Kubernetes cluster.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Create a Kubernetes cluster using kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes cluster.",
+          whyNeeded: "To deploy and run the service.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKS Cluster --role-arn arn:aws:iam::123456789012:role/eks-service-role-myEKS-NodeGroup-ServiceRole-12345678",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Deploy a Service with Wrong Label Selector",
+          instruction: "Deploy a service with a wrong label selector using a YAML manifest.",
+          summary: "Deploy a service with a wrong label selector.",
+          whyNeeded: "To demonstrate the issue with the wrong label selector.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f wrong-label-selector.yaml",
+              explanation: "Apply the YAML manifest to deploy the service."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify the Service is Not Selected",
+          instruction: "Verify that the service is not selected by the wrong label selector.",
+          summary: "Verify the service is not selected.",
+          whyNeeded: "To confirm the issue with the wrong label selector.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get pods -l wrong-label-selector",
+              explanation: "Get pods with the wrong label selector."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Update the Service with Correct Label Selector",
+          instruction: "Update the service with the correct label selector using a YAML manifest.",
+          summary: "Update the service with the correct label selector.",
+          whyNeeded: "To fix the issue with the wrong label selector.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f correct-label-selector.yaml",
+              explanation: "Apply the YAML manifest to update the service."
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Verify the Service is Selected",
+          instruction: "Verify that the service is selected by the correct label selector.",
+          summary: "Verify the service is selected.",
+          whyNeeded: "To confirm the fix with the correct label selector.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get pods -l correct-label-selector",
+              explanation: "Get pods with the correct label selector."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-5-07",
+      environment: "kubernetes",
+      description: "Create an Ingress with Path-based Routing in Kubernetes.",
+      objective: "Configure an Ingress with path-based routing to expose multiple services behind a single IP address.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Choose your preferred Kubernetes platform: kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes cluster using your preferred platform.",
+          whyNeeded: "To deploy and test the Ingress resource.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKScluster --role-arn arn:aws:iam::123456789012:role/eksServiceRole",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Deploy a Sample Application",
+          instruction: "Deploy a sample application with multiple services.",
+          summary: "Deploy a sample application with multiple services.",
+          whyNeeded: "To demonstrate the need for path-based routing.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/nginx-0.30.0/deploy/static/mandatory.yaml",
+              explanation: "Deploy the Ingress controller."
+            },
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/examples/master/guestbook/all-in-one/guestbook-all-in-one.yaml",
+              explanation: "Deploy the sample application."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Create an Ingress Resource",
+          instruction: "Create an Ingress resource with path-based routing.",
+          summary: "Create an Ingress resource with path-based routing.",
+          whyNeeded: "To expose multiple services behind a single IP address.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl create deployment hello-node --image=k8s.gcr.io/echoserver:1.10",
+              explanation: "Deploy a new service."
+            },
+            {
+              text: "kubectl expose deployment hello-node --type=NodePort --port=8080",
+              explanation: "Expose the service as a NodePort."
+            },
+            {
+              text: "kubectl apply -f ingress.yaml",
+              explanation: "Apply the Ingress resource configuration."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Verify the Ingress Resource",
+          instruction: "Verify the Ingress resource is working correctly.",
+          summary: "Verify the Ingress resource is working correctly.",
+          whyNeeded: "To ensure the Ingress resource is correctly configured.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl get ingress",
+              explanation: "Get the Ingress resource status."
+            },
+            {
+              text: "kubectl get svc",
+              explanation: "Get the service status."
+            },
+            {
+              text: "curl http://localhost:8080",
+              explanation: "Test the Ingress resource."
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Optional: Push to GitHub",
+          instruction: "Optional: Push your work to GitHub.",
+          summary: "Optional: Push your work to GitHub.",
+          whyNeeded: "To track your progress and share your work.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "git add . && git commit -m 'Lab completion' && git push",
+              explanation: "Push your work to GitHub."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-5-09",
+      environment: "kubernetes",
+      description: "Secure an Ingress with a TLS Secret in a Kubernetes cluster.",
+      objective: "Create a TLS secret and configure an Ingress resource to use it.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a TLS Secret",
+          instruction: "Create a TLS secret using the `kubectl create secret tls` command. You can use either the `kubeadm`, `AKS`, or `EKS` platforms.",
+          summary: "Create a TLS secret to secure the Ingress resource.",
+          whyNeeded: "To secure the Ingress resource and protect it from unauthorized access.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm: kubectl create secret tls tls-secret --key tls.key --cert tls.crt",
+              explanation: "Create a TLS secret using the `kubeadm` platform."
+            },
+            {
+              text: "AKS: az aks update-credentials --resource-group <resource_group> --name <aks_cluster_name> --admin-username <admin_username> --admin-password <admin_password>",
+              explanation: "Update the AKS cluster credentials to use the TLS secret."
+            },
+            {
+              text: "EKS: aws eks update-kubeconfig --name <eks_cluster_name> --region <aws_region>",
+              explanation: "Update the EKS cluster credentials to use the TLS secret."
+            },
+            {
+              text: "kubectl create secret tls tls-secret --key tls.key --cert tls.crt",
+              explanation: "Create a TLS secret using the standard `kubectl` command."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create an Ingress Resource",
+          instruction: "Create an Ingress resource that uses the TLS secret created in Step 1. You can use either the `kubeadm`, `AKS`, or `EKS` platforms.",
+          summary: "Create an Ingress resource to expose the application.",
+          whyNeeded: "To expose the application to the outside world and secure it with the TLS secret.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm: kubectl apply -f ingress.yaml",
+              explanation: "Apply the Ingress resource using the `kubeadm` platform."
+            },
+            {
+              text: "AKS: az aks get-credentials --resource-group <resource_group> --name <aks_cluster_name>",
+              explanation: "Get the AKS cluster credentials to apply the Ingress resource."
+            },
+            {
+              text: "EKS: aws eks get-token --name <eks_cluster_name>",
+              explanation: "Get the EKS cluster token to apply the Ingress resource."
+            },
+            {
+              text: "kubectl apply -f ingress.yaml",
+              explanation: "Apply the Ingress resource using the standard `kubectl` command."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify the Ingress Resource",
+          instruction: "Verify that the Ingress resource is working correctly and using the TLS secret. You can use either the `kubeadm`, `AKS`, or `EKS` platforms.",
+          summary: "Verify the Ingress resource to ensure it is working correctly.",
+          whyNeeded: "To ensure that the Ingress resource is working correctly and secure.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm: kubectl get ingress",
+              explanation: "Get the Ingress resource using the `kubeadm` platform."
+            },
+            {
+              text: "AKS: az aks get-credentials --resource-group <resource_group> --name <aks_cluster_name>",
+              explanation: "Get the AKS cluster credentials to verify the Ingress resource."
+            },
+            {
+              text: "EKS: aws eks get-token --name <eks_cluster_name>",
+              explanation: "Get the EKS cluster token to verify the Ingress resource."
+            },
+            {
+              text: "kubectl get ingress",
+              explanation: "Get the Ingress resource using the standard `kubectl` command."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-5-15",
+      environment: "kubernetes",
+      description: "In this lab, you will learn how to restrict network traffic to a specific namespace in a Kubernetes cluster.",
+      objective: "Configure network policies to allow traffic only from a specific namespace.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Create a Kubernetes cluster using kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes cluster to work with.",
+          whyNeeded: "To deploy and test network policies.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm with a specific pod network CIDR."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster with one node."
+            },
+            {
+              text: "aws eks create-cluster --name myEKScluster --role-arn arn:aws:iam::123456789012:role/eks-service-role-myEKScluster",
+              explanation: "Create an EKS cluster with a specific role ARN."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Namespace",
+          instruction: "Create a namespace to restrict network traffic.",
+          summary: "Create a namespace to restrict network traffic.",
+          whyNeeded: "To isolate network traffic.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create namespace restricted-namespace",
+              explanation: "Create a namespace to restrict network traffic."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Create a Network Policy",
+          instruction: "Create a network policy to allow traffic only from a specific namespace.",
+          summary: "Create a network policy to allow traffic only from a specific namespace.",
+          whyNeeded: "To restrict network traffic.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create -f - <<EOF",
+              explanation: "Create a network policy using a YAML manifest."
+            },
+            {
+              text: "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-traffic-from-restricted-namespace\nspec:\n  podSelector:\n    matchLabels:\n      app: my-app\n  ingress:\n  - from:\n      - namespaceSelector:\n          matchLabels:\n            namespace: restricted-namespace\n        ports:\n        - 80\nEOF",
+              explanation: "Define a network policy to allow traffic only from a specific namespace."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Apply the Network Policy",
+          instruction: "Apply the network policy to the cluster.",
+          summary: "Apply the network policy to the cluster.",
+          whyNeeded: "To restrict network traffic.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f - <<EOF",
+              explanation: "Apply the network policy using a YAML manifest."
+            },
+            {
+              text: "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-traffic-from-restricted-namespace\nspec:\n  podSelector:\n    matchLabels:\n      app: my-app\n  ingress:\n  - from:\n      - namespaceSelector:\n          matchLabels:\n            namespace: restricted-namespace\n        ports:\n        - 80\nEOF",
+              explanation: "Apply the network policy to the cluster."
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Verify the Network Policy",
+          instruction: "Verify that the network policy is working as expected.",
+          summary: "Verify that the network policy is working as expected.",
+          whyNeeded: "To ensure the network policy is working correctly.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get networkpolicy",
+              explanation: "Get a list of network policies in the cluster."
+            },
+            {
+              text: "kubectl get pods -n restricted-namespace",
+              explanation: "Get a list of pods in the restricted namespace."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-5-17",
+      environment: "kubernetes",
+      description: "Create a Headless Service and Verify Pod DNS Records in a Kubernetes Cluster.",
+      objective: "Create a headless service and verify pod DNS records in a Kubernetes cluster.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Step 1: Create a Deployment",
+          instruction: "Create a deployment using the kubeadm, AKS, or EKS platform.",
+          summary: "Create a deployment to run a simple web server.",
+          whyNeeded: "To create a deployment that will be exposed by the headless service.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create deployment my-deployment --image=nginx:latest",
+              explanation: "Create a deployment using the kubeadm platform."
+            },
+            {
+              text: "az aks create -g myResourceGroup -n myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster."
+            },
+            {
+              text: "eksctl create cluster --name myEKScluster",
+              explanation: "Create an EKS cluster."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Step 2: Create a Headless Service",
+          instruction: "Create a headless service to expose the deployment.",
+          summary: "Create a headless service to expose the deployment.",
+          whyNeeded: "To expose the deployment to the outside world.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl expose deployment my-deployment --type=ClusterIP --port=80",
+              explanation: "Create a headless service using the kubeadm platform."
+            },
+            {
+              text: "az aks get-credentials --resource-group myResourceGroup --name myAKSCluster",
+              explanation: "Get the credentials for the AKS cluster."
+            },
+            {
+              text: "kubectl expose deployment my-deployment --type=LoadBalancer --port=80",
+              explanation: "Create a headless service using the AKS platform."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Step 3: Verify Pod DNS Records",
+          instruction: "Verify the pod DNS records.",
+          summary: "Verify the pod DNS records.",
+          whyNeeded: "To verify that the headless service is working correctly.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get svc my-deployment",
+              explanation: "Get the service details using the kubeadm platform."
+            },
+            {
+              text: "kubectl get pods -l app=my-deployment",
+              explanation: "Get the pod details using the kubeadm platform."
+            },
+            {
+              text: "dig +short my-deployment.default.svc.cluster.local",
+              explanation: "Verify the pod DNS records using the kubeadm platform."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-5-20",
+      environment: "kubernetes",
+      description: "Configure Session Affinity on a Service in a Kubernetes Cluster",
+      objective: "Configure Session Affinity on a Service to ensure that incoming traffic is directed to the same pod for a session.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Service with Session Affinity",
+          instruction: "Create a Service with Session Affinity using the kubeadm, AKS, or EKS platform.",
+          summary: "Create a Service with Session Affinity to ensure that incoming traffic is directed to the same pod for a session.",
+          whyNeeded: "Session Affinity is required to ensure that incoming traffic is directed to the same pod for a session.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/website/master/content/en/examples/service/loadbalancer/service.yaml",
+              explanation: "Apply the Service configuration to the Kubernetes cluster."
+            },
+            {
+              text: "kubectl get svc -o wide",
+              explanation: "Verify the Service configuration."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Configure Session Affinity using Annotations",
+          instruction: "Configure Session Affinity using annotations on the Service.",
+          summary: "Configure Session Affinity using annotations on the Service to ensure that incoming traffic is directed to the same pod for a session.",
+          whyNeeded: "Annotations are used to configure Session Affinity on the Service.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl annotate svc my-service sessionAffinity=ClientIP",
+              explanation: "Configure Session Affinity using annotations on the Service."
+            },
+            {
+              text: "kubectl get svc my-service -o yaml",
+              explanation: "Verify the Service configuration."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify Session Affinity",
+          instruction: "Verify that Session Affinity is working correctly.",
+          summary: "Verify that Session Affinity is working correctly to ensure that incoming traffic is directed to the same pod for a session.",
+          whyNeeded: "Verify that Session Affinity is working correctly to ensure that incoming traffic is directed to the same pod for a session.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get pods -o wide",
+              explanation: "Verify the pods in the cluster."
+            },
+            {
+              text: "kubectl describe svc my-service",
+              explanation: "Verify the Service configuration."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-5-25",
+      environment: "kubernetes",
+      description: "Create a Multi-port Service and Target the Right Port",
+      objective: "Create a multi-port service and target the right port in a Kubernetes cluster.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Create a Kubernetes cluster using kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes cluster.",
+          whyNeeded: "To deploy and test the multi-port service.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKSCluster --role-arn arn:aws:iam::123456789012:role/eksServiceRole",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Deployment",
+          instruction: "Create a deployment YAML file and apply it to the cluster.",
+          summary: "Create a deployment YAML file.",
+          whyNeeded: "To deploy the multi-port service.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create deployment my-deployment --image=nginx:latest",
+              explanation: "Create a deployment using kubectl."
+            },
+            {
+              text: "kubectl apply -f deployment.yaml",
+              explanation: "Apply the deployment YAML file to the cluster."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Create a Service",
+          instruction: "Create a service YAML file and apply it to the cluster.",
+          summary: "Create a service YAML file.",
+          whyNeeded: "To expose the multi-port service.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl expose deployment my-deployment --type=NodePort --port=80",
+              explanation: "Expose the deployment as a NodePort service."
+            },
+            {
+              text: "kubectl apply -f service.yaml",
+              explanation: "Apply the service YAML file to the cluster."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Target the Right Port",
+          instruction: "Target the right port of the service.",
+          summary: "Target the right port of the service.",
+          whyNeeded: "To access the multi-port service.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get svc",
+              explanation: "Get the service details."
+            },
+            {
+              text: "kubectl port-forward svc/my-service 8080:80",
+              explanation: "Forward the port of the service."
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Verify the Service",
+          instruction: "Verify the service is working as expected.",
+          summary: "Verify the service is working as expected.",
+          whyNeeded: "To ensure the multi-port service is working correctly.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get pods",
+              explanation: "Get the pod details."
+            },
+            {
+              text: "curl http://localhost:8080",
+              explanation: "Verify the service is working as expected."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-5-27",
+      environment: "kubernetes",
+      description: "Configure Ingress Rate Limiting Annotation Lab",
+      objective: "Configure Ingress Rate Limiting Annotation in a Kubernetes cluster",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Create a Kubernetes cluster using kubeadm, AKS, or EKS. For this lab, we will use kubeadm. You can also use AKS or EKS by following the provided instructions.",
+          summary: "Create a Kubernetes cluster using kubeadm",
+          whyNeeded: "To have a Kubernetes cluster to configure Ingress Rate Limiting Annotation",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "sudo kubeadm init",
+              explanation: "Initialize a Kubernetes cluster using kubeadm"
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI"
+            },
+            {
+              text: "aws eks create-cluster --name myEKScluster --role-arn arn:aws:iam::123456789012:role/eksServiceRole",
+              explanation: "Create an EKS cluster using AWS CLI"
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a Deployment",
+          instruction: "Create a Deployment using a YAML manifest. You can also use a JSON manifest by replacing the .yaml extension with .json.",
+          summary: "Create a Deployment",
+          whyNeeded: "To have a Deployment to configure Ingress Rate Limiting Annotation",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create deployment my-deployment --image=nginx:latest",
+              explanation: "Create a Deployment using the nginx image"
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Create an Ingress Resource",
+          instruction: "Create an Ingress Resource using a YAML manifest. You can also use a JSON manifest by replacing the .yaml extension with .json.",
+          summary: "Create an Ingress Resource",
+          whyNeeded: "To have an Ingress Resource to configure Ingress Rate Limiting Annotation",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create ingress my-ingress --rule='my-deployment:80'",
+              explanation: "Create an Ingress Resource"
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Configure Ingress Rate Limiting Annotation",
+          instruction: "Configure Ingress Rate Limiting Annotation using a YAML manifest. You can also use a JSON manifest by replacing the .yaml extension with .json.",
+          summary: "Configure Ingress Rate Limiting Annotation",
+          whyNeeded: "To configure Ingress Rate Limiting Annotation",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl annotate ingress my-ingress nginx.ingress.kubernetes.io/rate-limit=10",
+              explanation: "Configure Ingress Rate Limiting Annotation"
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Verify Ingress Rate Limiting Annotation",
+          instruction: "Verify Ingress Rate Limiting Annotation using the kubectl get command.",
+          summary: "Verify Ingress Rate Limiting Annotation",
+          whyNeeded: "To verify Ingress Rate Limiting Annotation",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get ingress my-ingress -o yaml",
+              explanation: "Verify Ingress Rate Limiting Annotation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-5-32",
+      environment: "kubernetes",
+      description: "This lab simulates a full exam experience for CKAD candidates, focusing on timed mock exams.",
+      objective: "Complete a timed mock exam to assess your knowledge and skills in CKAD.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Set up a Kubernetes Cluster using kubeadm",
+          instruction: "Choose your preferred Kubernetes distribution: kubeadm (default), AKS, or EKS.",
+          summary: "Set up a Kubernetes cluster for the exam.",
+          whyNeeded: "To have a functional Kubernetes environment for the exam.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "kubectl get nodes",
+              explanation: "Verify the cluster nodes are up and running."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Deploy a Sample Application",
+          instruction: "Choose your preferred deployment method: kubectl apply, AKS, or EKS.",
+          summary: "Deploy a sample application for the exam.",
+          whyNeeded: "To test your deployment skills and knowledge.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/examples/v1.24/staging/vertical-pod-autoscaler/deployment.yaml",
+              explanation: "Deploy a sample application using kubectl apply."
+            },
+            {
+              text: "kubectl get deployments",
+              explanation: "Verify the deployment is successful."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Create a Persistent Volume and Claim",
+          instruction: "Choose your preferred storage class: local, NFS, or Ceph.",
+          summary: "Create a persistent volume and claim for the exam.",
+          whyNeeded: "To test your storage management skills and knowledge.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/examples/v1.24/staging/persistent-volumes/local-pv.yaml",
+              explanation: "Create a persistent volume using a local storage class."
+            },
+            {
+              text: "kubectl get pv",
+              explanation: "Verify the persistent volume is created."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Implement Network Policies",
+          instruction: "Choose your preferred network policy: Calico or Cilium.",
+          summary: "Implement network policies for the exam.",
+          whyNeeded: "To test your network security skills and knowledge.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.24.0/manifests/calico.yaml",
+              explanation: "Implement network policies using Calico."
+            },
+            {
+              text: "kubectl get networkpolicies",
+              explanation: "Verify the network policies are created."
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Monitor and Troubleshoot the Cluster",
+          instruction: "Choose your preferred monitoring tool: Prometheus or Grafana.",
+          summary: "Monitor and troubleshoot the cluster for the exam.",
+          whyNeeded: "To test your cluster management skills and knowledge.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/prometheus-operator/prometheus-operator/v1.10.0/bundle.yaml",
+              explanation: "Deploy Prometheus using the Prometheus Operator."
+            },
+            {
+              text: "kubectl get pods -n monitoring",
+              explanation: "Verify the Prometheus pods are running."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-5-35",
+      environment: "kubernetes",
+      description: "This lab simulates a full CKAD exam experience, testing your skills in deploying, managing, and troubleshooting Kubernetes applications.",
+      objective: "Deploy a sample application to a Kubernetes cluster, configure resource limits, and troubleshoot potential issues.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster using kubeadm",
+          instruction: "Choose your Kubernetes distribution: kubeadm (default), AKS, or EKS. Then, create a Kubernetes cluster.",
+          summary: "Create a Kubernetes cluster using kubeadm, AKS, or EKS.",
+          whyNeeded: "To have a Kubernetes environment to deploy and manage applications.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-k8s-cluster",
+            url: "https://github.com/my-k8s-cluster",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKS Cluster --role-arn arn:aws:iam::123456789012:role/eksServiceRole",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Deploy a Sample Application",
+          instruction: "Choose your Kubernetes distribution: kubeadm (default), AKS, or EKS. Then, deploy a sample application.",
+          summary: "Deploy a sample application to the Kubernetes cluster.",
+          whyNeeded: "To test your skills in deploying applications to a Kubernetes cluster.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-sample-app",
+            url: "https://github.com/my-sample-app",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/examples/master/guestbook/all-in-one/guestbook-all-in-one.yaml",
+              explanation: "Deploy the Guestbook application to the Kubernetes cluster."
+            },
+            {
+              text: "az aks get-credentials --resource-group myResourceGroup --name myAKSCluster",
+              explanation: "Get the credentials for the AKS cluster."
+            },
+            {
+              text: "aws eks get-token --cluster-name myEKS Cluster",
+              explanation: "Get the token for the EKS cluster."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Configure Resource Limits",
+          instruction: "Choose your Kubernetes distribution: kubeadm (default), AKS, or EKS. Then, configure resource limits for the application.",
+          summary: "Configure resource limits for the application to ensure optimal performance.",
+          whyNeeded: "To ensure the application runs efficiently and effectively.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-resource-limits",
+            url: "https://github.com/my-resource-limits",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl describe pod guestbook-6d7f5f7f7f7f7f7f7f7f7f",
+              explanation: "Describe the Guestbook pod to view its resource usage."
+            },
+            {
+              text: "kubectl edit deployment guestbook",
+              explanation: "Edit the Guestbook deployment to configure resource limits."
+            },
+            {
+              text: "az aks update --resource-group myResourceGroup --name myAKSCluster --node-count 3",
+              explanation: "Update the AKS cluster to add more nodes."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Troubleshoot Potential Issues",
+          instruction: "Choose your Kubernetes distribution: kubeadm (default), AKS, or EKS. Then, troubleshoot potential issues with the application.",
+          summary: "Troubleshoot potential issues with the application to ensure it runs smoothly.",
+          whyNeeded: "To identify and resolve issues that may affect the application's performance.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-troubleshooting",
+            url: "https://github.com/my-troubleshooting",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get events",
+              explanation: "View the events in the Kubernetes cluster to identify potential issues."
+            },
+            {
+              text: "kubectl describe pod guestbook-6d7f5f7f7f7f7f7f7f7f7f --events",
+              explanation: "Describe the Guestbook pod to view its events."
+            },
+            {
+              text: "az aks debug --resource-group myResourceGroup --name myAKSCluster",
+              explanation: "Debug the AKS cluster to identify potential issues."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-5-39",
+      environment: "kubernetes",
+      description: "This lab simulates a full CKAD exam experience, testing your skills in deploying and managing Kubernetes applications.",
+      objective: "Deploy a sample application to a Kubernetes cluster using kubeadm, AKS, or EKS, and verify its functionality.",
+      missionNumber: 1,
+      totalMissions: 138,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Install kubeadm on your system",
+          instruction: "Install kubeadm on your system using the package manager of your choice (e.g., apt, yum, or zypper).",
+          summary: "Install kubeadm to deploy a Kubernetes cluster.",
+          whyNeeded: "kubeadm is required to deploy a Kubernetes cluster.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "sudo apt update && sudo apt install -y kubeadm",
+              explanation: "Update the package index and install kubeadm on Ubuntu-based systems."
+            },
+            {
+              text: "sudo yum install -y kubeadm",
+              explanation: "Install kubeadm on RHEL-based systems."
+            },
+            {
+              text: "sudo zypper install -y kubeadm",
+              explanation: "Install kubeadm on openSUSE-based systems."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Initialize a Kubernetes cluster using kubeadm",
+          instruction: "Initialize a Kubernetes cluster using kubeadm, or deploy an AKS or EKS cluster.",
+          summary: "Initialize a Kubernetes cluster using kubeadm or deploy an AKS or EKS cluster.",
+          whyNeeded: "A Kubernetes cluster is required to deploy applications.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "sudo kubeadm init",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Deploy an AKS cluster using the Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKSCluster --role-arn arn:aws:iam::123456789012:role/eks-service-role-myEKSCluster",
+              explanation: "Deploy an EKS cluster using the AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Deploy a sample application to the Kubernetes cluster",
+          instruction: "Deploy a sample application to the Kubernetes cluster using a YAML manifest file.",
+          summary: "Deploy a sample application to the Kubernetes cluster.",
+          whyNeeded: "A sample application is required to test the Kubernetes cluster.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/examples/master/guestbook/all-in-one/guestbook-all-in-one.yaml",
+              explanation: "Deploy the Guestbook application to the Kubernetes cluster."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Verify the functionality of the sample application",
+          instruction: "Verify the functionality of the sample application by accessing its UI or checking its logs.",
+          summary: "Verify the functionality of the sample application.",
+          whyNeeded: "The sample application must be functional to complete the lab.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get pods",
+              explanation: "Check the status of the pods in the Kubernetes cluster."
+            },
+            {
+              text: "kubectl logs <pod-name>",
+              explanation: "Check the logs of a specific pod in the Kubernetes cluster."
+            }
+          ]
+        }
+      ]
     }
 ];

@@ -4,14 +4,27 @@ export interface Project {
   id: string;
   title: string;
   description: string;
-  category: 'Azure' | 'Kubernetes' | 'DevOps' | 'Security' | 'Data Science' | 'Python' | 'Excel' | 'SAP' | 'Power BI';
+  category: 'Linux' | 'Azure' | 'Kubernetes' | 'DevOps' | 'Security' | 'Data Science' | 'Python' | 'Excel' | 'SAP' | 'Power BI';
   difficulty: 'Beginner' | 'Intermediate' | 'Advanced';
   duration: string;
   tags: string[];
   image: string;
+  createdAt?: string;
 }
 
+
 const staticProjects: Project[] = [
+  {
+    id: 'linux-navigation-drill',
+    title: 'Filesystem Detective: Navigation Drill',
+    description: 'Explore the Linux filesystem, locate important directories, inspect files, and search logs just as a real Linux administrator would.',
+    category: 'Linux',
+    difficulty: 'Beginner',
+    duration: '1-2 hours',
+    tags: ['Linux', 'Filesystem', 'CLI', 'Logs'],
+    image: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?q=80&w=800&auto=format&fit=crop',
+    createdAt: new Date().toISOString()
+  },
   {
     id: 'esp-intro',
     title: 'Introduction to Security Awareness',

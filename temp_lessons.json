@@ -1,0 +1,4052 @@
+[
+  {
+    "id": "devops-engineering-foundations",
+    "title": "Modern DevOps Engineering",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-0",
+    "title": "Infrastructure as Code",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-1",
+    "title": "Container Orchestration",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-2",
+    "title": "CI/CD Pipeline Automation",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-3",
+    "title": "Configuration Management",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-4",
+    "title": "Cloud-Native Observability",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-5",
+    "title": "GitOps Continuous Delivery",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-6",
+    "title": "Continuous Deployment",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-7",
+    "title": "Cloud Infrastructure Audit",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-8",
+    "title": "Service Discovery",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-9",
+    "title": "Load Balancing Configuration",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-10",
+    "title": "Edge Computing Management",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-11",
+    "title": "Chaos Engineering Test",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-12",
+    "title": "Database Migration Pipeline",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-13",
+    "title": "API Gateway Management",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-14",
+    "title": "Site Reliability Engineering",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-15",
+    "title": "Cluster Security Benchmarking",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-16",
+    "title": "Distributed Tracing",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-17",
+    "title": "Cloud Cost Optimization",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-18",
+    "title": "Secret Governance",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-19",
+    "title": "Service Mesh Analysis",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-20",
+    "title": "Log Aggregation & Query",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-21",
+    "title": "Canary Release Strategy",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-22",
+    "title": "Vulnerability Scanning",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-23",
+    "title": "Policy Enforcement (OPA)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-24",
+    "title": "Network Policy Isolation",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-25",
+    "title": "Infrastructure Drift Analysis",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-26",
+    "title": "Infrastructure as Code (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-27",
+    "title": "Container Orchestration (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-28",
+    "title": "CI/CD Pipeline Automation (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-29",
+    "title": "Configuration Management (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-30",
+    "title": "Cloud-Native Observability (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-31",
+    "title": "GitOps Continuous Delivery (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-32",
+    "title": "Continuous Deployment (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-33",
+    "title": "Cloud Infrastructure Audit (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-34",
+    "title": "Service Discovery (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-35",
+    "title": "Load Balancing Configuration (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-36",
+    "title": "Edge Computing Management (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-37",
+    "title": "Chaos Engineering Test (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-38",
+    "title": "Database Migration Pipeline (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-39",
+    "title": "API Gateway Management (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-40",
+    "title": "Site Reliability Engineering (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-41",
+    "title": "Cluster Security Benchmarking (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-42",
+    "title": "Distributed Tracing (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-43",
+    "title": "Cloud Cost Optimization (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-44",
+    "title": "Secret Governance (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-45",
+    "title": "Service Mesh Analysis (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-46",
+    "title": "Log Aggregation & Query (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-47",
+    "title": "Canary Release Strategy (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-48",
+    "title": "Vulnerability Scanning (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-49",
+    "title": "Policy Enforcement (OPA) (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-50",
+    "title": "Network Policy Isolation (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-51",
+    "title": "Infrastructure Drift Analysis (Phase 2)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-52",
+    "title": "Infrastructure as Code (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-53",
+    "title": "Container Orchestration (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-54",
+    "title": "CI/CD Pipeline Automation (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-55",
+    "title": "Configuration Management (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-56",
+    "title": "Cloud-Native Observability (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-57",
+    "title": "GitOps Continuous Delivery (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-58",
+    "title": "Continuous Deployment (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-59",
+    "title": "Cloud Infrastructure Audit (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-60",
+    "title": "Service Discovery (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-61",
+    "title": "Load Balancing Configuration (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-62",
+    "title": "Edge Computing Management (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-63",
+    "title": "Chaos Engineering Test (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-64",
+    "title": "Database Migration Pipeline (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-65",
+    "title": "API Gateway Management (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-66",
+    "title": "Site Reliability Engineering (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-67",
+    "title": "Cluster Security Benchmarking (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-68",
+    "title": "Distributed Tracing (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-69",
+    "title": "Cloud Cost Optimization (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-70",
+    "title": "Secret Governance (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-71",
+    "title": "Service Mesh Analysis (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-72",
+    "title": "Log Aggregation & Query (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-73",
+    "title": "Canary Release Strategy (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-74",
+    "title": "Vulnerability Scanning (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-75",
+    "title": "Policy Enforcement (OPA) (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-76",
+    "title": "Network Policy Isolation (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-77",
+    "title": "Infrastructure Drift Analysis (Phase 3)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-78",
+    "title": "Infrastructure as Code (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-79",
+    "title": "Container Orchestration (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-80",
+    "title": "CI/CD Pipeline Automation (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-81",
+    "title": "Configuration Management (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-82",
+    "title": "Cloud-Native Observability (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-83",
+    "title": "GitOps Continuous Delivery (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-84",
+    "title": "Continuous Deployment (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-85",
+    "title": "Cloud Infrastructure Audit (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-86",
+    "title": "Service Discovery (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-87",
+    "title": "Load Balancing Configuration (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-88",
+    "title": "Edge Computing Management (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-89",
+    "title": "Chaos Engineering Test (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-90",
+    "title": "Database Migration Pipeline (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-91",
+    "title": "API Gateway Management (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-92",
+    "title": "Site Reliability Engineering (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-93",
+    "title": "Cluster Security Benchmarking (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-94",
+    "title": "Distributed Tracing (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-95",
+    "title": "Cloud Cost Optimization (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-96",
+    "title": "Secret Governance (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-97",
+    "title": "Service Mesh Analysis (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-98",
+    "title": "Log Aggregation & Query (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-99",
+    "title": "Canary Release Strategy (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-100",
+    "title": "Vulnerability Scanning (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-101",
+    "title": "Policy Enforcement (OPA) (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-102",
+    "title": "Network Policy Isolation (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-103",
+    "title": "Infrastructure Drift Analysis (Phase 4)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-104",
+    "title": "Infrastructure as Code (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-105",
+    "title": "Container Orchestration (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-106",
+    "title": "CI/CD Pipeline Automation (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-107",
+    "title": "Configuration Management (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-108",
+    "title": "Cloud-Native Observability (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-109",
+    "title": "GitOps Continuous Delivery (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-110",
+    "title": "Continuous Deployment (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-111",
+    "title": "Cloud Infrastructure Audit (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-112",
+    "title": "Service Discovery (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-113",
+    "title": "Load Balancing Configuration (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-114",
+    "title": "Edge Computing Management (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-115",
+    "title": "Chaos Engineering Test (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-116",
+    "title": "Database Migration Pipeline (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-117",
+    "title": "API Gateway Management (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-118",
+    "title": "Site Reliability Engineering (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-119",
+    "title": "Cluster Security Benchmarking (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-120",
+    "title": "Distributed Tracing (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-121",
+    "title": "Cloud Cost Optimization (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-122",
+    "title": "Secret Governance (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-123",
+    "title": "Service Mesh Analysis (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-124",
+    "title": "Log Aggregation & Query (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-125",
+    "title": "Canary Release Strategy (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-126",
+    "title": "Vulnerability Scanning (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-127",
+    "title": "Policy Enforcement (OPA) (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-128",
+    "title": "Network Policy Isolation (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-129",
+    "title": "Infrastructure Drift Analysis (Phase 5)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-130",
+    "title": "Infrastructure as Code (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-131",
+    "title": "Container Orchestration (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-132",
+    "title": "CI/CD Pipeline Automation (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-133",
+    "title": "Configuration Management (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-134",
+    "title": "Cloud-Native Observability (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-135",
+    "title": "GitOps Continuous Delivery (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-136",
+    "title": "Continuous Deployment (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-137",
+    "title": "Cloud Infrastructure Audit (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-138",
+    "title": "Service Discovery (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-139",
+    "title": "Load Balancing Configuration (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-140",
+    "title": "Edge Computing Management (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-141",
+    "title": "Chaos Engineering Test (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-142",
+    "title": "Database Migration Pipeline (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-143",
+    "title": "API Gateway Management (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-144",
+    "title": "Site Reliability Engineering (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-145",
+    "title": "Cluster Security Benchmarking (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-146",
+    "title": "Distributed Tracing (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-147",
+    "title": "Cloud Cost Optimization (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-148",
+    "title": "Secret Governance (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-149",
+    "title": "Service Mesh Analysis (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-150",
+    "title": "Log Aggregation & Query (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-151",
+    "title": "Canary Release Strategy (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-152",
+    "title": "Vulnerability Scanning (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-153",
+    "title": "Policy Enforcement (OPA) (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-154",
+    "title": "Network Policy Isolation (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-155",
+    "title": "Infrastructure Drift Analysis (Phase 6)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-156",
+    "title": "Infrastructure as Code (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-157",
+    "title": "Container Orchestration (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-158",
+    "title": "CI/CD Pipeline Automation (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-159",
+    "title": "Configuration Management (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-160",
+    "title": "Cloud-Native Observability (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-161",
+    "title": "GitOps Continuous Delivery (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-162",
+    "title": "Continuous Deployment (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-163",
+    "title": "Cloud Infrastructure Audit (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-164",
+    "title": "Service Discovery (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-165",
+    "title": "Load Balancing Configuration (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-166",
+    "title": "Edge Computing Management (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-167",
+    "title": "Chaos Engineering Test (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-168",
+    "title": "Database Migration Pipeline (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-169",
+    "title": "API Gateway Management (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-170",
+    "title": "Site Reliability Engineering (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-171",
+    "title": "Cluster Security Benchmarking (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-172",
+    "title": "Distributed Tracing (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-173",
+    "title": "Cloud Cost Optimization (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-174",
+    "title": "Secret Governance (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-175",
+    "title": "Service Mesh Analysis (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-176",
+    "title": "Log Aggregation & Query (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-177",
+    "title": "Canary Release Strategy (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-178",
+    "title": "Vulnerability Scanning (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-179",
+    "title": "Policy Enforcement (OPA) (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-180",
+    "title": "Network Policy Isolation (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-181",
+    "title": "Infrastructure Drift Analysis (Phase 7)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-182",
+    "title": "Infrastructure as Code (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-183",
+    "title": "Container Orchestration (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-184",
+    "title": "CI/CD Pipeline Automation (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-185",
+    "title": "Configuration Management (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-186",
+    "title": "Cloud-Native Observability (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-187",
+    "title": "GitOps Continuous Delivery (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-188",
+    "title": "Continuous Deployment (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-189",
+    "title": "Cloud Infrastructure Audit (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-190",
+    "title": "Service Discovery (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-191",
+    "title": "Load Balancing Configuration (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-192",
+    "title": "Edge Computing Management (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-193",
+    "title": "Chaos Engineering Test (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-194",
+    "title": "Database Migration Pipeline (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-195",
+    "title": "API Gateway Management (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-196",
+    "title": "Site Reliability Engineering (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-197",
+    "title": "Cluster Security Benchmarking (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-198",
+    "title": "Distributed Tracing (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-199",
+    "title": "Cloud Cost Optimization (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-200",
+    "title": "Secret Governance (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-201",
+    "title": "Service Mesh Analysis (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-202",
+    "title": "Log Aggregation & Query (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-203",
+    "title": "Canary Release Strategy (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-204",
+    "title": "Vulnerability Scanning (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-205",
+    "title": "Policy Enforcement (OPA) (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-206",
+    "title": "Network Policy Isolation (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-207",
+    "title": "Infrastructure Drift Analysis (Phase 8)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-208",
+    "title": "Infrastructure as Code (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-209",
+    "title": "Container Orchestration (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-210",
+    "title": "CI/CD Pipeline Automation (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-211",
+    "title": "Configuration Management (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-212",
+    "title": "Cloud-Native Observability (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-213",
+    "title": "GitOps Continuous Delivery (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-214",
+    "title": "Continuous Deployment (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-215",
+    "title": "Cloud Infrastructure Audit (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-216",
+    "title": "Service Discovery (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-217",
+    "title": "Load Balancing Configuration (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-218",
+    "title": "Edge Computing Management (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-219",
+    "title": "Chaos Engineering Test (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-220",
+    "title": "Database Migration Pipeline (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-221",
+    "title": "API Gateway Management (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-222",
+    "title": "Site Reliability Engineering (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-223",
+    "title": "Cluster Security Benchmarking (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-224",
+    "title": "Distributed Tracing (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-225",
+    "title": "Cloud Cost Optimization (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-226",
+    "title": "Secret Governance (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-227",
+    "title": "Service Mesh Analysis (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-228",
+    "title": "Log Aggregation & Query (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-229",
+    "title": "Canary Release Strategy (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-230",
+    "title": "Vulnerability Scanning (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-231",
+    "title": "Policy Enforcement (OPA) (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-232",
+    "title": "Network Policy Isolation (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-233",
+    "title": "Infrastructure Drift Analysis (Phase 9)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-234",
+    "title": "Infrastructure as Code (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-235",
+    "title": "Container Orchestration (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-236",
+    "title": "CI/CD Pipeline Automation (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-237",
+    "title": "Configuration Management (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-238",
+    "title": "Cloud-Native Observability (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-239",
+    "title": "GitOps Continuous Delivery (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-240",
+    "title": "Continuous Deployment (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-241",
+    "title": "Cloud Infrastructure Audit (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-242",
+    "title": "Service Discovery (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-243",
+    "title": "Load Balancing Configuration (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-244",
+    "title": "Edge Computing Management (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-245",
+    "title": "Chaos Engineering Test (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-246",
+    "title": "Database Migration Pipeline (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-247",
+    "title": "API Gateway Management (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-248",
+    "title": "Site Reliability Engineering (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-249",
+    "title": "Cluster Security Benchmarking (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-250",
+    "title": "Distributed Tracing (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-251",
+    "title": "Cloud Cost Optimization (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-252",
+    "title": "Secret Governance (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-253",
+    "title": "Service Mesh Analysis (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-254",
+    "title": "Log Aggregation & Query (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-255",
+    "title": "Canary Release Strategy (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-256",
+    "title": "Vulnerability Scanning (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-257",
+    "title": "Policy Enforcement (OPA) (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-258",
+    "title": "Network Policy Isolation (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-259",
+    "title": "Infrastructure Drift Analysis (Phase 10)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-260",
+    "title": "Infrastructure as Code (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-261",
+    "title": "Container Orchestration (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-262",
+    "title": "CI/CD Pipeline Automation (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-263",
+    "title": "Configuration Management (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-264",
+    "title": "Cloud-Native Observability (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-265",
+    "title": "GitOps Continuous Delivery (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-266",
+    "title": "Continuous Deployment (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-267",
+    "title": "Cloud Infrastructure Audit (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-268",
+    "title": "Service Discovery (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-269",
+    "title": "Load Balancing Configuration (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-270",
+    "title": "Edge Computing Management (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-271",
+    "title": "Chaos Engineering Test (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-272",
+    "title": "Database Migration Pipeline (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-273",
+    "title": "API Gateway Management (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-274",
+    "title": "Site Reliability Engineering (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-275",
+    "title": "Cluster Security Benchmarking (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-276",
+    "title": "Distributed Tracing (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-277",
+    "title": "Cloud Cost Optimization (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-278",
+    "title": "Secret Governance (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-279",
+    "title": "Service Mesh Analysis (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-280",
+    "title": "Log Aggregation & Query (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-281",
+    "title": "Canary Release Strategy (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-282",
+    "title": "Vulnerability Scanning (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-283",
+    "title": "Policy Enforcement (OPA) (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-284",
+    "title": "Network Policy Isolation (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-285",
+    "title": "Infrastructure Drift Analysis (Phase 11)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-286",
+    "title": "Infrastructure as Code (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-287",
+    "title": "Container Orchestration (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-288",
+    "title": "CI/CD Pipeline Automation (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-289",
+    "title": "Configuration Management (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-290",
+    "title": "Cloud-Native Observability (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-291",
+    "title": "GitOps Continuous Delivery (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-292",
+    "title": "Continuous Deployment (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-293",
+    "title": "Cloud Infrastructure Audit (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-294",
+    "title": "Service Discovery (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-295",
+    "title": "Load Balancing Configuration (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-296",
+    "title": "Edge Computing Management (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-297",
+    "title": "Chaos Engineering Test (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-298",
+    "title": "Database Migration Pipeline (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-299",
+    "title": "API Gateway Management (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-300",
+    "title": "Site Reliability Engineering (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-301",
+    "title": "Cluster Security Benchmarking (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-302",
+    "title": "Distributed Tracing (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-303",
+    "title": "Cloud Cost Optimization (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-304",
+    "title": "Secret Governance (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-305",
+    "title": "Service Mesh Analysis (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-306",
+    "title": "Log Aggregation & Query (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-307",
+    "title": "Canary Release Strategy (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-308",
+    "title": "Vulnerability Scanning (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-309",
+    "title": "Policy Enforcement (OPA) (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-310",
+    "title": "Network Policy Isolation (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-311",
+    "title": "Infrastructure Drift Analysis (Phase 12)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-312",
+    "title": "Infrastructure as Code (Phase 13)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-313",
+    "title": "Container Orchestration (Phase 13)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-314",
+    "title": "CI/CD Pipeline Automation (Phase 13)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-intro-fallback-315",
+    "title": "Configuration Management (Phase 13)",
+    "courseId": "devops-intro",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-foundations",
+    "title": "High-Fidelity CI/CD Architectures",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-0",
+    "title": "Pipeline Orchestration",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-1",
+    "title": "GitHub Actions Workflows",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-2",
+    "title": "GitLab-CI Pipelines",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-3",
+    "title": "Artifact Versioning",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-4",
+    "title": "SAST Security Gates",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-5",
+    "title": "SCA Vulnerability Scan",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-6",
+    "title": "Environment Promotion",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-7",
+    "title": "Canary Deployments",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-8",
+    "title": "Secret Injection",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-9",
+    "title": "Containerized Runners",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-10",
+    "title": "Test Suite Automation",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-11",
+    "title": "Deployment Observability",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-12",
+    "title": "Trunk-based Development",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-13",
+    "title": "Automated Rollbacks",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-14",
+    "title": "Infrastructure-as-Code Integration",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-15",
+    "title": "Pipeline Orchestration (Phase 2)",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-16",
+    "title": "GitHub Actions Workflows (Phase 2)",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-17",
+    "title": "GitLab-CI Pipelines (Phase 2)",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-18",
+    "title": "Artifact Versioning (Phase 2)",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-19",
+    "title": "SAST Security Gates (Phase 2)",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-20",
+    "title": "SCA Vulnerability Scan (Phase 2)",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-21",
+    "title": "Environment Promotion (Phase 2)",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-22",
+    "title": "Canary Deployments (Phase 2)",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-23",
+    "title": "Secret Injection (Phase 2)",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-24",
+    "title": "Containerized Runners (Phase 2)",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-25",
+    "title": "Test Suite Automation (Phase 2)",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-26",
+    "title": "Deployment Observability (Phase 2)",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-27",
+    "title": "Trunk-based Development (Phase 2)",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "cicd-pipelines-fallback-28",
+    "title": "Automated Rollbacks (Phase 2)",
+    "courseId": "cicd-pipelines",
+    "type": "terminal"
+  },
+  {
+    "id": "terraform-foundations",
+    "title": "Declarative Infrastructure Engineering",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-0",
+    "title": "HCL Syntax & Providers",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-1",
+    "title": "Remote State Locking",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-2",
+    "title": "Variable Interpolation",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-3",
+    "title": "Module Composition",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-4",
+    "title": "Speculative Execution",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-5",
+    "title": "Dependency Graphing",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-6",
+    "title": "Resource Targeting",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-7",
+    "title": "Taint & Replacement",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-8",
+    "title": "Workspace Isolation",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-9",
+    "title": "Data Source Lookups",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-10",
+    "title": "Sensitive Data Masking",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-11",
+    "title": "Dynamic Block Logic",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-12",
+    "title": "Importing Legacy Resources",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-13",
+    "title": "Backend Migrations",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-14",
+    "title": "State Inspection & Pruning",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-15",
+    "title": "Provisioner Anti-Patterns",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-16",
+    "title": "Output Aggregation",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-17",
+    "title": "Provider Version Pinning",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-18",
+    "title": "Drift Detection Engine",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-19",
+    "title": "Infrastructure Unit Testing",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-20",
+    "title": "Cost Impact Analysis",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-21",
+    "title": "Security Compliance Scan",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-22",
+    "title": "HCL Syntax & Providers (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-23",
+    "title": "Remote State Locking (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-24",
+    "title": "Variable Interpolation (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-25",
+    "title": "Module Composition (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-26",
+    "title": "Speculative Execution (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-27",
+    "title": "Dependency Graphing (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-28",
+    "title": "Resource Targeting (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-29",
+    "title": "Taint & Replacement (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-30",
+    "title": "Workspace Isolation (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-31",
+    "title": "Data Source Lookups (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-32",
+    "title": "Sensitive Data Masking (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-33",
+    "title": "Dynamic Block Logic (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-34",
+    "title": "Importing Legacy Resources (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-35",
+    "title": "Backend Migrations (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-36",
+    "title": "State Inspection & Pruning (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-37",
+    "title": "Provisioner Anti-Patterns (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-38",
+    "title": "Output Aggregation (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-39",
+    "title": "Provider Version Pinning (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-40",
+    "title": "Drift Detection Engine (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-41",
+    "title": "Infrastructure Unit Testing (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-42",
+    "title": "Cost Impact Analysis (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-43",
+    "title": "Security Compliance Scan (Phase 2)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-44",
+    "title": "HCL Syntax & Providers (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-45",
+    "title": "Remote State Locking (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-46",
+    "title": "Variable Interpolation (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-47",
+    "title": "Module Composition (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-48",
+    "title": "Speculative Execution (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-49",
+    "title": "Dependency Graphing (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-50",
+    "title": "Resource Targeting (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-51",
+    "title": "Taint & Replacement (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-52",
+    "title": "Workspace Isolation (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-53",
+    "title": "Data Source Lookups (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-54",
+    "title": "Sensitive Data Masking (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-55",
+    "title": "Dynamic Block Logic (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-56",
+    "title": "Importing Legacy Resources (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-57",
+    "title": "Backend Migrations (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-58",
+    "title": "State Inspection & Pruning (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-59",
+    "title": "Provisioner Anti-Patterns (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-60",
+    "title": "Output Aggregation (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-61",
+    "title": "Provider Version Pinning (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-62",
+    "title": "Drift Detection Engine (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-63",
+    "title": "Infrastructure Unit Testing (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-64",
+    "title": "Cost Impact Analysis (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-65",
+    "title": "Security Compliance Scan (Phase 3)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-66",
+    "title": "HCL Syntax & Providers (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-67",
+    "title": "Remote State Locking (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-68",
+    "title": "Variable Interpolation (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-69",
+    "title": "Module Composition (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-70",
+    "title": "Speculative Execution (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-71",
+    "title": "Dependency Graphing (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-72",
+    "title": "Resource Targeting (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-73",
+    "title": "Taint & Replacement (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-74",
+    "title": "Workspace Isolation (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-75",
+    "title": "Data Source Lookups (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-76",
+    "title": "Sensitive Data Masking (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-77",
+    "title": "Dynamic Block Logic (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-78",
+    "title": "Importing Legacy Resources (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-79",
+    "title": "Backend Migrations (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-80",
+    "title": "State Inspection & Pruning (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-81",
+    "title": "Provisioner Anti-Patterns (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-82",
+    "title": "Output Aggregation (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-83",
+    "title": "Provider Version Pinning (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-84",
+    "title": "Drift Detection Engine (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-85",
+    "title": "Infrastructure Unit Testing (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-86",
+    "title": "Cost Impact Analysis (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-87",
+    "title": "Security Compliance Scan (Phase 4)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-88",
+    "title": "HCL Syntax & Providers (Phase 5)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-89",
+    "title": "Remote State Locking (Phase 5)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-90",
+    "title": "Variable Interpolation (Phase 5)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-91",
+    "title": "Module Composition (Phase 5)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-92",
+    "title": "Speculative Execution (Phase 5)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-93",
+    "title": "Dependency Graphing (Phase 5)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-94",
+    "title": "Resource Targeting (Phase 5)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-95",
+    "title": "Taint & Replacement (Phase 5)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-96",
+    "title": "Workspace Isolation (Phase 5)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-97",
+    "title": "Data Source Lookups (Phase 5)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "iac-terraform-fallback-98",
+    "title": "Sensitive Data Masking (Phase 5)",
+    "courseId": "iac-terraform",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-foundations",
+    "title": "Orchestrating Idempotent Infrastructure",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-0",
+    "title": "Inventory Management",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-1",
+    "title": "Playbook Syntax Audit",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-2",
+    "title": "Ad-hoc Module Execution",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-3",
+    "title": "Roles & Reusability",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-4",
+    "title": "Variable Precedence",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-5",
+    "title": "Vault & Secret Encryption",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-6",
+    "title": "Jinja2 Dynamic Templating",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-7",
+    "title": "Conditionals & Handlers",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-8",
+    "title": "Dynamic Cloud Inventories",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-9",
+    "title": "Error Handling (Block/Rescue)",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-10",
+    "title": "Parallelism & Performance",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-11",
+    "title": "Check Mode (Dry Run)",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-12",
+    "title": "Fact Gathering & Caching",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-13",
+    "title": "Ansible Collections",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-14",
+    "title": "Callback Plugins",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-15",
+    "title": "Molecule Infrastructure Testing",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-16",
+    "title": "Idempotency Validation",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-17",
+    "title": "Host Pattern Matching",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "ansible-config-fallback-18",
+    "title": "Inventory Management (Phase 2)",
+    "courseId": "ansible-config",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-foundations",
+    "title": "Architecting Distributed CI/CD Systems",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-0",
+    "title": "Pipeline as Code",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-1",
+    "title": "Distributed Build Agents",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-2",
+    "title": "Plugin Governance",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-3",
+    "title": "Shared Libraries",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-4",
+    "title": "Declarative Syntax",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-5",
+    "title": "Credential Security",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-6",
+    "title": "Build Triggers",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-7",
+    "title": "Multi-branch Discovery",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-8",
+    "title": "Artifact Archiving",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-9",
+    "title": "Node Labels & Affinity",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-10",
+    "title": "Security Matrix Audit",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-11",
+    "title": "Pipeline Visualization",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-12",
+    "title": "Parameterization",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-13",
+    "title": "Pipeline DSL Linter",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-14",
+    "title": "Quiet Down Operations",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-15",
+    "title": "Job DSL Orchestration",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-16",
+    "title": "Pipeline as Code (Phase 2)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-17",
+    "title": "Distributed Build Agents (Phase 2)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-18",
+    "title": "Plugin Governance (Phase 2)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-19",
+    "title": "Shared Libraries (Phase 2)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-20",
+    "title": "Declarative Syntax (Phase 2)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-21",
+    "title": "Credential Security (Phase 2)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-22",
+    "title": "Build Triggers (Phase 2)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-23",
+    "title": "Multi-branch Discovery (Phase 2)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-24",
+    "title": "Artifact Archiving (Phase 2)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-25",
+    "title": "Node Labels & Affinity (Phase 2)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-26",
+    "title": "Security Matrix Audit (Phase 2)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-27",
+    "title": "Pipeline Visualization (Phase 2)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-28",
+    "title": "Parameterization (Phase 2)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-29",
+    "title": "Pipeline DSL Linter (Phase 2)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-30",
+    "title": "Quiet Down Operations (Phase 2)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-31",
+    "title": "Job DSL Orchestration (Phase 2)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-32",
+    "title": "Pipeline as Code (Phase 3)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-33",
+    "title": "Distributed Build Agents (Phase 3)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-34",
+    "title": "Plugin Governance (Phase 3)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-35",
+    "title": "Shared Libraries (Phase 3)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-36",
+    "title": "Declarative Syntax (Phase 3)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-37",
+    "title": "Credential Security (Phase 3)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-38",
+    "title": "Build Triggers (Phase 3)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-39",
+    "title": "Multi-branch Discovery (Phase 3)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-40",
+    "title": "Artifact Archiving (Phase 3)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-41",
+    "title": "Node Labels & Affinity (Phase 3)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-42",
+    "title": "Security Matrix Audit (Phase 3)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "jenkins-mastery-fallback-43",
+    "title": "Pipeline Visualization (Phase 3)",
+    "courseId": "jenkins-mastery",
+    "type": "terminal"
+  },
+  {
+    "id": "k8s-devops-foundations",
+    "title": "Kubernetes Architecture for SREs",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-0",
+    "title": "Helm Chart Management",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-1",
+    "title": "Kustomize Overlays",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-2",
+    "title": "Application Rollouts",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-3",
+    "title": "Port Forwarding & Debugging",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-4",
+    "title": "Resource Limits & Quotas",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-5",
+    "title": "Horizontal Pod Autoscaling (HPA)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-6",
+    "title": "Init Containers",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-7",
+    "title": "ConfigMap Volume Mounts",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-8",
+    "title": "Sidecar Container Patterns",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-9",
+    "title": "Jobs & Batch Processing",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-10",
+    "title": "Helm Chart Management (Phase 2)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-11",
+    "title": "Kustomize Overlays (Phase 2)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-12",
+    "title": "Application Rollouts (Phase 2)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-13",
+    "title": "Port Forwarding & Debugging (Phase 2)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-14",
+    "title": "Resource Limits & Quotas (Phase 2)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-15",
+    "title": "Horizontal Pod Autoscaling (HPA) (Phase 2)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-16",
+    "title": "Init Containers (Phase 2)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-17",
+    "title": "ConfigMap Volume Mounts (Phase 2)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-18",
+    "title": "Sidecar Container Patterns (Phase 2)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-19",
+    "title": "Jobs & Batch Processing (Phase 2)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-20",
+    "title": "Helm Chart Management (Phase 3)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-21",
+    "title": "Kustomize Overlays (Phase 3)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-22",
+    "title": "Application Rollouts (Phase 3)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-23",
+    "title": "Port Forwarding & Debugging (Phase 3)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-24",
+    "title": "Resource Limits & Quotas (Phase 3)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-25",
+    "title": "Horizontal Pod Autoscaling (HPA) (Phase 3)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-26",
+    "title": "Init Containers (Phase 3)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-27",
+    "title": "ConfigMap Volume Mounts (Phase 3)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-28",
+    "title": "Sidecar Container Patterns (Phase 3)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-29",
+    "title": "Jobs & Batch Processing (Phase 3)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-30",
+    "title": "Helm Chart Management (Phase 4)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-31",
+    "title": "Kustomize Overlays (Phase 4)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-32",
+    "title": "Application Rollouts (Phase 4)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-k8s-fallback-33",
+    "title": "Port Forwarding & Debugging (Phase 4)",
+    "courseId": "devops-k8s",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-foundations",
+    "title": "SLIs, SLOs & Error Budgets",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-incident-response",
+    "title": "Incident Response & Postmortems",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-0",
+    "title": "Observability Pillars",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-1",
+    "title": "SLIs, SLOs & Error Budgets",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-2",
+    "title": "Distributed Tracing",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-3",
+    "title": "Incident Response",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-4",
+    "title": "Log Aggregation",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-5",
+    "title": "Observability Pillars (Phase 2)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-6",
+    "title": "SLIs, SLOs & Error Budgets (Phase 2)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-7",
+    "title": "Distributed Tracing (Phase 2)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-8",
+    "title": "Incident Response (Phase 2)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-9",
+    "title": "Log Aggregation (Phase 2)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-10",
+    "title": "Observability Pillars (Phase 3)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-11",
+    "title": "SLIs, SLOs & Error Budgets (Phase 3)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-12",
+    "title": "Distributed Tracing (Phase 3)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-13",
+    "title": "Incident Response (Phase 3)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-14",
+    "title": "Log Aggregation (Phase 3)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-15",
+    "title": "Observability Pillars (Phase 4)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-16",
+    "title": "SLIs, SLOs & Error Budgets (Phase 4)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-17",
+    "title": "Distributed Tracing (Phase 4)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-18",
+    "title": "Incident Response (Phase 4)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-19",
+    "title": "Log Aggregation (Phase 4)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-20",
+    "title": "Observability Pillars (Phase 5)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-21",
+    "title": "SLIs, SLOs & Error Budgets (Phase 5)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "sre-fundamentals-fallback-22",
+    "title": "Distributed Tracing (Phase 5)",
+    "courseId": "sre-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "observability-triad",
+    "title": "The Observability Triad: Metrics, Logs & Traces",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "prometheus-alerting",
+    "title": "Alerting Rules & PromQL Engineering",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-0",
+    "title": "Observability Pillars",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-1",
+    "title": "SLIs, SLOs & Error Budgets",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-2",
+    "title": "Distributed Tracing",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-3",
+    "title": "Incident Response",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-4",
+    "title": "Log Aggregation",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-5",
+    "title": "Observability Pillars (Phase 2)",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-6",
+    "title": "SLIs, SLOs & Error Budgets (Phase 2)",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-7",
+    "title": "Distributed Tracing (Phase 2)",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-8",
+    "title": "Incident Response (Phase 2)",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-9",
+    "title": "Log Aggregation (Phase 2)",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-10",
+    "title": "Observability Pillars (Phase 3)",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-11",
+    "title": "SLIs, SLOs & Error Budgets (Phase 3)",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-12",
+    "title": "Distributed Tracing (Phase 3)",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-13",
+    "title": "Incident Response (Phase 3)",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-14",
+    "title": "Log Aggregation (Phase 3)",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-15",
+    "title": "Observability Pillars (Phase 4)",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-16",
+    "title": "SLIs, SLOs & Error Budgets (Phase 4)",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devops-monitoring-fallback-17",
+    "title": "Distributed Tracing (Phase 4)",
+    "courseId": "devops-monitoring",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-shift-left",
+    "title": "Shift-Left Security: The DevSecOps Philosophy",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-scanning",
+    "title": "SAST, SCA & Container Scanning in CI/CD",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-0",
+    "title": "Infrastructure as Code",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-1",
+    "title": "Container Orchestration",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-2",
+    "title": "CI/CD Pipeline Automation",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-3",
+    "title": "Configuration Management",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-4",
+    "title": "Cloud-Native Observability",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-5",
+    "title": "GitOps Continuous Delivery",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-6",
+    "title": "Continuous Deployment",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-7",
+    "title": "Cloud Infrastructure Audit",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-8",
+    "title": "Service Discovery",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-9",
+    "title": "Load Balancing Configuration",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-10",
+    "title": "Edge Computing Management",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-11",
+    "title": "Chaos Engineering Test",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-12",
+    "title": "Database Migration Pipeline",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-13",
+    "title": "API Gateway Management",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-14",
+    "title": "Site Reliability Engineering",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-15",
+    "title": "Cluster Security Benchmarking",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-16",
+    "title": "Distributed Tracing",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-17",
+    "title": "Cloud Cost Optimization",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-18",
+    "title": "Secret Governance",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-19",
+    "title": "Service Mesh Analysis",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-20",
+    "title": "Log Aggregation & Query",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-21",
+    "title": "Canary Release Strategy",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-22",
+    "title": "Vulnerability Scanning",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-23",
+    "title": "Policy Enforcement (OPA)",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-24",
+    "title": "Network Policy Isolation",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-25",
+    "title": "Infrastructure Drift Analysis",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-26",
+    "title": "Infrastructure as Code (Phase 2)",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "devsecops-pipeline-fallback-27",
+    "title": "Container Orchestration (Phase 2)",
+    "courseId": "devsecops-pipeline",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-declarative-state",
+    "title": "Git as the Single Source of Truth",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argocd-sync",
+    "title": "ArgoCD Application Synchronization",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-0",
+    "title": "Declarative State",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-1",
+    "title": "Application Synchronization",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-2",
+    "title": "Canary & Blue/Green",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-3",
+    "title": "Image Automation",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-4",
+    "title": "Multi-cluster Management",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-5",
+    "title": "Declarative State (Phase 2)",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-6",
+    "title": "Application Synchronization (Phase 2)",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-7",
+    "title": "Canary & Blue/Green (Phase 2)",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-8",
+    "title": "Image Automation (Phase 2)",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-9",
+    "title": "Multi-cluster Management (Phase 2)",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-10",
+    "title": "Declarative State (Phase 3)",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-11",
+    "title": "Application Synchronization (Phase 3)",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-12",
+    "title": "Canary & Blue/Green (Phase 3)",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-13",
+    "title": "Image Automation (Phase 3)",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-14",
+    "title": "Multi-cluster Management (Phase 3)",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-15",
+    "title": "Declarative State (Phase 4)",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-16",
+    "title": "Application Synchronization (Phase 4)",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-17",
+    "title": "Canary & Blue/Green (Phase 4)",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-18",
+    "title": "Image Automation (Phase 4)",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "gitops-argo-flux-fallback-19",
+    "title": "Multi-cluster Management (Phase 4)",
+    "courseId": "gitops-argo-flux",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-foundations",
+    "title": "IaC with Real Programming Languages",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-stacks-state",
+    "title": "Stack Management & State Operations",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-0",
+    "title": "Core Concepts",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-1",
+    "title": "Common Patterns",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-2",
+    "title": "Best Practices",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-3",
+    "title": "Troubleshooting Basics",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-4",
+    "title": "Core Concepts (Phase 2)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-5",
+    "title": "Common Patterns (Phase 2)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-6",
+    "title": "Best Practices (Phase 2)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-7",
+    "title": "Troubleshooting Basics (Phase 2)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-8",
+    "title": "Core Concepts (Phase 3)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-9",
+    "title": "Common Patterns (Phase 3)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-10",
+    "title": "Best Practices (Phase 3)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-11",
+    "title": "Troubleshooting Basics (Phase 3)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-12",
+    "title": "Core Concepts (Phase 4)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-13",
+    "title": "Common Patterns (Phase 4)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-14",
+    "title": "Best Practices (Phase 4)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-15",
+    "title": "Troubleshooting Basics (Phase 4)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-16",
+    "title": "Core Concepts (Phase 5)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-17",
+    "title": "Common Patterns (Phase 5)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-18",
+    "title": "Best Practices (Phase 5)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-19",
+    "title": "Troubleshooting Basics (Phase 5)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-20",
+    "title": "Core Concepts (Phase 6)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-21",
+    "title": "Common Patterns (Phase 6)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-22",
+    "title": "Best Practices (Phase 6)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-23",
+    "title": "Troubleshooting Basics (Phase 6)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-24",
+    "title": "Core Concepts (Phase 7)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "pulumi-automation-fallback-25",
+    "title": "Common Patterns (Phase 7)",
+    "courseId": "pulumi-automation",
+    "type": "terminal"
+  },
+  {
+    "id": "docker-installation",
+    "title": "Installing Docker",
+    "courseId": "docker-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "docker-images",
+    "title": "Understanding Docker Images",
+    "courseId": "docker-fundamentals",
+    "type": "terminal"
+  },
+  {
+    "id": "docker-containers",
+    "title": "Understanding Docker Containers",
+    "courseId": "docker-fundamentals",
+    "type": "terminal"
+  }
+]
