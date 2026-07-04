@@ -1065,8 +1065,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
         <div className={`flex-1 overflow-y-auto flex items-center justify-center p-8 relative ${questTheme ? 'bg-white bg-grid-cyber' : 'bg-white'}`}>
 
 
-          <div className="max-w-[420px] w-full rounded-3xl bg-white text-center relative overflow-hidden shadow-[0_12px_60px_rgba(0,0,0,0.1)] border border-zinc-200/40">
-
+          <div className="w-[460px] h-[460px] rounded-full bg-white text-center relative overflow-hidden shadow-[0_20px_80px_rgba(0,0,0,0.16)] border border-zinc-200/50 flex flex-col shrink-0">
             <AnimatePresence mode="wait">
               {isConnecting ? (
                 <motion.div 
@@ -1074,9 +1073,9 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 1.1 }}
-                  className="w-full max-w-sm mx-auto p-10 flex flex-col items-center justify-center text-center"
+                  className="w-full h-full flex flex-col items-center justify-center text-center p-12 bg-white rounded-full"
                 >
-                  <div className="relative w-28 h-28 mb-8 flex items-center justify-center">
+                  <div className="relative w-24 h-24 mb-6 flex items-center justify-center shrink-0">
                     {/* Pulsing background rings */}
                     <motion.div 
                       className="absolute inset-0 rounded-full bg-brand-blue/5"
@@ -1116,18 +1115,18 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                         transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                         className="bg-white rounded-full p-2.5 shadow-sm border border-zinc-100"
                       >
-                        <TerminalIcon className="w-7 h-7" />
+                        <TerminalIcon className="w-6 h-6" />
                       </motion.div>
                     </div>
                   </div>
 
-                  <h2 className="text-xl font-black mb-2 text-zinc-900 tracking-tight">
+                  <h2 className="text-lg font-black mb-1.5 text-zinc-900 tracking-tight px-6">
                     {questTheme ? `Loading ${questTheme.callsign}...` : 'Connecting to Cloud...'}
                   </h2>
-                  <p className="text-zinc-400 text-sm font-medium mb-8">Spinning up your environment 🚀</p>
+                  <p className="text-zinc-400 text-xs font-medium mb-6">Spinning up your environment 🚀</p>
                   
-                  <div className="bg-blue-50/50 px-5 py-2.5 rounded-full border border-blue-100/50">
-                    <p className="text-brand-blue text-[10px] font-black uppercase tracking-widest animate-pulse">
+                  <div className="bg-blue-50/50 px-5 py-2.5 rounded-full border border-blue-100/50 shrink-0">
+                    <p className="text-brand-blue text-[9px] font-black uppercase tracking-widest animate-pulse">
                       {connectionStatus}
                     </p>
                   </div>
@@ -1139,10 +1138,10 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.4, ease: 'easeOut' }}
-                  className="flex flex-col relative z-10"
+                  className="flex flex-col w-full h-full relative z-10"
                 >
                   {/* Premium Hero gradient header */}
-                  <div className="relative bg-[#0A0A0B] px-8 pt-12 pb-14 overflow-hidden rounded-t-[1.5rem] border-b border-white/5">
+                  <div className="relative bg-[#0A0A0B] px-8 pt-8 pb-4 overflow-hidden h-[38%] flex flex-col items-center justify-center shrink-0 border-b border-white/5">
                     {/* Animated gradient mesh background */}
                     <div className="absolute inset-0 bg-gradient-to-br from-[#0A0A0B] via-[#121214] to-[#0A0A0B]" />
                     
@@ -1171,8 +1170,8 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                     
                     <div className="relative z-10 flex flex-col items-center">
                       <motion.div 
-                        className="text-6xl mb-6 drop-shadow-2xl"
-                        animate={{ y: [0, -6, 0], scale: [1, 1.02, 1] }}
+                        className="text-4xl mb-4 drop-shadow-2xl"
+                        animate={{ y: [0, -4, 0], scale: [1, 1.02, 1] }}
                         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
                       >
                         {questTheme ? questTheme.icon : '💻'}
@@ -1181,7 +1180,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                       {/* Premium Glassmorphic Badge */}
                       <div className="relative group">
                         <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full blur opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
-                        <div className="relative px-4 py-1.5 rounded-full bg-white/5 backdrop-blur-md text-white/90 text-[10px] font-black uppercase tracking-[0.3em] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+                        <div className="relative px-3.5 py-1 rounded-full bg-white/5 backdrop-blur-md text-white/90 text-[8px] font-black uppercase tracking-[0.3em] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
                           {questTheme ? questTheme.label : 'Lab Session'}
                         </div>
                       </div>
@@ -1189,37 +1188,37 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                   </div>
 
                   {/* Body content */}
-                  <div className="px-8 pt-8 pb-10 bg-white rounded-b-[1.5rem]">
-                    <h2 className="text-[26px] text-center font-black mb-3 tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 to-zinc-600 leading-tight">
+                  <div className="px-10 pt-5 pb-8 bg-white flex-1 flex flex-col justify-center items-center">
+                    <h2 className="text-[18px] text-center font-black mb-2 tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 to-zinc-600 leading-tight">
                       {questTheme ? questTheme.callsign : 'Initialize Cloud Sandbox'}
                     </h2>
-                    <p className="text-zinc-500 text-[14px] text-center max-w-[300px] mx-auto mb-8 leading-relaxed font-medium">
+                    <p className="text-zinc-500 text-[11px] text-center max-w-[260px] mx-auto mb-4 leading-relaxed font-medium">
                       {questTheme ? questTheme.briefing : 'This will provision a dedicated container with all required cloud tools and configuration pre-installed for this lab.'}
                     </p>
 
                     {/* Stats row */}
-                    <div className="flex items-center justify-center gap-3 mb-8">
-                      <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-zinc-50/80 border border-zinc-200/50 shadow-sm">
-                        <Target className="w-4 h-4 text-zinc-400" />
-                        <span className="text-zinc-600 text-[12px] font-bold tracking-wide">{lab.steps.length} operations</span>
+                    <div className="flex items-center justify-center gap-2 mb-5 shrink-0">
+                      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-zinc-50/80 border border-zinc-200/50 shadow-sm">
+                        <Target className="w-3.5 h-3.5 text-zinc-400" />
+                        <span className="text-zinc-600 text-[10px] font-bold tracking-wide">{lab.steps.length} operations</span>
                       </div>
                       {lab.xpReward && (
-                        <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200/50 shadow-sm relative overflow-hidden group">
-                          <span className="text-amber-500 text-sm drop-shadow-sm">✦</span>
-                          <span className="text-amber-700 text-[12px] font-black tracking-wide">{lab.xpReward} XP</span>
+                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200/50 shadow-sm relative overflow-hidden group">
+                          <span className="text-amber-500 text-xs drop-shadow-sm">✦</span>
+                          <span className="text-amber-700 text-[10px] font-black tracking-wide">{lab.xpReward} XP</span>
                         </div>
                       )}
-                      <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200/50 shadow-sm">
-                        <span className="text-emerald-500 text-sm drop-shadow-sm">◆</span>
-                        <span className="text-emerald-700 text-[12px] font-black tracking-wide">Guided</span>
+                      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200/50 shadow-sm">
+                        <span className="text-emerald-500 text-xs drop-shadow-sm">◆</span>
+                        <span className="text-emerald-700 text-[10px] font-black tracking-wide">Guided</span>
                       </div>
                     </div>
 
                     {/* Feature pills — non-quest only */}
                     {!questTheme && (
-                      <div className="flex flex-wrap justify-center gap-2 mb-8">
+                      <div className="flex flex-wrap justify-center gap-1.5 mb-5 shrink-0">
                         {['Pre-configured Tools', 'Isolated Environment', 'Real-time Validation'].map((feat) => (
-                          <span key={feat} className="px-3 py-1.5 rounded-full bg-zinc-50 border border-zinc-200/80 text-zinc-500 text-[10px] font-bold tracking-wide shadow-sm">
+                          <span key={feat} className="px-2.5 py-1 rounded-full bg-zinc-50 border border-zinc-200/80 text-zinc-500 text-[9px] font-bold tracking-wide shadow-sm">
                             {feat}
                           </span>
                         ))}
@@ -1229,7 +1228,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                     {/* Premium 3D Button */}
                     <button 
                       onClick={startLabSession}
-                      className="group relative w-full bg-gradient-to-r from-[#00c6ff] to-[#0072ff] text-white py-4 rounded-2xl font-black uppercase tracking-[0.2em] text-[12px] overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_20px_40px_-15px_rgba(0,114,255,0.4)] active:scale-[0.98]"
+                      className="group relative w-full max-w-[280px] bg-gradient-to-r from-[#00c6ff] to-[#0072ff] text-white py-3 rounded-2xl font-black uppercase tracking-[0.2em] text-[10px] overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_15px_30px_-10px_rgba(0,114,255,0.4)] active:scale-[0.98] shrink-0 cursor-pointer"
                     >
                       {/* Inner glow & 3D bevel */}
                       <div className="absolute inset-0 rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_0_rgba(0,0,0,0.1)] pointer-events-none" />
@@ -1237,8 +1236,8 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                       {/* Hover shine sweep */}
                       <div className="absolute inset-0 opacity-0 group-hover:opacity-30 bg-gradient-to-r from-transparent via-white to-transparent -translate-x-full group-hover:animate-shimmer" />
                       
-                      <div className="relative flex items-center justify-center gap-3">
-                        <Play className="w-4 h-4 fill-current drop-shadow-md group-hover:scale-110 transition-transform duration-300" />
+                      <div className="relative flex items-center justify-center gap-2">
+                        <Play className="w-3.5 h-3.5 fill-current drop-shadow-md group-hover:scale-110 transition-transform duration-300" />
                         <span className="drop-shadow-md">{questTheme ? 'Accept Quest' : 'Start Lab Session'}</span>
                       </div>
                     </button>

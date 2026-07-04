@@ -1170,10 +1170,51 @@ export const Terminal: React.FC<TerminalProps> = ({
               output = `ls: cannot open directory '${targetPath}': Permission denied`;
             } else {
               const files = [...fileSystemRef.current[targetPath]];
-              if (args.includes('-a')) {
+              if (args.includes('-a') || args.some(arg => arg.startsWith('-') && arg.includes('a'))) {
                 files.unshift('.', '..');
               }
-              output = files.join('  ');
+              
+              const isLongFormat = args.includes('-l') || args.some(arg => arg.startsWith('-') && arg.includes('l'));
+              const isHumanReadable = args.includes('-h') || args.some(arg => arg.startsWith('-') && arg.includes('h'));
+
+              if (isLongFormat) {
+                const lines = files.map(file => {
+                  if (file === '.' || file === '..') {
+                    const sizeStr = isHumanReadable ? '4.0K' : '4096';
+                    return `drwxr-xr-x  2 user  user  ${sizeStr.padStart(5)} Jul  4 12:00 ${file}`;
+                  }
+                  const fullPath = targetPath === '/' ? `/${file}` : `${targetPath}/${file}`;
+                  const isDir = !!fileSystemRef.current[fullPath];
+                  const perms = isDir ? 'drwxr-xr-x' : '-rw-r--r--';
+                  const links = isDir ? '2' : '1';
+                  
+                  // Mock sizes
+                  let size = 1024;
+                  if (file.endsWith('.md')) size = 1240;
+                  if (file.endsWith('.txt')) size = 220;
+                  if (file.endsWith('.xlsx')) size = 14320;
+                  if (file.endsWith('.log')) size = 5120;
+                  if (isDir) size = 4096;
+
+                  let sizeStr = '';
+                  if (isHumanReadable) {
+                    if (size >= 1024 * 1024) {
+                      sizeStr = (size / (1024 * 1024)).toFixed(1) + 'M';
+                    } else if (size >= 1024) {
+                      sizeStr = (size / 1024).toFixed(1) + 'K';
+                    } else {
+                      sizeStr = size.toString();
+                    }
+                  } else {
+                    sizeStr = size.toString();
+                  }
+
+                  return `${perms}  ${links} user  user  ${sizeStr.padStart(5)} Jul  4 12:00 ${file}`;
+                });
+                output = `total ${isHumanReadable ? '16K' : '16384'}\n` + lines.join('\n');
+              } else {
+                output = files.join('  ');
+              }
             }
           } else {
             output = `ls: cannot access '${pathArg}': No such file or directory`;
