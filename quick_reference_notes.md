@@ -139,9 +139,30 @@ We integrated the **Upgrade to Pro** banner action in [ProjectGrid.tsx](file:///
 
 ---
 
+## 📋 CI Architecture: Webhooks, Runners & Pipelines: 7 Steps Command Breakdown
+
+Below is the technical breakdown of the 7 target commands executed in the lab:
+
+1. **`cd /home/user/actions-runner`**
+   - *Description*: Changes the current working directory to the runner configuration workspace.
+2. **`cat .github/workflows/ci.yml`**
+   - *Description*: Inspects the yaml structure of the repository pipeline workflow definition file.
+3. **`./config.sh --url https://github.com/acme/app --token REG_TOKEN`**
+   - *Description*: Performs connection and security registration handshakes with GitHub repository endpoints.
+4. **`./run.sh`**
+   - *Description*: Starts the active loop thread of the self-hosted runner process to listen for queued tasks.
+5. **`curl -s http://localhost:8080/webhook-receiver`**
+   - *Description*: Tests connection/health parameters of the webhook forwarder API gateway.
+6. **`curl -X POST -H "Content-Type: application/json" -d '{"event":"push","ref":"refs/heads/main"}' http://localhost:8080/webhook-receiver`**
+   - *Description*: Manually dispatches a push notification webhook trigger payload to queue job pipelines.
+7. **`tail -n 15 /var/log/runner.log`**
+   - *Description*: Outputs recent logs from the runner listener to verify that the job build task processed successfully.
+
+---
+
 ## 🤖 Automated Verification Agent
 
-To guarantee that all steps of the **Navigation Drill**, **Advanced Git Lab**, and **Git Hooks Lab** run with zero errors, we built a command verification suite:
+To guarantee that all steps of the **Navigation Drill**, **Advanced Git Lab**, **Git Hooks Lab**, and **CI Architecture Lab** run with zero errors, we built a command verification suite:
 
 ### Execution Command:
 ```bash

@@ -47,6 +47,17 @@ const staticProjects: Project[] = [
     createdAt: new Date().toISOString()
   },
   {
+    id: 'ci-architecture-lab',
+    title: 'CI Architecture: Webhooks, Runners & Pipelines',
+    description: 'Master continuous integration architecture: inspect pipeline workflow definitions, register self-hosted runners, fire Webhook triggers, and trace runner execution logs.',
+    category: 'DevOps',
+    difficulty: 'Advanced',
+    duration: '1-2 hours',
+    tags: ['CI/CD', 'DevOps', 'GitHub Actions', 'Webhooks'],
+    image: 'https://images.unsplash.com/photo-1618401471353-b98aedd07871?q=80&w=800&auto=format&fit=crop',
+    createdAt: new Date().toISOString()
+  },
+  {
     id: 'esp-intro',
     title: 'Introduction to Security Awareness',
     description: 'Learn to identify business threat vectors, understand social engineering traps, and reduce enterprise risks.',

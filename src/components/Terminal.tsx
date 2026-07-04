@@ -145,6 +145,24 @@ const simulateLabCommand = (cmd: string, args: string[]): string | null => {
     return `Running pre-commit hook...\n✔ Formatting check passed\n✖ Linting check failed (ESLint errors in auth.js)`;
   }
 
+  if (base && (base.includes('config.sh') || base.endsWith('config.sh'))) {
+    return '✔ Runner successfully registered!\nRunner Name: self-hosted-runner-01\nLabels: [self-hosted, linux, x64]';
+  }
+
+  if (base && (base.includes('run.sh') || base.endsWith('run.sh'))) {
+    return '√ Connected to GitHub\n\n2026-07-04 17:52:00 Z: Listening for Jobs...';
+  }
+
+  if (base === 'curl') {
+    const isWebhook = args.some(a => a.includes('webhook-receiver'));
+    if (isWebhook) {
+      if (args.includes('POST') || args.includes('-d')) {
+        return '{"status":"success","message":"Webhook received. Job queued: build-and-test"}';
+      }
+      return '{"receiver":"GitHub Webhook Server","status":"ready","endpoints":["/webhook-receiver"]}';
+    }
+  }
+
   // Helper: derive a Kubernetes resource kind+name from a YAML filename.
   const inferKindFromFilename = (file: string): { kind: string; name: string } => {
     const f = file.toLowerCase().replace(/\.ya?ml$/, '').replace(/^.*\//, '');

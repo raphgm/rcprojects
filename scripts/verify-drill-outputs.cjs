@@ -46,8 +46,11 @@ const fileSystem = {
   '/var/www': ['html'],
   '/var/www/html': ['index.html'],
   '/home': ['user'],
-  '/home/user': ['.bashrc', '.profile', '.bash_logout', 'project'],
+  '/home/user': ['.bashrc', '.profile', '.bash_logout', 'project', 'actions-runner'],
   '/home/user/project': ['.git', 'index.js', 'package.json'],
+  '/home/user/actions-runner': ['config.sh', 'run.sh', '.github'],
+  '/home/user/actions-runner/.github': ['workflows'],
+  '/home/user/actions-runner/.github/workflows': ['ci.yml'],
   '/home/user/project/.git': ['hooks', 'HEAD', 'config'],
   '/home/user/project/.git/hooks': ['applypatch-msg.sample', 'commit-msg.sample', 'pre-commit.sample'],
   '/bin': ['bash', 'sh', 'ls', 'cd', 'cat', 'pwd', 'grep', 'egrep', 'fgrep', 'tail', 'head', 'wc', 'clear', 'history', 'file', 'stat', 'echo', 'mkdir', 'rm', 'tree'],
@@ -73,7 +76,9 @@ const virtualFiles = {
   '/var/log/syslog': 'Jul  4 08:00:01 ubuntu-prod-server CRON[1234]: (root) CMD ( /usr/local/bin/backup.sh)\nJul  4 08:05:01 ubuntu-prod-server systemd[1]: Started Session 42 of user student.\nJul  4 08:06:12 ubuntu-prod-server sshd[1245]: pam_unix(sshd:session): session opened for user student by (uid=0)\nJul  4 08:06:13 ubuntu-prod-server systemd-logind[789]: New session 43 of user student.\nJul  4 08:10:00 ubuntu-prod-server NetworkManager[654]: <info>  [1688461800.1234] dhcp4 (eth0): state changed bound -> bound\nJul  4 08:12:01 ubuntu-prod-server CRON[1301]: (root) CMD ( /usr/local/bin/healthcheck.sh)\nJul  4 08:15:30 ubuntu-prod-server dockerd[890]: time="2026-07-04T08:15:30.000000000Z" level=info msg="Container started"\nJul  4 08:15:35 ubuntu-prod-server webapp[910]: [ERROR] Database connection failed: connection timeout\nJul  4 08:16:22 ubuntu-prod-server webapp[910]: [ERROR] Failed to bind to port 8080: Address already in use\nJul  4 08:20:00 ubuntu-prod-server kernel: [ 1234.567890] eth0: link up, 1000Mbps, full-duplex\nJul  4 08:22:15 ubuntu-prod-server systemd[1]: webapp.service: Succeeded.\nJul  4 08:23:00 ubuntu-prod-server kernel: [ 1234.999999] firewall: Blocked incoming TCP connection from 203.0.113.42:80\nJul  4 08:42:01 ubuntu-prod-server CRON[1234]: (root) CMD (run-parts /etc/cron.hourly)\nJul  4 08:45:12 ubuntu-prod-server kernel: [  123.456] Firewall blocked incoming request from 192.168.1.100\n',
   '/etc/services': 'tcpmux          1/tcp                           # TCP port service multiplexer\necho            7/tcp\necho            7/udp\ndiscard         9/tcp           sink null\ndiscard         9/udp           sink null\nsystat          11/tcp          users\ndaytime         13/tcp\ndaytime         13/udp\nqotd            17/tcp          quote\nmsp             18/tcp          message         # message send protocol\nmsp             18/udp          message         # message send protocol\nchargen         19/tcp          ttytst source\nchargen         19/udp          ttytst source\nftp-data        20/tcp\nftp             21/tcp\nfsp             21/udp          fspd\n',
   '/home/user/.bashrc': '# ~/.bashrc: executed by bash(1) for non-login shells.\n# export PATH=$PATH:/usr/local/bin\n',
-  '/home/user/.profile': '# ~/.profile: executed by the command interpreter for login shells.\n'
+  '/home/user/.profile': '# ~/.profile: executed by the command interpreter for login shells.\n',
+  '/home/user/actions-runner/.github/workflows/ci.yml': 'name: CI Pipeline\non:\n  push:\n    branches: [ main ]\n\njobs:\n  build-and-test:\n    runs-on: self-hosted\n    steps:\n    - uses: actions/checkout@v4\n    - name: Run Tests\n      run: npm run test',
+  '/var/log/runner.log': "Jul  4 17:52:10 Z: Job 'build-and-test' received\nJul  4 17:52:11 Z: Running step 'uses: actions/checkout@v4'\nJul  4 17:52:12 Z: Running step 'Run Tests'\nJul  4 17:52:13 Z: \nJul  4 17:52:13 Z: > acme-app@1.0.0 test\nJul  4 17:52:13 Z: > jest\nJul  4 17:52:13 Z: \nJul  4 17:52:14 Z: PASS tests/auth.test.js (1.24s)\nJul  4 17:52:14 Z: PASS tests/api.test.js (0.95s)\nJul  4 17:52:14 Z: \nJul  4 17:52:14 Z: Test Suites: 2 passed, 2 total\nJul  4 17:52:14 Z: Tests:       24 passed, 24 total\nJul  4 17:52:14 Z: Snapshots:   0 total\nJul  4 17:52:14 Z: Time:        2.35s\nJul  4 17:52:15 Z: Job 'build-and-test' completed with status: SUCCESS"
 };
 
 const updateCurrentDir = (newDir) => {
@@ -532,6 +537,21 @@ Change: 2026-07-04 08:00:00.000000000 +0000
     default:
       if (baseCmd.includes('pre-commit')) {
         output = `Running pre-commit hook...\n✔ Formatting check passed\n✖ Linting check failed (ESLint errors in auth.js)`;
+      } else if (baseCmd.includes('config.sh')) {
+        output = '✔ Runner successfully registered!\nRunner Name: self-hosted-runner-01\nLabels: [self-hosted, linux, x64]';
+      } else if (baseCmd.includes('run.sh')) {
+        output = '√ Connected to GitHub\n\n2026-07-04 17:52:00 Z: Listening for Jobs...';
+      } else if (baseCmd === 'curl') {
+        const isWebhook = args.some(a => a.includes('webhook-receiver'));
+        if (isWebhook) {
+          if (args.includes('POST') || args.includes('-d')) {
+            output = '{"status":"success","message":"Webhook received. Job queued: build-and-test"}';
+          } else {
+            output = '{"receiver":"GitHub Webhook Server","status":"ready","endpoints":["/webhook-receiver"]}';
+          }
+        } else {
+          output = 'Connected to endpoint successfully';
+        }
       } else if (subCmd.includes('du -h') || subCmd.includes('find /var/log')) {
         output = '4.2M\t/var/log/syslog\n1.1M\t/var/log/apache2/access.log\n220K\t/var/log/apache2/error.log\n120K\t/var/log/nginx/access.log\n45K\t/var/log/nginx/error.log';
       } else {
@@ -630,7 +650,8 @@ const main = async () => {
   const files = [
     { name: 'Navigation Drill', path: path.join(__dirname, '../src/data/linuxNavigationDrill.ts') },
     { name: 'Advanced Git Lab', path: path.join(__dirname, '../src/data/gitAdvancedLab.ts') },
-    { name: 'Git Hooks & Pre-commit Automation', path: path.join(__dirname, '../src/data/gitHooksLab.ts') }
+    { name: 'Git Hooks & Pre-commit Automation', path: path.join(__dirname, '../src/data/gitHooksLab.ts') },
+    { name: 'CI Architecture: Webhooks, Runners & Pipelines', path: path.join(__dirname, '../src/data/ciArchitectureLab.ts') }
   ];
   
   let failed = false;

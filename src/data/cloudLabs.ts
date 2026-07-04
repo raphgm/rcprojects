@@ -34,11 +34,13 @@ import { devopsCourseLabs } from './devopsCourseLabs';
 import { linuxNavigationDrill } from './linuxNavigationDrill';
 import { gitAdvancedLab } from './gitAdvancedLab';
 import { gitHooksLab } from './gitHooksLab';
+import { ciArchitectureLab } from './ciArchitectureLab';
 
 const linuxLabs: LabContent[] = [
   linuxNavigationDrill,
   gitAdvancedLab,
   gitHooksLab,
+  ciArchitectureLab,
   {
     projectId: 'cloud-devops-foundation',
     environment: 'linux',
