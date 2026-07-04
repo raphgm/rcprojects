@@ -1029,10 +1029,11 @@ export const Terminal: React.FC<TerminalProps> = ({
     // cat <<EOF > file  AND  cat > file <<EOF
     if (cmd.includes('\n')) {
       const heredocMatch =
-        cmd.match(/^([\s\S]*?)cat\s+<<\s*['"]?EOF['"]?\s*>\s*([^\s\n]+)\n([\s\S]*?)\n['"]?EOF['"]?\s*\n?([\s\S]*)$/) ||
-        cmd.match(/^([\s\S]*?)cat\s+>\s+([^\s\n]+)\s+<<\s*['"]?EOF['"]?\n([\s\S]*?)\n['"]?EOF['"]?\s*\n?([\s\S]*)$/);
+        cmd.match(/^([\s\S]*?)cat\s+<<\s*['"]?EOF['"]?\s*(>>|>)\s*([^\s\n]+)\n([\s\S]*?)\n['"]?EOF['"]?\s*\n?([\s\S]*)$/) ||
+        cmd.match(/^([\s\S]*?)cat\s+(>>|>)\s+([^\s\n]+)\s+<<\s*['"]?EOF['"]?\n([\s\S]*?)\n['"]?EOF['"]?\s*\n?([\s\S]*)$/);
       if (heredocMatch) {
-        const [, before, fileName, fileContent, after] = heredocMatch;
+        const [, before, redirectOp, fileName, fileContent, after] = heredocMatch;
+        const isAppend = redirectOp === '>>';
         setIsExecuting(true);
         await new Promise(resolve => setTimeout(resolve, 400));
         const lines = fileContent.split('\n');
@@ -1053,7 +1054,9 @@ export const Terminal: React.FC<TerminalProps> = ({
           if (!fileSystemRef.current[parentDir].includes(baseName)) {
             updateFileSystem({ ...fileSystemRef.current, [parentDir]: [...(fileSystemRef.current[parentDir] || []), baseName] });
           }
-          updateVirtualFiles({ ...virtualFilesRef.current, [resolvedPath]: fileContent });
+          const existingContent = virtualFilesRef.current[resolvedPath] ?? '';
+          const newContent = isAppend ? (existingContent ? `${existingContent}\n${fileContent}` : fileContent) : fileContent;
+          updateVirtualFiles({ ...virtualFilesRef.current, [resolvedPath]: newContent });
         }
         const remaining = [before, after].map(s => s.trim()).filter(Boolean).join('\n');
         if (remaining) {
