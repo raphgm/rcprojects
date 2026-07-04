@@ -4,7 +4,7 @@ export const linuxNavigationDrill: LabContent = {
   projectId: 'linux-navigation-drill',
   environment: 'linux',
   description: 'Your mission is to explore the Linux filesystem, locate important directories, inspect files, search logs, and follow live log updates just as a real Linux administrator would.',
-  objective: 'Complete 12 story-driven missions to become a Linux Filesystem Detective at Acme Retail.',
+  objective: 'Complete 14 story-driven missions to become a Linux Filesystem Detective at Acme Retail.',
   missionNumber: 1,
   totalMissions: 1,
   xpReward: 500,
@@ -24,10 +24,10 @@ export const linuxNavigationDrill: LabContent = {
       summary: "It displays your current location within the Linux filesystem.",
       whyNeeded: "Before running destructive commands, administrators first execute pwd to verify they are in the intended directory.",
       commands: [
-        { text: "pwd", explanation: "It displays your current location within the Linux filesystem." }
+        { text: "pwd", explanation: "Prints the absolute path of your current working directory." }
       ],
       expectedOutput: "/home/student",
-      hint: "Hint: Type pwd (print working directory) and press Enter to see exactly where you are on the server.",
+      hint: "Type pwd (print working directory) and press Enter to see exactly where you are on the server.",
       command: "pwd"
     },
     {
@@ -97,6 +97,32 @@ export const linuxNavigationDrill: LabContent = {
     },
     {
       id: 'nav-drill-6',
+      title: "Find largest files in log directory",
+      instruction: "Run the following command to complete Mission 1.",
+      summary: "Finds and sorts the top 5 largest files under the /var/log directory.",
+      whyNeeded: "Administrators use this command when a server is running out of disk space to quickly find which log files are taking up the most room.",
+      commands: [
+        { text: "sudo find /var/log -type f -exec du -h {} + 2>/dev/null | sort -rh | head -5", explanation: "Finds all files in /var/log, gets their sizes, sorts them largest first, and shows the top 5." }
+      ],
+      expectedOutput: "4.2M\t/var/log/syslog\n1.1M\t/var/log/apache2/access.log\n220K\t/var/log/apache2/error.log\n120K\t/var/log/nginx/access.log\n45K\t/var/log/nginx/error.log",
+      hint: "Type the full find command with du, sort, and head options to locate the top 5 largest log files.",
+      command: "sudo find /var/log -type f -exec du -h {} + 2>/dev/null | sort -rh | head -5"
+    },
+    {
+      id: 'nav-drill-7',
+      title: "Tail log file live",
+      instruction: "Run the following command to complete Mission 1.",
+      summary: "Tails the system log live, updating with new lines automatically.",
+      whyNeeded: "This is crucial for watching application events, debugging errors, or monitoring incoming connection attempts in real time.",
+      commands: [
+        { text: "tail -n 50 -f /var/log/syslog", explanation: "Shows the last 50 lines of the system log and keeps the file open to print any new lines." }
+      ],
+      expectedOutput: "Jul  4 08:22:15 ubuntu-prod-server systemd[1]: webapp.service: Succeeded.\nJul  4 08:23:00 ubuntu-prod-server kernel: [ 1234.999999] firewall: Blocked incoming TCP connection from 203.0.113.42:80\nWaiting for connections...\n(Live updating...)",
+      hint: "Type tail with -n 50 and -f flags followed by /var/log/syslog to follow the log live.",
+      command: "tail -n 50 -f /var/log/syslog"
+    },
+    {
+      id: 'nav-drill-8',
       title: "Change Directory (Absolute)",
       instruction: "Run the following command to complete Mission 2.",
       summary: "Navigates into the specified directory using an absolute path.",
@@ -108,7 +134,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "cd /etc"
     },
     {
-      id: 'nav-drill-7',
+      id: 'nav-drill-9',
       title: "Move up one level",
       instruction: "Run the following command to complete Mission 2.",
       summary: "Moves your current location to the parent directory.",
@@ -120,7 +146,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "cd .."
     },
     {
-      id: 'nav-drill-8',
+      id: 'nav-drill-10',
       title: "Return to Home",
       instruction: "Run the following command to complete Mission 2.",
       summary: "Teleports you back to your user's home directory.",
@@ -132,7 +158,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "cd ~"
     },
     {
-      id: 'nav-drill-9',
+      id: 'nav-drill-11',
       title: "Return to previous directory",
       instruction: "Run the following command to complete Mission 2.",
       summary: "Swaps back to the directory you were in just before this one.",
@@ -145,7 +171,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "cd -"
     },
     {
-      id: 'nav-drill-10',
+      id: 'nav-drill-12',
       title: "Clear terminal screen",
       instruction: "Run the following command to complete Mission 3.",
       summary: "Clears the terminal output to give you a clean slate.",
@@ -157,7 +183,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "clear"
     },
     {
-      id: 'nav-drill-11',
+      id: 'nav-drill-13',
       title: "View command history",
       instruction: "Run the following command to complete Mission 3.",
       summary: "Shows a list of the commands you have typed previously.",
@@ -165,12 +191,12 @@ export const linuxNavigationDrill: LabContent = {
       commands: [
         { text: "history", explanation: "Shows a list of the commands you have typed previously." }
       ],
-      expectedOutput: "  1  pwd\n  2  ls\n  3  ls -l\n  4  ls -lh\n  5  ls -la\n  6  tree\n  7  cd /etc\n  8  cd ..\n  9  cd ~\n 10  cd -\n 11  clear\n 12  history",
+      expectedOutput: "  1  pwd\n  2  ls\n  3  ls -l\n  4  ls -lh\n  5  ls -la\n  6  tree\n  7  sudo find /var/log -type f -exec du -h {} + 2>/dev/null | sort -rh | head -5\n  8  tail -n 50 -f /var/log/syslog\n  9  cd /etc\n 10  cd ..\n 11  cd ~\n 12  cd -\n 13  clear\n 14  history",
       hint: "Type history to view the log of all commands you've executed in this session.",
       command: "history"
     },
     {
-      id: 'nav-drill-12',
+      id: 'nav-drill-14',
       title: "Determine file type",
       instruction: "Run the following command to complete Mission 3.",
       summary: "Analyzes a file and tells you what kind of data it contains.",
@@ -183,7 +209,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "file /bin/bash"
     },
     {
-      id: 'nav-drill-13',
+      id: 'nav-drill-15',
       title: "View file status",
       instruction: "Run the following command to complete Mission 3.",
       summary: "Shows detailed information about a file, including exactly when it was last accessed or modified.",
@@ -196,7 +222,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "stat /etc/passwd"
     },
     {
-      id: 'nav-drill-14',
+      id: 'nav-drill-16',
       title: "Concatenate and print",
       instruction: "Run the following command to complete Mission 4.",
       summary: "Reads the entire contents of a file and prints it to the screen.",
@@ -209,7 +235,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "cat /etc/hostname"
     },
     {
-      id: 'nav-drill-15',
+      id: 'nav-drill-17',
       title: "Read files interactively",
       instruction: "Run the following command to complete Mission 4.",
       summary: "Opens a file in an interactive pager.",
@@ -222,7 +248,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "less /etc/services"
     },
     {
-      id: 'nav-drill-16',
+      id: 'nav-drill-18',
       title: "View top of file",
       instruction: "Run the following command to complete Mission 4.",
       summary: "Prints the first few lines of a file.",
@@ -235,7 +261,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "head -n 5 /etc/passwd"
     },
     {
-      id: 'nav-drill-17',
+      id: 'nav-drill-19',
       title: "View bottom of file",
       instruction: "Run the following command to complete Mission 5.",
       summary: "Prints the last 10 lines of a file by default.",
@@ -248,7 +274,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "tail /var/log/syslog"
     },
     {
-      id: 'nav-drill-18',
+      id: 'nav-drill-20',
       title: "Follow logs",
       instruction: "Run the following command to complete Mission 5.",
       summary: "Streams the end of the file live to your terminal.",
@@ -261,7 +287,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "tail -f /var/log/syslog"
     },
     {
-      id: 'nav-drill-19',
+      id: 'nav-drill-21',
       title: "Search for patterns",
       instruction: "Run the following command to complete Mission 6.",
       summary: "Scans the file and prints lines containing the exact text.",
@@ -274,7 +300,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "grep 'ERROR' /var/log/syslog"
     },
     {
-      id: 'nav-drill-20',
+      id: 'nav-drill-22',
       title: "Case insensitive search",
       instruction: "Run the following command to complete Mission 6.",
       summary: "Searches for the text regardless of uppercase or lowercase.",
@@ -287,7 +313,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "grep -i 'error' /var/log/syslog"
     },
     {
-      id: 'nav-drill-21',
+      id: 'nav-drill-23',
       title: "Show line numbers",
       instruction: "Run the following command to complete Mission 6.",
       summary: "Searches and prepends the exact line number where the match was found.",
@@ -300,7 +326,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "grep -n 'ERROR' /var/log/syslog"
     },
     {
-      id: 'nav-drill-22',
+      id: 'nav-drill-24',
       title: "Word count",
       instruction: "Run the following command to complete Mission 7.",
       summary: "Counts the lines, words, and characters in a file.",
@@ -313,7 +339,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "wc /etc/passwd"
     },
     {
-      id: 'nav-drill-23',
+      id: 'nav-drill-25',
       title: "Print text",
       instruction: "Run the following command to complete Mission 8.",
       summary: "Prints whatever text you give it back to the terminal.",
@@ -326,7 +352,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "echo 'Hello World'"
     },
     {
-      id: 'nav-drill-24',
+      id: 'nav-drill-26',
       title: "Redirect to file",
       instruction: "Run the following command to complete Mission 8.",
       summary: "Takes the output of a command and writes it into a file, overwriting existing content.",
@@ -338,7 +364,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "echo 'Investigation started' > report.txt"
     },
     {
-      id: 'nav-drill-25',
+      id: 'nav-drill-27',
       title: "Append to file",
       instruction: "Run the following command to complete Mission 8.",
       summary: "Adds the output to the bottom of the file safely.",
@@ -350,7 +376,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "echo 'Found timeout error' >> report.txt"
     },
     {
-      id: 'nav-drill-26',
+      id: 'nav-drill-28',
       title: "Pipe commands",
       instruction: "Run the following command to complete Mission 9.",
       summary: "Takes the output of the left command and feeds it as input to the right command.",
@@ -363,7 +389,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "ls -la | wc -l"
     },
     {
-      id: 'nav-drill-27',
+      id: 'nav-drill-29',
       title: "Logical AND",
       instruction: "Run the following command to complete Mission 10.",
       summary: "Runs the second command ONLY if the first command succeeds without errors.",
@@ -375,7 +401,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "mkdir backup && cd backup"
     },
     {
-      id: 'nav-drill-28',
+      id: 'nav-drill-30',
       title: "Logical OR",
       instruction: "Run the following command to complete Mission 10.",
       summary: "Runs the second command ONLY if the first command FAILS.",
@@ -388,7 +414,7 @@ export const linuxNavigationDrill: LabContent = {
       command: "cd /fake-dir || echo 'Directory missing!'"
     },
     {
-      id: 'nav-drill-29',
+      id: 'nav-drill-31',
       title: "Sequential execution",
       instruction: "Run the following command to complete Mission 10.",
       summary: "Runs the commands one after another, regardless of if the first one fails or succeeds.",

@@ -680,6 +680,14 @@ export const Terminal: React.FC<TerminalProps> = ({
     '/var/log/apache2/access.log': '10.0.0.1 - - [02/Jul/2026:10:00:01 +0000] "GET / HTTP/1.1" 200 512 "-" "curl/7.68.0"',
     '/var/log/apache2/error.log': '[Wed Jul 02 10:00:00.000000 2026] [notice] Apache/2.4.52 (Ubuntu) configured -- resuming normal operations',
     '/var/www/html/index.html': '<html><body>Welcome to Cloud Labs</body></html>',
+    '/etc/passwd': 'root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nbin:x:2:2:bin:/bin:/usr/sbin/nologin\nsys:x:3:3:sys:/dev:/usr/sbin/nologin\nsync:x:4:65534:sync:/bin:/bin/sync\nuser:x:1000:1000:user:/home/user:/bin/bash\n',
+    '/etc/hostname': 'ubuntu-prod-server\n',
+    '/etc/hosts': '127.0.0.1\tlocalhost\n127.0.1.1\tubuntu-prod-server\n\n# The following lines are desirable for IPv6 capable hosts\n::1\t\tlocalhost ip6-localhost ip6-loopback\nff02::1\t\tip6-allnodes\nff02::2\t\tip6-allrouters\n',
+    '/var/log/syslog': 'Jul  4 08:00:01 ubuntu-prod-server CRON[1234]: (root) CMD ( /usr/local/bin/backup.sh)\nJul  4 08:05:01 ubuntu-prod-server systemd[1]: Started Session 42 of user student.\nJul  4 08:06:12 ubuntu-prod-server sshd[1245]: Accepted publickey for student from 192.168.1.50 port 54321 ssh2\nJul  4 08:06:12 ubuntu-prod-server sshd[1245]: pam_unix(sshd:session): session opened for user student by (uid=0)\nJul  4 08:06:13 ubuntu-prod-server systemd-logind[789]: New session 43 of user student.\nJul  4 08:10:00 ubuntu-prod-server NetworkManager[654]: <info>  [1688461800.1234] dhcp4 (eth0): state changed bound -> bound\nJul  4 08:12:01 ubuntu-prod-server CRON[1301]: (root) CMD ( /usr/local/bin/healthcheck.sh)\nJul  4 08:15:30 ubuntu-prod-server dockerd[890]: time="2026-07-04T08:15:30.000000000Z" level=info msg="Container started"\nJul  4 08:20:00 ubuntu-prod-server kernel: [ 1234.567890] eth0: link up, 1000Mbps, full-duplex\nJul  4 08:22:15 ubuntu-prod-server systemd[1]: webapp.service: Succeeded.\nJul  4 08:23:00 ubuntu-prod-server kernel: [ 1234.999999] firewall: Blocked incoming TCP connection from 203.0.113.42:80\nJul  4 08:42:01 ubuntu-prod-server CRON[1234]: (root) CMD (run-parts /etc/cron.hourly)\nJul  4 08:45:12 ubuntu-prod-server kernel: [  123.456] Firewall blocked incoming request from 192.168.1.100\n',
+    '/etc/services': 'tcpmux          1/tcp                           # TCP port service multiplexer\necho            7/tcp\necho            7/udp\ndiscard         9/tcp           sink null\ndiscard         9/udp           sink null\nsystat          11/tcp          users\ndaytime         13/tcp\ndaytime         13/udp\nqotd            17/tcp          quote\nmsp             18/tcp          message         # message send protocol\nmsp             18/udp          message         # message send protocol\nchargen         19/tcp          ttytst source\nchargen         19/udp          ttytst source\nftp-data        20/tcp\nftp             21/tcp\nfsp             21/udp          fspd\n',
+    '/home/user/.bashrc': '# ~/.bashrc: executed by bash(1) for non-login shells.\n# export PATH=$PATH:/usr/local/bin\n',
+    '/home/user/.profile': '# ~/.profile: executed by the command interpreter for login shells.\n',
+    '/home/user/.bash_logout': '# ~/.bash_logout: executed by bash(1) when login shell exits.\n',
   });
   const [isWaitingForPassword, setIsWaitingForPassword] = useState(false);
   const [pendingCommand, setPendingCommand] = useState<string | null>(null);
@@ -708,7 +716,7 @@ export const Terminal: React.FC<TerminalProps> = ({
     '/etc/ssl/certs': ['ca-certificates.crt'],
     '/etc/ssl/private': [],
     '/home': ['user'],
-    '/home/user': ['Documents', 'Downloads', 'README.md', 'projects'],
+    '/home/user': ['.bashrc', '.profile', '.bash_logout', 'Documents', 'Downloads', 'README.md', 'projects'],
     '/home/user/Documents': ['notes.txt', 'budget.xlsx'],
     '/home/user/Downloads': ['installer.sh'],
     '/home/user/projects': ['cloud-app', 'devops-scripts'],
@@ -722,6 +730,7 @@ export const Terminal: React.FC<TerminalProps> = ({
   });
   const fileSystemRef = useRef(fileSystem);
   const currentDirRef = useRef(currentDir);
+  const prevDirRef = useRef('/home/user');
   const virtualFilesRef = useRef(virtualFiles);
   const pendingCmdIndexRef = useRef<number | undefined>(undefined);
 
@@ -743,6 +752,7 @@ export const Terminal: React.FC<TerminalProps> = ({
   };
 
   const updateCurrentDir = (newDir: string) => {
+    prevDirRef.current = currentDirRef.current;
     currentDirRef.current = newDir;
     setCurrentDir(newDir);
   };
@@ -1144,6 +1154,34 @@ export const Terminal: React.FC<TerminalProps> = ({
       
       // Check for built-in commands first
       switch (baseCmd) {
+        case 'tree': {
+          const startDir = currentDirRef.current;
+          const buildTree = (dir: string, prefix: string = ''): string[] => {
+            const contents = fileSystemRef.current[dir] || [];
+            const result: string[] = [];
+            
+            // Filter out hidden files unless -a is specified
+            const showAll = args.includes('-a') || args.some(arg => arg.startsWith('-') && arg.includes('a'));
+            const visibleItems = showAll ? contents : contents.filter(item => !item.startsWith('.'));
+
+            visibleItems.forEach((item, index) => {
+              const isLast = index === visibleItems.length - 1;
+              const connector = isLast ? '└── ' : '├── ';
+              result.push(`${prefix}${connector}${item}`);
+              
+              const itemPath = dir === '/' ? `/${item}` : `${dir}/${item}`;
+              if (fileSystemRef.current[itemPath]) {
+                const newPrefix = prefix + (isLast ? '    ' : '│   ');
+                result.push(...buildTree(itemPath, newPrefix));
+              }
+            });
+            return result;
+          };
+
+          const treeLines = buildTree(startDir);
+          output = startDir + '\n' + treeLines.join('\n');
+          break;
+        }
         case 'ls': {
           let targetPath = currentDirRef.current;
           const pathArg = args.find(a => !a.startsWith('-') && a !== baseCmd);
@@ -1218,6 +1256,36 @@ export const Terminal: React.FC<TerminalProps> = ({
             }
           } else {
             output = `ls: cannot access '${pathArg}': No such file or directory`;
+          }
+          break;
+        }
+        case 'find': {
+          if (cmd.includes('/var/log')) {
+            output = '4.2M\t/var/log/syslog\n1.1M\t/var/log/apache2/access.log\n220K\t/var/log/apache2/error.log\n120K\t/var/log/nginx/access.log\n45K\t/var/log/nginx/error.log';
+          } else {
+            output = 'Usage: find [-H] [-L] [-P] [-Olevel] [-D help] [path...] [expression]';
+          }
+          break;
+        }
+        case 'tail': {
+          const pathArg = args.find(a => !a.startsWith('-') && a !== baseCmd);
+          if (pathArg) {
+            const resolvedPath = pathArg.startsWith('/') ? pathArg : (currentDirRef.current === '/' ? `/${pathArg}` : `${currentDirRef.current}/${pathArg}`);
+            const content = virtualFilesRef.current[resolvedPath];
+            if (content !== undefined) {
+              const lines = content.split('\n').filter(Boolean);
+              const countArgIdx = args.findIndex(a => a === '-n');
+              const count = countArgIdx >= 0 ? parseInt(args[countArgIdx + 1], 10) || 10 : 10;
+              output = lines.slice(-count).join('\n');
+              
+              if (args.includes('-f') || args.some(arg => arg.startsWith('-') && arg.includes('f'))) {
+                output += '\n\n[FOLLOWING LOG ACTIVE - Press Ctrl+C to exit]\n';
+              }
+            } else {
+              output = `tail: cannot open '${pathArg}' for reading: No such file or directory`;
+            }
+          } else {
+            output = 'tail: missing file operand';
           }
           break;
         }
