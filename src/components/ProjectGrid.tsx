@@ -88,7 +88,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ onStartLab, completedL
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
-        {filteredProjects.map((project) => (
+        {filteredProjects.slice(0, 11).map((project) => (
           <ProjectCard 
             key={project.id} 
             project={project} 
@@ -97,6 +97,19 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ onStartLab, completedL
             onStart={() => onStartLab(project.id, project.title)} 
           />
         ))}
+        
+        {filteredProjects.length > 11 && (
+          <div className="bg-[#0052cc] rounded-2xl p-8 flex flex-col items-center justify-center text-center shadow-sm relative overflow-hidden group">
+            <h3 className="text-white text-2xl font-bold mb-4 z-10">Want more challenges?</h3>
+            <p className="text-white/90 text-sm mb-8 z-10 font-medium leading-relaxed">
+              We release new projects every Tuesday<br/>for Pro members.
+            </p>
+            <button className="bg-white text-[#0052cc] text-sm font-bold py-3 px-6 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all z-10">
+              Upgrade to Pro
+            </button>
+            <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-0 pointer-events-none" />
+          </div>
+        )}
       </div>
 
       {filteredProjects.length === 0 && (
