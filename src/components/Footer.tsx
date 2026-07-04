@@ -37,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-16 mb-24">
           <div className="lg:col-span-2">
             <div className="flex items-center gap-1 mb-8">
-              <div className="bg-zinc-900 w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-zinc-900/20 relative">
+              <div className="bg-zinc-900 w-10 h-10 rounded-full flex items-center justify-center shadow-lg shadow-zinc-900/20 relative">
                 <Sparkle className="absolute -top-2 -left-2 w-5 h-5 text-brand-blue fill-brand-blue" />
                 <span className="text-white font-black text-xl">R</span>
               </div>

@@ -20,7 +20,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
             className="flex items-center gap-1 cursor-pointer shrink-0"
             onClick={() => onTabChange('projects')}
           >
-            <div className="bg-zinc-900 w-9 h-9 rounded-lg flex items-center justify-center relative">
+            <div className="bg-zinc-900 w-9 h-9 rounded-full flex items-center justify-center relative">
               <Sparkle className="absolute -top-1.5 -left-1.5 w-4 h-4 text-brand-blue fill-brand-blue" />
               <span className="text-white font-black text-xl">R</span>
             </div>
