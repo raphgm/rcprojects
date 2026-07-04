@@ -642,7 +642,32 @@ interface TerminalProps {
   onCommandFix?: (stepId: string, cmdIndex: number, correctedCmd: string) => void;
 }
 
-const SESSION_API = import.meta.env.VITE_SESSION_API_URL ?? 'ws://localhost:3001';
+const tokenizeCommand = (cmd: string): string[] => {
+  const tokens: string[] = [];
+  let currentToken = '';
+  let inDoubleQuote = false;
+  let inSingleQuote = false;
+  
+  for (let i = 0; i < cmd.length; i++) {
+    const char = cmd[i];
+    if (char === '"' && !inSingleQuote) {
+      inDoubleQuote = !inDoubleQuote;
+    } else if (char === "'" && !inDoubleQuote) {
+      inSingleQuote = !inSingleQuote;
+    } else if (char === ' ' && !inDoubleQuote && !inSingleQuote) {
+      if (currentToken) {
+        tokens.push(currentToken);
+        currentToken = '';
+      }
+    } else {
+      currentToken += char;
+    }
+  }
+  if (currentToken) {
+    tokens.push(currentToken);
+  }
+  return tokens;
+};
 
 export const Terminal: React.FC<TerminalProps> = ({
   initialMessage = 'Welcome to the Realcloud Sandbox!',
@@ -668,6 +693,150 @@ export const Terminal: React.FC<TerminalProps> = ({
   onCommandFix,
 }) => {
   const [history, setHistory] = useState<string[]>([]);
+  const commandHistoryRef = useRef<string[]>([]);
+  
+  const runMockCommandAndGetOutput = async (subCmd: string, pipeInput: string): Promise<string> => {
+    const args = tokenizeCommand(subCmd);
+    const baseCmd = args[0] ? args[0].toLowerCase() : '';
+    let output = '';
+    
+    switch (baseCmd) {
+      case 'ls': {
+        const path = currentDirRef.current;
+        let files = [...(fileSystemRef.current[path] || [])];
+        const isLong = args.includes('-l') || args.some(arg => arg.startsWith('-') && arg.includes('l'));
+        const isAll = args.includes('-a') || args.some(arg => arg.startsWith('-') && arg.includes('a'));
+        
+        if (isAll) {
+          files.unshift('.', '..');
+        } else {
+          files = files.filter(f => !f.startsWith('.'));
+        }
+        
+        if (isLong) {
+          output = files.map(f => `drwxr-xr-x 2 user user 4096 Jul 4 12:00 ${f}`).join('\n');
+        } else {
+          output = files.join('  ');
+        }
+        break;
+      }
+      case 'cat': {
+        const file = args[1];
+        if (file) {
+          const resolvedPath = file.startsWith('/') ? file : (currentDirRef.current === '/' ? `/${file}` : `${currentDirRef.current}/${file}`);
+          output = virtualFilesRef.current[resolvedPath] ?? '';
+        } else {
+          output = pipeInput;
+        }
+        break;
+      }
+      case 'grep':
+      case 'egrep':
+      case 'fgrep': {
+        const isIgnoreCase = args.includes('-i') || args.includes('--ignore-case') || args.some(arg => arg.startsWith('-') && arg.includes('i'));
+        const isLineNumber = args.includes('-n') || args.includes('--line-number') || args.some(arg => arg.startsWith('-') && arg.includes('n'));
+        const nonFlagArgs = args.slice(1).filter(a => !a.startsWith('-'));
+        let pattern = nonFlagArgs[0] || '';
+        let file = nonFlagArgs[1] || '';
+        
+        if ((pattern.startsWith("'") && pattern.endsWith("'")) || (pattern.startsWith('"') && pattern.endsWith('"'))) {
+          pattern = pattern.slice(1, -1);
+        }
+        
+        let content = '';
+        if (file) {
+          if ((file.startsWith("'") && file.endsWith("'")) || (file.startsWith('"') && file.endsWith('"'))) {
+            file = file.slice(1, -1);
+          }
+          const resolvedPath = file.startsWith('/') ? file : (currentDirRef.current === '/' ? `/${file}` : `${currentDirRef.current}/${file}`);
+          content = virtualFilesRef.current[resolvedPath] ?? '';
+        } else {
+          content = pipeInput;
+        }
+        
+        const lines = content.split('\n').filter(Boolean);
+        const regexFlags = isIgnoreCase ? 'i' : '';
+        const matches: string[] = [];
+        
+        lines.forEach((l, idx) => {
+          let matched = false;
+          try {
+            matched = new RegExp(pattern, regexFlags).test(l);
+          } catch {
+            matched = isIgnoreCase ? l.toLowerCase().includes(pattern.toLowerCase()) : l.includes(pattern);
+          }
+          if (matched) {
+            matches.push(isLineNumber ? `${idx + 1}:${l}` : l);
+          }
+        });
+        output = matches.join('\n');
+        break;
+      }
+      case 'wc': {
+        const isLines = args.includes('-l');
+        const linesCount = pipeInput.split('\n').filter(Boolean).length;
+        output = isLines ? String(linesCount) : `${linesCount} words`;
+        break;
+      }
+      case 'sort': {
+        const isReverse = args.includes('-r') || args.some(arg => arg.startsWith('-') && arg.includes('r'));
+        const isNumeric = args.includes('-n') || args.some(arg => arg.startsWith('-') && arg.includes('n'));
+        const isHuman = args.includes('-h') || args.some(arg => arg.startsWith('-') && arg.includes('h'));
+        
+        const lines = pipeInput.split('\n').filter(Boolean);
+        
+        const parseValue = (line: string): number => {
+          const match = line.match(/^([0-9.]+)([KMG]?)/);
+          if (!match) return parseFloat(line) || 0;
+          const val = parseFloat(match[1]);
+          const unit = match[2];
+          if (unit === 'K') return val * 1024;
+          if (unit === 'M') return val * 1024 * 1024;
+          if (unit === 'G') return val * 1024 * 1024 * 1024;
+          return val;
+        };
+        
+        lines.sort((a, b) => {
+          if (isNumeric || isHuman) {
+            return parseValue(a) - parseValue(b);
+          }
+          return a.localeCompare(b);
+        });
+        
+        if (isReverse) {
+          lines.reverse();
+        }
+        output = lines.join('\n');
+        break;
+      }
+      case 'head': {
+        let count = 10;
+        const nIdx = args.findIndex(a => a === '-n');
+        if (nIdx !== -1 && args[nIdx + 1]) {
+          count = parseInt(args[nIdx + 1], 10) || 10;
+        } else {
+          const numArg = args.find(a => /^-\d+$/.test(a));
+          if (numArg) {
+            count = Math.abs(parseInt(numArg, 10)) || 10;
+          }
+        }
+        const lines = pipeInput.split('\n').filter(Boolean);
+        output = lines.slice(0, count).join('\n');
+        break;
+      }
+      default: {
+        if (subCmd.includes('du -h') || subCmd.includes('find /var/log')) {
+          output = '4.2M\t/var/log/syslog\n1.1M\t/var/log/apache2/access.log\n220K\t/var/log/apache2/error.log\n120K\t/var/log/nginx/access.log\n45K\t/var/log/nginx/error.log';
+        } else {
+          const mockOut = simulateLabCommand(subCmd, args);
+          if (mockOut !== null) {
+            output = mockOut;
+          }
+        }
+      }
+    }
+    return output;
+  };
   const [input, setInput] = useState('');
   const [isBooting, setIsBooting] = useState(true);
   const [isExecuting, setIsExecuting] = useState(false);
@@ -683,7 +852,7 @@ export const Terminal: React.FC<TerminalProps> = ({
     '/etc/passwd': 'root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nbin:x:2:2:bin:/bin:/usr/sbin/nologin\nsys:x:3:3:sys:/dev:/usr/sbin/nologin\nsync:x:4:65534:sync:/bin:/bin/sync\nuser:x:1000:1000:user:/home/user:/bin/bash\n',
     '/etc/hostname': 'ubuntu-prod-server\n',
     '/etc/hosts': '127.0.0.1\tlocalhost\n127.0.1.1\tubuntu-prod-server\n\n# The following lines are desirable for IPv6 capable hosts\n::1\t\tlocalhost ip6-localhost ip6-loopback\nff02::1\t\tip6-allnodes\nff02::2\t\tip6-allrouters\n',
-    '/var/log/syslog': 'Jul  4 08:00:01 ubuntu-prod-server CRON[1234]: (root) CMD ( /usr/local/bin/backup.sh)\nJul  4 08:05:01 ubuntu-prod-server systemd[1]: Started Session 42 of user student.\nJul  4 08:06:12 ubuntu-prod-server sshd[1245]: Accepted publickey for student from 192.168.1.50 port 54321 ssh2\nJul  4 08:06:12 ubuntu-prod-server sshd[1245]: pam_unix(sshd:session): session opened for user student by (uid=0)\nJul  4 08:06:13 ubuntu-prod-server systemd-logind[789]: New session 43 of user student.\nJul  4 08:10:00 ubuntu-prod-server NetworkManager[654]: <info>  [1688461800.1234] dhcp4 (eth0): state changed bound -> bound\nJul  4 08:12:01 ubuntu-prod-server CRON[1301]: (root) CMD ( /usr/local/bin/healthcheck.sh)\nJul  4 08:15:30 ubuntu-prod-server dockerd[890]: time="2026-07-04T08:15:30.000000000Z" level=info msg="Container started"\nJul  4 08:20:00 ubuntu-prod-server kernel: [ 1234.567890] eth0: link up, 1000Mbps, full-duplex\nJul  4 08:22:15 ubuntu-prod-server systemd[1]: webapp.service: Succeeded.\nJul  4 08:23:00 ubuntu-prod-server kernel: [ 1234.999999] firewall: Blocked incoming TCP connection from 203.0.113.42:80\nJul  4 08:42:01 ubuntu-prod-server CRON[1234]: (root) CMD (run-parts /etc/cron.hourly)\nJul  4 08:45:12 ubuntu-prod-server kernel: [  123.456] Firewall blocked incoming request from 192.168.1.100\n',
+    '/var/log/syslog': 'Jul  4 08:00:01 ubuntu-prod-server CRON[1234]: (root) CMD ( /usr/local/bin/backup.sh)\nJul  4 08:05:01 ubuntu-prod-server systemd[1]: Started Session 42 of user student.\nJul  4 08:06:12 ubuntu-prod-server sshd[1245]: pam_unix(sshd:session): session opened for user student by (uid=0)\nJul  4 08:06:13 ubuntu-prod-server systemd-logind[789]: New session 43 of user student.\nJul  4 08:10:00 ubuntu-prod-server NetworkManager[654]: <info>  [1688461800.1234] dhcp4 (eth0): state changed bound -> bound\nJul  4 08:12:01 ubuntu-prod-server CRON[1301]: (root) CMD ( /usr/local/bin/healthcheck.sh)\nJul  4 08:15:30 ubuntu-prod-server dockerd[890]: time="2026-07-04T08:15:30.000000000Z" level=info msg="Container started"\nJul  4 08:15:35 ubuntu-prod-server webapp[910]: [ERROR] Database connection failed: connection timeout\nJul  4 08:16:22 ubuntu-prod-server webapp[910]: [ERROR] Failed to bind to port 8080: Address already in use\nJul  4 08:20:00 ubuntu-prod-server kernel: [ 1234.567890] eth0: link up, 1000Mbps, full-duplex\nJul  4 08:22:15 ubuntu-prod-server systemd[1]: webapp.service: Succeeded.\nJul  4 08:23:00 ubuntu-prod-server kernel: [ 1234.999999] firewall: Blocked incoming TCP connection from 203.0.113.42:80\nJul  4 08:42:01 ubuntu-prod-server CRON[1234]: (root) CMD (run-parts /etc/cron.hourly)\nJul  4 08:45:12 ubuntu-prod-server kernel: [  123.456] Firewall blocked incoming request from 192.168.1.100\n',
     '/etc/services': 'tcpmux          1/tcp                           # TCP port service multiplexer\necho            7/tcp\necho            7/udp\ndiscard         9/tcp           sink null\ndiscard         9/udp           sink null\nsystat          11/tcp          users\ndaytime         13/tcp\ndaytime         13/udp\nqotd            17/tcp          quote\nmsp             18/tcp          message         # message send protocol\nmsp             18/udp          message         # message send protocol\nchargen         19/tcp          ttytst source\nchargen         19/udp          ttytst source\nftp-data        20/tcp\nftp             21/tcp\nfsp             21/udp          fspd\n',
     '/home/user/.bashrc': '# ~/.bashrc: executed by bash(1) for non-login shells.\n# export PATH=$PATH:/usr/local/bin\n',
     '/home/user/.profile': '# ~/.profile: executed by the command interpreter for login shells.\n',
@@ -899,6 +1068,7 @@ export const Terminal: React.FC<TerminalProps> = ({
       setHistory(prev => [...prev, '●●●●●●●●']); // Mask password in history
     } else {
       setHistory(prev => [...prev, `user@${flavor}:${currentDir}$ ${cmd}`]);
+      commandHistoryRef.current.push(cmd);
     }
     
     setIsExecuting(true);
@@ -931,8 +1101,8 @@ export const Terminal: React.FC<TerminalProps> = ({
 
     // Normalize command for all subsequent mock shell processing
     const normalizedCmd = normalizeCommandToLinux(cmd);
-    const args = normalizedCmd.split(' ');
-    const baseCmd = args[0].toLowerCase();
+    const args = tokenizeCommand(normalizedCmd);
+    const baseCmd = args[0] ? args[0].toLowerCase() : '';
 
     // Check if it's a sudo command
     if (baseCmd === 'sudo') {
@@ -987,6 +1157,24 @@ export const Terminal: React.FC<TerminalProps> = ({
           return;
         }
       }
+    }
+
+    // Generic piping (e.g. ls -la | wc -l, or cat file.txt | grep text)
+    if (cmd.includes(' | ') && !/\|\s*(?:sudo\s+)?tee\b/.test(cmd)) {
+      const parts = cmd.split('|').map(s => s.trim()).filter(Boolean);
+      let pipeInput = '';
+      
+      for (let i = 0; i < parts.length; i++) {
+        const subCmd = parts[i];
+        pipeInput = await runMockCommandAndGetOutput(subCmd, pipeInput);
+      }
+      
+      if (pipeInput) {
+        setHistory(prev => [...prev, pipeInput]);
+      }
+      setIsExecuting(false);
+      setInput('');
+      return;
     }
 
     // Handle pipe to (sudo) tee: cmd | (sudo )?tee [-a] file
@@ -1087,9 +1275,48 @@ export const Terminal: React.FC<TerminalProps> = ({
       return;
     }
 
+    // Handle ; chaining (e.g. pwd ; ls)
+    if (cmd.includes(';')) {
+      const parts = cmd.split(';').map(s => s.trim()).filter(Boolean);
+      for (const part of parts) {
+        setHistory(prev => [...prev, `user@${flavor}:${currentDirRef.current}$ ${part}`]);
+        await processActualCommand(part);
+      }
+      setInput('');
+      return;
+    }
+
+    // Handle || chaining (e.g. cd /fake-dir || echo 'Directory missing!')
+    if (cmd.includes(' || ')) {
+      const parts = cmd.split(' || ').map(s => s.trim()).filter(Boolean);
+      if (parts.length > 0) {
+        const left = parts[0];
+        const right = parts[1];
+        
+        setHistory(prev => [...prev, `user@${flavor}:${currentDirRef.current}$ ${left}`]);
+        await processActualCommand(left);
+        
+        let failed = false;
+        if (left.startsWith('cd ')) {
+          const path = left.replace(/^cd\s+/, '').trim();
+          const targetPath = path.startsWith('/') ? path : (currentDirRef.current === '/' ? `/${path}` : `${currentDirRef.current}/${path}`);
+          if (!fileSystemRef.current[targetPath]) {
+            failed = true;
+          }
+        }
+        
+        if (failed && right) {
+          setHistory(prev => [...prev, `user@${flavor}:${currentDirRef.current}$ ${right}`]);
+          await processActualCommand(right);
+        }
+      }
+      setInput('');
+      return;
+    }
+
     // Handle && chaining — run each part sequentially
-    if (cmd.includes(' && ')) {
-      const parts = cmd.split(' && ').map(s => s.trim()).filter(Boolean);
+    if (/\s+&&\s+/.test(cmd)) {
+      const parts = cmd.split(/\s+&&\s+/).map(s => s.trim()).filter(Boolean);
       for (const part of parts) {
         setHistory(prev => [...prev, `user@${flavor}:${currentDirRef.current}$ ${part}`]);
         await processActualCommand(part);
@@ -1131,8 +1358,8 @@ export const Terminal: React.FC<TerminalProps> = ({
       }
     }
 
-    const args = commandToRun.split(' ');
-    const baseCmd = args[0].toLowerCase();
+    const args = tokenizeCommand(commandToRun);
+    const baseCmd = args[0] ? args[0].toLowerCase() : '';
 
     // Simulate different processing times based on command
     let processDelay = 600; // Default minimal delay
@@ -1207,9 +1434,12 @@ export const Terminal: React.FC<TerminalProps> = ({
             if (isSensitive && !isSudoAuthenticated) {
               output = `ls: cannot open directory '${targetPath}': Permission denied`;
             } else {
-              const files = [...fileSystemRef.current[targetPath]];
-              if (args.includes('-a') || args.some(arg => arg.startsWith('-') && arg.includes('a'))) {
+              let files = [...fileSystemRef.current[targetPath]];
+              const showAll = args.includes('-a') || args.some(arg => arg.startsWith('-') && arg.includes('a'));
+              if (showAll) {
                 files.unshift('.', '..');
+              } else {
+                files = files.filter(f => !f.startsWith('.'));
               }
               
               const isLongFormat = args.includes('-l') || args.some(arg => arg.startsWith('-') && arg.includes('l'));
@@ -1259,6 +1489,61 @@ export const Terminal: React.FC<TerminalProps> = ({
           }
           break;
         }
+        case 'file': {
+          const path = args[1];
+          if (!path) {
+            output = 'file: missing operand';
+          } else {
+            const resolvedPath = path.startsWith('/') ? path : (currentDirRef.current === '/' ? `/${path}` : `${currentDirRef.current}/${path}`);
+            const isDir = fileSystemRef.current[resolvedPath] !== undefined;
+            const fileContent = virtualFilesRef.current[resolvedPath];
+            
+            if (path.endsWith('bash') || path.endsWith('sh') || path.includes('/bin/')) {
+              output = `${path}: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=98b76c8c7f66a01b2a, stripped`;
+            } else if (isDir) {
+              output = `${path}: directory`;
+            } else if (fileContent !== undefined) {
+              output = `${path}: ASCII text`;
+            } else {
+              output = `${path}: cannot open \`${path}' (No such file or directory)`;
+            }
+          }
+          break;
+        }
+        case 'stat': {
+          const path = args[1];
+          if (!path) {
+            output = 'stat: missing operand';
+          } else {
+            const resolvedPath = path.startsWith('/') ? path : (currentDirRef.current === '/' ? `/${path}` : `${currentDirRef.current}/${path}`);
+            const isDir = fileSystemRef.current[resolvedPath] !== undefined;
+            const fileContent = virtualFilesRef.current[resolvedPath];
+            
+            if (isDir) {
+              output = `  File: ${path}
+  Size: 4096      	Blocks: 8          IO Block: 4096   directory
+Device: 802h/2050d	Inode: 1048581     Links: 2
+Access: (0755/drwxr-xr-x)  Uid: ( 1000/    user)   Gid: ( 1000/    user)
+Access: 2026-07-04 08:00:00.000000000 +0000
+Modify: 2026-07-04 08:00:00.000000000 +0000
+Change: 2026-07-04 08:00:00.000000000 +0000
+ Birth: -`;
+            } else if (fileContent !== undefined) {
+              const size = fileContent.length;
+              output = `  File: ${path}
+  Size: ${size}      	Blocks: 8          IO Block: 4096   regular file
+Device: 802h/2050d	Inode: 1048580     Links: 1
+Access: (0644/-rw-r--r--)  Uid: ( 1000/    user)   Gid: ( 1000/    user)
+Access: 2026-07-04 08:00:00.000000000 +0000
+Modify: 2026-07-04 08:00:00.000000000 +0000
+Change: 2026-07-04 08:00:00.000000000 +0000
+ Birth: -`;
+            } else {
+              output = `stat: cannot stat '${path}': No such file or directory`;
+            }
+          }
+          break;
+        }
         case 'find': {
           if (cmd.includes('/var/log')) {
             output = '4.2M\t/var/log/syslog\n1.1M\t/var/log/apache2/access.log\n220K\t/var/log/apache2/error.log\n120K\t/var/log/nginx/access.log\n45K\t/var/log/nginx/error.log';
@@ -1267,14 +1552,74 @@ export const Terminal: React.FC<TerminalProps> = ({
           }
           break;
         }
-        case 'tail': {
-          const pathArg = args.find(a => !a.startsWith('-') && a !== baseCmd);
+        case 'head': {
+          let pathArg = '';
+          for (let i = 1; i < args.length; i++) {
+            const prev = args[i - 1];
+            const curr = args[i];
+            if (curr.startsWith('-')) {
+              continue;
+            }
+            if (prev === '-n' || prev === '--lines' || prev === '-c' || prev === '--bytes') {
+              continue;
+            }
+            pathArg = curr;
+            break;
+          }
+          
           if (pathArg) {
             const resolvedPath = pathArg.startsWith('/') ? pathArg : (currentDirRef.current === '/' ? `/${pathArg}` : `${currentDirRef.current}/${pathArg}`);
             const content = virtualFilesRef.current[resolvedPath];
             if (content !== undefined) {
               const lines = content.split('\n').filter(Boolean);
-              const countArgIdx = args.findIndex(a => a === '-n');
+              const countArgIdx = args.findIndex(a => a === '-n' || a === '--lines');
+              const count = countArgIdx >= 0 ? parseInt(args[countArgIdx + 1], 10) || 10 : 10;
+              output = lines.slice(0, count).join('\n');
+            } else {
+              output = `head: cannot open '${pathArg}' for reading: No such file or directory`;
+            }
+          } else {
+            output = 'head: missing file operand';
+          }
+          break;
+        }
+        case 'less':
+        case 'more': {
+          const path = args[1];
+          if (!path) {
+            output = 'Missing filename';
+          } else {
+            const resolvedPath = path.startsWith('/') ? path : (currentDirRef.current === '/' ? `/${path}` : `${currentDirRef.current}/${path}`);
+            const content = virtualFilesRef.current[resolvedPath];
+            if (content !== undefined) {
+              output = content + '\n\n' + `${path} (END) - Press Q to exit`;
+            } else {
+              output = `${path}: No such file or directory`;
+            }
+          }
+          break;
+        }
+        case 'tail': {
+          let pathArg = '';
+          for (let i = 1; i < args.length; i++) {
+            const prev = args[i - 1];
+            const curr = args[i];
+            if (curr.startsWith('-')) {
+              continue;
+            }
+            if (prev === '-n' || prev === '--lines' || prev === '-c' || prev === '--bytes') {
+              continue;
+            }
+            pathArg = curr;
+            break;
+          }
+
+          if (pathArg) {
+            const resolvedPath = pathArg.startsWith('/') ? pathArg : (currentDirRef.current === '/' ? `/${pathArg}` : `${currentDirRef.current}/${pathArg}`);
+            const content = virtualFilesRef.current[resolvedPath];
+            if (content !== undefined) {
+              const lines = content.split('\n').filter(Boolean);
+              const countArgIdx = args.findIndex(a => a === '-n' || a === '--lines');
               const count = countArgIdx >= 0 ? parseInt(args[countArgIdx + 1], 10) || 10 : 10;
               output = lines.slice(-count).join('\n');
               
@@ -1296,18 +1641,14 @@ export const Terminal: React.FC<TerminalProps> = ({
           output = 'user';
           break;
         case 'history': {
-          const commandLines = history
-            .filter(line => line.includes('$ '))
-            .map(line => {
-              const parts = line.split('$ ');
-              return parts.slice(1).join('$ ');
-            });
-          
-          commandLines.push('history');
-          
-          output = commandLines
-            .map((cmd, index) => `${(index + 1).toString().padStart(5)}  ${cmd}`)
-            .join('\n');
+          if (args[1] === '-c') {
+            commandHistoryRef.current = [];
+            output = '';
+          } else {
+            output = commandHistoryRef.current
+              .map((cmd, index) => `${(index + 1).toString().padStart(5)}  ${cmd}`)
+              .join('\n');
+          }
           break;
         }
         case 'date':
@@ -1338,6 +1679,43 @@ export const Terminal: React.FC<TerminalProps> = ({
             } else {
               output = `cat: ${path}: No such file or directory`;
             }
+          }
+          break;
+        }
+        case 'wc': {
+          const path = args[1];
+          const isLines = args.includes('-l') || args.some(arg => arg.startsWith('-') && arg.includes('l'));
+          const isWords = args.includes('-w') || args.some(arg => arg.startsWith('-') && arg.includes('w'));
+          const isBytes = args.includes('-c') || args.some(arg => arg.startsWith('-') && arg.includes('c'));
+          
+          let content = '';
+          let name = '';
+          
+          if (path) {
+            name = path;
+            const resolvedPath = path.startsWith('/') ? path : (currentDirRef.current === '/' ? `/${path}` : `${currentDirRef.current}/${path}`);
+            content = virtualFilesRef.current[resolvedPath] ?? '';
+            if (virtualFilesRef.current[resolvedPath] === undefined) {
+              output = `wc: ${path}: No such file or directory`;
+              break;
+            }
+          } else {
+            output = 'wc: missing file operand';
+            break;
+          }
+          
+          const lines = content.split('\n').filter(Boolean).length;
+          const words = content.split(/\s+/).filter(Boolean).length;
+          const bytes = content.length;
+          
+          if (isLines) {
+            output = `${lines} ${name}`;
+          } else if (isWords) {
+            output = `${words} ${name}`;
+          } else if (isBytes) {
+            output = `${bytes} ${name}`;
+          } else {
+            output = `${lines} ${words} ${bytes} ${name}`;
           }
           break;
         }
@@ -1550,14 +1928,25 @@ export const Terminal: React.FC<TerminalProps> = ({
           break;
         case 'cd': {
           const path = args[1];
+          let nextDir = '';
           if (!path || path === '~') {
-            updateCurrentDir('/home/user');
+            nextDir = '/home/user';
+            updateCurrentDir(nextDir);
+            output = `Changed directory to: ${nextDir}`;
+          } else if (path === '-') {
+            nextDir = prevDirRef.current || '/home/user';
+            updateCurrentDir(nextDir);
+            output = nextDir;
           } else if (path === '..') {
             const parts = currentDirRef.current.split('/').filter(Boolean);
             parts.pop();
-            updateCurrentDir('/' + parts.join('/'));
+            nextDir = '/' + parts.join('/');
+            updateCurrentDir(nextDir);
+            output = `Changed directory to: ${nextDir}`;
           } else if (path === '/') {
-            updateCurrentDir('/');
+            nextDir = '/';
+            updateCurrentDir(nextDir);
+            output = `Changed directory to: ${nextDir}`;
           } else {
             let targetPath = path.startsWith('/') ? path : (currentDirRef.current === '/' ? `/${path}` : `${currentDirRef.current}/${path}`);
             // Normalize path
@@ -1566,6 +1955,7 @@ export const Terminal: React.FC<TerminalProps> = ({
             }
             if (fileSystemRef.current[targetPath]) {
               updateCurrentDir(targetPath);
+              output = `Changed directory to: ${targetPath}`;
             } else {
               output = `bash: cd: ${path}: No such file or directory`;
             }
@@ -1807,21 +2197,52 @@ export const Terminal: React.FC<TerminalProps> = ({
         case 'fgrep': {
           const isCnt = args.includes('-c') || args.includes('--count');
           const isOnlyMatch = args.includes('-o') || args.includes('--only-matching');
+          const isIgnoreCase = args.includes('-i') || args.includes('--ignore-case') || args.some(arg => arg.startsWith('-') && arg.includes('i'));
+          const isLineNumber = args.includes('-n') || args.includes('--line-number') || args.some(arg => arg.startsWith('-') && arg.includes('n'));
+          
           const nonFlagArgs = args.slice(1).filter(a => !a.startsWith('-'));
-          const pattern = nonFlagArgs[0] || '';
-          const grepFile = nonFlagArgs[1] || '';
+          let pattern = nonFlagArgs[0] || '';
+          let grepFile = nonFlagArgs[1] || '';
+          
+          if ((pattern.startsWith("'") && pattern.endsWith("'")) || (pattern.startsWith('"') && pattern.endsWith('"'))) {
+            pattern = pattern.slice(1, -1);
+          }
+          if ((grepFile.startsWith("'") && grepFile.endsWith("'")) || (grepFile.startsWith('"') && grepFile.endsWith('"'))) {
+            grepFile = grepFile.slice(1, -1);
+          }
+          
           if (grepFile && pattern) {
             const resolvedGrepPath = grepFile.startsWith('/') ? grepFile : (currentDirRef.current === '/' ? `/${grepFile}` : `${currentDirRef.current}/${grepFile}`);
             const content = virtualFilesRef.current[resolvedGrepPath];
             if (content !== undefined) {
-              const grepLines = content.split('\n');
-              let matches: string[];
-              try { matches = grepLines.filter(l => new RegExp(pattern).test(l)); }
-              catch { matches = grepLines.filter(l => l.includes(pattern)); }
-              if (isCnt) { output = String(matches.length); }
-              else if (isOnlyMatch) {
-                output = matches.map(l => { try { return (new RegExp(pattern).exec(l) || [''])[0]; } catch { return ''; } }).filter(Boolean).join('\n');
-              } else { output = matches.join('\n'); }
+              const grepLines = content.split('\n').filter(Boolean);
+              const matches: { text: string; index: number }[] = [];
+              const regexFlags = isIgnoreCase ? 'i' : '';
+              
+              grepLines.forEach((l, idx) => {
+                let matched = false;
+                try {
+                  matched = new RegExp(pattern, regexFlags).test(l);
+                } catch {
+                  matched = isIgnoreCase ? l.toLowerCase().includes(pattern.toLowerCase()) : l.includes(pattern);
+                }
+                if (matched) {
+                  matches.push({ text: l, index: idx + 1 });
+                }
+              });
+              
+              if (isCnt) {
+                output = String(matches.length);
+              } else if (isOnlyMatch) {
+                output = matches.map(m => {
+                  try { return (new RegExp(pattern, regexFlags).exec(m.text) || [''])[0]; }
+                  catch { return ''; }
+                }).filter(Boolean).join('\n');
+              } else if (isLineNumber) {
+                output = matches.map(m => `${m.index}:${m.text}`).join('\n');
+              } else {
+                output = matches.map(m => m.text).join('\n');
+              }
               break;
             }
           }

@@ -374,11 +374,11 @@ export const linuxNavigationDrill: LabContent = {
       instruction: "Run the following command to complete Mission 8.",
       summary: "Takes the output of a command and writes it into a file, overwriting existing content.",
       whyNeeded: "Be extremely careful. If the file exists, > instantly deletes the old contents.",
-      commands: [
-        { text: "echo 'Investigation started' > report.txt", explanation: "Takes the output of a command and writes it into a file, overwriting existing content." }
+       commands: [
+        { text: "echo 'Investigation started' > report.txt && cat report.txt", explanation: "Takes the output of a command, writes it into a file, and then views the content." }
       ],
-      hint: "Type echo 'Investigation started' > report.txt to redirect the output into a new file instead of the screen.",
-      command: "echo 'Investigation started' > report.txt"
+      hint: "Type echo 'Investigation started' > report.txt && cat report.txt to redirect output and verify it.",
+      command: "echo 'Investigation started' > report.txt && cat report.txt"
     },
     {
       id: 'nav-drill-27',
@@ -387,10 +387,10 @@ export const linuxNavigationDrill: LabContent = {
       summary: "Adds the output to the bottom of the file safely.",
       whyNeeded: "Always use >> when adding notes to a log or report so you don't destroy previous work.",
       commands: [
-        { text: "echo 'Found timeout error' >> report.txt", explanation: "Adds the output to the bottom of the file safely." }
+        { text: "echo 'Found timeout error' >> report.txt && cat report.txt", explanation: "Adds the output to the bottom of the file safely, then views the content to verify." }
       ],
-      hint: "Type echo 'Found timeout error' >> report.txt to safely append a second line without overwriting the first.",
-      command: "echo 'Found timeout error' >> report.txt"
+      hint: "Type echo 'Found timeout error' >> report.txt && cat report.txt to append a second line and verify it.",
+      command: "echo 'Found timeout error' >> report.txt && cat report.txt"
     },
     {
       id: 'nav-drill-28',

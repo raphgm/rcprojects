@@ -1170,7 +1170,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                       {/* Premium Badge */}
                       <div className="relative group">
                         <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full blur opacity-10 group-hover:opacity-25 transition-opacity duration-500"></div>
-                        <div className="relative px-4 py-1.5 rounded-full bg-zinc-50/55 backdrop-blur-md text-zinc-600 text-[10px] font-black uppercase tracking-[0.3em] border border-zinc-200/60 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+                        <div className="relative px-4 py-1.5 rounded-full bg-zinc-900 text-white text-[10px] font-black uppercase tracking-[0.3em] shadow-md shadow-zinc-900/10">
                           {questTheme ? questTheme.label : 'Lab Session'}
                         </div>
                       </div>
@@ -1598,7 +1598,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                             <span className="block text-[8px] font-black text-zinc-400 uppercase tracking-widest mb-1">
                               {c.os}
                             </span>
-                            <code className="block text-[10px] font-mono text-cyan-400 break-all select-all">
+                            <code className="block text-[10px] font-mono text-cyan-400 whitespace-pre-wrap break-all select-all">
                               {c.cmd}
                             </code>
                           </div>
