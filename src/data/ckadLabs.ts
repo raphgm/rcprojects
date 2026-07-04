@@ -5075,5 +5075,1271 @@ export const ckadLabs: LabContent[] = [
           ]
         }
       ]
+    },
+    {
+      projectId: "ckad-2-14",
+      environment: "kubernetes",
+      description: "This lab demonstrates how to use kustomize to patch a base deployment.",
+      objective: "Patch a base deployment using kustomize.",
+      missionNumber: 1,
+      totalMissions: 200,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Step 1: Initialize a kustomize project",
+          instruction: "Initialize a new kustomize project using the following command. You can also use AKS or EKS by specifying the respective provider in the command.",
+          summary: "Initialize a kustomize project.",
+          whyNeeded: "To create a new kustomize project.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kustomize init",
+              explanation: "Initialize a new kustomize project."
+            },
+            {
+              text: "kustomize init --kustomize-version v4.5.7",
+              explanation: "Initialize a new kustomize project with a specific version."
+            },
+            {
+              text: "kustomize init --kustomize-version v4.5.7 --provider azure",
+              explanation: "Initialize a new kustomize project with a specific version and AKS provider."
+            },
+            {
+              text: "kustomize init --kustomize-version v4.5.7 --provider aws",
+              explanation: "Initialize a new kustomize project with a specific version and EKS provider."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Step 2: Create a base deployment",
+          instruction: "Create a base deployment using the following command. You can also use AKS or EKS by specifying the respective provider in the command.",
+          summary: "Create a base deployment.",
+          whyNeeded: "To create a base deployment.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl create deployment my-deployment --image=nginx:latest",
+              explanation: "Create a base deployment using the nginx image."
+            },
+            {
+              text: "kubectl create deployment my-deployment --image=nginx:latest --provider azure",
+              explanation: "Create a base deployment using the nginx image and AKS provider."
+            },
+            {
+              text: "kubectl create deployment my-deployment --image=nginx:latest --provider aws",
+              explanation: "Create a base deployment using the nginx image and EKS provider."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Step 3: Patch the base deployment",
+          instruction: "Patch the base deployment using the following command. You can also use AKS or EKS by specifying the respective provider in the command.",
+          summary: "Patch the base deployment.",
+          whyNeeded: "To patch the base deployment.",
+          pillarConnection: "Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kustomize edit add patch my-deployment",
+              explanation: "Patch the base deployment."
+            },
+            {
+              text: "kustomize edit add patch my-deployment --provider azure",
+              explanation: "Patch the base deployment using AKS provider."
+            },
+            {
+              text: "kustomize edit add patch my-deployment --provider aws",
+              explanation: "Patch the base deployment using EKS provider."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Step 4: Apply the patches",
+          instruction: "Apply the patches using the following command.",
+          summary: "Apply the patches.",
+          whyNeeded: "To apply the patches.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kustomize build . | kubectl apply -f -",
+              explanation: "Apply the patches."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-15",
+      environment: "kubernetes",
+      description: "In this lab, you will learn how to use kustomize overlays for dev, staging, and prod environments.",
+      objective: "Use kustomize overlays to manage different environments in a Kubernetes cluster.",
+      missionNumber: 1,
+      totalMissions: 200,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Install kustomize",
+          instruction: "Install kustomize on your local machine using the following command. You can also use AKS or EKS by modifying the command accordingly.",
+          summary: "Install kustomize to manage Kubernetes resources.",
+          whyNeeded: "kustomize is required to manage Kubernetes resources in different environments.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "curl -s https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh | bash",
+              explanation: "This command installs kustomize on your local machine."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a base directory for your kustomize configuration",
+          instruction: "Create a base directory for your kustomize configuration using the following command. You can also use AKS or EKS by modifying the command accordingly.",
+          summary: "Create a base directory for your kustomize configuration.",
+          whyNeeded: "A base directory is required to store your kustomize configuration.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "mkdir kustomize-base",
+              explanation: "This command creates a base directory for your kustomize configuration."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Create a kustomization.yaml file",
+          instruction: "Create a kustomization.yaml file in your base directory using the following command. You can also use AKS or EKS by modifying the command accordingly.",
+          summary: "Create a kustomization.yaml file in your base directory.",
+          whyNeeded: "A kustomization.yaml file is required to configure kustomize.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "cd kustomize-base && touch kustomization.yaml",
+              explanation: "This command creates a kustomization.yaml file in your base directory."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Create overlays for dev, staging, and prod environments",
+          instruction: "Create overlays for dev, staging, and prod environments using the following command. You can also use AKS or EKS by modifying the command accordingly.",
+          summary: "Create overlays for dev, staging, and prod environments.",
+          whyNeeded: "Overlays are required to manage different environments in a Kubernetes cluster.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "mkdir dev && mkdir staging && mkdir prod",
+              explanation: "This command creates overlays for dev, staging, and prod environments."
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Configure kustomize to use the overlays",
+          instruction: "Configure kustomize to use the overlays using the following command. You can also use AKS or EKS by modifying the command accordingly.",
+          summary: "Configure kustomize to use the overlays.",
+          whyNeeded: "Kustomize needs to be configured to use the overlays.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "cd kustomize-base && kustomize build overlays/dev",
+              explanation: "This command configures kustomize to use the dev overlay."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-16",
+      environment: "kubernetes",
+      description: "Annotate a Deployment with change-cause for Audit Trail",
+      objective: "Understand how to annotate a Kubernetes Deployment with change-cause for audit trail purposes.",
+      missionNumber: 1,
+      totalMissions: 200,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Deployment with change-cause annotation",
+          instruction: "Create a Deployment with a change-cause annotation using kubeadm, AKS, or EKS.",
+          summary: "Create a Deployment with a change-cause annotation.",
+          whyNeeded: "Annotate Deployments with change-cause to track changes and maintain an audit trail.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/kubernetes/master/examples/deployment/change-cause.yaml",
+              explanation: "Apply the Deployment configuration with change-cause annotation."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Verify the change-cause annotation",
+          instruction: "Verify the change-cause annotation on the Deployment using kubeadm, AKS, or EKS.",
+          summary: "Verify the change-cause annotation.",
+          whyNeeded: "Verify the change-cause annotation to ensure it is correctly applied.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get deployments -o yaml",
+              explanation: "Get the Deployment configuration with annotations."
+            },
+            {
+              text: "kubectl get deployments -o jsonpath='{.items[0].metadata.annotations}'",
+              explanation: "Get the annotations of the Deployment."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Update the Deployment with a new change-cause annotation",
+          instruction: "Update the Deployment with a new change-cause annotation using kubeadm, AKS, or EKS.",
+          summary: "Update the Deployment with a new change-cause annotation.",
+          whyNeeded: "Update the Deployment with a new change-cause annotation to track changes.",
+          pillarConnection: "Security",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl annotate deployment my-deployment change-cause='new-change'",
+              explanation: "Update the change-cause annotation of the Deployment."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Verify the updated change-cause annotation",
+          instruction: "Verify the updated change-cause annotation on the Deployment using kubeadm, AKS, or EKS.",
+          summary: "Verify the updated change-cause annotation.",
+          whyNeeded: "Verify the updated change-cause annotation to ensure it is correctly applied.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get deployments -o yaml",
+              explanation: "Get the Deployment configuration with annotations."
+            },
+            {
+              text: "kubectl get deployments -o jsonpath='{.items[0].metadata.annotations}'",
+              explanation: "Get the annotations of the Deployment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-17",
+      environment: "kubernetes",
+      description: "Inspect Deployment Rollout History Lab",
+      objective: "Understand how to inspect the rollout history of a deployment in a Kubernetes cluster.",
+      missionNumber: 1,
+      totalMissions: 200,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Deployment",
+          instruction: "Create a deployment with the name 'my-deployment' using the following command. You can use kubeadm, AKS, or EKS as your Kubernetes platform.",
+          summary: "Create a deployment to test rollout history.",
+          whyNeeded: "To understand how to inspect the rollout history of a deployment.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "kubectl create deployment my-deployment --image=nginx:latest",
+              explanation: "Create a deployment with the name 'my-deployment' using the nginx:latest image."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Inspect Rollout History",
+          instruction: "Inspect the rollout history of the deployment using the following command. You can use kubeadm, AKS, or EKS as your Kubernetes platform.",
+          summary: "Inspect the rollout history of the deployment.",
+          whyNeeded: "To understand how to inspect the rollout history of a deployment.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl rollout history deployment my-deployment",
+              explanation: "Inspect the rollout history of the deployment 'my-deployment'."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Rollback to a Previous Version",
+          instruction: "Rollback to a previous version of the deployment using the following command. You can use kubeadm, AKS, or EKS as your Kubernetes platform.",
+          summary: "Rollback to a previous version of the deployment.",
+          whyNeeded: "To understand how to rollback to a previous version of a deployment.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl rollout undo deployment my-deployment --to-revision=1",
+              explanation: "Rollback to the first revision of the deployment 'my-deployment'."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Verify the Rollback",
+          instruction: "Verify that the rollback was successful by checking the deployment's status using the following command. You can use kubeadm, AKS, or EKS as your Kubernetes platform.",
+          summary: "Verify that the rollback was successful.",
+          whyNeeded: "To understand how to verify that a rollback was successful.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl get deployment my-deployment",
+              explanation: "Check the status of the deployment 'my-deployment'."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-18",
+      environment: "kubernetes",
+      description: "This lab will guide you through setting the deployment revision history limit in a Kubernetes cluster.",
+      objective: "Set the deployment revision history limit to prevent the cluster from storing an excessive number of revisions.",
+      missionNumber: 1,
+      totalMissions: 200,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Configure the Deployment Revision History Limit",
+          instruction: "You can use the following methods to set the deployment revision history limit: kubeadm (default), AKS, or EKS.",
+          summary: "Configure the deployment revision history limit to prevent excessive revisions.",
+          whyNeeded: "Preventing excessive revisions helps maintain cluster performance and reduces storage usage.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get deployments -n <namespace>",
+              explanation: "Get the current deployments in the specified namespace to identify the deployment you want to modify."
+            },
+            {
+              text: "kubectl edit deployment <deployment-name> -n <namespace>",
+              explanation: "Edit the deployment configuration to set the revision history limit."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Set the Revision History Limit Using kubeadm",
+          instruction: "Use the following command to set the revision history limit using kubeadm.",
+          summary: "Configure the deployment revision history limit using kubeadm.",
+          whyNeeded: "kubeadm provides a simple way to set the revision history limit.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16 --apiserver-advertise-address <node-ip> --service-cidr 10.96.0.0/12 --cluster-name <cluster-name> --control-plane-endpoint <control-plane-endpoint> --revision-history-limit <limit>",
+              explanation: "Initialize the cluster with the specified revision history limit."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Set the Revision History Limit Using AKS",
+          instruction: "Use the following command to set the revision history limit using AKS.",
+          summary: "Configure the deployment revision history limit using AKS.",
+          whyNeeded: "AKS provides a managed Kubernetes service that simplifies cluster management.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "az aks update -g <resource-group> -n <cluster-name> --enable-cluster-autoscaler --min-count <min-count> --max-count <max-count> --revision-history-limit <limit>",
+              explanation: "Update the AKS cluster with the specified revision history limit."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Set the Revision History Limit Using EKS",
+          instruction: "Use the following command to set the revision history limit using EKS.",
+          summary: "Configure the deployment revision history limit using EKS.",
+          whyNeeded: "EKS provides a managed Kubernetes service that simplifies cluster management.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "aws eks update-cluster-config --name <cluster-name> --resources-vpc-config <vpc-config> --revision-history-limit <limit>",
+              explanation: "Update the EKS cluster with the specified revision history limit."
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Verify the Revision History Limit",
+          instruction: "Verify that the revision history limit has been set correctly.",
+          summary: "Verify the deployment revision history limit.",
+          whyNeeded: "Verify that the revision history limit has been set correctly to ensure cluster performance and storage usage.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl get deployments -n <namespace> -o jsonpath='{.items[0].spec.revisionHistoryLimit}'",
+              explanation: "Get the current revision history limit for the specified deployment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-19",
+      environment: "kubernetes",
+      description: "Scale a Deployment to Zero and Restore It",
+      objective: "In this lab, you will learn how to scale a deployment to zero and then restore it.",
+      missionNumber: 1,
+      totalMissions: 200,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Scale the Deployment to Zero",
+          instruction: "Use the `kubectl scale` command to scale the deployment to zero replicas.",
+          summary: "Scale the deployment to zero replicas.",
+          whyNeeded: "Scaling the deployment to zero allows you to temporarily stop the deployment without deleting it.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get deployments",
+              explanation: "Get the current deployment configuration."
+            },
+            {
+              text: "kubectl scale deployment <deployment-name> --replicas=0",
+              explanation: "Scale the deployment to zero replicas."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Verify the Deployment is Scaled to Zero",
+          instruction: "Verify that the deployment is scaled to zero replicas using the `kubectl get` command.",
+          summary: "Verify the deployment is scaled to zero replicas.",
+          whyNeeded: "Verifying the deployment is scaled to zero ensures that the previous step was successful.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get deployments",
+              explanation: "Get the current deployment configuration."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Restore the Deployment",
+          instruction: "Use the `kubectl scale` command to restore the deployment to its original number of replicas.",
+          summary: "Restore the deployment to its original number of replicas.",
+          whyNeeded: "Restoring the deployment ensures that it is running with the correct number of replicas.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get deployments",
+              explanation: "Get the current deployment configuration."
+            },
+            {
+              text: "kubectl scale deployment <deployment-name> --replicas=<original-number-of-replicas>",
+              explanation: "Restore the deployment to its original number of replicas."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Verify the Deployment is Restored",
+          instruction: "Verify that the deployment is restored to its original number of replicas using the `kubectl get` command.",
+          summary: "Verify the deployment is restored to its original number of replicas.",
+          whyNeeded: "Verifying the deployment is restored ensures that the previous step was successful.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get deployments",
+              explanation: "Get the current deployment configuration."
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Optional: Use AKS or EKS",
+          instruction: "If you are using AKS or EKS, use the following commands to scale the deployment to zero and restore it.",
+          summary: "Optional: Use AKS or EKS to scale the deployment to zero and restore it.",
+          whyNeeded: "Using AKS or EKS allows you to use their respective scaling commands.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "az aks scale --name <cluster-name> --resource-group <resource-group> --node-count 0",
+              explanation: "Scale the AKS cluster to zero nodes."
+            },
+            {
+              text: "eksctl scale nodegroup --cluster <cluster-name> --name <nodegroup-name> --nodes 0",
+              explanation: "Scale the EKS nodegroup to zero nodes."
+            },
+            {
+              text: "az aks scale --name <cluster-name> --resource-group <resource-group> --node-count <original-number-of-nodes>",
+              explanation: "Restore the AKS cluster to its original number of nodes."
+            },
+            {
+              text: "eksctl scale nodegroup --cluster <cluster-name> --name <nodegroup-name> --nodes <original-number-of-nodes>",
+              explanation: "Restore the EKS nodegroup to its original number of nodes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-20",
+      environment: "kubernetes",
+      description: "Trigger a restart of a deployment without downtime by using a rolling update strategy.",
+      objective: "Update a deployment with a new image while minimizing downtime.",
+      missionNumber: 1,
+      totalMissions: 200,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Deployment with a Rolling Update Strategy",
+          instruction: "Create a deployment with a rolling update strategy using kubeadm, AKS, or EKS.",
+          summary: "Create a deployment with a rolling update strategy.",
+          whyNeeded: "To minimize downtime during the deployment update.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f deployment.yaml",
+              explanation: "Apply the deployment configuration from the deployment.yaml file."
+            },
+            {
+              text: "kubectl get deployments",
+              explanation: "Verify the deployment has been created successfully."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Update the Deployment with a New Image",
+          instruction: "Update the deployment with a new image using kubeadm, AKS, or EKS.",
+          summary: "Update the deployment with a new image.",
+          whyNeeded: "To apply the new image to the deployment.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl set image deployment/my-deployment my-container=nginx:latest",
+              explanation: "Update the deployment with the new image."
+            },
+            {
+              text: "kubectl get deployments",
+              explanation: "Verify the deployment has been updated successfully."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify the Deployment Update",
+          instruction: "Verify the deployment update using kubeadm, AKS, or EKS.",
+          summary: "Verify the deployment update.",
+          whyNeeded: "To ensure the deployment update was successful.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get pods",
+              explanation: "Verify the pods have been updated successfully."
+            },
+            {
+              text: "kubectl describe pod <pod-name>",
+              explanation: "Verify the pod description shows the new image."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-21",
+      environment: "kubernetes",
+      description: "Configure minReadySeconds to slow a rolling update in a Kubernetes cluster.",
+      objective: "Understand how to configure minReadySeconds to slow a rolling update in a Kubernetes cluster.",
+      missionNumber: 1,
+      totalMissions: 200,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Deployment with minReadySeconds",
+          instruction: "Create a Deployment with minReadySeconds set to 30 seconds using kubeadm, AKS, or EKS.",
+          summary: "Create a Deployment with minReadySeconds.",
+          whyNeeded: "To understand how minReadySeconds affects a rolling update.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/examples/v1.24/deployment/min-ready-seconds/deployment.yaml",
+              explanation: "Apply the Deployment YAML file to create the Deployment."
+            },
+            {
+              text: "kubectl get deployments",
+              explanation: "Verify the Deployment has been created."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Update the Deployment with a new Image",
+          instruction: "Update the Deployment with a new Image using kubeadm, AKS, or EKS.",
+          summary: "Update the Deployment with a new Image.",
+          whyNeeded: "To understand how minReadySeconds affects a rolling update.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl set image deployment/my-deployment my-container=nginx:latest",
+              explanation: "Update the Deployment with the new Image."
+            },
+            {
+              text: "kubectl get deployments",
+              explanation: "Verify the Deployment has been updated."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify the Rolling Update",
+          instruction: "Verify the rolling update process using kubeadm, AKS, or EKS.",
+          summary: "Verify the rolling update process.",
+          whyNeeded: "To understand how minReadySeconds affects a rolling update.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get pods",
+              explanation: "Verify the pods are being updated."
+            },
+            {
+              text: "kubectl get deployments",
+              explanation: "Verify the Deployment has been updated."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-22",
+      environment: "kubernetes",
+      description: "This lab demonstrates how to use progressDeadlineSeconds to detect stuck rollouts in a Kubernetes cluster.",
+      objective: "Understand the concept of progressDeadlineSeconds and its role in detecting stuck rollouts.",
+      missionNumber: 1,
+      totalMissions: 200,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Choose your preferred method to create a Kubernetes cluster: kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes cluster using your preferred method.",
+          whyNeeded: "To have a Kubernetes cluster to work with.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKSCLuster --role-arn arn:aws:iam::123456789012:role/eksServiceRole",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Deploy a Sample Application",
+          instruction: "Deploy a sample application to your Kubernetes cluster.",
+          summary: "Deploy a sample application to your cluster.",
+          whyNeeded: "To have an application to roll out and detect stuck rollouts.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f https://raw.githubusercontent.com/kubernetes/examples/master/guestbook/all-in-one/guestbook-all-in-one.yaml",
+              explanation: "Deploy the Guestbook application to your cluster."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Create a Rollout with progressDeadlineSeconds",
+          instruction: "Create a rollout with progressDeadlineSeconds set to a value that will cause the rollout to fail.",
+          summary: "Create a rollout with progressDeadlineSeconds.",
+          whyNeeded: "To demonstrate how progressDeadlineSeconds can detect stuck rollouts.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl rollout create deployment my-deployment --image=nginx --replicas=10 --progressDeadlineSeconds=30",
+              explanation: "Create a deployment with progressDeadlineSeconds set to 30 seconds."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Verify the Rollout Status",
+          instruction: "Verify the status of the rollout using kubectl.",
+          summary: "Verify the rollout status.",
+          whyNeeded: "To check if the rollout has failed due to progressDeadlineSeconds.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl rollout status deployment/my-deployment",
+              explanation: "Verify the status of the deployment."
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Clean Up",
+          instruction: "Clean up the resources created in this lab.",
+          summary: "Clean up resources.",
+          whyNeeded: "To avoid unnecessary resource usage.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl delete deployment my-deployment",
+              explanation: "Delete the deployment."
+            },
+            {
+              text: "kubeadm reset",
+              explanation: "Reset the Kubernetes cluster."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-23",
+      environment: "kubernetes",
+      description: "Deploy a StatefulSet and Verify Ordered Pod Creation",
+      objective: "In this lab, you will learn how to deploy a StatefulSet and verify ordered pod creation in a Kubernetes cluster.",
+      missionNumber: 1,
+      totalMissions: 200,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Create a Kubernetes cluster using kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes cluster to deploy the StatefulSet.",
+          whyNeeded: "To deploy the StatefulSet, you need a Kubernetes cluster.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKScluster --role-arn arn:aws:iam::123456789012:role/eks-service-role-myEKScluster",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a StatefulSet YAML Manifest",
+          instruction: "Create a StatefulSet YAML manifest using your preferred text editor.",
+          summary: "Create a StatefulSet YAML manifest to deploy the StatefulSet.",
+          whyNeeded: "To deploy the StatefulSet, you need a YAML manifest.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "nano statefulset.yaml",
+              explanation: "Open a text editor to create the StatefulSet YAML manifest."
+            },
+            {
+              text: "cat statefulset.yaml",
+              explanation: "View the StatefulSet YAML manifest."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Apply the StatefulSet YAML Manifest",
+          instruction: "Apply the StatefulSet YAML manifest to the Kubernetes cluster.",
+          summary: "Apply the StatefulSet YAML manifest to the Kubernetes cluster.",
+          whyNeeded: "To deploy the StatefulSet, you need to apply the YAML manifest.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f statefulset.yaml",
+              explanation: "Apply the StatefulSet YAML manifest to the Kubernetes cluster."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Verify Ordered Pod Creation",
+          instruction: "Verify that the pods are created in the correct order.",
+          summary: "Verify that the pods are created in the correct order.",
+          whyNeeded: "To ensure that the StatefulSet is deployed correctly, you need to verify that the pods are created in the correct order.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get pods",
+              explanation: "View the pods in the Kubernetes cluster."
+            },
+            {
+              text: "kubectl describe pod <pod-name>",
+              explanation: "View the details of a specific pod."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-24",
+      environment: "kubernetes",
+      description: "Update a StatefulSet with RollingUpdate and Partition in Kubernetes.",
+      objective: "Update a StatefulSet with RollingUpdate and Partition to ensure high availability and minimize downtime.",
+      missionNumber: 1,
+      totalMissions: 200,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a StatefulSet with RollingUpdate and Partition",
+          instruction: "Create a StatefulSet with RollingUpdate and Partition using kubeadm, AKS, or EKS.",
+          summary: "Create a StatefulSet with RollingUpdate and Partition.",
+          whyNeeded: "To ensure high availability and minimize downtime when updating a StatefulSet.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "statefulset-lab",
+            url: "https://github.com/statefulset-lab",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f statefulset.yaml",
+              explanation: "Apply the StatefulSet configuration from the statefulset.yaml file."
+            },
+            {
+              text: "kubectl get statefulsets",
+              explanation: "Verify the StatefulSet has been created successfully."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Update the StatefulSet with RollingUpdate and Partition",
+          instruction: "Update the StatefulSet with RollingUpdate and Partition using kubeadm, AKS, or EKS.",
+          summary: "Update the StatefulSet with RollingUpdate and Partition.",
+          whyNeeded: "To ensure high availability and minimize downtime when updating a StatefulSet.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "statefulset-lab",
+            url: "https://github.com/statefulset-lab",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl patch statefulsets my-statefulset -p '{\"spec\":{\"updateStrategy\":{\"type\":\"RollingUpdate\"}}}'",
+              explanation: "Update the StatefulSet with RollingUpdate strategy."
+            },
+            {
+              text: "kubectl patch statefulsets my-statefulset -p '{\"spec\":{\"updateStrategy\":{\"rollingUpdate\":{\"partition\":1}}}}'",
+              explanation: "Update the StatefulSet with Partition."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify the StatefulSet with RollingUpdate and Partition",
+          instruction: "Verify the StatefulSet with RollingUpdate and Partition using kubeadm, AKS, or EKS.",
+          summary: "Verify the StatefulSet with RollingUpdate and Partition.",
+          whyNeeded: "To ensure the StatefulSet has been updated successfully.",
+          pillarConnection: "Reliability",
+          repository: {
+            name: "statefulset-lab",
+            url: "https://github.com/statefulset-lab",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get statefulsets",
+              explanation: "Verify the StatefulSet has been updated successfully."
+            },
+            {
+              text: "kubectl describe statefulsets my-statefulset",
+              explanation: "Verify the StatefulSet with RollingUpdate and Partition."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-25",
+      environment: "kubernetes",
+      description: "Deploy a DaemonSet and Verify One Pod per Node",
+      objective: "Create a DaemonSet that runs a single pod on each node in the cluster.",
+      missionNumber: 1,
+      totalMissions: 200,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a Kubernetes Cluster",
+          instruction: "Create a Kubernetes cluster using kubeadm, AKS, or EKS.",
+          summary: "Create a Kubernetes cluster for the lab.",
+          whyNeeded: "To deploy the DaemonSet, we need a running Kubernetes cluster.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubeadm init --pod-network-cidr 10.244.0.0/16",
+              explanation: "Initialize a Kubernetes cluster using kubeadm."
+            },
+            {
+              text: "az aks create --resource-group myResourceGroup --name myAKSCluster --node-count 1",
+              explanation: "Create an AKS cluster using Azure CLI."
+            },
+            {
+              text: "aws eks create-cluster --name myEKSCluster --role-arn arn:aws:iam::123456789012:role/eks-service-role-myEKSCluster",
+              explanation: "Create an EKS cluster using AWS CLI."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Create a DaemonSet YAML Manifest",
+          instruction: "Create a YAML manifest for the DaemonSet.",
+          summary: "Create a YAML manifest for the DaemonSet.",
+          whyNeeded: "To deploy the DaemonSet, we need a YAML manifest.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "cat > daemonset.yaml << EOF",
+              explanation: "Create a new file called daemonset.yaml."
+            },
+            {
+              text: "apiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: my-daemonset\nspec:\n  selector:\n    matchLabels:\n      name: my-daemonset\n  template:\n    metadata:\n      labels:\n        name: my-daemonset\n    spec:\n      containers:\n      - name: my-container\n        image: my-image",
+              explanation: "Create the YAML manifest for the DaemonSet."
+            },
+            {
+              text: "EOF",
+              explanation: "End the YAML manifest."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Apply the DaemonSet YAML Manifest",
+          instruction: "Apply the YAML manifest to the Kubernetes cluster.",
+          summary: "Apply the YAML manifest to the Kubernetes cluster.",
+          whyNeeded: "To deploy the DaemonSet, we need to apply the YAML manifest.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl apply -f daemonset.yaml",
+              explanation: "Apply the YAML manifest to the Kubernetes cluster."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Verify the DaemonSet",
+          instruction: "Verify that the DaemonSet is running and has one pod per node.",
+          summary: "Verify that the DaemonSet is running and has one pod per node.",
+          whyNeeded: "To ensure that the DaemonSet is deployed correctly.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "kubectl get daemonsets",
+              explanation: "Get the list of DaemonSets."
+            },
+            {
+              text: "kubectl get pods -o wide",
+              explanation: "Get the list of pods with node information."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      projectId: "ckad-2-26",
+      environment: "kubernetes",
+      description: "Update a DaemonSet and Observe Node-by-node Rollout",
+      objective: "Update a DaemonSet and observe the node-by-node rollout process in a Kubernetes cluster.",
+      missionNumber: 1,
+      totalMissions: 200,
+      xpReward: 250,
+      steps: [
+        {
+          id: "step-1",
+          title: "Create a DaemonSet YAML Manifest",
+          instruction: "Create a YAML file named `daemonset.yaml` with the following content for a DaemonSet that runs a simple web server.",
+          summary: "Create a YAML file for a DaemonSet.",
+          whyNeeded: "To define the DaemonSet configuration.",
+          pillarConnection: "Security/Reliability/Cost",
+          repository: {
+            name: "my-lab-repo",
+            url: "https://github.com/my-lab-repo",
+            explanation: "Clone this to run locally or push your work."
+          },
+          commands: [
+            {
+              text: "echo 'apiVersion: apps/v1\\nkind: DaemonSet\\nmetadata:\\n  name: web-server\\nspec:\\n  selector:\\n    matchLabels:\\n      app: web-server\\n  template:\\n    metadata:\\n      labels:\\n        app: web-server\\n    spec:\\n      containers:\\n      - name: web-server\\n        image: nginx:latest\\n        ports:\\n        - containerPort: 80' > daemonset.yaml",
+              explanation: "Create the DaemonSet YAML file."
+            }
+          ]
+        },
+        {
+          id: "step-2",
+          title: "Apply the DaemonSet YAML Manifest",
+          instruction: "Apply the DaemonSet YAML manifest to the Kubernetes cluster using the following command. This will create the DaemonSet and start rolling out the web server pods to the nodes.",
+          summary: "Apply the DaemonSet YAML manifest.",
+          whyNeeded: "To create the DaemonSet and start the rollout process.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl apply -f daemonset.yaml",
+              explanation: "Apply the DaemonSet YAML manifest."
+            }
+          ]
+        },
+        {
+          id: "step-3",
+          title: "Verify the DaemonSet Rollout",
+          instruction: "Verify the DaemonSet rollout by checking the status of the rollout using the following command. This will show the current rollout status and the number of nodes that have been updated.",
+          summary: "Verify the DaemonSet rollout.",
+          whyNeeded: "To check the progress of the rollout.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl rollout status daemonset/web-server",
+              explanation: "Verify the DaemonSet rollout status."
+            }
+          ]
+        },
+        {
+          id: "step-4",
+          title: "Observe the Node-by-node Rollout",
+          instruction: "Observe the node-by-node rollout by checking the pods on each node using the following command. This will show the pods running on each node and the status of the rollout.",
+          summary: "Observe the node-by-node rollout.",
+          whyNeeded: "To observe the rollout process on each node.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl get pods -o wide",
+              explanation: "Observe the node-by-node rollout."
+            }
+          ]
+        },
+        {
+          id: "step-5",
+          title: "Update the DaemonSet Image",
+          instruction: "Update the DaemonSet image by editing the DaemonSet YAML manifest and changing the image to a new version. Then, apply the updated YAML manifest to the Kubernetes cluster.",
+          summary: "Update the DaemonSet image.",
+          whyNeeded: "To update the DaemonSet image and trigger a new rollout.",
+          pillarConnection: "Security/Reliability/Cost",
+          commands: [
+            {
+              text: "kubectl edit daemonset/web-server",
+              explanation: "Update the DaemonSet image."
+            },
+            {
+              text: "kubectl apply -f daemonset.yaml",
+              explanation: "Apply the updated DaemonSet YAML manifest."
+            }
+          ]
+        }
+      ]
     }
 ];

@@ -3399,14 +3399,15 @@ pulumi config
         {
           id: "argocd-advanced-lesson1",
           title: "Configuring ArgoCD for Multi-Cluster Delivery",
-          content: "# Configuring ArgoCD for Multi-Cluster Delivery\n\nIn this lesson",
-          we will cover the configuration of ArgoCD for multi-cluster delivery. This involves setting up a central GitOps server and multiple clusters that will be managed by the server.\n\n## Prerequisites\n\n* ArgoCD installed on a central server\n* Multiple clusters set up and configured for Kubernetes\n\n## Step 1: "Configure the Central Server\n\nThe central server is where the ArgoCD server will be installed. This server will be responsible for managing the multiple clusters.\n\n",
-          "": "bash\n         { \text\: \"kubectl get deployments -n argocd\", \explanation\: \"Verify the ArgoCD server deployment is running\" }\n         ",
-          "\\n\n\n## Step 2: Configure the Clusters\n\nEach cluster needs to be configured to communicate with the central server. This involves setting up the ArgoCD agent on each cluster.\n\n: "",
-          bash\n: {
-            text: "kubectl get deployments -n argocd-agent",
-            explanation: "Verify the ArgoCD agent deployment is running on each cluster"
-          }
+          content: "# Configuring ArgoCD for Multi-Cluster Delivery\\n\\nIn this lesson, we will cover the configuration of ArgoCD for multi-cluster delivery. This involves setting up a central GitOps server and multiple clusters that will be managed by the server.",
+          task: "Configure ArgoCD",
+          demoType: "terminal",
+          commands: [
+            {
+              text: "kubectl get deployments -n argocd",
+              explanation: "Verify ArgoCD is running."
+            }
+          ]
         }
       ]
     },
