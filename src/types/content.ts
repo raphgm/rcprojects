@@ -59,7 +59,7 @@ export interface LabStep {
 
 export interface LabContent {
   projectId: string;
-  environment: 'linux' | 'azure' | 'kubernetes';
+  environment: 'linux' | 'azure' | 'kubernetes' | 'aks' | 'eks';
   description?: string;
   objective?: string;
   missionNumber?: number;

@@ -28,1349 +28,4692 @@ export interface LearningPath {
 
 export const learningPaths: LearningPath[] = [
   {
-    id: 'linux',
-    title: 'Linux',
-    icon: 'Terminal',
+    id: "linux",
+    title: "Linux Administration",
+    icon: "Terminal",
+    color: "bg-orange-500",
     skills: 118,
     coursesCount: 7,
     projectsCount: 24,
-    description: 'Linux powers over 90% of the world\'s servers and cloud infrastructure. You\'ll learn to navigate the command line, manage files and users, configure services, automate tasks with shell scripts, and keep systems secure — skills every cloud and DevOps engineer must have.',
-    color: 'bg-orange-500',
+    description: "Master Linux fundamentals, system administration, security, and performance optimization to become a proficient cloud and DevOps engineer.",
     courses: [
-      { id: 'linux-basics', title: 'Linux Fundamentals', duration: '4h', level: 'Beginner', lessons: 100 },
-      { id: 'linux-admin', title: 'System Administration', duration: '8h', level: 'Intermediate', lessons: 100 },
-      { id: 'linux-security', title: 'Hardening Linux Servers', duration: '6h', level: 'Advanced', lessons: 100 },
-      { id: 'linux-networking', title: 'Linux Networking & Troubleshooting', duration: '7h', level: 'Intermediate', lessons: 100 },
-      { id: 'linux-storage', title: 'Managing Storage & File Systems', duration: '5h', level: 'Intermediate', lessons: 100 },
-      { id: 'linux-performance', title: 'Performance Tuning & Monitoring', duration: '6h', level: 'Advanced', lessons: 100 },
-      { id: 'linux-kernel', title: 'Linux Kernel Internals', duration: '10h', level: 'Advanced', lessons: 100 }
+      {
+        id: "linux-fundamentals",
+        title: "Introduction to Linux",
+        duration: "4 hours",
+        level: "Beginner",
+        difficulty: "Easy",
+        lessons: 20
+      },
+      {
+        id: "linux-system-administration",
+        title: "Linux System Administration",
+        duration: "12 hours",
+        level: "Intermediate",
+        difficulty: "Medium",
+        lessons: 30
+      },
+      {
+        id: "linux-security-hardening",
+        title: "Linux Security and Hardening",
+        duration: "10 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 25
+      },
+      {
+        id: "linux-networking-troubleshooting",
+        title: "Linux Networking and Troubleshooting",
+        duration: "10 hours",
+        level: "Intermediate",
+        difficulty: "Medium",
+        lessons: 25
+      },
+      {
+        id: "linux-storage-management",
+        title: "Managing Storage and File Systems",
+        duration: "8 hours",
+        level: "Intermediate",
+        difficulty: "Medium",
+        lessons: 20
+      },
+      {
+        id: "linux-performance-optimization",
+        title: "Performance Tuning and Monitoring",
+        duration: "12 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 30
+      },
+      {
+        id: "linux-kernel-internals",
+        title: "Linux Kernel Internals",
+        duration: "15 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 35
+      }
     ],
     projects: [
-      { id: 'web-server-setup', title: 'Deploy a LAMP Stack', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'shell-automation', title: 'Backup Automation Script', difficulty: 'Beginner', estimatedTime: '1h' },
-      { id: 'user-management-system', title: 'Automated User Onboarding', difficulty: 'Beginner', estimatedTime: '1.5h' },
-      { id: 'log-rotation-config', title: 'Custom Log Rotation Policy', difficulty: 'Beginner', estimatedTime: '1h' },
-      { id: 'firewall-iptables', title: 'Securing Servers with Iptables', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'nfs-share-setup', title: 'Configure Network File System', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'dns-bind-setup', title: 'Setup BIND DNS Server', difficulty: 'Advanced', estimatedTime: '5h' },
-      { id: 'mail-postfix-setup', title: 'Configure Postfix Mail Server', difficulty: 'Advanced', estimatedTime: '6h' },
-      { id: 'ssh-hardening', title: 'Advanced SSH Hardening', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'process-monitor', title: 'Real-time Process Monitor', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'linux-auditd', title: 'System Auditing with Auditd', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: 'raid-config', title: 'Software RAID Configuration', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'lvm-management', title: 'LVM Partition Management', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'systemd-service', title: 'Creating Custom Systemd Services', difficulty: 'Beginner', estimatedTime: '1.5h' },
-      { id: 'kernel-module', title: 'Simple Kernel Module Development', difficulty: 'Advanced', estimatedTime: '8h' },
-      // Programmatically generate remaining projects up to 100
-      ...Array.from({ length: 85 }, (_, i) => ({
-        id: `linux-proj-ext-${i + 1}`,
-        title: `Linux Engineering Lab ${i + 16}: ${[
-          'Kernel Debugging', 'Custom Distro Build', 'High Availability Cluster',
-          'Load Balancing with IPVS', 'Advanced BGP Routing', 'Zero Trust Security',
-          'Container Runtime from Scratch', 'Filesystem Driver Dev', 'Network Stack Tuning',
-          'Real-time OS Patching', 'Embedded Linux Buildroot', 'Yocto Project Lab',
-          'Systemtap Tracing', 'Perf Analysis', 'EBPF Observability', 'XDP Packet Processing'
-        ][i % 16]}`,
-        difficulty: 'Advanced' as const,
-        estimatedTime: '10h'
-      }))
+      {
+        id: "linux-server-setup",
+        title: "Deploy a LAMP Stack",
+        difficulty: "Medium",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "shell-script-automation",
+        title: "Backup Automation Script",
+        difficulty: "Easy",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "user-management-system",
+        title: "Automated User Onboarding",
+        difficulty: "Easy",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "log-rotation-configuration",
+        title: "Custom Log Rotation Policy",
+        difficulty: "Easy",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "firewall-configuration",
+        title: "Securing Servers with Iptables",
+        difficulty: "Medium",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "nfs-share-configuration",
+        title: "Configure Network File System",
+        difficulty: "Medium",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "dns-server-configuration",
+        title: "Setup BIND DNS Server",
+        difficulty: "Hard",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "mail-server-configuration",
+        title: "Configure Postfix Mail Server",
+        difficulty: "Hard",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "ssh-hardening-configuration",
+        title: "Advanced SSH Hardening",
+        difficulty: "Medium",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "process-monitoring",
+        title: "Real-time Process Monitor",
+        difficulty: "Medium",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "linux-audit-configuration",
+        title: "System Auditing with Auditd",
+        difficulty: "Hard",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "raid-configuration",
+        title: "Software RAID Configuration",
+        difficulty: "Medium",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "lvm-management-configuration",
+        title: "LVM Partition Management",
+        difficulty: "Medium",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "systemd-service-creation",
+        title: "Creating Custom Systemd Services",
+        difficulty: "Easy",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kernel-module-development",
+        title: "Simple Kernel Module Development",
+        difficulty: "Hard",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "linux-performance-tuning",
+        title: "Performance Tuning and Optimization",
+        difficulty: "Hard",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "linux-security-audit",
+        title: "Linux Security Audit and Compliance",
+        difficulty: "Hard",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "linux-network-performance",
+        title: "Linux Network Performance Optimization",
+        difficulty: "Hard",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "linux-storage-performance",
+        title: "Linux Storage Performance Optimization",
+        difficulty: "Hard",
+        estimatedTime: "12 hours"
+      }
     ]
   },
   {
-    id: 'devops',
-    title: 'DevOps',
-    icon: 'Infinity',
+    id: "devops",
+    title: "DevOps",
+    icon: "Infinity",
     skills: 360,
-    coursesCount: 11,
+    coursesCount: 10,
     projectsCount: 30,
-    description: 'DevOps is the engine of modern software engineering, unifying development and operations into a single high-velocity lifecycle. You will master the automation of everything: from architecting robust CI/CD pipelines and provisioning immutable infrastructure with Terraform and Ansible, to implementing deep observability across distributed systems—ensuring your software scales effortlessly and ships with unmatched reliability.',
-    color: 'bg-brand-blue',
+    description: "Master the automation of software development and operations, from architecting CI/CD pipelines to implementing observability across distributed systems.",
+    color: "bg-brand-blue",
     courses: [
-      { id: 'devops-intro', title: 'Introduction to DevOps', duration: '3h', level: 'Beginner', lessons: 10 },
-      { id: 'cicd-pipelines', title: 'Building CI/CD Pipelines', duration: '10h', level: 'Intermediate', lessons: 30 },
-      { id: 'iac-terraform', title: 'Infrastructure as Code with Terraform', duration: '12h', level: 'Advanced', lessons: 25 },
-      { id: 'ansible-config', title: 'Configuration Management with Ansible', duration: '8h', level: 'Intermediate', lessons: 20 },
-      { id: 'jenkins-mastery', title: 'Jenkins CI/CD Mastery', duration: '15h', level: 'Advanced', lessons: 45 },
-      { id: 'devops-k8s', title: 'Kubernetes for DevOps Engineers', duration: '10h', level: 'Advanced', lessons: 35 },
-      { id: 'sre-fundamentals', title: 'Site Reliability Engineering (SRE)', duration: '8h', level: 'Intermediate', lessons: 25 },
-      { id: 'devops-monitoring', title: 'Full-stack Monitoring & Observability', duration: '7h', level: 'Intermediate', lessons: 20 },
-      { id: 'devsecops-pipeline', title: 'DevSecOps: Integrating Security', duration: '9h', level: 'Advanced', lessons: 30 },
-      { id: 'gitops-argo-flux', title: 'GitOps with ArgoCD & Flux', duration: '6h', level: 'Advanced', lessons: 22 },
-      { id: 'pulumi-automation', title: 'Modern IaC with Pulumi', duration: '8h', level: 'Intermediate', lessons: 28 }
+      {
+        id: "devops-intro",
+        title: "Introduction to DevOps",
+        duration: "3 hours",
+        level: "Beginner",
+        lessons: 10
+      },
+      {
+        id: "cicd-pipelines",
+        title: "Building CI/CD Pipelines",
+        duration: "10 hours",
+        level: "Intermediate",
+        lessons: 30
+      },
+      {
+        id: "iac-terraform",
+        title: "Infrastructure as Code with Terraform",
+        duration: "12 hours",
+        level: "Advanced",
+        lessons: 25
+      },
+      {
+        id: "ansible-config",
+        title: "Configuration Management with Ansible",
+        duration: "8 hours",
+        level: "Intermediate",
+        lessons: 20
+      },
+      {
+        id: "jenkins-mastery",
+        title: "Jenkins CI/CD Mastery",
+        duration: "15 hours",
+        level: "Advanced",
+        lessons: 45
+      },
+      {
+        id: "devops-k8s",
+        title: "Kubernetes for DevOps Engineers",
+        duration: "10 hours",
+        level: "Advanced",
+        lessons: 35
+      },
+      {
+        id: "sre-fundamentals",
+        title: "Site Reliability Engineering (SRE)",
+        duration: "8 hours",
+        level: "Intermediate",
+        lessons: 25
+      },
+      {
+        id: "devops-monitoring",
+        title: "Full-stack Monitoring & Observability",
+        duration: "7 hours",
+        level: "Intermediate",
+        lessons: 20
+      },
+      {
+        id: "devsecops-pipeline",
+        title: "DevSecOps: Integrating Security",
+        duration: "9 hours",
+        level: "Advanced",
+        lessons: 30
+      },
+      {
+        id: "gitops-argo-flux",
+        title: "GitOps with ArgoCD & Flux",
+        duration: "6 hours",
+        level: "Advanced",
+        lessons: 22
+      }
     ],
     projects: [
-      { id: '1', title: 'Linux Web Server Setup & Security', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: '4', title: 'Shell Scripting Automation', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'jenkins-pipeline', title: 'Automated Deployment Pipeline', difficulty: 'Advanced', estimatedTime: '5h' },
-      { id: 'ansible-webserver', title: 'Configuring Nginx with Ansible', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'docker-swarm-cluster', title: 'Deploying a Docker Swarm Cluster', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'gitlab-ci-node', title: 'GitLab CI for Node.js Apps', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'sonarqube-quality', title: 'Code Quality with SonarQube', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'packer-images', title: 'Golden Images with Packer', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: '5', title: 'CI/CD Pipeline with GitHub Actions', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'vault-secrets', title: 'Secret Management with Vault', difficulty: 'Advanced', estimatedTime: '5h' },
-      { id: 'graylog-logs', title: 'Log Management with Graylog', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'spinnaker-cd', title: 'Continuous Delivery with Spinnaker', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'consul-discovery', title: 'Service Discovery with Consul', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'newrelic-apm', title: 'APM with New Relic', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'travis-ci-ruby', title: 'Travis CI for Ruby Apps', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'chef-infra', title: 'Infrastructure with Chef', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'puppet-config', title: 'Config Management with Puppet', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'azure-devops-net', title: 'Azure DevOps for .NET', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'splunk-analysis', title: 'Data Analysis with Splunk', difficulty: 'Advanced', estimatedTime: '7h' },
-      { id: 'datadog-monitoring', title: 'Full-stack Monitoring with Datadog', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'bitbucket-pipelines', title: 'Bitbucket Pipelines Setup', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'vagrant-local', title: 'Local Dev with Vagrant', difficulty: 'Beginner', estimatedTime: '1h' },
-      { id: 'rancher-k8s', title: 'K8s Management with Rancher', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'tekton-ci', title: 'Cloud-native CI/CD with Tekton', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'pulumi-iac', title: 'Modern IaC with Pulumi', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'grafana-dashboards', title: 'Custom Grafana Dashboards', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'chaos-gremlin', title: 'Chaos Engineering with Gremlin', difficulty: 'Advanced', estimatedTime: '6h' },
-      { id: 'sentry-errors', title: 'Error Tracking with Sentry', difficulty: 'Beginner', estimatedTime: '1h' },
-      { id: 'circleci-python', title: 'CircleCI for Python Apps', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'artifactory-repo', title: 'Repository Management with Artifactory', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'nagios-monitor', title: 'Infrastructure Monitoring with Nagios', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'terraform-k8s', title: 'Kubernetes Provisioning with Terraform', difficulty: 'Intermediate', estimatedTime: '4h' }
+      {
+        id: "linux-server-setup",
+        title: "Linux Server Setup & Security",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "shell-scripting-automation",
+        title: "Shell Scripting Automation",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "jenkins-pipeline",
+        title: "Automated Deployment Pipeline",
+        difficulty: "Advanced",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "ansible-webserver",
+        title: "Configuring Nginx with Ansible",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "docker-swarm-cluster",
+        title: "Deploying a Docker Swarm Cluster",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "gitlab-ci-node",
+        title: "GitLab CI for Node.js Apps",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "sonarqube-quality",
+        title: "Code Quality with SonarQube",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "packer-images",
+        title: "Golden Images with Packer",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "github-actions-cicd",
+        title: "CI/CD Pipeline with GitHub Actions",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "vault-secrets",
+        title: "Secret Management with Vault",
+        difficulty: "Advanced",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "graylog-logs",
+        title: "Log Management with Graylog",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "spinnaker-cd",
+        title: "Continuous Delivery with Spinnaker",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "consul-discovery",
+        title: "Service Discovery with Consul",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "newrelic-apm",
+        title: "APM with New Relic",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "travis-ci-ruby",
+        title: "Travis CI for Ruby Apps",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "chef-infra",
+        title: "Infrastructure with Chef",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "puppet-config",
+        title: "Config Management with Puppet",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "azure-devops-net",
+        title: "Azure DevOps for .NET",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "splunk-analysis",
+        title: "Data Analysis with Splunk",
+        difficulty: "Advanced",
+        estimatedTime: "7 hours"
+      },
+      {
+        id: "datadog-monitoring",
+        title: "Full-stack Monitoring with Datadog",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "bitbucket-pipelines",
+        title: "Bitbucket Pipelines Setup",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "vagrant-local",
+        title: "Local Dev with Vagrant",
+        difficulty: "Beginner",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "rancher-k8s",
+        title: "K8s Management with Rancher",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "tekton-ci",
+        title: "Cloud-native CI/CD with Tekton",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "pulumi-iac",
+        title: "Modern IaC with Pulumi",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "grafana-dashboards",
+        title: "Custom Grafana Dashboards",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "chaos-gremlin",
+        title: "Chaos Engineering with Gremlin",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "sentry-errors",
+        title: "Error Tracking with Sentry",
+        difficulty: "Beginner",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "circleci-python",
+        title: "CircleCI for Python Apps",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "artifactory-repo",
+        title: "Repository Management with Artifactory",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "nagios-monitor",
+        title: "Infrastructure Monitoring with Nagios",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "terraform-k8s",
+        title: "Kubernetes Provisioning with Terraform",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      }
     ]
   },
   {
-    id: 'cybersecurity',
-    title: 'Cybersecurity',
-    icon: 'Shield',
+    id: "cybersecurity",
+    title: "Cybersecurity",
+    icon: "Shield",
     skills: 229,
     coursesCount: 13,
     projectsCount: 30,
-    description: 'Cybersecurity is about thinking like an attacker to defend like a pro. You\'ll learn how hackers exploit systems, how to detect and respond to incidents, secure networks and applications, and build the security posture that organisations depend on to protect their data.',
-    color: 'bg-rose-600',
+    description: "Cybersecurity involves understanding attacker tactics to defend systems effectively, covering network security, incident response, cloud security, and more.",
+    color: "bg-rose-600",
     courses: [
-      { id: 'security-basics', title: 'Cybersecurity Essentials', duration: '5h', level: 'Beginner', lessons: 15 },
-      { id: 'network-security', title: 'Network Security & Defense', duration: '9h', level: 'Intermediate', lessons: 22 },
-      { id: 'ethical-hacking', title: 'Ethical Hacking Foundations', duration: '15h', level: 'Advanced', lessons: 40 },
-      { id: 'incident-response', title: 'Incident Response & Handling', duration: '10h', level: 'Advanced', lessons: 25 },
-      { id: 'cloud-security', title: 'Cloud Security Fundamentals', duration: '8h', level: 'Intermediate', lessons: 20 },
-      { id: 'web-security-pro', title: 'Web Application Security', duration: '12h', level: 'Intermediate', lessons: 35 },
-      { id: 'forensics-101', title: 'Digital Forensics & Investigation', duration: '15h', level: 'Advanced', lessons: 45 },
-      { id: 'malware-re', title: 'Malware Analysis & Reverse Engineering', duration: '18h', level: 'Advanced', lessons: 50 },
-      { id: 'iam-federation', title: 'Identity & Access Management', duration: '8h', level: 'Intermediate', lessons: 24 },
-      { id: 'grc-standards', title: 'Governance, Risk & Compliance', duration: '10h', level: 'Intermediate', lessons: 30 },
-      { id: 'net-pentest', title: 'Network Penetration Testing', duration: '20h', level: 'Advanced', lessons: 55 },
-      { id: 'soc-ops', title: 'SOC Fundamentals', duration: '12h', level: 'Intermediate', lessons: 32 },
-      { id: 'devsecops-auto', title: 'DevSecOps: Security Automation', duration: '10h', level: 'Advanced', lessons: 28 }
+      {
+        id: "security-fundamentals",
+        title: "Cybersecurity Fundamentals",
+        duration: "5 hours",
+        level: "Beginner",
+        lessons: 15
+      },
+      {
+        id: "network-security",
+        title: "Network Security Essentials",
+        duration: "9 hours",
+        level: "Intermediate",
+        lessons: 22
+      },
+      {
+        id: "ethical-hacking",
+        title: "Ethical Hacking Principles",
+        duration: "15 hours",
+        level: "Advanced",
+        lessons: 40
+      },
+      {
+        id: "incident-response",
+        title: "Incident Response and Handling",
+        duration: "10 hours",
+        level: "Advanced",
+        lessons: 25
+      },
+      {
+        id: "cloud-security",
+        title: "Cloud Security Foundations",
+        duration: "8 hours",
+        level: "Intermediate",
+        lessons: 20
+      },
+      {
+        id: "web-security",
+        title: "Web Application Security",
+        duration: "12 hours",
+        level: "Intermediate",
+        lessons: 35
+      },
+      {
+        id: "digital-forensics",
+        title: "Digital Forensics and Investigation",
+        duration: "15 hours",
+        level: "Advanced",
+        lessons: 45
+      },
+      {
+        id: "malware-analysis",
+        title: "Malware Analysis and Reverse Engineering",
+        duration: "18 hours",
+        level: "Advanced",
+        lessons: 50
+      },
+      {
+        id: "identity-access-management",
+        title: "Identity and Access Management",
+        duration: "8 hours",
+        level: "Intermediate",
+        lessons: 24
+      },
+      {
+        id: "governance-risk-compliance",
+        title: "Governance, Risk, and Compliance",
+        duration: "10 hours",
+        level: "Intermediate",
+        lessons: 30
+      },
+      {
+        id: "network-penetration-testing",
+        title: "Network Penetration Testing",
+        duration: "20 hours",
+        level: "Advanced",
+        lessons: 55
+      },
+      {
+        id: "security-operations",
+        title: "Security Operations Center Fundamentals",
+        duration: "12 hours",
+        level: "Intermediate",
+        lessons: 32
+      },
+      {
+        id: "devsecops",
+        title: "DevSecOps: Security Automation",
+        duration: "10 hours",
+        level: "Advanced",
+        lessons: 28
+      }
     ],
     projects: [
-      { id: '125', title: 'Network Vulnerability Assessment', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'pfsense-firewall', title: 'Enterprise Firewall Configuration', difficulty: 'Advanced', estimatedTime: '6h' },
-      { id: '117', title: 'Intrusion Detection with Snort', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'ssl-tls-setup', title: 'Implementing SSL/TLS', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'honeypot-cowrie', title: 'Deploying a Cowrie Honeypot', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: '115', title: 'Penetration Testing with Metasploit', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: '123', title: 'Web Application Firewall Config', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'mfa-implementation', title: 'Implementing Multi-Factor Auth', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: '121', title: 'SIEM Setup with ELK Stack', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'malware-analysis', title: 'Malware Analysis in Sandbox', difficulty: 'Advanced', estimatedTime: '6h' },
-      { id: 'vpn-ipsec', title: 'IPsec VPN for Remote Access', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'data-encryption', title: 'Data Encryption at Rest', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'pki-openssl', title: 'PKI Setup with OpenSSL', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'social-engineering', title: 'Social Engineering Simulation', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: '120', title: 'EDR Configuration & Monitoring', difficulty: 'Advanced', estimatedTime: '7h' },
-      { id: 'zero-trust', title: 'Zero Trust Architecture Design', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'password-manager', title: 'Enterprise Password Management', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'wifi-security', title: 'Wireless Security Auditing', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: '11', title: 'Cloud Security Auditing with Prowler', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'secure-boot', title: 'Implementing Secure Boot & TPM', difficulty: 'Advanced', estimatedTime: '6h' },
-      { id: 'bug-bounty', title: 'Setting up a Bug Bounty Program', difficulty: 'Beginner', estimatedTime: '3h' },
-      { id: 'forensic-analysis', title: 'Forensic Analysis of Disk Image', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'dlp-config', title: 'Data Loss Prevention Setup', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'oauth2-oidc', title: 'Implementing OAuth2 & OIDC', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: '127', title: 'Vulnerability Management Program', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'api-security', title: 'API Security Testing', difficulty: 'Advanced', estimatedTime: '6h' },
-      { id: 'nac-config', title: 'Network Access Control Config', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: '129', title: 'Secure SDLC Practices', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'threat-intel', title: 'Threat Intelligence Platform', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'incident-sim', title: 'Incident Response Simulation', difficulty: 'Advanced', estimatedTime: '10h' }
+      {
+        id: "linux-server-setup",
+        title: "Linux Server Setup and Configuration",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "firewall-configuration",
+        title: "Enterprise Firewall Configuration",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "intrusion-detection",
+        title: "Intrusion Detection with Snort",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "ssl-tls-implementation",
+        title: "Implementing SSL/TLS",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "honeypot-deployment",
+        title: "Deploying a Cowrie Honeypot",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "penetration-testing",
+        title: "Penetration Testing with Metasploit",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "web-application-firewall",
+        title: "Web Application Firewall Configuration",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "multi-factor-auth",
+        title: "Implementing Multi-Factor Authentication",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "siem-setup",
+        title: "SIEM Setup with ELK Stack",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "malware-analysis-sandbox",
+        title: "Malware Analysis in a Sandbox Environment",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "ipsec-vpn",
+        title: "IPsec VPN for Remote Access",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "data-encryption-at-rest",
+        title: "Data Encryption at Rest",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "pki-setup",
+        title: "PKI Setup with OpenSSL",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "social-engineering-simulation",
+        title: "Social Engineering Simulation",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "edr-configuration-monitoring",
+        title: "EDR Configuration and Monitoring",
+        difficulty: "Advanced",
+        estimatedTime: "7 hours"
+      },
+      {
+        id: "zero-trust-architecture",
+        title: "Zero Trust Architecture Design",
+        difficulty: "Advanced",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "password-management",
+        title: "Enterprise Password Management",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "wireless-security-audit",
+        title: "Wireless Security Auditing",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "cloud-security-audit",
+        title: "Cloud Security Auditing with Prowler",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "secure-boot-implementation",
+        title: "Implementing Secure Boot and TPM",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "bug-bounty-program",
+        title: "Setting up a Bug Bounty Program",
+        difficulty: "Beginner",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "forensic-analysis-disk-image",
+        title: "Forensic Analysis of a Disk Image",
+        difficulty: "Advanced",
+        estimatedTime: "15 hours"
+      },
+      {
+        id: "data-loss-prevention",
+        title: "Data Loss Prevention Setup",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "oauth2-oidc-implementation",
+        title: "Implementing OAuth2 and OIDC",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "vulnerability-management-program",
+        title: "Vulnerability Management Program",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "api-security-testing",
+        title: "API Security Testing",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "network-access-control",
+        title: "Network Access Control Configuration",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "secure-sdlc-practices",
+        title: "Secure SDLC Practices",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "threat-intelligence-platform",
+        title: "Threat Intelligence Platform",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "incident-response-simulation",
+        title: "Incident Response Simulation",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      }
     ]
   },
   {
-    id: 'kali-linux',
-    title: 'Kali Linux',
-    icon: 'Skull',
+    id: "kali-linux",
+    title: "Kali Linux",
+    icon: "Skull",
     skills: 22,
     coursesCount: 2,
     projectsCount: 15,
-    description: 'Kali Linux is the industry-standard OS for ethical hackers. You\'ll use its 600+ pre-installed security tools to perform real penetration tests — scanning networks with Nmap, cracking passwords, exploiting vulnerabilities, and auditing wireless networks, all in a legal, controlled environment.',
-    color: 'bg-brand-blue',
+    description: "Master Kali Linux and perform real penetration tests using its 600+ pre-installed security tools.",
+    color: "bg-brand-blue",
     courses: [
-      { id: 'kali-intro', title: 'Kali Linux for Beginners', duration: '4h', level: 'Beginner', lessons: 12 },
-      { id: 'pen-testing', title: 'Advanced Penetration Testing', duration: '20h', level: 'Advanced', lessons: 50 }
+      {
+        id: "kali-linux-fundamentals",
+        title: "Kali Linux Fundamentals",
+        duration: "4 hours",
+        level: "Beginner",
+        lessons: 12
+      },
+      {
+        id: "advanced-penetration-testing",
+        title: "Advanced Penetration Testing Techniques",
+        duration: "20 hours",
+        level: "Advanced",
+        lessons: 50
+      }
     ],
     projects: [
-      { id: 'wifi-security', title: 'Wireless Network Auditing', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: '113', title: 'Network Reconnaissance with Nmap', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: '116', title: 'Web App Testing with Burp Suite', difficulty: 'Advanced', estimatedTime: '6h' },
-      { id: 'hash-cracking', title: 'Password Cracking with John', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'social-toolkit', title: 'Social Engineering Toolkit', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: '115', title: 'Metasploit Framework Mastery', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: '114', title: 'Network Traffic Analysis', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'sqlmap-sqli', title: 'SQL Injection with Sqlmap', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'nikto-scan', title: 'Web Scanning with Nikto', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'hashcat-recovery', title: 'Password Recovery with Hashcat', difficulty: 'Advanced', estimatedTime: '5h' },
-      { id: 'linpeas-privesc', title: 'Privilege Escalation', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: '125', title: 'Vulnerability Scanning', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'forensic-analysis', title: 'Forensic Investigation', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'dvwa-exploit', title: 'Web Exploitation in DVWA', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'kali-hardening', title: 'Kali Security Hardening', difficulty: 'Beginner', estimatedTime: '3h' }
+      {
+        id: "linux-server-setup",
+        title: "Auditing Wireless Networks",
+        difficulty: "Advanced",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "network-reconnaissance",
+        title: "Network Reconnaissance with Nmap",
+        difficulty: "Intermediate",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "web-application-testing",
+        title: "Web Application Testing with Burp Suite",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "password-cracking",
+        title: "Password Cracking with John the Ripper",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "social-engineering-toolkit",
+        title: "Social Engineering Toolkit",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "metasploit-framework-mastery",
+        title: "Metasploit Framework Mastery",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "network-traffic-analysis",
+        title: "Network Traffic Analysis",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "sql-injection-attacks",
+        title: "SQL Injection Attacks with Sqlmap",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "web-scanning",
+        title: "Web Scanning with Nikto",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "password-recovery",
+        title: "Password Recovery with Hashcat",
+        difficulty: "Advanced",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "privilege-escalation-techniques",
+        title: "Privilege Escalation Techniques",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "vulnerability-scanning",
+        title: "Vulnerability Scanning",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "forensic-investigation",
+        title: "Forensic Investigation",
+        difficulty: "Advanced",
+        estimatedTime: "15 hours"
+      },
+      {
+        id: "web-exploitation",
+        title: "Web Exploitation in DVWA",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "kali-linux-security-hardening",
+        title: "Kali Linux Security Hardening",
+        difficulty: "Beginner",
+        estimatedTime: "3 hours"
+      }
     ]
   },
   {
-    id: 'database',
-    title: 'Database',
-    icon: 'Database',
+    id: "database",
+    title: "Database Administration",
+    icon: "Database",
     skills: 126,
     coursesCount: 5,
     projectsCount: 20,
-    description: 'Every application needs to store and retrieve data efficiently. You\'ll master relational databases with SQL and PostgreSQL, explore NoSQL solutions like MongoDB and Redis, and learn how to design schemas, optimise slow queries, and manage databases in production at scale.',
-    color: 'bg-brand-blue',
+    description: "Master relational databases with SQL and PostgreSQL, explore NoSQL solutions, and learn database design, optimization, and management.",
+    color: "bg-brand-blue",
     courses: [
-      { id: 'sql-basics', title: 'SQL Fundamentals', duration: '6h', level: 'Beginner', lessons: 20 },
-      { id: 'nosql-intro', title: 'NoSQL Databases with MongoDB', duration: '8h', level: 'Intermediate', lessons: 18 },
-      { id: 'db-design', title: 'Advanced Database Design', duration: '10h', level: 'Advanced', lessons: 25 },
-      { id: 'postgres-admin', title: 'PostgreSQL Administration', duration: '12h', level: 'Advanced', lessons: 30 },
-      { id: 'redis-caching', title: 'Redis for High-Performance Caching', duration: '6h', level: 'Intermediate', lessons: 15 }
+      {
+        id: "sql-fundamentals",
+        title: "SQL Fundamentals",
+        duration: "6 hours",
+        level: "Beginner",
+        difficulty: "Easy",
+        lessons: 20
+      },
+      {
+        id: "nosql-databases",
+        title: "NoSQL Databases with MongoDB",
+        duration: "8 hours",
+        level: "Intermediate",
+        difficulty: "Medium",
+        lessons: 18
+      },
+      {
+        id: "database-design",
+        title: "Advanced Database Design",
+        duration: "10 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 25
+      },
+      {
+        id: "postgresql-administration",
+        title: "PostgreSQL Administration",
+        duration: "12 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 30
+      },
+      {
+        id: "redis-caching",
+        title: "Redis for High-Performance Caching",
+        duration: "6 hours",
+        level: "Intermediate",
+        difficulty: "Medium",
+        lessons: 15
+      }
     ],
     projects: [
-      { id: 'ecommerce-db', title: 'E-commerce Schema Design', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'blog-nosql', title: 'MongoDB Blog Platform', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'db-migration', title: 'Zero-Downtime Migration', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'sharding-setup', title: 'Database Sharding', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'query-optimization', title: 'Advanced Query Optimization', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'db-backup-recovery', title: 'Automated Backup & Recovery', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'graph-db-social', title: 'Social Graph with Neo4j', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'influxdb-ts', title: 'Time-series with InfluxDB', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'cockroachdb-dist', title: 'Distributed SQL Mastery', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'elasticsearch-search', title: 'Search with Elasticsearch', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'clickhouse-analytics', title: 'Analytics with ClickHouse', difficulty: 'Advanced', estimatedTime: '7h' },
-      { id: 'redis-kv', title: 'Key-Value Store with Redis', difficulty: 'Beginner', estimatedTime: '3h' },
-      { id: 'postgis-geo', title: 'Geospatial with PostGIS', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'debezium-cdc', title: 'CDC with Debezium', difficulty: 'Advanced', estimatedTime: '9h' },
-      { id: 'milvus-vector', title: 'Vector DB for AI', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'arangodb-multi', title: 'Multi-model with ArangoDB', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'druid-analytics', title: 'Real-time Analytics with Druid', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'pmm-monitor', title: 'Database Monitoring with PMM', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'postgres-hardening', title: 'PostgreSQL Hardening', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'planetscale-serverless', title: 'Serverless with PlanetScale', difficulty: 'Beginner', estimatedTime: '3h' }
+      {
+        id: "linux-server-setup",
+        title: "E-commerce Schema Design",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "mongodb-blog-platform",
+        title: "MongoDB Blog Platform",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "zero-downtime-migration",
+        title: "Zero-Downtime Migration",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "database-sharding",
+        title: "Database Sharding",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "query-optimization",
+        title: "Advanced Query Optimization",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "automated-backup-recovery",
+        title: "Automated Backup & Recovery",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "social-graph",
+        title: "Social Graph with Neo4j",
+        difficulty: "Advanced",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "time-series",
+        title: "Time-series with InfluxDB",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "distributed-sql",
+        title: "Distributed SQL Mastery",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "elasticsearch-search",
+        title: "Search with Elasticsearch",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "clickhouse-analytics",
+        title: "Analytics with ClickHouse",
+        difficulty: "Advanced",
+        estimatedTime: "7 hours"
+      },
+      {
+        id: "key-value-store",
+        title: "Key-Value Store with Redis",
+        difficulty: "Beginner",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "geospatial",
+        title: "Geospatial with PostGIS",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "cdc-debezium",
+        title: "CDC with Debezium",
+        difficulty: "Advanced",
+        estimatedTime: "9 hours"
+      },
+      {
+        id: "vector-db",
+        title: "Vector DB for AI",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "multi-model",
+        title: "Multi-model with ArangoDB",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "real-time-analytics",
+        title: "Real-time Analytics with Druid",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "database-monitoring",
+        title: "Database Monitoring with PMM",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "postgresql-hardening",
+        title: "PostgreSQL Hardening",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "serverless-database",
+        title: "Serverless with PlanetScale",
+        difficulty: "Beginner",
+        estimatedTime: "3 hours"
+      }
     ]
   },
   {
-    id: 'data-science',
-    title: 'Data Science',
-    icon: 'BarChart',
+    id: "data-science",
+    title: "Data Science",
+    icon: "BarChart",
     skills: 192,
     coursesCount: 7,
     projectsCount: 91,
-    description: 'Data is the new oil, but only if you can refine it. You\'ll learn to clean and explore datasets with Python and Pandas, apply statistical thinking, build predictive models, and communicate insights through compelling visualisations — turning raw numbers into decisions that drive real value.',
-    color: 'bg-purple-600',
+    description: "Learn to extract insights from data with Python, Pandas, and statistical thinking. Build predictive models and communicate findings through data visualization.",
+    color: "bg-purple-600",
     courses: [
-      { id: 'data-analysis', title: 'Data Analysis with Python', duration: '12h', level: 'Beginner', lessons: 35 },
-      { id: 'statistics', title: 'Statistics for Data Science', duration: '10h', level: 'Intermediate', lessons: 25 },
-      { id: 'ml-intro', title: 'Introduction to Machine Learning', duration: '15h', level: 'Advanced', lessons: 40 },
-      { id: 'data-viz', title: 'Data Visualization with Tableau', duration: '8h', level: 'Intermediate', lessons: 20 },
-      { id: 'big-data-spark', title: 'Big Data with Apache Spark', duration: '18h', level: 'Advanced', lessons: 45 },
-      { id: 'deep-learning-pro', title: 'Deep Learning & Neural Networks', duration: '20h', level: 'Advanced', lessons: 50 },
-      { id: 'nlp-mastery', title: 'Natural Language Processing', duration: '15h', level: 'Advanced', lessons: 40 }
+      {
+        id: "data-analysis",
+        title: "Data Analysis with Python",
+        duration: "12 hours",
+        level: "Beginner",
+        lessons: 35
+      },
+      {
+        id: "statistics",
+        title: "Statistics for Data Science",
+        duration: "10 hours",
+        level: "Intermediate",
+        lessons: 25
+      },
+      {
+        id: "ml-intro",
+        title: "Introduction to Machine Learning",
+        duration: "15 hours",
+        level: "Advanced",
+        lessons: 40
+      },
+      {
+        id: "data-viz",
+        title: "Data Visualization with Tableau",
+        duration: "8 hours",
+        level: "Intermediate",
+        lessons: 20
+      },
+      {
+        id: "big-data-spark",
+        title: "Big Data with Apache Spark",
+        duration: "18 hours",
+        level: "Advanced",
+        lessons: 45
+      },
+      {
+        id: "deep-learning-pro",
+        title: "Deep Learning & Neural Networks",
+        duration: "20 hours",
+        level: "Advanced",
+        lessons: 50
+      },
+      {
+        id: "nlp-mastery",
+        title: "Natural Language Processing",
+        duration: "15 hours",
+        level: "Advanced",
+        lessons: 40
+      }
     ],
     projects: [
-      { id: 'titanic-analysis', title: 'Titanic Survivor Prediction', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'stock-prediction', title: 'Stock Market Trend Analysis', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'customer-segmentation', title: 'Customer Segmentation Analysis', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'sentiment-analysis', title: 'Twitter Sentiment Analysis', difficulty: 'Advanced', estimatedTime: '7h' },
-      { id: 'house-price-pred', title: 'Real Estate Price Prediction', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'fraud-detection', title: 'Credit Card Fraud Detection', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'image-classification-ds', title: 'Image Classification with CNNs', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'recommender-system-ds', title: 'Product Recommendation Engine', difficulty: 'Intermediate', estimatedTime: '10h' },
-      { id: 'movie-genre-classifier', title: 'Movie Genre Classifier', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'air-quality-forecast', title: 'Air Quality Forecasting', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'spam-detector', title: 'Email Spam Detection', difficulty: 'Beginner', estimatedTime: '3h' },
-      { id: 'credit-scoring', title: 'Credit Scoring Model', difficulty: 'Intermediate', estimatedTime: '8h' },
-      { id: 'fake-news-detector', title: 'Fake News Detector', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'customer-churn', title: 'Customer Churn Prediction', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'diabetes-prediction', title: 'Diabetes Prediction Model', difficulty: 'Beginner', estimatedTime: '4h' },
-      { id: 'object-detection-ds', title: 'Object Detection with YOLO', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'music-recommendation', title: 'Music Recommendation System', difficulty: 'Intermediate', estimatedTime: '8h' },
-      { id: 'traffic-sign-recognition', title: 'Traffic Sign Recognition', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'loan-approval-pred', title: 'Loan Approval Prediction', difficulty: 'Beginner', estimatedTime: '4h' },
-      { id: 'face-mask-detection', title: 'Face Mask Detection', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'wine-quality-ds', title: 'Wine Quality Analysis', difficulty: 'Beginner', estimatedTime: '3h' },
-      { id: 'mnist-digit-recognition', title: 'Handwritten Digit Recognition', difficulty: 'Beginner', estimatedTime: '4h' },
-      { id: 'customer-lifetime-value', title: 'Customer Lifetime Value', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'dog-breed-classifier', title: 'Dog Breed Classifier', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'sales-forecasting', title: 'Retail Sales Forecasting', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'chatbot-nlp', title: 'NLP-based Chatbot', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'credit-card-segmentation', title: 'CC User Segmentation', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'anomaly-detection-it', title: 'IT Anomaly Detection', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'weather-prediction', title: 'Daily Weather Prediction', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'movie-recommendation-als', title: 'Movie Recommendations (ALS)', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'heart-disease-pred', title: 'Heart Disease Prediction', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'nlp-resume-parser', title: 'NLP Resume Parser', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'taxi-fare-prediction', title: 'Taxi Fare Prediction', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'language-translator', title: 'Machine Language Translator', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'air-passenger-forecast', title: 'Airline Passenger Forecast', difficulty: 'Beginner', estimatedTime: '4h' },
-      { id: 'breast-cancer-classifier', title: 'Breast Cancer Classifier', difficulty: 'Beginner', estimatedTime: '3h' },
-      { id: 'toxic-comment-classifier', title: 'Toxic Comment Classifier', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'energy-consumption-pred', title: 'Energy Consumption Prediction', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'bird-species-classifier', title: 'Bird Species Classifier', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'market-basket-analysis', title: 'Market Basket Analysis', difficulty: 'Beginner', estimatedTime: '4h' },
-      { id: 'predictive-maintenance-ds', title: 'Predictive Maintenance', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'supply-chain-opt', title: 'Supply Chain Optimization', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'facial-expression-recognition', title: 'Expression Recognition', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'customer-segmentation-rfm', title: 'RFM Segmentation', difficulty: 'Beginner', estimatedTime: '4h' },
-      { id: 'cryptocurrency-price-pred', title: 'Crypto Price Prediction', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'hand-gesture-recognition', title: 'Hand Gesture Recognition', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'fake-profile-detection', title: 'Fake Profile Detection', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'wildfire-prediction', title: 'Wildfire Risk Prediction', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'resume-screening-automation', title: 'Automated Resume Screening', difficulty: 'Intermediate', estimatedTime: '8h' },
-      { id: 'molecular-modeling', title: 'Molecular Property Prediction', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'smart-grid-stability', title: 'Smart Grid Stability', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'amazon-review-analysis', title: 'Amazon Review Sentiment', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'credit-default-prediction', title: 'Credit Default Prediction', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'object-tracking-video', title: 'Real-time Object Tracking', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'retail-store-optimization', title: 'Store Layout Optimization', difficulty: 'Intermediate', estimatedTime: '8h' },
-      { id: 'gan-image-generation', title: 'Generative Image Synthesis', difficulty: 'Advanced', estimatedTime: '20h' },
-      { id: 'reinforcement-learning-game', title: 'RL Agent for Games', difficulty: 'Advanced', estimatedTime: '18h' },
-      { id: 'disease-outbreak-prediction', title: 'Disease Outbreak Prediction', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'geospatial-intelligence', title: 'Geospatial Intelligence', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'customer-churn-telco', title: 'Telecom Churn Prediction', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'movie-recommender-als', title: 'Scalable Movie Recommender', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'credit-default-risk', title: 'Credit Default Risk', difficulty: 'Intermediate', estimatedTime: '8h' },
-      { id: 'image-segmentation-medical', title: 'Medical Image Segmentation', difficulty: 'Advanced', estimatedTime: '20h' },
-      { id: 'stock-sentiment-analysis', title: 'Financial News Sentiment', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'house-price-prediction-advanced', title: 'Advanced Housing Prices', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'churn-prediction-subscription', title: 'Subscription Churn', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'real-time-fraud-detection', title: 'Real-time Fraud Monitoring', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'product-categorization-ecommerce', title: 'Product Categorization', difficulty: 'Intermediate', estimatedTime: '8h' },
-      { id: 'anomaly-detection-cyber', title: 'Cyber Threat Detection', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'natural-disaster-response', title: 'Disaster Response NLP', difficulty: 'Intermediate', estimatedTime: '7h' },
-      { id: 'market-segmentation-unsupervised', title: 'Market Discovery', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'language-identification-nlp', title: 'Multi-lingual ID System', difficulty: 'Beginner', estimatedTime: '4h' },
-      { id: 'inventory-demand-forecasting', title: 'Inventory Demand Forecast', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'audio-sentiment-analysis', title: 'Voice Emotion Recognition', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'facial-recognition-security', title: 'Facial Recognition Attendance', difficulty: 'Intermediate', estimatedTime: '10h' },
-      { id: 'medical-diagnosis-ai', title: 'AI-assisted Diagnosis', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'weather-forecasting-lstm', title: 'Advanced Weather Forecast', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'customer-journey-mapping', title: 'Customer Journey Analytics', difficulty: 'Intermediate', estimatedTime: '8h' },
-      { id: 'ai-stock-trader', title: 'Automated AI Stock Trader', difficulty: 'Advanced', estimatedTime: '20h' },
-      { id: 'social-network-influence', title: 'Influence Maximization', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'malware-detection-ds', title: 'ML Malware Detection', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'p1', title: 'Predictive Lead Scoring', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'p2', title: 'Inventory Level Optimization', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'p3', title: 'Customer Acquisition Cost Analysis', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'p4', title: 'A/B Testing Framework Design', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'p5', title: 'Personalized Email Marketing', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'p6', title: 'Supply Chain Risk Assessment', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'p7', title: 'Dynamic Pricing Engine', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'p8', title: 'Customer Experience Sentiment', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'p9', title: 'Brand Loyalty Prediction', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'p10', title: 'Market Trend Forecasting', difficulty: 'Intermediate', estimatedTime: '8h' }
+      {
+        id: "titanic-survivor-prediction",
+        title: "Titanic Survivor Prediction",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "stock-market-trend-analysis",
+        title: "Stock Market Trend Analysis",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "customer-segmentation-analysis",
+        title: "Customer Segmentation Analysis",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "twitter-sentiment-analysis",
+        title: "Twitter Sentiment Analysis",
+        difficulty: "Advanced",
+        estimatedTime: "7 hours"
+      },
+      {
+        id: "real-estate-price-prediction",
+        title: "Real Estate Price Prediction",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "credit-card-fraud-detection",
+        title: "Credit Card Fraud Detection",
+        difficulty: "Advanced",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "image-classification-with-cnn",
+        title: "Image Classification with CNNs",
+        difficulty: "Advanced",
+        estimatedTime: "15 hours"
+      },
+      {
+        id: "product-recommendation-engine",
+        title: "Product Recommendation Engine",
+        difficulty: "Intermediate",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "movie-genre-classifier",
+        title: "Movie Genre Classifier",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "air-quality-forecasting",
+        title: "Air Quality Forecasting",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "email-spam-detection",
+        title: "Email Spam Detection",
+        difficulty: "Beginner",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "credit-scoring-model",
+        title: "Credit Scoring Model",
+        difficulty: "Intermediate",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "fake-news-detector",
+        title: "Fake News Detector",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "customer-churn-prediction",
+        title: "Customer Churn Prediction",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "diabetes-prediction-model",
+        title: "Diabetes Prediction Model",
+        difficulty: "Beginner",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "object-detection-with-yolo",
+        title: "Object Detection with YOLO",
+        difficulty: "Advanced",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "music-recommendation-system",
+        title: "Music Recommendation System",
+        difficulty: "Intermediate",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "traffic-sign-recognition",
+        title: "Traffic Sign Recognition",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "loan-approval-prediction",
+        title: "Loan Approval Prediction",
+        difficulty: "Beginner",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "face-mask-detection",
+        title: "Face Mask Detection",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "wine-quality-analysis",
+        title: "Wine Quality Analysis",
+        difficulty: "Beginner",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "handwritten-digit-recognition",
+        title: "Handwritten Digit Recognition",
+        difficulty: "Beginner",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "customer-lifetime-value",
+        title: "Customer Lifetime Value",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "dog-breed-classifier",
+        title: "Dog Breed Classifier",
+        difficulty: "Advanced",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "retail-sales-forecasting",
+        title: "Retail Sales Forecasting",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "nlp-based-chatbot",
+        title: "NLP-based Chatbot",
+        difficulty: "Advanced",
+        estimatedTime: "15 hours"
+      },
+      {
+        id: "credit-card-user-segmentation",
+        title: "Credit Card User Segmentation",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "it-anomaly-detection",
+        title: "IT Anomaly Detection",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "daily-weather-prediction",
+        title: "Daily Weather Prediction",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "movie-recommendations-als",
+        title: "Movie Recommendations (ALS)",
+        difficulty: "Advanced",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "heart-disease-prediction",
+        title: "Heart Disease Prediction",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "nlp-resume-parser",
+        title: "NLP Resume Parser",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "taxi-fare-prediction",
+        title: "Taxi Fare Prediction",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "machine-language-translation",
+        title: "Machine Language Translation",
+        difficulty: "Advanced",
+        estimatedTime: "15 hours"
+      },
+      {
+        id: "airline-passenger-forecast",
+        title: "Airline Passenger Forecast",
+        difficulty: "Beginner",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "breast-cancer-classifier",
+        title: "Breast Cancer Classifier",
+        difficulty: "Beginner",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "toxic-comment-classifier",
+        title: "Toxic Comment Classifier",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "energy-consumption-prediction",
+        title: "Energy Consumption Prediction",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "bird-species-classifier",
+        title: "Bird Species Classifier",
+        difficulty: "Advanced",
+        estimatedTime: "12 hours"
+      }
     ]
   },
   {
-    id: 'docker',
-    title: 'Docker',
-    icon: 'Box',
+    id: "docker",
+    title: "Docker",
+    icon: "Box",
     skills: 32,
     coursesCount: 3,
     projectsCount: 10,
-    description: 'Docker solved the "it works on my machine" problem once and for all. You\'ll learn to package applications into portable containers, compose multi-service environments, push images to registries, and adopt container-first thinking — the foundation for every modern cloud deployment pipeline.',
-    color: 'bg-sky-500',
+    description: "Master containerization with Docker, learning to package applications, compose multi-service environments, and adopt container-first thinking.",
+    color: "bg-sky-500",
     courses: [
-      { id: 'docker-basics', title: 'Docker Fundamentals', duration: '4h', level: 'Beginner', lessons: 12 },
-      { id: 'docker-compose', title: 'Multi-Container Apps with Compose', duration: '6h', level: 'Intermediate', lessons: 15 },
-      { id: 'docker-security', title: 'Securing Docker Containers', duration: '8h', level: 'Advanced', lessons: 20 }
+      {
+        id: "docker-fundamentals",
+        title: "Docker Fundamentals",
+        duration: "4 hours",
+        level: "Beginner",
+        lessons: 12
+      },
+      {
+        id: "docker-compose",
+        title: "Multi-Container Apps with Docker Compose",
+        duration: "6 hours",
+        level: "Intermediate",
+        lessons: 15
+      },
+      {
+        id: "docker-security",
+        title: "Securing Docker Containers",
+        duration: "8 hours",
+        level: "Advanced",
+        lessons: 20
+      }
     ],
     projects: [
-      { id: 'microservices-docker', title: 'Dockerizing Microservices', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'docker-registry-setup', title: 'Private Docker Registry', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'docker-swarm-lb', title: 'Load Balancing with Swarm', difficulty: 'Advanced', estimatedTime: '6h' },
-      { id: 'docker-optimization', title: 'Multi-stage Build Optimization', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'docker-volumes-persistent', title: 'Persistent Storage', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'docker-networking-custom', title: 'Custom Bridge Networking', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'docker-cicd-github', title: 'Docker CI/CD Pipelines', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'docker-monitoring-prom', title: 'Container Monitoring', difficulty: 'Advanced', estimatedTime: '6h' },
-      { id: 'docker-hardening-trivy', title: 'Image Security Hardening', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'dockerizing-legacy-app', title: 'Dockerizing Legacy Apps', difficulty: 'Advanced', estimatedTime: '6h' }
+      {
+        id: "linux-server-setup",
+        title: "Dockerizing a Linux Server",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "private-docker-registry",
+        title: "Private Docker Registry Setup",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "load-balancing-with-swarm",
+        title: "Load Balancing with Docker Swarm",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "multi-stage-build-optimization",
+        title: "Multi-Stage Build Optimization with Docker",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "persistent-storage",
+        title: "Persistent Storage with Docker",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "custom-bridge-networking",
+        title: "Custom Bridge Networking with Docker",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "docker-cicd-pipelines",
+        title: "Docker CI/CD Pipelines",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "container-monitoring",
+        title: "Container Monitoring with Docker",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "image-security-hardening",
+        title: "Image Security Hardening with Docker",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "dockerizing-legacy-apps",
+        title: "Dockerizing Legacy Applications",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      }
     ]
   },
   {
-    id: 'kubernetes',
-    title: 'Kubernetes',
-    icon: 'Ship',
+    id: "kubernetes",
+    title: "Kubernetes Fundamentals and Advanced Topics",
+    icon: "Ship",
+    color: "bg-brand-blue",
     skills: 27,
     coursesCount: 2,
     projectsCount: 30,
-    description: 'Kubernetes is the operating system of the cloud. You\'ll learn to deploy, scale, and self-heal containerised applications across clusters, configure networking and storage, enforce security policies, and run production-grade workloads using the same platform that powers Google, Spotify, and thousands of enterprises worldwide.',
-    color: 'bg-brand-blue',
+    description: "Kubernetes is an open-source container orchestration system for automating deployment, scaling, and management of containerized applications.",
     courses: [
-      { id: 'k8s-intro', title: 'Kubernetes Essentials', duration: '8h', level: 'Intermediate', lessons: 100 },
-      { id: 'k8s-ops', title: 'Kubernetes in Production', duration: '12h', level: 'Advanced', lessons: 100 }
+      {
+        id: "k8s-intro",
+        title: "Kubernetes Essentials",
+        duration: "8 hours",
+        level: "Intermediate",
+        lessons: 100
+      },
+      {
+        id: "k8s-ops",
+        title: "Kubernetes in Production",
+        duration: "12 hours",
+        level: "Advanced",
+        lessons: 100
+      }
     ],
     projects: [
-      { id: '19', title: 'Highly Available K8s Cluster', difficulty: 'Intermediate', estimatedTime: '90 min' },
-      { id: 'multi-tier-app', title: 'Deploy a Multi-tier Application', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: '22', title: 'NGINX Ingress Controllers', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: '21', title: 'Implement Horizontal Pod Autoscaling', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: '2', title: 'Prometheus & Grafana Monitoring', difficulty: 'Advanced', estimatedTime: '6h' },
-      { id: '20', title: 'Manage Secrets with External Secrets', difficulty: 'Advanced', estimatedTime: '5h' },
-      { id: 'statefulset-mongo', title: 'Deploy a StatefulSet MongoDB', difficulty: 'Advanced', estimatedTime: '6h' },
-      { id: '24', title: 'Network Policies for Microservices', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'rbac-isolation', title: 'Configure RBAC for Isolation', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: '10', title: 'CI/CD Pipeline with ArgoCD', difficulty: 'Advanced', estimatedTime: '7h' },
-      { id: '9', title: 'Canary Deployments with Istio', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: '23', title: 'Persistent Storage with CSI', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'helm-redis', title: 'Deploy a Helm Chart for Redis', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'pdb-setup', title: 'Implement Pod Disruption Budgets', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'elk-logging', title: 'Setup Logging with ELK Stack', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'affinity-taints', title: 'Configure Node Affinity & Taints', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'blue-green-k8s', title: 'Implement Blue-Green Deployments', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'private-registry', title: 'Setup a Private Container Registry', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'knative-serverless', title: 'Serverless App with Knative', difficulty: 'Advanced', estimatedTime: '7h' },
-      { id: 'linkerd-mesh', title: 'Service Mesh with Linkerd', difficulty: 'Advanced', estimatedTime: '6h' },
-      { id: 'resource-quotas', title: 'Configure Resource Quotas', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'velero-backups', title: 'Automated Backups with Velero', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'cockroachdb-k8s', title: 'Deploy Distributed CockroachDB', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'flux-gitops', title: 'Implement GitOps with Flux', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'k8s-crds', title: 'Configure Custom Resource Definitions', difficulty: 'Advanced', estimatedTime: '6h' },
-      { id: 'kserve-inference', title: 'Model Serving with KServe', difficulty: 'Advanced', estimatedTime: '5h' },
-      { id: 'ollama-llm', title: 'Self-hosted LLMs with Ollama', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'inference-gateway', title: 'LLM Traffic Routing with Inference Gateway', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: 'crossplane-platform', title: 'Platform Engineering with Crossplane', difficulty: 'Advanced', estimatedTime: '6h' },
-      { id: 'cilium-networking', title: 'Advanced Networking with Cilium', difficulty: 'Advanced', estimatedTime: '5h' }
+      {
+        id: "linux-server-setup",
+        title: "Setting up a Highly Available Kubernetes Cluster",
+        difficulty: "Intermediate",
+        estimatedTime: "90 minutes"
+      },
+      {
+        id: "multi-tier-app",
+        title: "Deploying a Multi-tier Application on Kubernetes",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "nginx-ingress-controllers",
+        title: "Implementing NGINX Ingress Controllers on Kubernetes",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "horizontal-pod-autoscaling",
+        title: "Implementing Horizontal Pod Autoscaling on Kubernetes",
+        difficulty: "Intermediate",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "prometheus-grafana-monitoring",
+        title: "Implementing Prometheus and Grafana Monitoring on Kubernetes",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "manage-secrets-with-external-secrets",
+        title: "Managing Secrets with External Secrets on Kubernetes",
+        difficulty: "Advanced",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "statefulset-mongo",
+        title: "Deploying a StatefulSet MongoDB on Kubernetes",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "network-policies-for-microservices",
+        title: "Implementing Network Policies for Microservices on Kubernetes",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "rbac-isolation",
+        title: "Configuring RBAC for Isolation on Kubernetes",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "ci-cd-pipeline-with-argocd",
+        title: "Implementing a CI/CD Pipeline with ArgoCD on Kubernetes",
+        difficulty: "Advanced",
+        estimatedTime: "7 hours"
+      },
+      {
+        id: "canary-deployments-with-istio",
+        title: "Implementing Canary Deployments with Istio on Kubernetes",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "persistent-storage-with-csi",
+        title: "Implementing Persistent Storage with CSI on Kubernetes",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "helm-redis",
+        title: "Deploying a Helm Chart for Redis on Kubernetes",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "pod-disruption-budgets",
+        title: "Implementing Pod Disruption Budgets on Kubernetes",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "elk-logging",
+        title: "Implementing Logging with ELK Stack on Kubernetes",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "node-affinity-taints",
+        title: "Configuring Node Affinity and Taints on Kubernetes",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "blue-green-deployments",
+        title: "Implementing Blue-Green Deployments on Kubernetes",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "private-container-registry",
+        title: "Implementing a Private Container Registry on Kubernetes",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "serverless-app-with-knative",
+        title: "Implementing a Serverless App with Knative on Kubernetes",
+        difficulty: "Advanced",
+        estimatedTime: "7 hours"
+      },
+      {
+        id: "service-mesh-with-linkerd",
+        title: "Implementing a Service Mesh with Linkerd on Kubernetes",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "resource-quotas",
+        title: "Configuring Resource Quotas on Kubernetes",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "automated-backups-with-velero",
+        title: "Implementing Automated Backups with Velero on Kubernetes",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "distributed-cockroachdb",
+        title: "Deploying Distributed CockroachDB on Kubernetes",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "gitops-with-flux",
+        title: "Implementing GitOps with Flux on Kubernetes",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "custom-resource-definitions",
+        title: "Configuring Custom Resource Definitions on Kubernetes",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "model-serving-with-kserve",
+        title: "Implementing Model Serving with KServe on Kubernetes",
+        difficulty: "Advanced",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "self-hosted-llms-with-ollama",
+        title: "Implementing Self-hosted LLMs with Ollama on Kubernetes",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "llm-traffic-routing-with-inference-gateway",
+        title: "Implementing LLM Traffic Routing with Inference Gateway on Kubernetes",
+        difficulty: "Advanced",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "platform-engineering-with-crossplane",
+        title: "Implementing Platform Engineering with Crossplane on Kubernetes",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "advanced-networking-with-cilium",
+        title: "Implementing Advanced Networking with Cilium on Kubernetes",
+        difficulty: "Advanced",
+        estimatedTime: "5 hours"
+      }
     ]
   },
   {
-    id: 'python',
-    title: 'Python',
-    icon: 'Code',
+    id: "python",
+    title: "Python",
+    icon: "Code",
     skills: 60,
     coursesCount: 4,
     projectsCount: 92,
-    description: 'Python reads like plain English but runs in production at Google, Netflix, and NASA. You\'ll go from core syntax and data structures to writing web APIs with Flask and Django, automating infrastructure tasks, and building the glue scripts that tie entire systems together — all with one of the most in-demand skills in tech.',
-    color: 'bg-yellow-500',
+    description: "Master Python, from core syntax and data structures to web development with Flask and Django, automation, and scripting.",
+    color: "bg-yellow-500",
     courses: [
-      { id: 'python-basics', title: 'Python for Beginners', duration: '10h', level: 'Beginner', lessons: 100 },
-      { id: 'python-advanced', title: 'Advanced Python Patterns', duration: '12h', level: 'Advanced', lessons: 100 },
-      { id: 'python-web-flask', title: 'Web Apps with Flask', duration: '8h', level: 'Intermediate', lessons: 100 },
-      { id: 'python-django', title: 'Enterprise Apps with Django', duration: '15h', level: 'Advanced', lessons: 100 }
+      {
+        id: "python-fundamentals",
+        title: "Python Fundamentals",
+        duration: "10h",
+        level: "Beginner",
+        lessons: 100
+      },
+      {
+        id: "python-advanced-concepts",
+        title: "Advanced Python Concepts",
+        duration: "12h",
+        level: "Advanced",
+        lessons: 100
+      },
+      {
+        id: "python-web-development",
+        title: "Web Development with Flask",
+        duration: "8h",
+        level: "Intermediate",
+        lessons: 100
+      },
+      {
+        id: "python-django-development",
+        title: "Enterprise Web Development with Django",
+        duration: "15h",
+        level: "Advanced",
+        lessons: 100
+      }
     ],
     projects: [
-      { id: 'web-scraper', title: 'Real-time Web Scraper', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'automation-bot', title: 'Discord Automation Bot', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'django-ecommerce', title: 'E-commerce with Django', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'flask-api', title: 'REST API with Flask', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'python-data-viz', title: 'Interactive Data Dashboard', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'python-game', title: '2D Game with Pygame', difficulty: 'Intermediate', estimatedTime: '8h' },
-      { id: 'python-ml-model', title: 'Simple Linear Regression Model', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'python-gui-app', title: 'Desktop App with Tkinter', difficulty: 'Beginner', estimatedTime: '4h' },
-      { id: 'python-network-scanner', title: 'Custom Network Scanner', difficulty: 'Advanced', estimatedTime: '7h' },
-      { id: 'python-crypto-tracker', title: 'Crypto Price Tracker', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'python-log-parser', title: 'Cloud Log Analytics Tool', difficulty: 'Intermediate', estimatedTime: '6h' },
-      // Programmatically generate remaining projects up to 92
-      ...Array.from({ length: 81 }, (_, i) => ({
-        id: `python-proj-ext-${i + 12}`,
-        title: `Advanced Python Lab ${i + 12}: ${[
-          'AsyncIO Performance', 'Metaclass Engineering', 'Custom Decorators',
-          'Pytest Suite Design', 'Dockerizing Flask', 'Redis Caching',
-          'Postgres Integration', 'JWT Authentication', 'Pandas EDA',
-          'Numpy Matrix Ops', 'Boto3 Cloud Scripts', 'Fabric SSH Automation',
-          'Jinja2 Templating', 'Pydantic Validation', 'FastAPI Webhooks'
-        ][i % 15]}`,
-        difficulty: 'Advanced' as const,
-        estimatedTime: '10h'
-      }))
+      {
+        id: "web-scraper",
+        title: "Real-time Web Scraper",
+        difficulty: "Intermediate",
+        estimatedTime: "3h"
+      },
+      {
+        id: "discord-automation-bot",
+        title: "Discord Automation Bot",
+        difficulty: "Intermediate",
+        estimatedTime: "5h"
+      },
+      {
+        id: "django-ecommerce",
+        title: "E-commerce with Django",
+        difficulty: "Advanced",
+        estimatedTime: "15h"
+      },
+      {
+        id: "flask-rest-api",
+        title: "REST API with Flask",
+        difficulty: "Intermediate",
+        estimatedTime: "4h"
+      },
+      {
+        id: "data-visualization",
+        title: "Interactive Data Dashboard",
+        difficulty: "Intermediate",
+        estimatedTime: "6h"
+      },
+      {
+        id: "pygame-game",
+        title: "2D Game with Pygame",
+        difficulty: "Intermediate",
+        estimatedTime: "8h"
+      },
+      {
+        id: "machine-learning-model",
+        title: "Simple Linear Regression Model",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "desktop-gui-app",
+        title: "Desktop App with Tkinter",
+        difficulty: "Beginner",
+        estimatedTime: "4h"
+      },
+      {
+        id: "network-scanner",
+        title: "Custom Network Scanner",
+        difficulty: "Advanced",
+        estimatedTime: "7h"
+      },
+      {
+        id: "crypto-price-tracker",
+        title: "Crypto Price Tracker",
+        difficulty: "Intermediate",
+        estimatedTime: "5h"
+      },
+      {
+        id: "log-analytics-tool",
+        title: "Cloud Log Analytics Tool",
+        difficulty: "Intermediate",
+        estimatedTime: "6h"
+      },
+      {
+        id: "asyncio-performance",
+        title: "AsyncIO Performance Optimization",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "metaclass-engineering",
+        title: "Metaclass Engineering",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "custom-decorators",
+        title: "Custom Decorators",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "pytest-suite-design",
+        title: "Pytest Suite Design",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "dockerizing-flask",
+        title: "Dockerizing Flask Applications",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "redis-caching",
+        title: "Redis Caching",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "postgres-integration",
+        title: "Postgres Integration",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "jwt-authentication",
+        title: "JWT Authentication",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "pandas-eda",
+        title: "Pandas EDA",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "numpy-matrix-ops",
+        title: "Numpy Matrix Operations",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "boto3-cloud-scripts",
+        title: "Boto3 Cloud Scripts",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "fabric-ssh-automation",
+        title: "Fabric SSH Automation",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "jinja2-templating",
+        title: "Jinja2 Templating",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "pydantic-validation",
+        title: "Pydantic Validation",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "fastapi-webhooks",
+        title: "FastAPI Webhooks",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-1",
+        title: "Advanced Python Lab 1: AsyncIO Performance",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-2",
+        title: "Advanced Python Lab 2: Metaclass Engineering",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-3",
+        title: "Advanced Python Lab 3: Custom Decorators",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-4",
+        title: "Advanced Python Lab 4: Pytest Suite Design",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-5",
+        title: "Advanced Python Lab 5: Dockerizing Flask",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-6",
+        title: "Advanced Python Lab 6: Redis Caching",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-7",
+        title: "Advanced Python Lab 7: Postgres Integration",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-8",
+        title: "Advanced Python Lab 8: JWT Authentication",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-9",
+        title: "Advanced Python Lab 9: Pandas EDA",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-10",
+        title: "Advanced Python Lab 10: Numpy Matrix Operations",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-11",
+        title: "Advanced Python Lab 11: Boto3 Cloud Scripts",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-12",
+        title: "Advanced Python Lab 12: Fabric SSH Automation",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-13",
+        title: "Advanced Python Lab 13: Jinja2 Templating",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-14",
+        title: "Advanced Python Lab 14: Pydantic Validation",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-15",
+        title: "Advanced Python Lab 15: FastAPI Webhooks",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-16",
+        title: "Advanced Python Lab 16: AsyncIO Performance",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-17",
+        title: "Advanced Python Lab 17: Metaclass Engineering",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-18",
+        title: "Advanced Python Lab 18: Custom Decorators",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-19",
+        title: "Advanced Python Lab 19: Pytest Suite Design",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-20",
+        title: "Advanced Python Lab 20: Dockerizing Flask",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-21",
+        title: "Advanced Python Lab 21: Redis Caching",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-22",
+        title: "Advanced Python Lab 22: Postgres Integration",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-23",
+        title: "Advanced Python Lab 23: JWT Authentication",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-24",
+        title: "Advanced Python Lab 24: Pandas EDA",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-25",
+        title: "Advanced Python Lab 25: Numpy Matrix Operations",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-26",
+        title: "Advanced Python Lab 26: Boto3 Cloud Scripts",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-27",
+        title: "Advanced Python Lab 27: Fabric SSH Automation",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-28",
+        title: "Advanced Python Lab 28: Jinja2 Templating",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-29",
+        title: "Advanced Python Lab 29: Pydantic Validation",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-30",
+        title: "Advanced Python Lab 30: FastAPI Webhooks",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-31",
+        title: "Advanced Python Lab 31: AsyncIO Performance",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-32",
+        title: "Advanced Python Lab 32: Metaclass Engineering",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-33",
+        title: "Advanced Python Lab 33: Custom Decorators",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-34",
+        title: "Advanced Python Lab 34: Pytest Suite Design",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-35",
+        title: "Advanced Python Lab 35: Dockerizing Flask",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-36",
+        title: "Advanced Python Lab 36: Redis Caching",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-37",
+        title: "Advanced Python Lab 37: Postgres Integration",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-38",
+        title: "Advanced Python Lab 38: JWT Authentication",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-39",
+        title: "Advanced Python Lab 39: Pandas EDA",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-40",
+        title: "Advanced Python Lab 40: Numpy Matrix Operations",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-41",
+        title: "Advanced Python Lab 41: Boto3 Cloud Scripts",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-42",
+        title: "Advanced Python Lab 42: Fabric SSH Automation",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-43",
+        title: "Advanced Python Lab 43: Jinja2 Templating",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-44",
+        title: "Advanced Python Lab 44: Pydantic Validation",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-45",
+        title: "Advanced Python Lab 45: FastAPI Webhooks",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-46",
+        title: "Advanced Python Lab 46: AsyncIO Performance",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-47",
+        title: "Advanced Python Lab 47: Metaclass Engineering",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-48",
+        title: "Advanced Python Lab 48: Custom Decorators",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-49",
+        title: "Advanced Python Lab 49: Pytest Suite Design",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-50",
+        title: "Advanced Python Lab 50: Dockerizing Flask",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-51",
+        title: "Advanced Python Lab 51: Redis Caching",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-52",
+        title: "Advanced Python Lab 52: Postgres Integration",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-53",
+        title: "Advanced Python Lab 53: JWT Authentication",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-54",
+        title: "Advanced Python Lab 54: Pandas EDA",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-55",
+        title: "Advanced Python Lab 55: Numpy Matrix Operations",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-56",
+        title: "Advanced Python Lab 56: Boto3 Cloud Scripts",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-57",
+        title: "Advanced Python Lab 57: Fabric SSH Automation",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-58",
+        title: "Advanced Python Lab 58: Jinja2 Templating",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-59",
+        title: "Advanced Python Lab 59: Pydantic Validation",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-60",
+        title: "Advanced Python Lab 60: FastAPI Webhooks",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-61",
+        title: "Advanced Python Lab 61: AsyncIO Performance",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-62",
+        title: "Advanced Python Lab 62: Metaclass Engineering",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-63",
+        title: "Advanced Python Lab 63: Custom Decorators",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-64",
+        title: "Advanced Python Lab 64: Pytest Suite Design",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-65",
+        title: "Advanced Python Lab 65: Dockerizing Flask",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-66",
+        title: "Advanced Python Lab 66: Redis Caching",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-67",
+        title: "Advanced Python Lab 67: Postgres Integration",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      },
+      {
+        id: "python-lab-68",
+        title: "Advanced Python Lab 68: JWT Authentication",
+        difficulty: "Advanced",
+        estimatedTime: "10h"
+      }
     ]
   },
   {
-    id: 'git',
-    title: 'Git',
-    icon: 'GitBranch',
+    id: "git",
+    title: "Git",
+    icon: "GitBranch",
     skills: 200,
     coursesCount: 6,
-    projectsCount: 200,
-    description: 'Git is the single most important tool every software engineer uses every day. You\'ll learn to track changes, collaborate without stepping on teammates\' toes, resolve merge conflicts, use branching strategies like GitFlow and trunk-based development, write meaningful history, automate workflows with hooks, and contribute confidently to open-source projects — covering every concept from first commit to advanced repository archaeology.',
-    color: 'bg-orange-600',
+    projectsCount: 150,
+    description: "Master Git to track changes, collaborate, and resolve conflicts. Learn branching strategies, repository hygiene, and automation techniques.",
+    color: "bg-orange-600",
     courses: [
-      { id: 'git-basics', title: 'Git Fundamentals', duration: '4h', level: 'Beginner', lessons: 30 },
-      { id: 'git-branching', title: 'Branching, Merging & Rebasing', duration: '6h', level: 'Intermediate', lessons: 38 },
-      { id: 'git-collaboration', title: 'Collaboration & Pull Request Workflows', duration: '5h', level: 'Intermediate', lessons: 34 },
-      { id: 'git-history', title: 'Rewriting History & Repository Hygiene', duration: '5h', level: 'Advanced', lessons: 32 },
-      { id: 'git-automation', title: 'Hooks, Aliases & Automation', duration: '4h', level: 'Intermediate', lessons: 26 },
-      { id: 'git-internals', title: 'Git Internals & Plumbing', duration: '6h', level: 'Advanced', lessons: 40 },
+      {
+        id: "git-fundamentals",
+        title: "Git Fundamentals",
+        duration: "4 hours",
+        level: "Beginner",
+        lessons: 30
+      },
+      {
+        id: "git-branching",
+        title: "Branching, Merging & Rebasing",
+        duration: "6 hours",
+        level: "Intermediate",
+        lessons: 38
+      },
+      {
+        id: "git-collaboration",
+        title: "Collaboration & Pull Request Workflows",
+        duration: "5 hours",
+        level: "Intermediate",
+        lessons: 34
+      },
+      {
+        id: "git-history",
+        title: "Rewriting History & Repository Hygiene",
+        duration: "5 hours",
+        level: "Advanced",
+        lessons: 32
+      },
+      {
+        id: "git-automation",
+        title: "Hooks, Aliases & Automation",
+        duration: "4 hours",
+        level: "Intermediate",
+        lessons: 26
+      },
+      {
+        id: "git-internals",
+        title: "Git Internals & Plumbing",
+        duration: "6 hours",
+        level: "Advanced",
+        lessons: 40
+      }
     ],
     projects: [
-      // ─── Chapter 1: Fundamentals ───
-      { id: 'git-f-01', title: 'Install Git and Configure Your Identity', difficulty: 'Beginner', estimatedTime: '15m' },
-      { id: 'git-f-02', title: 'Initialise a Repository with git init', difficulty: 'Beginner', estimatedTime: '15m' },
-      { id: 'git-f-03', title: 'Stage Files with git add and Inspect the Index', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-f-04', title: 'Create Your First Commit', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-f-05', title: 'Write a Meaningful Commit Message (Conventional Commits)', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-f-06', title: 'Inspect History with git log', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-f-07', title: 'View a Pretty One-line Log Graph', difficulty: 'Beginner', estimatedTime: '15m' },
-      { id: 'git-f-08', title: 'Understand the Three States: Working Tree, Index, HEAD', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'git-f-09', title: 'Discard Working Tree Changes with git restore', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-f-10', title: 'Unstage a File with git restore --staged', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-f-11', title: 'View Changes with git diff and git diff --staged', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-f-12', title: 'Rename and Delete Files with git mv / git rm', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-f-13', title: 'Ignore Files with .gitignore (Patterns & Globs)', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'git-f-14', title: 'Use a Global .gitignore for Editor Cruft', difficulty: 'Beginner', estimatedTime: '15m' },
-      { id: 'git-f-15', title: 'Clone a Remote Repository', difficulty: 'Beginner', estimatedTime: '15m' },
-      { id: 'git-f-16', title: 'Inspect a Remote with git remote -v', difficulty: 'Beginner', estimatedTime: '15m' },
-      { id: 'git-f-17', title: 'Fetch vs Pull — Understand the Difference', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'git-f-18', title: 'Push a Branch to a Remote', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-f-19', title: 'Amend the Last Commit Message', difficulty: 'Beginner', estimatedTime: '15m' },
-      { id: 'git-f-20', title: 'Tag a Release with an Annotated Tag', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-f-21', title: 'Push Tags to a Remote', difficulty: 'Beginner', estimatedTime: '15m' },
-      { id: 'git-f-22', title: 'Stash Work in Progress with git stash', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-f-23', title: 'List, Apply and Drop Stashes', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-f-24', title: 'Configure git config (alias, editor, pager)', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-f-25', title: 'Use git shortlog to Summarise Contributions', difficulty: 'Beginner', estimatedTime: '15m' },
-
-      // ─── Chapter 2: Branching, Merging & Rebasing ───
-      { id: 'git-b-01', title: 'Create and Switch Branches with git switch', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-b-02', title: 'Understand How Branches Are Pointers to Commits', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'git-b-03', title: 'Merge a Feature Branch with a Fast-forward Merge', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'git-b-04', title: 'Merge with --no-ff to Preserve Branch History', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'git-b-05', title: 'Resolve a Text Merge Conflict Manually', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-b-06', title: 'Resolve a Merge Conflict with a Mergetool (vimdiff)', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-b-07', title: 'Abort a Conflicting Merge', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-b-08', title: 'Rebase a Feature Branch onto Main', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-b-09', title: 'Resolve a Conflict During an Interactive Rebase', difficulty: 'Advanced', estimatedTime: '1.5h' },
-      { id: 'git-b-10', title: 'Squash Commits with git rebase -i', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-b-11', title: 'Reorder and Edit Commits with git rebase -i', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-b-12', title: 'Drop a Commit with git rebase -i', difficulty: 'Intermediate', estimatedTime: '45m' },
-      { id: 'git-b-13', title: 'Use git cherry-pick to Apply a Specific Commit', difficulty: 'Intermediate', estimatedTime: '45m' },
-      { id: 'git-b-14', title: 'Cherry-pick a Range of Commits', difficulty: 'Intermediate', estimatedTime: '45m' },
-      { id: 'git-b-15', title: 'Implement GitFlow — feature, release, hotfix Branches', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'git-b-16', title: 'Implement Trunk-based Development with Short-lived Branches', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'git-b-17', title: 'Use git worktree to Check Out Two Branches Simultaneously', difficulty: 'Advanced', estimatedTime: '1.5h' },
-      { id: 'git-b-18', title: 'Delete a Local and Remote Branch Safely', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-b-19', title: 'Recover a Deleted Branch with git reflog', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-b-20', title: 'Compare Two Branches with git diff branch1..branch2', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-b-21', title: 'Use git merge --squash for a Clean Single Commit', difficulty: 'Intermediate', estimatedTime: '45m' },
-      { id: 'git-b-22', title: 'Understand Merge vs Rebase Trade-offs', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-b-23', title: 'Set Upstream Tracking for a Remote Branch', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-b-24', title: 'Prune Stale Remote-tracking Branches', difficulty: 'Beginner', estimatedTime: '15m' },
-      { id: 'git-b-25', title: 'Resolve an Octopus Merge (3+ branches)', difficulty: 'Advanced', estimatedTime: '2h' },
-
-      // ─── Chapter 3: Collaboration & Pull Request Workflows ───
-      { id: 'git-c-01', title: 'Fork a Repository and Clone Your Fork', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-c-02', title: 'Add the Upstream Remote and Sync Your Fork', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'git-c-03', title: 'Open a Pull Request on GitHub', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'git-c-04', title: 'Request and Address a Code Review', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'git-c-05', title: 'Squash and Merge a PR on GitHub', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-c-06', title: 'Rebase and Merge a PR on GitHub', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-c-07', title: 'Write a Good PR Description with a Checklist', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'git-c-08', title: 'Link a PR to a GitHub Issue', difficulty: 'Beginner', estimatedTime: '15m' },
-      { id: 'git-c-09', title: 'Draft a PR and Convert It to Ready for Review', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-c-10', title: 'Apply Suggested Changes from a Review Inline', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'git-c-11', title: 'Configure Branch Protection Rules (required reviews)', difficulty: 'Intermediate', estimatedTime: '45m' },
-      { id: 'git-c-12', title: 'Require Status Checks Before Merging', difficulty: 'Intermediate', estimatedTime: '45m' },
-      { id: 'git-c-13', title: 'Enable Signed Commits Requirement on a Branch', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-c-14', title: 'Sign Commits with GPG', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'git-c-15', title: 'Sign Commits with SSH Key (Git 2.34+)', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-c-16', title: 'Use CODEOWNERS to Auto-assign Reviewers', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'git-c-17', title: 'Review a PR with gh pr checkout Locally', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'git-c-18', title: 'Resolve a Conflict in an Open PR (rebase method)', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-c-19', title: 'Automate PR Labelling with GitHub Actions', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'git-c-20', title: 'Set Up CHANGELOG Generation from Conventional Commits', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'git-c-21', title: 'Manage Multiple Remotes (origin + upstream + fork)', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-c-22', title: 'Use git request-pull to Prepare a Patch Email', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-c-23', title: 'First Open Source Contribution End-to-end', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'git-c-24', title: 'Triage and Close Stale Issues with gh CLI', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'git-c-25', title: 'Release a Package with Semantic Release', difficulty: 'Advanced', estimatedTime: '3h' },
-
-      // ─── Chapter 4: Rewriting History & Repository Hygiene ───
-      { id: 'git-h-01', title: 'Undo the Last Commit with git reset --soft', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-h-02', title: 'Undo with git reset --mixed (default)', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-h-03', title: 'Hard Reset to a Previous Commit', difficulty: 'Intermediate', estimatedTime: '30m' },
-      { id: 'git-h-04', title: 'Revert a Commit Safely with git revert', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'git-h-05', title: 'Revert a Merge Commit', difficulty: 'Advanced', estimatedTime: '1.5h' },
-      { id: 'git-h-06', title: 'Use git reflog to Recover Lost Commits', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-h-07', title: 'Use git bisect to Find a Regression', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-h-08', title: 'Automate git bisect with a Test Script', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-h-09', title: 'Use git blame to Track Down a Bug Introduction', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-h-10', title: 'Use git log -S (pickaxe) to Find When a String Was Added', difficulty: 'Intermediate', estimatedTime: '45m' },
-      { id: 'git-h-11', title: 'Use git log --follow on a Renamed File', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-h-12', title: 'Remove a Sensitive File from Entire History (git filter-repo)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-h-13', title: 'Rewrite Author Name/Email Across History', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-h-14', title: 'Split a Repository into Two with git filter-repo', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'git-h-15', title: 'Merge Two Repositories Preserving History', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'git-h-16', title: 'Clean Up Stale Branches with git branch -d / prune', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-h-17', title: 'Run git gc to Pack Objects and Reduce Repo Size', difficulty: 'Intermediate', estimatedTime: '45m' },
-      { id: 'git-h-18', title: 'Use git archive to Export a Clean Snapshot', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-h-19', title: 'Use git notes to Annotate Commits Without Rewriting', difficulty: 'Intermediate', estimatedTime: '45m' },
-      { id: 'git-h-20', title: 'Handle a Large Binary File Accidentally Committed', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-h-21', title: 'Track Large Files with Git LFS', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'git-h-22', title: 'Verify Repository Integrity with git fsck', difficulty: 'Intermediate', estimatedTime: '45m' },
-      { id: 'git-h-23', title: 'Shallow Clone a Repository and Deepen It', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-h-24', title: 'Use git replace to Non-destructively Edit History', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-h-25', title: 'Set Up a Mirror of a Repository with --mirror', difficulty: 'Intermediate', estimatedTime: '1h' },
-
-      // ─── Chapter 5: Hooks, Aliases & Automation ───
-      { id: 'git-a-01', title: 'Write a pre-commit Hook to Lint Staged Files', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-a-02', title: 'Write a commit-msg Hook to Enforce Message Format', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-a-03', title: 'Write a pre-push Hook to Run Tests Before Push', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'git-a-04', title: 'Use husky to Manage Project Hooks in Node.js', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'git-a-05', title: 'Use lint-staged to Run Formatters on Staged Files Only', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'git-a-06', title: 'Create Git Aliases for Common Commands', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-a-07', title: 'Create a Git Alias That Takes Arguments', difficulty: 'Intermediate', estimatedTime: '45m' },
-      { id: 'git-a-08', title: 'Set Up commitlint for Conventional Commit Validation', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-a-09', title: 'Automate Version Bumping with standard-version', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'git-a-10', title: 'Generate a CHANGELOG from git log with git-cliff', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'git-a-11', title: 'Configure a post-receive Hook on a Bare Remote (CI Gate)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-a-12', title: 'Auto-deploy on Push with a post-receive Hook', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-a-13', title: 'Use git config --local to Set Per-repo Settings', difficulty: 'Beginner', estimatedTime: '15m' },
-      { id: 'git-a-14', title: 'Set Conditional Includes in .gitconfig (work vs personal)', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-a-15', title: 'Automate PR Creation with gh pr create in a Shell Script', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-a-16', title: 'Build a GitHub Actions Workflow Triggered by git push', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'git-a-17', title: 'Cache npm Dependencies in GitHub Actions with actions/cache', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-a-18', title: 'Use Dependabot to Auto-update Dependencies', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'git-a-19', title: 'Set Up Renovate Bot for Automated Dependency PRs', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'git-a-20', title: 'Implement a Protected-branch CI Gate That Blocks Bad Merges', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-a-21', title: 'Write a prepare-commit-msg Hook to Prepend Branch Ticket ID', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-a-22', title: 'Send a Slack Notification on Merge to Main via post-merge Hook', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-a-23', title: 'Block Large File Commits with a pre-receive Hook', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-a-24', title: 'Scan for Secrets in Staged Files with git-secrets Pre-commit', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'git-a-25', title: 'Synchronise GitHub Labels Declaratively with a YAML File', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-
-      // ─── Chapter 6: Git Internals & Plumbing ───
-      { id: 'git-i-01', title: 'Explore the .git Directory Structure', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'git-i-02', title: 'Understand Git Objects: blob, tree, commit, tag', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-i-03', title: 'Hash a File with git hash-object', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'git-i-04', title: 'Write a Blob to the Object Store with --stdin -w', difficulty: 'Intermediate', estimatedTime: '45m' },
-      { id: 'git-i-05', title: 'Read an Object with git cat-file -p', difficulty: 'Intermediate', estimatedTime: '45m' },
-      { id: 'git-i-06', title: 'Build a Commit Manually Using Plumbing Commands', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-i-07', title: 'Understand Packfiles and Delta Compression', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-i-08', title: 'Unpack a Packfile and Inspect Loose Objects', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-i-09', title: 'Understand refs — heads, tags, remotes, HEAD', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-i-10', title: 'Follow the Commit Graph with git rev-parse', difficulty: 'Intermediate', estimatedTime: '45m' },
-      { id: 'git-i-11', title: 'Use git rev-list to Enumerate Commits', difficulty: 'Intermediate', estimatedTime: '45m' },
-      { id: 'git-i-12', title: 'Build a Simple Diff Using git diff-tree', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-i-13', title: 'Understand the Index File (git ls-files --stage)', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-i-14', title: 'Write a Tree Object with git write-tree', difficulty: 'Advanced', estimatedTime: '1.5h' },
-      { id: 'git-i-15', title: 'Implement a Minimal git clone in Shell Script', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: 'git-i-16', title: 'Understand the MERGE_HEAD, CHERRY_PICK_HEAD Files', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-i-17', title: 'Use git for-each-ref to Query Refs Programmatically', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'git-i-18', title: 'Understand Reachability and Dangling Objects', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-i-19', title: 'Set Up a Bare Repository as a Central Remote', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'git-i-20', title: 'Use Git Submodules — Add, Update, Remove', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'git-i-21', title: 'Use Git Subtrees as an Alternative to Submodules', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'git-i-22', title: 'Explore Grafted Commits and Shallow History', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-i-23', title: 'Understand the Transfer Protocols (Smart HTTP vs SSH)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'git-i-24', title: 'Set Up a Git Server over SSH with a Restricted Shell', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'git-i-25', title: 'Write a Custom Git Remote Helper in Python', difficulty: 'Advanced', estimatedTime: '5h' },
+      {
+        id: "linux-server-setup",
+        title: "Install Git and Configure Your Identity",
+        difficulty: "Beginner",
+        estimatedTime: "15 minutes"
+      },
+      {
+        id: "initialize-repo",
+        title: "Initialize a Repository with git init",
+        difficulty: "Beginner",
+        estimatedTime: "15 minutes"
+      },
+      {
+        id: "stage-files",
+        title: "Stage Files with git add and Inspect the Index",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "create-commit",
+        title: "Create Your First Commit",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "commit-message",
+        title: "Write a Meaningful Commit Message",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "inspect-history",
+        title: "Inspect History with git log",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "view-pretty-log",
+        title: "View a Pretty One-line Log Graph",
+        difficulty: "Beginner",
+        estimatedTime: "15 minutes"
+      },
+      {
+        id: "understand-states",
+        title: "Understand the Three States: Working Tree, Index, HEAD",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "discard-changes",
+        title: "Discard Working Tree Changes with git restore",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "unstage-file",
+        title: "Unstage a File with git restore --staged",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "view-changes",
+        title: "View Changes with git diff and git diff --staged",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "rename-delete-files",
+        title: "Rename and Delete Files with git mv / git rm",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "ignore-files",
+        title: "Ignore Files with .gitignore",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "global-gitignore",
+        title: "Use a Global .gitignore for Editor Cruft",
+        difficulty: "Beginner",
+        estimatedTime: "15 minutes"
+      },
+      {
+        id: "clone-repo",
+        title: "Clone a Remote Repository",
+        difficulty: "Beginner",
+        estimatedTime: "15 minutes"
+      },
+      {
+        id: "inspect-remote",
+        title: "Inspect a Remote with git remote -v",
+        difficulty: "Beginner",
+        estimatedTime: "15 minutes"
+      },
+      {
+        id: "fetch-vs-pull",
+        title: "Fetch vs Pull — Understand the Difference",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "push-branch",
+        title: "Push a Branch to a Remote",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "amend-commit",
+        title: "Amend the Last Commit Message",
+        difficulty: "Beginner",
+        estimatedTime: "15 minutes"
+      },
+      {
+        id: "tag-release",
+        title: "Tag a Release with an Annotated Tag",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "push-tags",
+        title: "Push Tags to a Remote",
+        difficulty: "Beginner",
+        estimatedTime: "15 minutes"
+      },
+      {
+        id: "stash-work",
+        title: "Stash Work in Progress with git stash",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "list-apply-stashes",
+        title: "List, Apply and Drop Stashes",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "configure-git",
+        title: "Configure git config (alias, editor, pager)",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "shortlog",
+        title: "Use git shortlog to Summarise Contributions",
+        difficulty: "Beginner",
+        estimatedTime: "15 minutes"
+      },
+      {
+        id: "create-branch",
+        title: "Create and Switch Branches with git switch",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "understand-branches",
+        title: "Understand How Branches Are Pointers to Commits",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "merge-branch",
+        title: "Merge a Feature Branch with a Fast-forward Merge",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "resolve-conflict",
+        title: "Resolve a Text Merge Conflict Manually",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "rebase-branch",
+        title: "Rebase a Feature Branch onto Main",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "squash-commits",
+        title: "Squash Commits with git rebase -i",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "cherry-pick",
+        title: "Use git cherry-pick to Apply a Specific Commit",
+        difficulty: "Intermediate",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "gitflow",
+        title: "Implement GitFlow — feature, release, hotfix Branches",
+        difficulty: "Intermediate",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "trunk-based-dev",
+        title: "Implement Trunk-based Development with Short-lived Branches",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "fork-repo",
+        title: "Fork a Repository and Clone Your Fork",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "add-upstream-remote",
+        title: "Add the Upstream Remote and Sync Your Fork",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "open-pull-request",
+        title: "Open a Pull Request on GitHub",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "request-code-review",
+        title: "Request and Address a Code Review",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      }
     ]
   },
   {
-    id: 'web-dev',
-    title: 'Web Development',
+    id: "web-dev",
+    title: "Web Development",
+    icon: "Globe",
+    color: "bg-pink-600",
     skills: 99,
     coursesCount: 5,
-    projectsCount: 130,
-    icon: 'Globe',
-    description: 'The web is the world\'s largest platform, and you\'ll learn to build on it from scratch. Starting with HTML and CSS fundamentals, you\'ll progress through JavaScript, responsive design, and modern frameworks — building real projects like portfolios, dashboards, and full-stack applications that work beautifully on every device.',
-    color: 'bg-pink-600',
+    projectsCount: 10,
+    description: "Build web applications from scratch, covering HTML, CSS, JavaScript, responsive design, and modern frameworks.",
     courses: [
-      { id: 'html-css', title: 'HTML5 & CSS3 Mastery', duration: '15h', level: 'Beginner', lessons: 100 },
-      { id: 'js-basics', title: 'JavaScript Fundamentals', duration: '20h', level: 'Beginner', lessons: 100 },
-      { id: 'responsive-design', title: 'Responsive Web Design', duration: '10h', level: 'Intermediate', lessons: 100 },
-      { id: 'frontend-frameworks', title: 'Intro to Frontend Frameworks', duration: '12h', level: 'Intermediate', lessons: 100 }
+      {
+        id: "html-css-fundamentals",
+        title: "HTML and CSS Fundamentals",
+        duration: "15 hours",
+        level: "Beginner",
+        lessons: 100
+      },
+      {
+        id: "javascript-basics",
+        title: "JavaScript Basics",
+        duration: "20 hours",
+        level: "Beginner",
+        lessons: 100
+      },
+      {
+        id: "responsive-web-design",
+        title: "Responsive Web Design",
+        duration: "10 hours",
+        level: "Intermediate",
+        lessons: 100
+      },
+      {
+        id: "frontend-frameworks-intro",
+        title: "Introduction to Frontend Frameworks",
+        duration: "12 hours",
+        level: "Intermediate",
+        lessons: 100
+      },
+      {
+        id: "full-stack-development",
+        title: "Full Stack Development",
+        duration: "25 hours",
+        level: "Advanced",
+        lessons: 150
+      }
     ],
     projects: [
-      { id: 'portfolio', title: 'Personal Portfolio Website', difficulty: 'Beginner', estimatedTime: '6h' },
-      { id: 'saas-landing', title: 'SaaS Landing Page', difficulty: 'Intermediate', estimatedTime: '10h' },
-      { id: 'weather-app', title: 'Real-time Weather Dashboard', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'task-manager', title: 'Collaborative Task Manager', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'blog-platform', title: 'Full-stack Blog Platform', difficulty: 'Advanced', estimatedTime: '20h' },
-      { id: 'recipe-app', title: 'Recipe Search & Save App', difficulty: 'Intermediate', estimatedTime: '8h' },
-      { id: 'chat-app-web', title: 'Real-time Chat Application', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'quiz-app', title: 'Interactive Quiz Platform', difficulty: 'Beginner', estimatedTime: '4h' },
-      { id: 'movie-db-web', title: 'Movie Database Browser', difficulty: 'Intermediate', estimatedTime: '7h' },
-      { id: 'fitness-tracker-web', title: 'Personal Fitness Tracker', difficulty: 'Advanced', estimatedTime: '18h' }
+      {
+        id: "personal-portfolio-website",
+        title: "Personal Portfolio Website",
+        difficulty: "Beginner",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "saas-landing-page",
+        title: "SaaS Landing Page",
+        difficulty: "Intermediate",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "real-time-weather-dashboard",
+        title: "Real-time Weather Dashboard",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "collaborative-task-manager",
+        title: "Collaborative Task Manager",
+        difficulty: "Advanced",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "full-stack-blog-platform",
+        title: "Full-stack Blog Platform",
+        difficulty: "Advanced",
+        estimatedTime: "20 hours"
+      },
+      {
+        id: "recipe-search-and-save-app",
+        title: "Recipe Search and Save App",
+        difficulty: "Intermediate",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "real-time-chat-application",
+        title: "Real-time Chat Application",
+        difficulty: "Advanced",
+        estimatedTime: "15 hours"
+      },
+      {
+        id: "interactive-quiz-platform",
+        title: "Interactive Quiz Platform",
+        difficulty: "Beginner",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "movie-database-browser",
+        title: "Movie Database Browser",
+        difficulty: "Intermediate",
+        estimatedTime: "7 hours"
+      },
+      {
+        id: "personal-fitness-tracker",
+        title: "Personal Fitness Tracker",
+        difficulty: "Advanced",
+        estimatedTime: "18 hours"
+      }
     ]
   },
   {
-    id: 'golang',
-    title: 'Golang',
+    id: "golang",
+    title: "Golang",
+    icon: "Zap",
+    color: "bg-cyan-500",
     skills: 45,
-    coursesCount: 1,
-    projectsCount: 15,
-    icon: 'Zap',
-    description: 'Go was designed at Google to handle the scale of the internet. You\'ll learn its clean syntax, powerful concurrency model with goroutines and channels, and how to build fast, lightweight services — making Go the go-to choice for cloud infrastructure tools, microservices, and performance-critical backends.',
-    color: 'bg-cyan-500',
+    coursesCount: 3,
+    projectsCount: 3,
+    description: "Master Go's concurrency model and build scalable services for cloud infrastructure, microservices, and high-performance backends.",
     courses: [
-      { id: 'go-intro', title: 'Go Programming Language', duration: '12h', level: 'Intermediate', lessons: 35 },
-      { id: 'go-concurrency', title: 'Concurrency in Go', duration: '8h', level: 'Advanced', lessons: 20 },
-      { id: 'go-microservices', title: 'Microservices with Go & gRPC', duration: '15h', level: 'Advanced', lessons: 40 }
+      {
+        id: "go-intro",
+        title: "Introduction to Go",
+        duration: "12 hours",
+        level: "Beginner",
+        difficulty: "Easy",
+        lessons: 35
+      },
+      {
+        id: "go-concurrency",
+        title: "Concurrency in Go",
+        duration: "10 hours",
+        level: "Intermediate",
+        difficulty: "Medium",
+        lessons: 25
+      },
+      {
+        id: "go-microservices",
+        title: "Building Microservices with Go",
+        duration: "18 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 45
+      }
     ],
     projects: [
-      { id: 'go-api', title: 'High-Performance REST API', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'go-cli-tool', title: 'Custom CLI Tool with Cobra', difficulty: 'Beginner', estimatedTime: '3h' },
-      { id: 'go-web-crawler', title: 'Concurrent Web Crawler', difficulty: 'Advanced', estimatedTime: '8h' }
+      {
+        id: "linux-server-setup",
+        title: "Setting Up a Linux Server",
+        difficulty: "Beginner",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "high-performance-rest-api",
+        title: "Building a High-Performance REST API",
+        difficulty: "Intermediate",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "concurrent-web-crawler",
+        title: "Developing a Concurrent Web Crawler",
+        difficulty: "Advanced",
+        estimatedTime: "12 hours"
+      }
     ]
   },
   {
-    id: 'java',
-    title: 'Java',
+    id: "java",
+    title: "Java Development",
+    icon: "Coffee",
+    color: "bg-red-600",
     skills: 156,
-    coursesCount: 8,
-    projectsCount: 42,
-    icon: 'Coffee',
-    description: 'Java has powered enterprise software for over 25 years — and for good reason. You\'ll master object-oriented design, build production-grade REST APIs with Spring Boot, handle concurrency at scale, and work with persistence layers using Hibernate — skills that open doors in banking, fintech, and large-scale SaaS companies.',
-    color: 'bg-red-600',
+    coursesCount: 4,
+    projectsCount: 3,
+    description: "Master Java development with a focus on object-oriented design, REST APIs, concurrency, and persistence layers.",
     courses: [
-      { id: 'java-basics', title: 'Java Fundamentals', duration: '15h', level: 'Beginner', lessons: 45 },
-      { id: 'spring-boot', title: 'Spring Boot Microservices', duration: '20h', level: 'Advanced', lessons: 55 },
-      { id: 'java-concurrency', title: 'Advanced Java Concurrency', duration: '12h', level: 'Advanced', lessons: 30 },
-      { id: 'hibernate-jpa', title: 'Data Persistence with Hibernate', duration: '10h', level: 'Intermediate', lessons: 25 }
+      {
+        id: "java-fundamentals",
+        title: "Java Fundamentals",
+        duration: "16 hours",
+        level: "Beginner",
+        difficulty: "Easy",
+        lessons: 45
+      },
+      {
+        id: "spring-boot-microservices",
+        title: "Building Microservices with Spring Boot",
+        duration: "24 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 55
+      },
+      {
+        id: "java-concurrency",
+        title: "Advanced Java Concurrency",
+        duration: "14 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 30
+      },
+      {
+        id: "hibernate-persistence",
+        title: "Data Persistence with Hibernate",
+        duration: "12 hours",
+        level: "Intermediate",
+        difficulty: "Medium",
+        lessons: 25
+      }
     ],
     projects: [
-      { id: 'banking-app', title: 'Secure Banking System', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'inventory-mgmt', title: 'Inventory Management System', difficulty: 'Intermediate', estimatedTime: '8h' },
-      { id: 'chat-server-java', title: 'Multi-threaded Chat Server', difficulty: 'Intermediate', estimatedTime: '6h' }
+      {
+        id: "linux-server-setup",
+        title: "Secure Banking System",
+        difficulty: "Advanced",
+        estimatedTime: "18 hours"
+      },
+      {
+        id: "inventory-management-system",
+        title: "Inventory Management System",
+        difficulty: "Intermediate",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "multi-threaded-chat-server",
+        title: "Multi-threaded Chat Server",
+        difficulty: "Intermediate",
+        estimatedTime: "8 hours"
+      }
     ]
   },
   {
-    id: 'cpp',
-    title: 'C++',
+    id: "cpp",
+    title: "C++ Programming",
+    icon: "Cpu",
+    color: "bg-blue-700",
     skills: 112,
-    coursesCount: 6,
-    projectsCount: 15,
-    icon: 'Cpu',
-    description: 'C++ gives you the raw power to write code that runs as fast as hardware allows. You\'ll master memory management, object-oriented and generic programming, the STL, and build projects like game engines and ray tracers — the same foundations used in AAA games, operating systems, and real-time trading systems.',
-    color: 'bg-blue-700',
+    coursesCount: 4,
+    projectsCount: 3,
+    description: "Master C++ for high-performance coding, leveraging memory management, object-oriented programming, and the STL.",
     courses: [
-      { id: 'cpp-basics', title: 'C++ for Beginners', duration: '18h', level: 'Beginner', lessons: 50 },
-      { id: 'cpp-graphics', title: 'Computer Graphics with C++', duration: '25h', level: 'Advanced', lessons: 60 },
-      { id: 'cpp-stl', title: 'Mastering the C++ STL', duration: '12h', level: 'Intermediate', lessons: 35 },
-      { id: 'cpp-embedded', title: 'Embedded Systems with C++', duration: '20h', level: 'Advanced', lessons: 50 }
+      {
+        id: "cpp-fundamentals",
+        title: "C++ Fundamentals",
+        duration: "20 hours",
+        level: "Beginner",
+        lessons: 50
+      },
+      {
+        id: "cpp-graphics-programming",
+        title: "Graphics Programming with C++",
+        duration: "30 hours",
+        level: "Advanced",
+        lessons: 70
+      },
+      {
+        id: "cpp-standard-template-library",
+        title: "C++ Standard Template Library",
+        duration: "18 hours",
+        level: "Intermediate",
+        lessons: 40
+      },
+      {
+        id: "cpp-embedded-systems",
+        title: "Embedded Systems Development with C++",
+        duration: "25 hours",
+        level: "Advanced",
+        lessons: 60
+      }
     ],
     projects: [
-      { id: 'game-engine', title: 'Basic 2D Game Engine', difficulty: 'Advanced', estimatedTime: '20h' },
-      { id: 'ray-tracer', title: '3D Ray Tracer from Scratch', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'os-kernel-cpp', title: 'Simple OS Kernel in C++', difficulty: 'Advanced', estimatedTime: '30h' }
+      {
+        id: "linux-server-setup",
+        title: "Linux Server Setup with C++",
+        difficulty: "Advanced",
+        estimatedTime: "40 hours"
+      },
+      {
+        id: "2d-game-engine-development",
+        title: "2D Game Engine Development",
+        difficulty: "Advanced",
+        estimatedTime: "30 hours"
+      },
+      {
+        id: "3d-ray-tracer-implementation",
+        title: "3D Ray Tracer Implementation",
+        difficulty: "Advanced",
+        estimatedTime: "25 hours"
+      }
     ]
   },
   {
-    id: 'react',
-    title: 'React',
+    id: "react",
+    title: "React Development",
+    icon: "Atom",
+    color: "bg-cyan-400",
     skills: 88,
     coursesCount: 4,
-    projectsCount: 65,
-    icon: 'Atom',
-    description: 'React is the library behind the UIs at Facebook, Airbnb, and Notion. You\'ll learn components, hooks, state management, and the React ecosystem — then go further with React Native for mobile apps and Next.js for full-stack development, so you can build polished, performant products across every platform.',
-    color: 'bg-cyan-400',
+    projectsCount: 3,
+    description: "Master React fundamentals, advanced patterns, and ecosystem tools to build scalable and performant applications.",
     courses: [
-      { id: 'react-basics', title: 'React Fundamentals', duration: '12h', level: 'Beginner', lessons: 35 },
-      { id: 'react-advanced', title: 'Advanced React Patterns', duration: '15h', level: 'Advanced', lessons: 40 },
-      { id: 'react-native-intro', title: 'Mobile Apps with React Native', duration: '20h', level: 'Intermediate', lessons: 50 },
-      { id: 'nextjs-mastery', title: 'Fullstack Apps with Next.js', duration: '18h', level: 'Advanced', lessons: 45 }
+      {
+        id: "react-fundamentals",
+        title: "React Fundamentals",
+        duration: "12 hours",
+        level: "Beginner",
+        difficulty: "Easy",
+        lessons: 35
+      },
+      {
+        id: "react-advanced-patterns",
+        title: "Advanced React Patterns",
+        duration: "15 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 40
+      },
+      {
+        id: "react-native-development",
+        title: "React Native Development",
+        duration: "20 hours",
+        level: "Intermediate",
+        difficulty: "Medium",
+        lessons: 50
+      },
+      {
+        id: "nextjs-fullstack",
+        title: "Full-Stack Development with Next.js",
+        duration: "18 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 45
+      }
     ],
     projects: [
-      { id: 'dashboard', title: 'Admin Dashboard UI', difficulty: 'Intermediate', estimatedTime: '12h' },
-      { id: 'social-media-react', title: 'Social Media Feed with React', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'ecommerce-frontend', title: 'E-commerce Storefront', difficulty: 'Intermediate', estimatedTime: '10h' }
+      {
+        id: "admin-dashboard-ui",
+        title: "Admin Dashboard UI",
+        difficulty: "Intermediate",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "social-media-feed",
+        title: "Social Media Feed",
+        difficulty: "Advanced",
+        estimatedTime: "15 hours"
+      },
+      {
+        id: "ecommerce-storefront",
+        title: "E-commerce Storefront",
+        difficulty: "Intermediate",
+        estimatedTime: "10 hours"
+      }
     ]
   },
   {
-    id: 'rust',
-    title: 'Rust',
+    id: "rust",
+    title: "Rust Programming",
+    icon: "Wrench",
+    color: "bg-stone-700",
     skills: 76,
     coursesCount: 3,
     projectsCount: 12,
-    icon: 'Wrench',
-    description: 'Rust eliminates entire categories of bugs — memory leaks, data races, null pointer crashes — without sacrificing performance. You\'ll learn its ownership model, build web services and CLI tools, and compile to WebAssembly — skills that are transforming how developers write systems software, browsers, and cloud infrastructure.',
-    color: 'bg-stone-700',
+    description: "Learn Rust's ownership model, build web services, CLI tools, and compile to WebAssembly for systems software, browsers, and cloud infrastructure.",
     courses: [
-      { id: 'rust-intro', title: 'Rust Programming Language', duration: '15h', level: 'Intermediate', lessons: 45 },
-      { id: 'rust-web-actix', title: 'Web Services with Actix-web', duration: '12h', level: 'Advanced', lessons: 35 },
-      { id: 'rust-wasm', title: 'WebAssembly with Rust', duration: '10h', level: 'Advanced', lessons: 30 }
+      {
+        id: "rust-introduction",
+        title: "Introduction to Rust Programming",
+        duration: "15 hours",
+        level: "Intermediate",
+        lessons: 45
+      },
+      {
+        id: "rust-web-development",
+        title: "Building Web Services with Actix-web",
+        duration: "12 hours",
+        level: "Advanced",
+        lessons: 35
+      },
+      {
+        id: "rust-webassembly",
+        title: "WebAssembly Development with Rust",
+        duration: "10 hours",
+        level: "Advanced",
+        lessons: 30
+      }
     ],
     projects: [
-      { id: 'rust-os', title: 'Writing a Tiny OS in Rust', difficulty: 'Advanced', estimatedTime: '40h' },
-      { id: 'rust-blockchain', title: 'Building a Blockchain in Rust', difficulty: 'Advanced', estimatedTime: '20h' },
-      { id: 'rust-cli-grep', title: 'Custom Grep Tool in Rust', difficulty: 'Intermediate', estimatedTime: '5h' }
+      {
+        id: "linux-server-setup",
+        title: "Building a Minimal Linux Server in Rust",
+        difficulty: "Advanced",
+        estimatedTime: "40 hours"
+      },
+      {
+        id: "blockchain-implementation",
+        title: "Implementing a Blockchain in Rust",
+        difficulty: "Advanced",
+        estimatedTime: "20 hours"
+      },
+      {
+        id: "command-line-tool",
+        title: "Creating a Custom Command-Line Tool in Rust",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "file-system-organizer",
+        title: "Building a File System Organizer in Rust",
+        difficulty: "Intermediate",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "network-protocol-implementation",
+        title: "Implementing a Network Protocol in Rust",
+        difficulty: "Advanced",
+        estimatedTime: "25 hours"
+      },
+      {
+        id: "database-management-system",
+        title: "Creating a Database Management System in Rust",
+        difficulty: "Advanced",
+        estimatedTime: "30 hours"
+      },
+      {
+        id: "web-scraper",
+        title: "Building a Web Scraper in Rust",
+        difficulty: "Intermediate",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "game-development",
+        title: "Introduction to Game Development in Rust",
+        difficulty: "Intermediate",
+        estimatedTime: "15 hours"
+      },
+      {
+        id: "machine-learning",
+        title: "Introduction to Machine Learning in Rust",
+        difficulty: "Advanced",
+        estimatedTime: "20 hours"
+      },
+      {
+        id: "embedded-systems",
+        title: "Introduction to Embedded Systems in Rust",
+        difficulty: "Advanced",
+        estimatedTime: "25 hours"
+      },
+      {
+        id: "cloud-infrastructure",
+        title: "Building Cloud Infrastructure in Rust",
+        difficulty: "Advanced",
+        estimatedTime: "30 hours"
+      },
+      {
+        id: "system-administration",
+        title: "Introduction to System Administration in Rust",
+        difficulty: "Intermediate",
+        estimatedTime: "12 hours"
+      }
     ]
   },
   {
-    id: 'algorithms',
-    title: 'Algorithms',
+    id: "algorithms",
+    title: "Algorithms Fundamentals",
+    icon: "Binary",
+    color: "bg-violet-600",
     skills: 210,
-    coursesCount: 5,
-    projectsCount: 10,
-    icon: 'Binary',
-    description: 'Algorithms are the difference between code that works and code that scales. You\'ll learn sorting, searching, graph traversal, dynamic programming, and complexity analysis — the foundations that show up in every technical interview and underpin every system that needs to handle millions of users without grinding to a halt.',
-    color: 'bg-violet-600',
+    coursesCount: 3,
+    projectsCount: 3,
+    description: "Master the fundamentals of algorithms, including sorting, searching, graph traversal, dynamic programming, and complexity analysis.",
     courses: [
-      { id: 'algo-basics', title: 'Algorithm Design & Analysis', duration: '20h', level: 'Intermediate', lessons: 50 },
-      { id: 'algo-advanced', title: 'Advanced Graph Algorithms', duration: '15h', level: 'Advanced', lessons: 35 },
-      { id: 'algo-dp', title: 'Dynamic Programming Mastery', duration: '12h', level: 'Advanced', lessons: 30 }
+      {
+        id: "algorithm-design",
+        title: "Algorithm Design and Analysis",
+        duration: "20 hours",
+        level: "Intermediate",
+        lessons: 50
+      },
+      {
+        id: "advanced-graph-algorithms",
+        title: "Advanced Graph Algorithms",
+        duration: "15 hours",
+        level: "Advanced",
+        lessons: 35
+      },
+      {
+        id: "dynamic-programming",
+        title: "Dynamic Programming",
+        duration: "12 hours",
+        level: "Advanced",
+        lessons: 30
+      }
     ],
     projects: [
-      { id: 'pathfinding-viz', title: 'Pathfinding Visualizer', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'sorting-viz', title: 'Sorting Algorithm Visualizer', difficulty: 'Beginner', estimatedTime: '4h' },
-      { id: 'compression-tool', title: 'Huffman Coding Compression', difficulty: 'Advanced', estimatedTime: '8h' }
+      {
+        id: "pathfinding-visualizer",
+        title: "Pathfinding Visualizer",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "sorting-visualizer",
+        title: "Sorting Algorithm Visualizer",
+        difficulty: "Beginner",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "huffman-coding-compression",
+        title: "Huffman Coding Compression Tool",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      }
     ]
   },
   {
-    id: 'data-structures',
-    title: 'Data Structures',
+    id: "data-structures",
+    title: "Data Structures",
+    icon: "Layers",
+    color: "bg-fuchsia-600",
     skills: 145,
     coursesCount: 4,
     projectsCount: 10,
-    icon: 'Layers',
-    description: 'The right data structure can make your code a hundred times faster — the wrong one can cripple it. You\'ll deeply understand arrays, linked lists, trees, heaps, hash tables, and graphs, learning when and why to use each one so you can design efficient solutions to complex problems from first principles.',
-    color: 'bg-fuchsia-600',
+    description: "Mastering data structures is crucial for efficient coding. This learning path covers arrays, linked lists, trees, heaps, hash tables, and graphs, teaching you when and why to use each one to solve complex problems.",
     courses: [
-      { id: 'ds-basics', title: 'Data Structures Fundamentals', duration: '15h', level: 'Beginner', lessons: 40 },
-      { id: 'ds-advanced', title: 'Advanced Trees & Heaps', duration: '12h', level: 'Advanced', lessons: 30 }
+      {
+        id: "data-structures-fundamentals",
+        title: "Data Structures Fundamentals",
+        duration: "15 hours",
+        level: "Beginner",
+        difficulty: "Easy",
+        lessons: 40
+      },
+      {
+        id: "advanced-trees-and-heaps",
+        title: "Advanced Trees and Heaps",
+        duration: "12 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 30
+      },
+      {
+        id: "graph-theory",
+        title: "Graph Theory",
+        duration: "10 hours",
+        level: "Intermediate",
+        difficulty: "Medium",
+        lessons: 25
+      },
+      {
+        id: "hash-tables-and-sets",
+        title: "Hash Tables and Sets",
+        duration: "8 hours",
+        level: "Intermediate",
+        difficulty: "Medium",
+        lessons: 20
+      }
     ],
     projects: [
-      { id: 'custom-hash-table', title: 'Implementing a Custom Hash Table', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'b-tree-filesystem', title: 'B-Tree Based File System', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'graph-db-engine', title: 'Mini Graph Database Engine', difficulty: 'Advanced', estimatedTime: '15h' }
+      {
+        id: "linux-server-setup",
+        title: "Implementing a Custom Hash Table",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "b-tree-file-system",
+        title: "B-Tree Based File System",
+        difficulty: "Advanced",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "mini-graph-database-engine",
+        title: "Mini Graph Database Engine",
+        difficulty: "Advanced",
+        estimatedTime: "15 hours"
+      },
+      {
+        id: "array-and-linked-list-optimization",
+        title: "Array and Linked List Optimization",
+        difficulty: "Beginner",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "heap-and-priority-queue-implementation",
+        title: "Heap and Priority Queue Implementation",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "tree-traversal-and-search",
+        title: "Tree Traversal and Search",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "graph-traversal-and-search",
+        title: "Graph Traversal and Search",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "set-and-map-implementation",
+        title: "Set and Map Implementation",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "data-structure-comparison",
+        title: "Data Structure Comparison",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "real-world-data-structure-applications",
+        title: "Real-World Data Structure Applications",
+        difficulty: "Advanced",
+        estimatedTime: "12 hours"
+      }
     ]
   },
   {
-    id: 'machine-learning',
-    title: 'Machine Learning',
+    id: "machine-learning",
+    title: "Machine Learning Fundamentals",
+    icon: "Brain",
+    color: "bg-teal-600",
     skills: 180,
-    coursesCount: 9,
-    projectsCount: 45,
-    icon: 'Brain',
-    description: 'Machine learning is turning data into decisions — and it\'s reshaping every industry. You\'ll build and train neural networks, work with computer vision and natural language processing, and deploy models to production, gaining the hands-on skills to build AI products that go well beyond simple demos.',
-    color: 'bg-teal-600',
+    coursesCount: 4,
+    projectsCount: 3,
+    description: "Machine learning transforms data into informed decisions, revolutionizing industries. This learning path covers building and training neural networks, computer vision, natural language processing, and model deployment.",
     courses: [
-      { id: 'ml-math', title: 'Mathematics for ML', duration: '12h', level: 'Intermediate', lessons: 30 },
-      { id: 'deep-learning', title: 'Deep Learning Specialization', duration: '40h', level: 'Advanced', lessons: 100 },
-      { id: 'nlp-intro', title: 'Natural Language Processing', duration: '15h', level: 'Advanced', lessons: 40 },
-      { id: 'computer-vision', title: 'Computer Vision with OpenCV', duration: '18h', level: 'Advanced', lessons: 45 }
+      {
+        id: "math-for-ml",
+        title: "Mathematics for Machine Learning",
+        duration: "12 hours",
+        level: "Intermediate",
+        difficulty: "Medium",
+        lessons: 30
+      },
+      {
+        id: "deep-learning-fundamentals",
+        title: "Deep Learning Fundamentals",
+        duration: "40 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 100
+      },
+      {
+        id: "nlp-foundations",
+        title: "Natural Language Processing Foundations",
+        duration: "15 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 40
+      },
+      {
+        id: "computer-vision-with-opencv",
+        title: "Computer Vision with OpenCV",
+        duration: "18 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 45
+      }
     ],
     projects: [
-      { id: 'nlp-chatbot', title: 'AI Customer Support Bot', difficulty: 'Advanced', estimatedTime: '25h' },
-      { id: 'face-recognition', title: 'Real-time Face Recognition', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'recommendation-engine', title: 'Movie Recommendation System', difficulty: 'Intermediate', estimatedTime: '10h' }
+      {
+        id: "ai-chatbot",
+        title: "AI-Powered Chatbot",
+        difficulty: "Hard",
+        estimatedTime: "25 hours"
+      },
+      {
+        id: "real-time-face-detection",
+        title: "Real-Time Face Detection",
+        difficulty: "Hard",
+        estimatedTime: "15 hours"
+      },
+      {
+        id: "personalized-recommendation-system",
+        title: "Personalized Recommendation System",
+        difficulty: "Medium",
+        estimatedTime: "10 hours"
+      }
     ]
   },
   {
-    id: 'typescript',
-    title: 'TypeScript',
+    id: "typescript",
+    title: "TypeScript Fundamentals and Advanced Topics",
+    icon: "FileCode",
+    color: "bg-brand-blue",
     skills: 65,
-    coursesCount: 3,
-    projectsCount: 28,
-    icon: 'FileCode',
-    description: 'TypeScript brings discipline to JavaScript without slowing you down. You\'ll learn type systems, interfaces, generics, and advanced patterns that catch bugs at compile time rather than at 2am in production — making it the standard choice for any serious frontend, backend, or full-stack codebase.',
-    color: 'bg-brand-blue',
+    coursesCount: 2,
+    projectsCount: 2,
+    description: "Master TypeScript to bring discipline and scalability to your JavaScript projects. Learn type systems, interfaces, and generics to catch bugs at compile time.",
     courses: [
-      { id: 'ts-intro', title: 'TypeScript Fundamentals', duration: '8h', level: 'Beginner', lessons: 25 },
-      { id: 'ts-advanced', title: 'Advanced TypeScript Types', duration: '10h', level: 'Advanced', lessons: 30 }
+      {
+        id: "typescript-fundamentals",
+        title: "TypeScript Fundamentals",
+        duration: "8 hours",
+        level: "Beginner",
+        difficulty: "Easy",
+        lessons: 25
+      },
+      {
+        id: "advanced-typescript",
+        title: "Advanced TypeScript Types",
+        duration: "10 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 30
+      }
     ],
     projects: [
-      { id: 'ts-library', title: 'Type-Safe Utility Library', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'ts-orm', title: 'Building a Simple TS ORM', difficulty: 'Advanced', estimatedTime: '12h' }
+      {
+        id: "linux-server-setup",
+        title: "Building a Simple TypeScript ORM",
+        difficulty: "Advanced",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "javascript-library-structure",
+        title: "Type-Safe Utility Library",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      }
     ]
   },
   {
-    id: 'nodejs',
-    title: 'Node.js',
+    id: "nodejs",
+    title: "Node.js Development",
+    icon: "Server",
+    color: "bg-green-600",
     skills: 92,
-    coursesCount: 5,
-    projectsCount: 35,
-    icon: 'Server',
-    description: 'Node.js lets JavaScript developers build the entire stack. You\'ll learn event-driven architecture, build REST and real-time APIs with Express and Socket.io, connect to databases, and handle authentication — so you can ship production backends fast without switching languages from your frontend work.',
-    color: 'bg-green-600',
+    coursesCount: 3,
+    projectsCount: 2,
+    description: "Learn Node.js fundamentals, build scalable server-side applications, and develop RESTful APIs with Express.",
     courses: [
-      { id: 'node-basics', title: 'Node.js Fundamentals', duration: '10h', level: 'Beginner', lessons: 30 },
-      { id: 'express-api', title: 'Building APIs with Express', duration: '12h', level: 'Intermediate', lessons: 35 },
-      { id: 'node-security', title: 'Securing Node.js Applications', duration: '8h', level: 'Advanced', lessons: 20 }
+      {
+        id: "node-fundamentals",
+        title: "Node.js Fundamentals",
+        duration: "10 hours",
+        level: "Beginner",
+        difficulty: "Easy",
+        lessons: 30
+      },
+      {
+        id: "express-api-development",
+        title: "Building RESTful APIs with Express",
+        duration: "12 hours",
+        level: "Intermediate",
+        difficulty: "Medium",
+        lessons: 35
+      },
+      {
+        id: "node-security-best-practices",
+        title: "Securing Node.js Applications",
+        duration: "8 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 20
+      }
     ],
     projects: [
-      { id: 'realtime-chat', title: 'Real-time Chat with Socket.io', difficulty: 'Intermediate', estimatedTime: '10h' },
-      { id: 'node-streaming-server', title: 'Video Streaming Server', difficulty: 'Advanced', estimatedTime: '15h' }
+      {
+        id: "realtime-chat-application",
+        title: "Real-time Chat Application with Socket.io",
+        difficulty: "Intermediate",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "video-streaming-server",
+        title: "Video Streaming Server with Node.js",
+        difficulty: "Advanced",
+        estimatedTime: "15 hours"
+      }
     ]
   },
   {
-    id: 'shell',
-    title: 'Shell Scripting',
+    id: "shell",
+    title: "Shell Scripting",
+    icon: "Command",
+    color: "bg-zinc-700",
     skills: 55,
     coursesCount: 4,
     projectsCount: 18,
-    icon: 'Command',
-    description: 'Shell scripting turns repetitive manual work into one-line commands. You\'ll master Bash to automate backups, deployments, log analysis, and server configuration — the kind of glue scripting that every sysadmin, DevOps engineer, and cloud professional relies on daily to get more done with less effort.',
-    color: 'bg-zinc-700',
+    description: "Master Bash scripting to automate system administration tasks, such as backups, deployments, and log analysis.",
     courses: [
-      { id: 'shell-basics', title: 'Bash Scripting Mastery', duration: '6h', level: 'Beginner', lessons: 20 },
-      { id: 'shell-advanced', title: 'Advanced Shell Automation', duration: '10h', level: 'Advanced', lessons: 30 }
+      {
+        id: "shell-fundamentals",
+        title: "Introduction to Shell Scripting",
+        duration: "4 hours",
+        level: "Beginner",
+        lessons: 15
+      },
+      {
+        id: "shell-scripting-techniques",
+        title: "Advanced Shell Scripting Techniques",
+        duration: "8 hours",
+        level: "Intermediate",
+        lessons: 25
+      },
+      {
+        id: "shell-scripting-best-practices",
+        title: "Shell Scripting Best Practices",
+        duration: "2 hours",
+        level: "Intermediate",
+        lessons: 10
+      },
+      {
+        id: "shell-scripting-tools",
+        title: "Shell Scripting Tools and Utilities",
+        duration: "6 hours",
+        level: "Advanced",
+        lessons: 20
+      }
     ],
     projects: [
-      { id: 'log-analyzer', title: 'Automated Log Analyzer', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'system-health-check', title: 'System Health Dashboard Script', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'backup-rotation-shell', title: 'Incremental Backup Script', difficulty: 'Advanced', estimatedTime: '6h' }
+      {
+        id: "linux-server-setup",
+        title: "Automate Linux Server Setup",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "system-monitoring-dashboard",
+        title: "System Monitoring Dashboard",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "backup-automation-script",
+        title: "Automated Backup Script",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "security-audit-tool",
+        title: "Security Audit Script",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "network-configuration-script",
+        title: "Network Configuration Script",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "user-management-script",
+        title: "User Management Script",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "disk-usage-analyzer-script",
+        title: "Disk Usage Analyzer Script",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "process-management-script",
+        title: "Process Management Script",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "system-update-script",
+        title: "System Update Script",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "file-system-organization-script",
+        title: "File System Organization Script",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "cron-job-scheduler-script",
+        title: "Cron Job Scheduler Script",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "shell-scripting-template",
+        title: "Shell Scripting Template",
+        difficulty: "Beginner",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "error-handling-script",
+        title: "Error Handling Script",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "debugging-techniques-script",
+        title: "Debugging Techniques Script",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "performance-optimization-script",
+        title: "Performance Optimization Script",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "security-hardening-script",
+        title: "Security Hardening Script",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "compliance-audit-script",
+        title: "Compliance Audit Script",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "disaster-recovery-script",
+        title: "Disaster Recovery Script",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      }
     ]
   },
   {
-    id: 'aws',
-    title: 'AWS',
-    icon: 'Cloud',
+    id: "aws",
+    title: "AWS Cloud Computing",
+    icon: "Cloud",
+    color: "bg-orange-500",
     skills: 340,
-    coursesCount: 12,
+    coursesCount: 6,
     projectsCount: 30,
-    description: 'AWS is the world\'s largest cloud platform, powering millions of businesses from startups to enterprises. You\'ll learn to provision compute, storage, and networking, manage identity and security with IAM, build serverless architectures with Lambda, and prepare for certifications like the AWS Solutions Architect Associate.',
-    color: 'bg-orange-500',
+    description: "Learn to design, deploy, and manage scalable, secure, and efficient cloud-based systems on Amazon Web Services (AWS).",
     courses: [
-      { id: 'aws-cloud-practitioner', title: 'AWS Cloud Practitioner (CLF-C02)', duration: '8h', level: 'Beginner', lessons: 25 },
-      { id: 'aws-saa', title: 'AWS Solutions Architect Associate (SAA-C03)', duration: '30h', level: 'Intermediate', lessons: 80 },
-      { id: 'aws-sysops', title: 'AWS SysOps Administrator (SOA-C02)', duration: '25h', level: 'Intermediate', lessons: 65 },
-      { id: 'aws-developer', title: 'AWS Developer Associate (DVA-C02)', duration: '20h', level: 'Intermediate', lessons: 55 },
-      { id: 'aws-devops-pro', title: 'AWS DevOps Engineer Professional', duration: '35h', level: 'Advanced', lessons: 90 },
-      { id: 'aws-security-specialty', title: 'AWS Security Specialty (SCS-C02)', duration: '28h', level: 'Advanced', lessons: 70 },
+      {
+        id: "aws-cloud-practitioner",
+        title: "AWS Cloud Practitioner",
+        duration: "8 hours",
+        level: "Beginner",
+        lessons: 25
+      },
+      {
+        id: "aws-solutions-architect",
+        title: "AWS Solutions Architect Associate",
+        duration: "30 hours",
+        level: "Intermediate",
+        lessons: 80
+      },
+      {
+        id: "aws-sysops-administrator",
+        title: "AWS SysOps Administrator Associate",
+        duration: "25 hours",
+        level: "Intermediate",
+        lessons: 65
+      },
+      {
+        id: "aws-developer-associate",
+        title: "AWS Developer Associate",
+        duration: "20 hours",
+        level: "Intermediate",
+        lessons: 55
+      },
+      {
+        id: "aws-devops-engineer",
+        title: "AWS DevOps Engineer Professional",
+        duration: "35 hours",
+        level: "Advanced",
+        lessons: 90
+      },
+      {
+        id: "aws-security-specialty",
+        title: "AWS Security Specialty",
+        duration: "28 hours",
+        level: "Advanced",
+        lessons: 70
+      }
     ],
     projects: [
-      { id: 'aws-ec2-web-server', title: 'Deploy a Web Server on EC2', difficulty: 'Beginner', estimatedTime: '1.5h' },
-      { id: 'aws-s3-static-site', title: 'Host a Static Site on S3', difficulty: 'Beginner', estimatedTime: '1h' },
-      { id: 'aws-vpc-setup', title: 'Build a Custom VPC from Scratch', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'aws-rds-postgres', title: 'Deploy a Managed PostgreSQL with RDS', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'aws-lambda-api', title: 'Serverless REST API with Lambda & API Gateway', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'aws-ecs-fargate', title: 'Containerised App on ECS Fargate', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'aws-eks-cluster', title: 'Deploy an EKS Kubernetes Cluster', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'aws-cloudfront-cdn', title: 'Global CDN with CloudFront & S3', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'aws-iam-policies', title: 'Least-Privilege IAM Policies', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'aws-cloudwatch-alarms', title: 'CloudWatch Alarms & Dashboards', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'aws-codepipeline', title: 'CI/CD Pipeline with CodePipeline', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'aws-terraform-infra', title: 'AWS Infrastructure with Terraform', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'aws-secrets-manager', title: 'Secret Rotation with Secrets Manager', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'aws-sns-sqs', title: 'Event-Driven Architecture with SNS & SQS', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'aws-waf-shield', title: 'DDoS Protection with WAF & Shield', difficulty: 'Advanced', estimatedTime: '6h' },
-      { id: 'aws-aurora-serverless', title: 'Serverless Database with Aurora', difficulty: 'Advanced', estimatedTime: '5h' },
-      { id: 'aws-config-compliance', title: 'Compliance Automation with AWS Config', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'aws-route53-failover', title: 'Multi-Region Failover with Route 53', difficulty: 'Advanced', estimatedTime: '7h' },
-      { id: 'aws-kinesis-stream', title: 'Real-time Data Streaming with Kinesis', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'aws-glue-etl', title: 'ETL Pipeline with AWS Glue', difficulty: 'Advanced', estimatedTime: '6h' },
-      { id: 'aws-step-functions', title: 'Workflow Orchestration with Step Functions', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'aws-sagemaker-deploy', title: 'Deploy an ML Model with SageMaker', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'aws-guardduty', title: 'Threat Detection with GuardDuty', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'aws-ssm-patch', title: 'Patch Management with Systems Manager', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'aws-elb-autoscaling', title: 'Auto Scaling with ELB & Launch Templates', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'aws-transit-gateway', title: 'Multi-VPC Network with Transit Gateway', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'aws-backup-policy', title: 'Centralised Backup Policy with AWS Backup', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'aws-lake-formation', title: 'Data Lake with Lake Formation', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'aws-control-tower', title: 'Multi-Account Governance with Control Tower', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'aws-eventbridge-rules', title: 'Event-Driven Automation with EventBridge', difficulty: 'Intermediate', estimatedTime: '4h' },
+      {
+        id: "linux-server-setup",
+        title: "Deploy a Linux Server on EC2",
+        difficulty: "Beginner",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "s3-static-website",
+        title: "Host a Static Website on S3",
+        difficulty: "Beginner",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "vpc-setup",
+        title: "Build a Custom VPC from Scratch",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "rds-postgresql-deployment",
+        title: "Deploy a Managed PostgreSQL Database with RDS",
+        difficulty: "Intermediate",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "lambda-api-gateway",
+        title: "Serverless REST API with Lambda and API Gateway",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "ecs-fargate-deployment",
+        title: "Containerized Application on ECS Fargate",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "eks-kubernetes-cluster",
+        title: "Deploy an EKS Kubernetes Cluster",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "cloudfront-cdn",
+        title: "Global CDN with CloudFront and S3",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "iam-policies",
+        title: "Least-Privilege IAM Policies",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "cloudwatch-alarms",
+        title: "CloudWatch Alarms and Dashboards",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "codepipeline-ci-cd",
+        title: "CI/CD Pipeline with CodePipeline",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "terraform-infrastructure",
+        title: "AWS Infrastructure with Terraform",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "secrets-manager",
+        title: "Secret Rotation with Secrets Manager",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "sns-sqs-event-driven",
+        title: "Event-Driven Architecture with SNS and SQS",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "waf-shield",
+        title: "DDoS Protection with WAF and Shield",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "aurora-serverless",
+        title: "Serverless Database with Aurora",
+        difficulty: "Advanced",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "config-compliance",
+        title: "Compliance Automation with AWS Config",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "route53-failover",
+        title: "Multi-Region Failover with Route 53",
+        difficulty: "Advanced",
+        estimatedTime: "7 hours"
+      },
+      {
+        id: "kinesis-stream",
+        title: "Real-time Data Streaming with Kinesis",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "glue-etl",
+        title: "ETL Pipeline with AWS Glue",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "step-functions-workflow",
+        title: "Workflow Orchestration with Step Functions",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "sagemaker-deployment",
+        title: "Deploy an ML Model with SageMaker",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "guardduty-threat-detection",
+        title: "Threat Detection with GuardDuty",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "ssm-patch-management",
+        title: "Patch Management with Systems Manager",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "elb-autoscaling",
+        title: "Auto Scaling with ELB and Launch Templates",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "transit-gateway",
+        title: "Multi-VPC Network with Transit Gateway",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "backup-policy",
+        title: "Centralized Backup Policy with AWS Backup",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "lake-formation",
+        title: "Data Lake with Lake Formation",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "control-tower",
+        title: "Multi-Account Governance with Control Tower",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "eventbridge-rules",
+        title: "Event-Driven Automation with EventBridge",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      }
     ]
   },
   {
-    id: 'azure',
-    title: 'Azure',
+    id: "azure",
+    title: "Azure",
+    icon: "CloudSun",
+    color: "bg-brand-blue",
     skills: 310,
-    coursesCount: 12,
+    coursesCount: 3,
     projectsCount: 30,
-    icon: 'CloudSun',
-    description: 'Azure is the cloud of choice for the majority of Fortune 500 companies. You\'ll learn to architect and administer virtual machines, networking, storage, identity, and managed services — preparing you for the AZ-900, AZ-104, and AZ-305 certifications and the enterprise cloud roles that demand them.',
-    color: 'bg-brand-blue',
+    description: "Learn to architect and administer Azure services, including virtual machines, networking, storage, identity, and managed services, preparing you for AZ-900, AZ-104, and AZ-305 certifications.",
     courses: [
-      { id: 'azure-basics', title: 'Azure Fundamentals (AZ-900)', duration: '10h', level: 'Beginner', lessons: 30 },
-      { id: 'azure-architect', title: 'Azure Solutions Architect (AZ-305)', duration: '35h', level: 'Advanced', lessons: 90 },
-      { id: 'azure-admin', title: 'Azure Administrator (AZ-104)', duration: '25h', level: 'Intermediate', lessons: 65 }
+      {
+        id: "azure-basics",
+        title: "Azure Fundamentals (AZ-900)",
+        duration: "10 hours",
+        level: "Beginner",
+        lessons: 30
+      },
+      {
+        id: "azure-admin",
+        title: "Azure Administrator (AZ-104)",
+        duration: "25 hours",
+        level: "Intermediate",
+        lessons: 65
+      },
+      {
+        id: "azure-architect",
+        title: "Azure Solutions Architect (AZ-305)",
+        duration: "35 hours",
+        level: "Advanced",
+        lessons: 90
+      }
     ],
     projects: [
-      { id: 'azure-web-app', title: 'Scalable Azure Web App', difficulty: 'Intermediate', estimatedTime: '8h' },
-      { id: 'azure-vm-windows', title: 'Deploy a Windows Virtual Machine', difficulty: 'Beginner', estimatedTime: '1h' },
-      { id: 'azure-vnet-config', title: 'Configure Azure Virtual Network', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: '12', title: 'Azure VPN Gateway', difficulty: 'Beginner', estimatedTime: '1h' },
-      { id: 'azure-sql-db', title: 'Setup Azure SQL Database', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'azure-app-service-slots', title: 'App Service with Slots', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'azure-load-balancer', title: 'Configure Azure Load Balancer', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'azure-ad-entra', title: 'Manage Identity with Azure AD', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'azure-storage-blobs', title: 'Storage Account with Blobs', difficulty: 'Beginner', estimatedTime: '1h' },
-      { id: 'azure-functions-serverless', title: 'Implement Azure Functions', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'azure-firewall-config', title: 'Configure Azure Firewall', difficulty: 'Advanced', estimatedTime: '6h' },
-      { id: 'azure-aks-setup', title: 'Setup Azure Kubernetes Service', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'azure-devops-pipelines', title: 'Implement Azure DevOps Pipelines', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'azure-key-vault', title: 'Configure Azure Key Vault', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'azure-monitor-logs', title: 'Azure Monitor & Log Analytics', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'azure-site-recovery', title: 'Implement Azure Site Recovery', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'azure-front-door', title: 'Configure Azure Front Door', difficulty: 'Advanced', estimatedTime: '7h' },
-      { id: 'azure-cosmos-db', title: 'Setup Azure Cosmos DB', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'azure-logic-apps', title: 'Implement Azure Logic Apps', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'azure-bastion', title: 'Configure Azure Bastion', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'azure-acr-setup', title: 'Setup Azure Container Registry', difficulty: 'Beginner', estimatedTime: '2h' },
-      { id: 'azure-policy-compliance', title: 'Azure Policy for Compliance', difficulty: 'Advanced', estimatedTime: '5h' },
-      { id: 'azure-traffic-manager', title: 'Configure Azure Traffic Manager', difficulty: 'Intermediate', estimatedTime: '4h' },
-      { id: 'azure-data-factory', title: 'Setup Azure Data Factory', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'azure-private-link', title: 'Implement Azure Private Link', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'azure-app-gateway', title: 'Configure Azure App Gateway', difficulty: 'Advanced', estimatedTime: '7h' },
-      { id: 'azure-virtual-desktop', title: 'Setup Azure Virtual Desktop', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'azure-sentinel-siem', title: 'Implement Azure Sentinel (SIEM)', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'azure-expressroute', title: 'Configure Azure ExpressRoute', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'azure-synapse-analytics', title: 'Setup Azure Synapse Analytics', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'azure-api-management', title: 'Implement Azure API Management', difficulty: 'Advanced', estimatedTime: '8h' }
+      {
+        id: "linux-server-setup",
+        title: "Setup a Linux Virtual Machine",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "azure-vpn-gateway",
+        title: "Configure Azure VPN Gateway",
+        difficulty: "Beginner",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "storage-account-with-blobs",
+        title: "Setup Storage Account with Blobs",
+        difficulty: "Beginner",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "manage-identity-with-azure-ad",
+        title: "Manage Identity with Azure AD",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "configure-azure-bastion",
+        title: "Configure Azure Bastion",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "setup-azure-container-registry",
+        title: "Setup Azure Container Registry",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "scalable-azure-web-app",
+        title: "Setup a Scalable Azure Web App",
+        difficulty: "Intermediate",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "configure-azure-load-balancer",
+        title: "Configure Azure Load Balancer",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "app-service-with-slots",
+        title: "Setup App Service with Slots",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "implement-azure-functions",
+        title: "Implement Azure Functions",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "azure-monitor-and-log-analytics",
+        title: "Configure Azure Monitor & Log Analytics",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "configure-azure-firewall",
+        title: "Configure Azure Firewall",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "setup-azure-kubernetes-service",
+        title: "Setup Azure Kubernetes Service",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "implement-azure-devops-pipelines",
+        title: "Implement Azure DevOps Pipelines",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "configure-azure-key-vault",
+        title: "Configure Azure Key Vault",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "setup-azure-sql-db",
+        title: "Setup Azure SQL Database",
+        difficulty: "Intermediate",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "configure-azure-traffic-manager",
+        title: "Configure Azure Traffic Manager",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "setup-azure-data-factory",
+        title: "Setup Azure Data Factory",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "implement-azure-private-link",
+        title: "Implement Azure Private Link",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "configure-azure-app-gateway",
+        title: "Configure Azure App Gateway",
+        difficulty: "Advanced",
+        estimatedTime: "7 hours"
+      },
+      {
+        id: "setup-azure-virtual-desktop",
+        title: "Setup Azure Virtual Desktop",
+        difficulty: "Advanced",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "implement-azure-sentinel",
+        title: "Implement Azure Sentinel (SIEM)",
+        difficulty: "Advanced",
+        estimatedTime: "15 hours"
+      },
+      {
+        id: "configure-azure-expressroute",
+        title: "Configure Azure ExpressRoute",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "setup-azure-synapse-analytics",
+        title: "Setup Azure Synapse Analytics",
+        difficulty: "Advanced",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "implement-azure-api-management",
+        title: "Implement Azure API Management",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      }
     ]
   },
   {
-    id: 'c-lang',
-    title: 'C Programming',
+    id: "c-lang",
+    title: "C Programming",
+    icon: "Cpu",
+    color: "bg-slate-600",
     skills: 95,
     coursesCount: 5,
     projectsCount: 10,
-    icon: 'Cpu',
-    description: 'C is the language everything else is built on — from Linux to Python to your browser. You\'ll learn manual memory management, pointers, and low-level systems concepts that make you a far better programmer in any language, and build projects like custom shells and HTTP servers that run close to the metal.',
-    color: 'bg-slate-600',
+    description: "Master C programming fundamentals, including manual memory management and low-level systems concepts.",
     courses: [
-      { id: 'c-basics', title: 'C Programming Fundamentals', duration: '20h', level: 'Beginner', lessons: 60 },
-      { id: 'c-pointers', title: 'Mastering C Pointers', duration: '10h', level: 'Advanced', lessons: 30 }
+      {
+        id: "c-fundamentals",
+        title: "Introduction to C Programming",
+        duration: "20 hours",
+        level: "Beginner",
+        lessons: 60
+      },
+      {
+        id: "c-pointers",
+        title: "Mastering Pointers in C",
+        duration: "15 hours",
+        level: "Intermediate",
+        lessons: 40
+      },
+      {
+        id: "c-data-structures",
+        title: "Data Structures in C",
+        duration: "18 hours",
+        level: "Intermediate",
+        lessons: 50
+      },
+      {
+        id: "c-file-input-output",
+        title: "File Input/Output in C",
+        duration: "10 hours",
+        level: "Beginner",
+        lessons: 30
+      },
+      {
+        id: "c-best-practices",
+        title: "Best Practices for C Programming",
+        duration: "12 hours",
+        level: "Advanced",
+        lessons: 35
+      }
     ],
     projects: [
-      { id: 'memory-allocator', title: 'Custom Memory Allocator', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'shell-c', title: 'Writing a Shell in C', difficulty: 'Advanced', estimatedTime: '20h' },
-      { id: 'http-server-c', title: 'Simple HTTP Server in C', difficulty: 'Advanced', estimatedTime: '12h' }
+      {
+        id: "linux-server-setup",
+        title: "Setting up a Linux Server",
+        difficulty: "Intermediate",
+        estimatedTime: "15 hours"
+      },
+      {
+        id: "shell-implementation",
+        title: "Building a Custom Shell",
+        difficulty: "Advanced",
+        estimatedTime: "25 hours"
+      },
+      {
+        id: "http-server-implementation",
+        title: "Creating a Simple HTTP Server",
+        difficulty: "Intermediate",
+        estimatedTime: "18 hours"
+      },
+      {
+        id: "command-line-tool",
+        title: "Developing a Command-Line Tool",
+        difficulty: "Intermediate",
+        estimatedTime: "15 hours"
+      },
+      {
+        id: "file-system-utility",
+        title: "Building a File System Utility",
+        difficulty: "Beginner",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "network-socket-programming",
+        title: "Introduction to Network Socket Programming",
+        difficulty: "Advanced",
+        estimatedTime: "22 hours"
+      },
+      {
+        id: "multithreading-in-c",
+        title: "Multithreading in C",
+        difficulty: "Advanced",
+        estimatedTime: "20 hours"
+      },
+      {
+        id: "cryptography-in-c",
+        title: "Cryptography Fundamentals in C",
+        difficulty: "Advanced",
+        estimatedTime: "25 hours"
+      },
+      {
+        id: "database-connection",
+        title: "Connecting to a Database using C",
+        difficulty: "Intermediate",
+        estimatedTime: "18 hours"
+      },
+      {
+        id: "embedded-systems-programming",
+        title: "Introduction to Embedded Systems Programming",
+        difficulty: "Advanced",
+        estimatedTime: "28 hours"
+      }
     ]
   },
   {
-    id: 'cloud-native',
-    title: 'Cloud Native',
+    id: "cloud-native",
+    title: "Cloud Native",
+    icon: "Cloud",
+    color: "bg-brand-blue",
     skills: 145,
     coursesCount: 4,
     projectsCount: 12,
-    icon: 'Cloud',
-    description: 'Cloud-native isn\'t just about running in the cloud — it\'s a philosophy for building systems that never go down. You\'ll learn microservices design patterns, service meshes, serverless architectures, and observability practices that let you build and operate systems that self-heal and scale automatically under real production load.',
-    color: 'bg-brand-blue',
+    description: "Master cloud-native principles, including microservices design, service meshes, serverless architectures, and observability practices to build scalable systems.",
     courses: [
-      { id: 'cloud-native-intro', title: 'Cloud Native Fundamentals', duration: '6h', level: 'Beginner', lessons: 15 },
-      { id: 'microservices-design', title: 'Microservices Architecture Design', duration: '10h', level: 'Intermediate', lessons: 25 },
-      { id: 'serverless-patterns', title: 'Advanced Serverless Patterns', duration: '8h', level: 'Advanced', lessons: 20 },
-      { id: 'observability-mastery', title: 'Observability & Monitoring', duration: '7h', level: 'Intermediate', lessons: 18 }
+      {
+        id: "cloud-native-fundamentals",
+        title: "Cloud Native Fundamentals",
+        duration: "6 hours",
+        level: "Beginner",
+        difficulty: "Easy",
+        lessons: 15
+      },
+      {
+        id: "microservices-architecture",
+        title: "Microservices Architecture Design",
+        duration: "10 hours",
+        level: "Intermediate",
+        difficulty: "Medium",
+        lessons: 25
+      },
+      {
+        id: "serverless-architecture",
+        title: "Serverless Architecture Patterns",
+        duration: "8 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 20
+      },
+      {
+        id: "observability-and-monitoring",
+        title: "Observability and Monitoring",
+        duration: "7 hours",
+        level: "Intermediate",
+        difficulty: "Medium",
+        lessons: 18
+      }
     ],
     projects: [
-      { id: 'event-driven-app', title: 'Event-Driven Microservices', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'service-mesh-istio', title: 'Istio Service Mesh Implementation', difficulty: 'Advanced', estimatedTime: '8h' },
-      { id: 'serverless-api-gateway', title: 'Global Serverless API Gateway', difficulty: 'Intermediate', estimatedTime: '5h' }
+      {
+        id: "linux-server-setup",
+        title: "Linux Server Setup",
+        difficulty: "Beginner",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "istio-service-mesh",
+        title: "Istio Service Mesh Implementation",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "serverless-api-gateway",
+        title: "Serverless API Gateway",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "containerization-with-docker",
+        title: "Containerization with Docker",
+        difficulty: "Beginner",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "kubernetes-deployment",
+        title: "Kubernetes Deployment",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "cloud-security-best-practices",
+        title: "Cloud Security Best Practices",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "serverless-data-processing",
+        title: "Serverless Data Processing",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "microservices-communication",
+        title: "Microservices Communication",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "cloud-cost-optimization",
+        title: "Cloud Cost Optimization",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "disaster-recovery-planning",
+        title: "Disaster Recovery Planning",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "cloud-native-continuous-integration",
+        title: "Cloud Native Continuous Integration",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "cloud-native-continuous-delivery",
+        title: "Cloud Native Continuous Delivery",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      }
     ]
   },
   {
-    id: 'devsecops',
-    title: 'DevSecOps',
+    id: "devsecops",
+    title: "DevSecOps",
+    icon: "Shield",
+    color: "bg-red-500",
     skills: 130,
     coursesCount: 3,
     projectsCount: 8,
-    icon: 'Shield',
-    description: 'Security can\'t be bolted on after the fact — it has to be built in from the start. DevSecOps teaches you to embed automated security scanning, compliance checks, and vulnerability management directly into your CI/CD pipelines, so security becomes a shared responsibility rather than a final-step blocker.',
-    color: 'bg-red-500',
+    description: "Integrate security into your CI/CD pipelines with DevSecOps, ensuring automated scanning, compliance checks, and vulnerability management.",
     courses: [
-      { id: 'devsecops-intro', title: 'DevSecOps Principles', duration: '5h', level: 'Beginner', lessons: 12 },
-      { id: 'vulnerability-scanning', title: 'Automated Vulnerability Scanning', duration: '8h', level: 'Intermediate', lessons: 20 },
-      { id: 'compliance-as-code', title: 'Compliance as Code (InSpec)', duration: '7h', level: 'Advanced', lessons: 15 }
+      {
+        id: "devsecops-fundamentals",
+        title: "DevSecOps Fundamentals",
+        duration: "5 hours",
+        level: "Beginner",
+        lessons: 12
+      },
+      {
+        id: "vulnerability-management",
+        title: "Automated Vulnerability Management",
+        duration: "8 hours",
+        level: "Intermediate",
+        lessons: 20
+      },
+      {
+        id: "compliance-automation",
+        title: "Compliance Automation with InSpec",
+        duration: "7 hours",
+        level: "Advanced",
+        lessons: 15
+      }
     ],
     projects: [
-      { id: 'secure-pipeline', title: 'Building a Secure CI/CD Pipeline', difficulty: 'Advanced', estimatedTime: '12h' },
-      { id: 'container-security', title: 'Hardening Kubernetes Clusters', difficulty: 'Advanced', estimatedTime: '10h' }
+      {
+        id: "linux-server-setup",
+        title: "Secure Linux Server Setup",
+        difficulty: "Intermediate",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "kubernetes-hardening",
+        title: "Hardening Kubernetes Clusters",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "container-security",
+        title: "Securing Containerized Applications",
+        difficulty: "Intermediate",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "infrastructure-as-code",
+        title: "Infrastructure as Code Security",
+        difficulty: "Intermediate",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "cloud-security",
+        title: "Cloud Security Best Practices",
+        difficulty: "Beginner",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "security-monitoring",
+        title: "Security Monitoring and Incident Response",
+        difficulty: "Advanced",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "compliance-scanning",
+        title: "Compliance Scanning and Reporting",
+        difficulty: "Intermediate",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "devsecops-tooling",
+        title: "DevSecOps Tooling and Integration",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      }
     ]
   },
   {
-    id: 'sre',
-    title: 'SRE',
+    id: "sre",
+    title: "Site Reliability Engineering",
+    icon: "Activity",
+    color: "bg-indigo-500",
     skills: 160,
     coursesCount: 4,
     projectsCount: 10,
-    icon: 'Activity',
-    description: 'SRE is how Google, Netflix, and Spotify keep services running at 99.99% uptime. You\'ll learn to define SLIs, SLOs, and error budgets, manage on-call effectively, run chaos engineering experiments, and build the systems thinking that bridges the gap between engineering teams and operations at scale.',
-    color: 'bg-indigo-500',
+    description: "Learn to ensure high availability and reliability of systems, defining service level indicators, objectives, and agreements, and managing on-call rotations and chaos engineering experiments.",
     courses: [
-      { id: 'sre-fundamentals', title: 'SRE Fundamentals', duration: '6h', level: 'Beginner', lessons: 14 },
-      { id: 'sli-slo-sla', title: 'Mastering SLIs, SLOs, and SLAs', duration: '4h', level: 'Intermediate', lessons: 10 },
-      { id: 'incident-management', title: 'Modern Incident Management', duration: '7h', level: 'Intermediate', lessons: 18 },
-      { id: 'chaos-engineering', title: 'Introduction to Chaos Engineering', duration: '9h', level: 'Advanced', lessons: 22 }
+      {
+        id: "sre-fundamentals",
+        title: "SRE Fundamentals",
+        duration: "6 hours",
+        level: "Beginner",
+        lessons: 14
+      },
+      {
+        id: "service-level-management",
+        title: "Service Level Management",
+        duration: "4 hours",
+        level: "Intermediate",
+        lessons: 10
+      },
+      {
+        id: "incident-response",
+        title: "Incident Response and Management",
+        duration: "7 hours",
+        level: "Intermediate",
+        lessons: 18
+      },
+      {
+        id: "chaos-engineering-principles",
+        title: "Chaos Engineering Principles",
+        duration: "9 hours",
+        level: "Advanced",
+        lessons: 22
+      }
     ],
     projects: [
-      { id: 'error-budget-policy', title: 'Implementing Error Budgets', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'chaos-mesh-lab', title: 'Chaos Mesh in Production', difficulty: 'Advanced', estimatedTime: '12h' }
+      {
+        id: "linux-server-setup",
+        title: "Linux Server Setup and Configuration",
+        difficulty: "Beginner",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "chaos-mesh-lab",
+        title: "Chaos Mesh Lab: Designing and Implementing Chaos Experiments",
+        difficulty: "Advanced",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "on-call-rotation",
+        title: "On-Call Rotation Management: Best Practices and Tools",
+        difficulty: "Beginner",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "service-level-indicators",
+        title: "Service Level Indicators Development: Metrics and Monitoring",
+        difficulty: "Intermediate",
+        estimatedTime: "8 hours"
+      },
+      {
+        id: "post-incident-review",
+        title: "Post-Incident Review and Analysis: Root Cause Identification",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "capacity-planning",
+        title: "Capacity Planning and Management: Scaling and Optimization",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "release-management",
+        title: "Release Management and Deployment: Best Practices and Tools",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "monitoring-and-logging",
+        title: "Monitoring and Logging Systems: Design and Implementation",
+        difficulty: "Beginner",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "security-and-compliance",
+        title: "Security and Compliance in SRE: Best Practices and Frameworks",
+        difficulty: "Advanced",
+        estimatedTime: "12 hours"
+      },
+      {
+        id: "communication-and-collaboration",
+        title: "Effective Communication and Collaboration in SRE: Teamwork and Leadership",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      }
     ]
   },
   {
-    id: 'blockchain',
-    title: 'Blockchain',
+    id: "blockchain",
+    title: "Blockchain Development",
+    icon: "Link",
+    color: "bg-orange-500",
     skills: 110,
     coursesCount: 3,
     projectsCount: 6,
-    icon: 'Link',
-    description: 'Blockchain technology removes the need to trust a central authority by making trust a mathematical guarantee. You\'ll understand how distributed ledgers work, write and deploy smart contracts in Solidity, and build decentralised applications — skills at the frontier of finance, gaming, and digital ownership.',
-    color: 'bg-orange-500',
+    description: "Master the core principles of blockchain technology, including designing, testing, and deploying robust smart contracts and secure decentralized applications.",
     courses: [
-      { id: 'blockchain-basics', title: 'Blockchain Fundamentals', duration: '5h', level: 'Beginner', lessons: 12 },
-      { id: 'solidity-dev', title: 'Smart Contract Dev with Solidity', duration: '12h', level: 'Intermediate', lessons: 30 },
-      { id: 'web3-dapps', title: 'Building Web3 dApps', duration: '10h', level: 'Advanced', lessons: 25 }
+      {
+        id: "blockchain-fundamentals",
+        title: "Blockchain Fundamentals",
+        duration: "8 hours",
+        level: "Beginner",
+        lessons: 18
+      },
+      {
+        id: "solidity-smart-contract-dev",
+        title: "Smart Contract Development with Solidity",
+        duration: "18 hours",
+        level: "Intermediate",
+        lessons: 40
+      },
+      {
+        id: "web3-decentralized-app-dev",
+        title: "Decentralized Application Development on Web3",
+        duration: "15 hours",
+        level: "Advanced",
+        lessons: 35
+      }
     ],
     projects: [
-      { id: 'nft-marketplace', title: 'Build an NFT Marketplace', difficulty: 'Advanced', estimatedTime: '15h' },
-      { id: 'dao-governance', title: 'DAO Governance System', difficulty: 'Advanced', estimatedTime: '12h' }
+      {
+        id: "nft-marketplace-dev",
+        title: "NFT Marketplace Development",
+        difficulty: "Advanced",
+        estimatedTime: "25 hours"
+      },
+      {
+        id: "dao-governance-system",
+        title: "Decentralized Autonomous Organization (DAO) Governance System",
+        difficulty: "Advanced",
+        estimatedTime: "20 hours"
+      },
+      {
+        id: "supply-chain-management-blockchain",
+        title: "Blockchain-Based Supply Chain Management",
+        difficulty: "Intermediate",
+        estimatedTime: "18 hours"
+      },
+      {
+        id: "cryptocurrency-wallet-development",
+        title: "Cryptocurrency Wallet Development",
+        difficulty: "Intermediate",
+        estimatedTime: "15 hours"
+      },
+      {
+        id: "defi-application-development",
+        title: "Decentralized Finance (DeFi) Application Development",
+        difficulty: "Advanced",
+        estimatedTime: "28 hours"
+      },
+      {
+        id: "blockchain-security-auditing",
+        title: "Blockchain Security Auditing and Penetration Testing",
+        difficulty: "Advanced",
+        estimatedTime: "24 hours"
+      }
     ]
   },
   {
-    id: 'ai',
-    title: 'Artificial Intelligence',
-    icon: 'Brain',
+    id: "ai",
+    title: "Artificial Intelligence",
+    icon: "Brain",
     skills: 150,
     coursesCount: 5,
-    projectsCount: 20,
-    description: 'AI is the most transformative technology of our generation — and it\'s becoming a core skill for every engineer. You\'ll learn how large language models work, craft effective prompts, build AI-powered applications with tools like Gemini and LangChain, and understand the ethical guardrails that responsible AI development requires.',
-    color: 'bg-brand-blue',
+    projectsCount: 4,
+    description: "Master large language models, advanced prompt engineering, and AI-powered agents to build, deploy, and scale intelligent applications securely.",
+    color: "bg-brand-blue",
     courses: [
-      { id: 'ai-fundamentals', title: 'AI & LLM Fundamentals', duration: '6h', level: 'Beginner', lessons: 10 },
-      { id: 'prompt-engineering', title: 'Prompt Engineering Mastery', duration: '8h', level: 'Intermediate', lessons: 15 },
-      { id: 'generative-ai', title: 'Generative AI with Gemini', duration: '12h', level: 'Advanced', lessons: 20 },
-      { id: 'ai-agents', title: 'Building AI Agents', duration: '15h', level: 'Advanced', lessons: 25 },
-      { id: 'ai-ethics', title: 'AI Ethics & Safety', duration: '4h', level: 'Beginner', lessons: 8 }
+      {
+        id: "ai-fundamentals",
+        title: "Artificial Intelligence Fundamentals",
+        duration: "6 hours",
+        level: "Beginner",
+        difficulty: "Easy",
+        lessons: 10
+      },
+      {
+        id: "prompt-engineering",
+        title: "Advanced Prompt Engineering",
+        duration: "8 hours",
+        level: "Intermediate",
+        difficulty: "Medium",
+        lessons: 15
+      },
+      {
+        id: "generative-ai",
+        title: "Generative AI Models",
+        duration: "12 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 20
+      },
+      {
+        id: "ai-agents",
+        title: "Building AI-Powered Agents",
+        duration: "15 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 25
+      },
+      {
+        id: "ai-ethics",
+        title: "AI Ethics and Safety Principles",
+        duration: "4 hours",
+        level: "Beginner",
+        difficulty: "Easy",
+        lessons: 8
+      }
     ],
     projects: [
-      { id: 'ai-chatbot', title: 'Build a Custom AI Chatbot', difficulty: 'Intermediate', estimatedTime: '5h' },
-      { id: 'image-gen-app', title: 'AI Image Generation App', difficulty: 'Intermediate', estimatedTime: '6h' },
-      { id: 'rag-system', title: 'RAG System for Documents', difficulty: 'Advanced', estimatedTime: '10h' },
-      { id: 'ai-content-gen', title: 'Automated Content Generator', difficulty: 'Intermediate', estimatedTime: '4h' }
+      {
+        id: "linux-server-setup",
+        title: "Deploying AI Models on Linux Servers",
+        difficulty: "Intermediate",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "image-gen-app",
+        title: "Building an AI-Powered Image Generation App",
+        difficulty: "Intermediate",
+        estimatedTime: "6 hours"
+      },
+      {
+        id: "rag-system",
+        title: "RAG System for Document Analysis and Retrieval",
+        difficulty: "Advanced",
+        estimatedTime: "10 hours"
+      },
+      {
+        id: "ai-content-gen",
+        title: "Automated Content Generation with AI",
+        difficulty: "Intermediate",
+        estimatedTime: "4 hours"
+      }
     ]
   },
   {
-    id: 'finops',
-    title: 'Cloud FinOps',
-    icon: 'DollarSign',
+    id: "finops",
+    title: "Cloud Financial Operations",
+    icon: "DollarSign",
     skills: 120,
     coursesCount: 3,
     projectsCount: 4,
-    description: 'Cloud bills can spiral out of control without the right discipline — FinOps fixes that. You\'ll learn how to analyse cloud spend across AWS, Azure, and GCP, right-size resources, implement tagging strategies, and build the collaborative culture between engineering, finance, and operations that keeps costs predictable and accountable.',
-    color: 'bg-emerald-500',
+    description: "Master the intersection of cloud engineering and financial management by analyzing and optimizing cloud spend across AWS, Azure, and GCP through robust tagging, rightsizing, and cost accountability strategies.",
+    color: "bg-emerald-500",
     courses: [
-      { id: 'finops-fundamentals', title: 'FinOps Fundamentals', duration: '4h', level: 'Beginner', lessons: 12 },
-      { id: 'cloud-cost-optimization', title: 'Cloud Cost Optimization', duration: '8h', level: 'Intermediate', lessons: 20 },
-      { id: 'k8s-finops-mastery', title: 'Kubernetes FinOps Mastery', duration: '10h', level: 'Advanced', lessons: 25 }
+      {
+        id: "finops-foundations",
+        title: "FinOps Fundamentals",
+        duration: "4 hours",
+        level: "Beginner",
+        difficulty: "Easy",
+        lessons: 12
+      },
+      {
+        id: "cloud-cost-optimization",
+        title: "Cloud Cost Optimization Strategies",
+        duration: "8 hours",
+        level: "Intermediate",
+        difficulty: "Medium",
+        lessons: 20
+      },
+      {
+        id: "k8s-finops-mastery",
+        title: "Kubernetes FinOps Mastery and Best Practices",
+        duration: "10 hours",
+        level: "Advanced",
+        difficulty: "Hard",
+        lessons: 25
+      }
     ],
     projects: [
-      { id: '139', title: 'Kubernetes Cost Visibility with Kubecost', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: '140', title: 'Optimizing Kubernetes Resource Quotas for FinOps', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'aws-cost-explorer', title: 'AWS Cost Explorer Automation', difficulty: 'Intermediate', estimatedTime: '3h' },
-      { id: 'gcp-billing-export', title: 'GCP Billing Export to BigQuery', difficulty: 'Advanced', estimatedTime: '5h' }
+      {
+        id: "linux-server-setup",
+        title: "Setting Up a Linux Server for FinOps",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kubernetes-cost-visibility",
+        title: "Implementing Kubernetes Cost Visibility with Kubecost",
+        difficulty: "Intermediate",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "aws-cost-explorer-automation",
+        title: "Automating AWS Cost Explorer for Enhanced Visibility",
+        difficulty: "Intermediate",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "gcp-billing-export-to-bigquery",
+        title: "Exporting GCP Billing Data to BigQuery for Advanced Analysis",
+        difficulty: "Advanced",
+        estimatedTime: "5 hours"
+      }
     ]
   },
   {
-    id: 'cka',
-    title: 'CKA Certification',
-    icon: 'Ship',
+    id: "cka",
+    title: "CKA Certification",
+    icon: "Ship",
     skills: 200,
     coursesCount: 5,
-    projectsCount: 200,
-    description: 'The Certified Kubernetes Administrator exam is the industry benchmark for proving you can run Kubernetes in production. This path follows the official CNCF syllabus across all five domains — cluster architecture, workloads, networking, storage, and troubleshooting — with 200 hands-on missions that mirror real exam scenarios. Every task is timed and graded against a live kubeadm cluster, just like the real test.',
-    color: 'bg-blue-600',
+    projectsCount: 25,
+    description: "The Certified Kubernetes Administrator (CKA) exam is the gold standard for Kubernetes professionals. This rigorous path meticulously follows the official CNCF curriculum guidelines, deeply covering all five exam domains: Cluster Architecture, Workloads & Scheduling, Services & Networking, Storage, and Troubleshooting.",
+    color: "bg-blue-600",
     courses: [
-      { id: 'cka-cluster-arch', title: 'Cluster Architecture, Installation & Configuration', duration: '14h', level: 'Advanced', lessons: 52 },
-      { id: 'cka-workloads', title: 'Workloads & Scheduling', duration: '10h', level: 'Intermediate', lessons: 38 },
-      { id: 'cka-networking', title: 'Services & Networking', duration: '12h', level: 'Advanced', lessons: 44 },
-      { id: 'cka-storage', title: 'Storage', duration: '6h', level: 'Intermediate', lessons: 22 },
-      { id: 'cka-troubleshooting', title: 'Troubleshooting', duration: '16h', level: 'Advanced', lessons: 60 },
+      {
+        id: "cluster-architecture",
+        title: "Cluster Architecture, Installation & Configuration",
+        duration: "14 hours",
+        level: "Advanced",
+        lessons: 52
+      },
+      {
+        id: "workloads-and-scheduling",
+        title: "Workloads & Scheduling",
+        duration: "10 hours",
+        level: "Intermediate",
+        lessons: 38
+      },
+      {
+        id: "services-and-networking",
+        title: "Services & Networking",
+        duration: "12 hours",
+        level: "Advanced",
+        lessons: 44
+      },
+      {
+        id: "storage-management",
+        title: "Storage Management",
+        duration: "6 hours",
+        level: "Intermediate",
+        lessons: 22
+      },
+      {
+        id: "troubleshooting-and-maintenance",
+        title: "Troubleshooting and Maintenance",
+        duration: "16 hours",
+        level: "Advanced",
+        lessons: 60
+      }
     ],
     projects: [
-      // ─── Domain 1: Cluster Architecture, Installation & Configuration (25%) ───
-      { id: 'cka-1-01', title: 'Bootstrap a kubeadm Cluster from Scratch', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'cka-1-02', title: 'Add a Worker Node to an Existing Cluster', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-1-03', title: 'Upgrade a Control Plane with kubeadm', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-1-04', title: 'Upgrade Worker Nodes with kubeadm', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-1-05', title: 'Configure High-Availability etcd Cluster', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: 'cka-1-06', title: 'Backup & Restore etcd Snapshots', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-1-07', title: 'Configure TLS Certificates for the API Server', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'cka-1-08', title: 'Rotate Expired Certificates with kubeadm', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-1-09', title: 'Configure RBAC — Roles & RoleBindings', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-1-10', title: 'Configure ClusterRoles & ClusterRoleBindings', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-1-11', title: 'Create and Bind a ServiceAccount with RBAC', difficulty: 'Beginner', estimatedTime: '1h' },
-      { id: 'cka-1-12', title: 'Restrict API Server Access with Audit Policies', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'cka-1-13', title: 'Enable and Configure the Node Authorizer', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-1-14', title: 'Manage kubeconfig Files and Contexts', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-1-15', title: 'Inspect Control Plane Component Logs', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-1-16', title: 'Understand kube-scheduler Decision Flow', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-1-17', title: 'Understand kube-controller-manager Flags', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-1-18', title: 'Configure Static Pods on Control Plane Node', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-1-19', title: 'Manage etcd with etcdctl', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-1-20', title: 'Set Up a Multi-node Cluster with kind Locally', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-1-21', title: 'Configure Pod Security Admission (PSA) Modes', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-1-22', title: 'Configure ImagePullSecrets on a ServiceAccount', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-1-23', title: 'Restrict Access with NetworkPolicy + RBAC', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'cka-1-24', title: 'Configure API Server Flags — Feature Gates', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-1-25', title: 'Implement Admission Webhook (ValidatingWebhook)', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: 'cka-1-26', title: 'Encrypt Secrets at Rest with EncryptionConfig', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-1-27', title: 'Taint Control Plane, Untaint for Scheduling', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-1-28', title: 'Add a New User to the Cluster with X.509 Cert', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-1-29', title: 'Configure kubelet Static Pod Manifests', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-1-30', title: 'Set Node Labels and Inspect Node Conditions', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-1-31', title: 'Verify Cluster Component Health', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-1-32', title: 'Configure the kubelet via KubeletConfiguration', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-1-33', title: 'Diagnose and Recover a Broken Control Plane', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'cka-1-34', title: 'Replace Failed etcd Member in a 3-node Ring', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'cka-1-35', title: 'Create an HA Control Plane with kubeadm', difficulty: 'Advanced', estimatedTime: '5h' },
-      { id: 'cka-1-36', title: 'Configure kubectl Autocompletion & Aliases', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'cka-1-37', title: 'Understand CRI — Swap containerd Socket', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-1-38', title: 'Debug Failing kube-apiserver Pod', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-1-39', title: 'Configure PodSecurity Standards Cluster-wide', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-1-40', title: 'Apply CIS Kubernetes Benchmark with kube-bench', difficulty: 'Advanced', estimatedTime: '2h' },
-
-      // ─── Domain 2: Workloads & Scheduling (15%) ───
-      { id: 'cka-2-01', title: 'Deploy and Scale a Deployment', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-2-02', title: 'Roll Out and Roll Back a Deployment', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-2-03', title: 'Configure Liveness, Readiness & Startup Probes', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-2-04', title: 'Create a DaemonSet for Node Monitoring Agent', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-2-05', title: 'Create a StatefulSet with Ordered Pod Identity', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-2-06', title: 'Run a CronJob on a Schedule', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-2-07', title: 'Run a Batch Job with Parallelism', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-2-08', title: 'Configure CPU & Memory Resource Requests/Limits', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-2-09', title: 'Set a LimitRange on a Namespace', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-2-10', title: 'Apply a ResourceQuota to a Namespace', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-2-11', title: 'Schedule Pods with nodeSelector', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-2-12', title: 'Use Node Affinity — Required & Preferred Rules', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-2-13', title: 'Configure Pod Affinity and Anti-Affinity', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-2-14', title: 'Apply Taints and Tolerations', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-2-15', title: 'Build and Deploy a Multi-container Pod (Sidecar)', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-2-16', title: 'Use an Init Container to Prepare Data', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-2-17', title: 'Mount a ConfigMap as Env Vars and Volume', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-2-18', title: 'Mount a Secret as a Volume', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-2-19', title: 'Configure a Pod with Security Context', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-2-20', title: 'Drain and Uncordon a Node Safely', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-2-21', title: 'Configure a Pod Disruption Budget', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-2-22', title: 'Configure Horizontal Pod Autoscaler (HPA)', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-2-23', title: 'Configure Priority Classes for Critical Workloads', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-2-24', title: 'Use Downward API to Expose Pod Metadata', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-2-25', title: 'Patch a Running Deployment with kubectl patch', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-2-26', title: 'Rollout a Canary Deployment Manually', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-2-27', title: 'Run a ReplicaSet and Understand Ownership', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-2-28', title: 'Pause and Resume a Deployment Rollout', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-2-29', title: 'Set Image Pull Policy and Private Registry Auth', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-2-30', title: 'Implement a Custom Scheduler (static manifest)', difficulty: 'Advanced', estimatedTime: '3h' },
-
-      // ─── Domain 3: Services & Networking (20%) ───
-      { id: 'cka-3-01', title: 'Expose an App with a ClusterIP Service', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-3-02', title: 'Expose an App with a NodePort Service', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-3-03', title: 'Create a Headless Service for StatefulSet DNS', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-3-04', title: 'Configure an Ingress Resource (Nginx Controller)', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-3-05', title: 'Configure TLS on an Ingress with a Secret', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-3-06', title: 'Create a Path-based Ingress Fan-out', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-3-07', title: 'Deny All Traffic with a Default-Deny NetworkPolicy', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-3-08', title: 'Allow Only Specific Pod-to-Pod Traffic', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-3-09', title: 'Allow Egress to External Endpoints Only', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-3-10', title: 'Restrict Namespace-to-Namespace Traffic', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-3-11', title: 'Inspect and Debug CoreDNS Configuration', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-3-12', title: 'Troubleshoot DNS Resolution Failure in a Pod', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-3-13', title: 'Configure a Custom DNS Entry via CoreDNS ConfigMap', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-3-14', title: 'Understand kube-proxy Modes (iptables vs ipvs)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-3-15', title: 'Debug kube-proxy Service Rules with iptables', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-3-16', title: 'Configure Calico CNI and Inspect IP Pools', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'cka-3-17', title: 'Configure Flannel CNI and Verify Overlay Network', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'cka-3-18', title: 'Inspect Pod Network Interfaces with crictl/nsenter', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-3-19', title: 'Test Connectivity Between Pods Across Nodes', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-3-20', title: 'Expose a Service with ExternalName', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-3-21', title: 'Configure an Ingress with Host-based Routing', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-3-22', title: 'Simulate a Service Endpoint Not Ready Failure', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-3-23', title: 'Configure EndpointSlices and Inspect Backends', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-3-24', title: 'Trace a Request from Ingress to Pod', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-3-25', title: 'Deploy and Validate a Multi-port Service', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-3-26', title: 'Inspect Service to Pod Label Selector Mismatch', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-3-27', title: 'Apply NetworkPolicy to Secure a Database Tier', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-3-28', title: 'Configure Session Affinity on a Service', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-3-29', title: 'Debug a CrashLooping DNS Pod', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-3-30', title: 'Validate Cluster DNS with nslookup and dig', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-3-31', title: 'Restrict Ingress by IP with NetworkPolicy ipBlock', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-3-32', title: 'Configure Topology-aware Service Routing', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-3-33', title: 'Deploy a LoadBalancer Service with MetalLB', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'cka-3-34', title: 'Inspect Container Network Namespace Live', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-3-35', title: 'Test Ingress Rewrite Rules End-to-End', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-3-36', title: 'Configure Cluster-wide Egress via Egress NetworkPolicy', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-3-37', title: 'Expose Metrics via Service → Prometheus Scrape', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'cka-3-38', title: 'Create a Service for Pods in Multiple Namespaces', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-3-39', title: 'Identify and Fix Wrong targetPort on a Service', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-3-40', title: 'Full-stack Network Debug: Pod ↔ Service ↔ Ingress', difficulty: 'Advanced', estimatedTime: '3h' },
-
-      // ─── Domain 4: Storage (10%) ───
-      { id: 'cka-4-01', title: 'Create a PersistentVolume (hostPath)', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-4-02', title: 'Create a PersistentVolumeClaim and Bind It', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-4-03', title: 'Mount a PVC into a Pod', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-4-04', title: 'Configure a StorageClass with Reclaim Policy', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-4-05', title: 'Dynamically Provision Volumes with a StorageClass', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-4-06', title: 'Expand a PVC to a Larger Size', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-4-07', title: 'Configure NFS-backed PersistentVolumes', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'cka-4-08', title: 'Use a Volume for Shared Data Between Containers', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-4-09', title: 'Mount a ConfigMap and Secret as Files', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-4-10', title: 'Configure a StatefulSet with volumeClaimTemplates', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-4-11', title: 'Configure emptyDir for Sidecar Log Sharing', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-4-12', title: 'Troubleshoot a PVC Stuck in Pending State', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-4-13', title: 'Configure Access Modes — RWO, ROX, RWX', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-4-14', title: 'Delete a PV with Reclaim Policy: Retain', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-4-15', title: 'Backup and Restore Stateful App Data from PVC', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'cka-4-16', title: 'Configure Container Storage Interface (CSI) Driver', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'cka-4-17', title: 'Use projected Volumes (SA Token + ConfigMap + Secret)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-4-18', title: 'Debug Volume Mount Permissions (fsGroup)', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-4-19', title: 'Configure Local PersistentVolume with Node Affinity', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-4-20', title: 'Perform Live Migration of PVC Between Storage Classes', difficulty: 'Advanced', estimatedTime: '3h' },
-
-      // ─── Domain 5: Troubleshooting (30%) ───
-      { id: 'cka-5-01', title: 'Debug a CrashLoopBackOff Pod', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-5-02', title: 'Debug an ImagePullBackOff Error', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-5-03', title: 'Debug OOMKilled Container', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-5-04', title: 'Debug a Pod Stuck in Pending State', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-5-05', title: 'Debug a Pod Stuck in Terminating State', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-5-06', title: 'Fix a Node in NotReady State', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-07', title: 'Debug kubelet Failure on a Worker Node', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-08', title: 'Recover a Node Where kubelet Won\'t Start', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'cka-5-09', title: 'Debug a Broken kube-apiserver Manifest', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-10', title: 'Fix Misconfigured kube-scheduler', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-11', title: 'Fix a Broken kube-controller-manager', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-12', title: 'Investigate a Deployment with 0 Available Replicas', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-5-13', title: 'Debug Failing Readiness Probe', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-5-14', title: 'Debug Service Not Routing Traffic to Pods', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-5-15', title: 'Debug Ingress 502 / 504 Errors', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-16', title: 'Debug DNS Resolution Failure from Pod', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-5-17', title: 'Debug Inter-pod Connectivity Blocked by NetworkPolicy', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-18', title: 'Debug PVC Not Mounting — Event Log Analysis', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-5-19', title: 'Investigate High Node CPU — Identify Noisy Pod', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-5-20', title: 'Debug Evicted Pods Due to Disk Pressure', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-5-21', title: 'Fix RBAC — 403 Forbidden on API Call', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-5-22', title: 'Debug Failing CronJob — No Pods Created', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-5-23', title: 'Fix a Broken StatefulSet — Pods Not Orderly Starting', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-24', title: 'Diagnose etcd Latency and Defrag Cluster', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-25', title: 'Debug Node Cordoned by Taint — Investigate and Fix', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-5-26', title: 'Use kubectl events to Diagnose Scheduling Failure', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-5-27', title: 'Use kubectl top to Find Memory-Leaking Container', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-5-28', title: 'Debug initContainer Failure Preventing Pod Start', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-5-29', title: 'Recover Cluster After Accidental Node Drain', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-30', title: 'Investigate APIServer Audit Log for Suspicious Calls', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-31', title: 'Debug HPA Not Scaling — Missing Metrics Server', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-5-32', title: 'Fix Broken coredns Deployment After Config Change', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-33', title: 'Debug Workload After Cluster Upgrade — API Deprecation', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-34', title: 'Recover Deleted Namespace Resources from etcd Backup', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'cka-5-35', title: 'Fix Pod Using Wrong ServiceAccount Token', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-5-36', title: 'Diagnose Webhook Blocking Pod Creation', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-37', title: 'Debug Flapping Pod — LivenessProbe Misconfiguration', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-5-38', title: 'Fix Container Running as Root in Restricted Namespace', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-5-39', title: 'Identify and Evict Pod Causing Node Disk Pressure', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-5-40', title: 'Full Cluster Rescue Scenario — Multi-component Failure', difficulty: 'Advanced', estimatedTime: '5h' },
-      { id: 'cka-5-41', title: 'Debug Job Pods Leaving Behind Failed Completions', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'cka-5-42', title: 'Fix PodSecurityPolicy → PSA Migration Breaking Workload', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'cka-5-43', title: 'Investigate Helm Release in Failed State', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-5-44', title: 'Diagnose Cloud Node AutoScaler Not Adding Nodes', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-45', title: 'Debug certificate-manager TLS Cert Not Issuing', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-46', title: 'Investigate Slow Pod Start — Image Layer Pull Bottleneck', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'cka-5-47', title: 'Fix Wrong Namespace Context Causing Apply Errors', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'cka-5-48', title: 'Restore Accidentally Deleted ClusterRole', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'cka-5-49', title: 'Debug CSI Volume Plugin Not Attaching', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-50', title: 'Full Exam Simulation — 17 Task Timed Mock', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-51', title: 'Full Exam Simulation — 17 Task Timed Mock (Set 2)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-52', title: 'Full Exam Simulation — 17 Task Timed Mock (Set 3)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-53', title: 'Full Exam Simulation — 17 Task Timed Mock (Set 4)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-54', title: 'Full Exam Simulation — 17 Task Timed Mock (Set 5)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-55', title: 'Full Exam Simulation — 17 Task Timed Mock (Set 6)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-56', title: 'Full Exam Simulation — 17 Task Timed Mock (Set 7)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-57', title: 'Full Exam Simulation — 17 Task Timed Mock (Set 8)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-58', title: 'Full Exam Simulation — 17 Task Timed Mock (Set 9)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-59', title: 'Full Exam Simulation — 17 Task Timed Mock (Set 10)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'cka-5-60', title: 'Killer.sh-style Final Practice Cluster Challenge', difficulty: 'Advanced', estimatedTime: '3h' },
+      {
+        id: "linux-server-setup",
+        title: "Setup a Linux Server for Kubernetes",
+        difficulty: "Beginner",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "add-worker-node",
+        title: "Add a Worker Node to an Existing Cluster",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "upgrade-control-plane",
+        title: "Upgrade a Control Plane with kubeadm",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "configure-high-availability-etcd",
+        title: "Configure High-Availability etcd Cluster",
+        difficulty: "Advanced",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "backup-restore-etcd",
+        title: "Backup & Restore etcd Snapshots",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "configure-tls-certificates",
+        title: "Configure TLS Certificates for the API Server",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "rotate-expired-certificates",
+        title: "Rotate Expired Certificates with kubeadm",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "configure-rbac",
+        title: "Configure RBAC — Roles & RoleBindings",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "create-service-account",
+        title: "Create and Bind a ServiceAccount with RBAC",
+        difficulty: "Beginner",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "restrict-api-server-access",
+        title: "Restrict API Server Access with Audit Policies",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "enable-node-authorizer",
+        title: "Enable and Configure the Node Authorizer",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "manage-kubeconfig",
+        title: "Manage kubeconfig Files and Contexts",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "inspect-control-plane-logs",
+        title: "Inspect Control Plane Component Logs",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "understand-kube-scheduler",
+        title: "Understand kube-scheduler Decision Flow",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "configure-static-pods",
+        title: "Configure Static Pods on Control Plane Node",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "manage-etcd",
+        title: "Manage etcd with etcdctl",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "set-up-multi-node-cluster",
+        title: "Set Up a Multi-node Cluster with kind Locally",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "configure-pod-security-standards",
+        title: "Configure PodSecurity Standards Cluster-wide",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "apply-cis-kubernetes-benchmark",
+        title: "Apply CIS Kubernetes Benchmark with kube-bench",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "deploy-and-scale-deployment",
+        title: "Deploy and Scale a Deployment",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "roll-out-and-roll-back-deployment",
+        title: "Roll Out and Roll Back a Deployment",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "configure-liveness-readiness-probes",
+        title: "Configure Liveness, Readiness & Startup Probes",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "create-daemonset",
+        title: "Create a DaemonSet for Node Monitoring Agent",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "create-statefulset",
+        title: "Create a StatefulSet with Ordered Pod Identity",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      }
     ]
   },
   {
@@ -1605,779 +4948,3131 @@ export const learningPaths: LearningPath[] = [
   // ─── Kubernetes Combo Labs ───────────────────────────────────────────────
 
   {
-    id: 'k8s-docker',
-    title: 'Kubernetes + Docker',
-    icon: 'Ship',
+    id: "k8s-docker",
+    title: "Kubernetes and Docker",
+    icon: "Ship",
     skills: 48,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'Master container orchestration from the ground up. You\'ll build and optimise Docker images, push them to a registry, deploy them onto a Kubernetes cluster, manage rolling updates, and operate the full container lifecycle — the essential foundation every cloud-native engineer needs before touching anything else.',
-    color: 'bg-blue-500',
+    description: "Master container orchestration from the ground up. Learn to build and optimize Docker images, deploy them onto a Kubernetes cluster, manage rolling updates, and operate the full container lifecycle.",
+    color: "bg-blue-500",
     courses: [
-      { id: 'k8s-docker-images', title: 'Building Production-ready Docker Images', duration: '5h', level: 'Intermediate', lessons: 20 },
-      { id: 'k8s-docker-orchestration', title: 'Orchestrating Containers with Kubernetes', duration: '8h', level: 'Intermediate', lessons: 28 },
+      {
+        id: "k8s-docker-images",
+        title: "Building Production-Ready Docker Images",
+        duration: "5 hours",
+        level: "Intermediate",
+        lessons: 20
+      },
+      {
+        id: "k8s-docker-orchestration",
+        title: "Orchestrating Containers with Kubernetes",
+        duration: "8 hours",
+        level: "Intermediate",
+        lessons: 28
+      }
     ],
     projects: [
-      { id: 'kd-01', title: 'Write a Multi-stage Dockerfile for a Node.js API', difficulty: 'Beginner', estimatedTime: '1h' },
-      { id: 'kd-02', title: 'Build and Tag an Image with Semantic Versioning', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kd-03', title: 'Push an Image to Docker Hub / GHCR', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kd-04', title: 'Run a Pod from a Custom Image on Kubernetes', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kd-05', title: 'Configure imagePullSecrets for a Private Registry', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'kd-06', title: 'Deploy a Deployment and Perform a Rolling Update', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kd-07', title: 'Roll Back a Bad Image Push', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kd-08', title: 'Scan an Image for CVEs with Trivy Before Deploying', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kd-09', title: 'Set Resource Requests and Limits on a Container', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kd-10', title: 'Configure a Liveness and Readiness Probe', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kd-11', title: 'Use a Sidecar Container for Log Shipping', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kd-12', title: 'Run a Docker Compose App on Kubernetes with Kompose', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kd-13', title: 'Build a Distroless Production Image', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kd-14', title: 'Implement a GitHub Actions Pipeline: Build → Scan → Push → Deploy', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kd-15', title: 'Set Up a Local Mirror Registry with containerd Pull-through Cache', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kd-16', title: 'Configure Pod Security Context for a Non-root Container', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kd-17', title: 'Run a Multi-container Pod (App + Nginx Reverse Proxy)', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kd-18', title: 'Use Init Containers to Bootstrap App Config', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kd-19', title: 'Implement Blue-Green Deploy with Two Image Tags', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kd-20', title: 'Full Pipeline: Monorepo Build → Multi-arch Image → K8s Deploy', difficulty: 'Advanced', estimatedTime: '4h' },
+      {
+        id: "linux-server-setup",
+        title: "Write a Multi-stage Dockerfile for a Node.js API",
+        difficulty: "Beginner",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Build and Tag an Image with Semantic Versioning",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Push an Image to Docker Hub / GHCR",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Run a Pod from a Custom Image on Kubernetes",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Configure imagePullSecrets for a Private Registry",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Deploy a Deployment and Perform a Rolling Update",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Roll Back a Bad Image Push",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Scan an Image for CVEs with Trivy Before Deploying",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Set Resource Requests and Limits on a Container",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Configure a Liveness and Readiness Probe",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Use a Sidecar Container for Log Shipping",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Run a Docker Compose App on Kubernetes with Kompose",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Build a Distroless Production Image",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Implement a GitHub Actions Pipeline: Build → Scan → Push → Deploy",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Set Up a Local Mirror Registry with containerd Pull-through Cache",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Configure Pod Security Context for a Non-root Container",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Run a Multi-container Pod (App + Nginx Reverse Proxy)",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Use Init Containers to Bootstrap App Config",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Implement Blue-Green Deploy with Two Image Tags",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Full Pipeline: Monorepo Build → Multi-arch Image → K8s Deploy",
+        difficulty: "Advanced",
+        estimatedTime: "4 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-helm',
-    title: 'Kubernetes + Helm',
-    icon: 'Package',
+    id: "k8s-helm",
+    title: "Kubernetes + Helm",
+    icon: "Package",
     skills: 40,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'Helm is the package manager for Kubernetes. You\'ll learn to install community charts, customise values, write your own charts from scratch, manage releases across environments with overlays, and publish a chart repository — giving your team a repeatable, version-controlled way to ship applications to any cluster.',
-    color: 'bg-blue-700',
+    description: "Helm is the package manager for Kubernetes. You'll learn to install community charts, customize values, write your own charts from scratch, manage releases across environments with overlays, and publish a chart repository.",
+    color: "bg-blue-700",
     courses: [
-      { id: 'helm-fundamentals', title: 'Helm Fundamentals', duration: '5h', level: 'Intermediate', lessons: 20 },
-      { id: 'helm-advanced', title: 'Writing and Publishing Charts', duration: '7h', level: 'Advanced', lessons: 26 },
+      {
+        id: "helm-fundamentals",
+        title: "Helm Fundamentals",
+        duration: "5 hours",
+        level: "Intermediate",
+        lessons: 20
+      },
+      {
+        id: "helm-advanced",
+        title: "Writing and Publishing Helm Charts",
+        duration: "7 hours",
+        level: "Advanced",
+        lessons: 26
+      }
     ],
     projects: [
-      { id: 'kh-01', title: 'Install Helm and Add the Bitnami Repository', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'kh-02', title: 'Deploy Nginx with helm install and Override Values', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kh-03', title: 'Upgrade a Release to a New Chart Version', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kh-04', title: 'Roll Back a Helm Release to a Previous Revision', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'kh-05', title: 'List and Inspect Release History with helm history', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'kh-06', title: 'Create a Helm Chart from Scratch with helm create', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kh-07', title: 'Template a Deployment with Values and Helpers', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'kh-08', title: 'Add a ConfigMap and Secret Template to Your Chart', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kh-09', title: 'Write Chart Tests with helm test', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kh-10', title: 'Lint and Dry-run a Chart with helm lint / --dry-run', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kh-11', title: 'Use Helm Hooks for Pre-install DB Migration Jobs', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kh-12', title: 'Manage dev / staging / prod with Helmfile', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kh-13', title: 'Render Templates for Multiple Environments with Kustomize + Helm', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kh-14', title: 'Package and Publish a Chart to GitHub Pages OCI Registry', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kh-15', title: 'Deploy a Full Microservices Stack with an Umbrella Chart', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: 'kh-16', title: 'Use Helm Secrets Plugin to Encrypt values.yaml', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kh-17', title: 'Add Conditional Templates with if / range / with Blocks', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kh-18', title: 'Write a Chart Dependency and Lock It with helm dependency', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kh-19', title: 'Validate Chart Inputs with JSON Schema (values.schema.json)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kh-20', title: 'CI Pipeline: Lint → Test → Package → Push on Every PR', difficulty: 'Advanced', estimatedTime: '3h' },
+      {
+        id: "linux-server-setup",
+        title: "Install Helm and Add the Bitnami Repository",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Deploy Nginx with Helm Install and Override Values",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Upgrade a Release to a New Chart Version",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Roll Back a Helm Release to a Previous Revision",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "linux-server-setup",
+        title: "List and Inspect Release History with Helm History",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Create a Helm Chart from Scratch with Helm Create",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Template a Deployment with Values and Helpers",
+        difficulty: "Intermediate",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Add a ConfigMap and Secret Template to Your Chart",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Write Chart Tests with Helm Test",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Lint and Dry-run a Chart with Helm Lint / --dry-run",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Use Helm Hooks for Pre-install DB Migration Jobs",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Manage Dev / Staging / Prod with Helmfile",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Render Templates for Multiple Environments with Kustomize + Helm",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Package and Publish a Chart to GitHub Pages OCI Registry",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Deploy a Full Microservices Stack with an Umbrella Chart",
+        difficulty: "Advanced",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Use Helm Secrets Plugin to Encrypt values.yaml",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Add Conditional Templates with if / range / with Blocks",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Write a Chart Dependency and Lock It with Helm Dependency",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "Validate Chart Inputs with JSON Schema (values.schema.json)",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "linux-server-setup",
+        title: "CI Pipeline: Lint → Test → Package → Push on Every PR",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-terraform',
-    title: 'Kubernetes + Terraform',
-    icon: 'Layers',
+    id: "k8s-terraform",
+    title: "Kubernetes and Terraform",
+    icon: "Layers",
     skills: 40,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'Infrastructure as Code for Kubernetes at cloud scale. You\'ll provision AKS and EKS clusters with Terraform, manage the Kubernetes provider to deploy workloads declaratively, integrate remote state and modules, and build a complete GitOps-ready IaC pipeline — so your clusters are reproducible, auditable, and never manually configured.',
-    color: 'bg-purple-600',
+    description: "Provision and manage Kubernetes clusters using Terraform, integrating with cloud providers and implementing GitOps-ready infrastructure as code pipelines.",
+    color: "bg-purple-600",
     courses: [
-      { id: 'tf-k8s-provisioning', title: 'Provisioning Kubernetes Clusters with Terraform', duration: '8h', level: 'Advanced', lessons: 28 },
-      { id: 'tf-k8s-workloads', title: 'Managing Workloads with the Kubernetes Provider', duration: '6h', level: 'Advanced', lessons: 22 },
+      {
+        id: "tf-k8s-provisioning",
+        title: "Provisioning Kubernetes Clusters with Terraform",
+        duration: "8 hours",
+        level: "Advanced",
+        lessons: 28
+      },
+      {
+        id: "tf-k8s-workloads",
+        title: "Managing Workloads with the Kubernetes Provider",
+        duration: "6 hours",
+        level: "Advanced",
+        lessons: 22
+      }
     ],
     projects: [
-      { id: 'kt-01', title: 'Install Terraform and Configure the Azure Provider', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kt-02', title: 'Provision an AKS Cluster with Terraform', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'kt-03', title: 'Provision an EKS Cluster with Terraform', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'kt-04', title: 'Add a Node Pool to an AKS Cluster via Terraform', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kt-05', title: 'Store Terraform State in Azure Blob / S3 with Locking', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kt-06', title: 'Use the Kubernetes Terraform Provider to Deploy a Namespace', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kt-07', title: 'Deploy a Deployment and Service with the K8s Provider', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kt-08', title: 'Deploy a Helm Release via the Helm Terraform Provider', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kt-09', title: 'Manage RBAC (Roles + RoleBindings) with Terraform', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kt-10', title: 'Use Terraform Modules to Reuse Cluster Configuration', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kt-11', title: 'Parameterise Environments (dev/staging/prod) with Workspaces', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kt-12', title: 'Set Up Terraform Cloud for Remote Runs and Plan History', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'kt-13', title: 'Integrate Terraform with GitHub Actions (Plan on PR, Apply on Merge)', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kt-14', title: 'Import an Existing K8s Resource into Terraform State', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kt-15', title: 'Drift Detection — Detect Manual Changes with terraform plan', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kt-16', title: 'Destroy and Recreate a Cluster with Zero Data Loss', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kt-17', title: 'Use Terratest to Write Go Tests for Your Terraform Module', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: 'kt-18', title: 'Provision a Private AKS Cluster with VNet Integration', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kt-19', title: 'Manage Cluster Autoscaler Configuration via Terraform', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kt-20', title: 'Full IaC Stack: VNet → AKS → Helm Apps → RBAC in One Plan', difficulty: 'Advanced', estimatedTime: '5h' },
+      {
+        id: "linux-server-setup",
+        title: "Install Terraform and Configure the Azure Provider",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "aks-cluster-provisioning",
+        title: "Provision an AKS Cluster with Terraform",
+        difficulty: "Intermediate",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "eks-cluster-provisioning",
+        title: "Provision an EKS Cluster with Terraform",
+        difficulty: "Intermediate",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "aks-node-pool-configuration",
+        title: "Add a Node Pool to an AKS Cluster via Terraform",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "terraform-state-management",
+        title: "Store Terraform State in Azure Blob / S3 with Locking",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "kubernetes-deployment",
+        title: "Use the Kubernetes Terraform Provider to Deploy a Namespace",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "deployment-and-service",
+        title: "Deploy a Deployment and Service with the K8s Provider",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "helm-release-deployment",
+        title: "Deploy a Helm Release via the Helm Terraform Provider",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "rbac-management",
+        title: "Manage RBAC (Roles + RoleBindings) with Terraform",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "terraform-modules",
+        title: "Use Terraform Modules to Reuse Cluster Configuration",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "environment-parameterization",
+        title: "Parameterise Environments (dev/staging/prod) with Workspaces",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "terraform-cloud-integration",
+        title: "Set Up Terraform Cloud for Remote Runs and Plan History",
+        difficulty: "Intermediate",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "github-actions-integration",
+        title: "Integrate Terraform with GitHub Actions (Plan on PR, Apply on Merge)",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "resource-import",
+        title: "Import an Existing K8s Resource into Terraform State",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "drift-detection",
+        title: "Drift Detection — Detect Manual Changes with terraform plan",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "cluster-destroy-and-recreate",
+        title: "Destroy and Recreate a Cluster with Zero Data Loss",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "terratest-integration",
+        title: "Use Terratest to Write Go Tests for Your Terraform Module",
+        difficulty: "Advanced",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "private-aks-cluster",
+        title: "Provision a Private AKS Cluster with VNet Integration",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "cluster-autoscaler",
+        title: "Manage Cluster Autoscaler Configuration via Terraform",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "full-iac-stack",
+        title: "Full IaC Stack: VNet → AKS → Helm Apps → RBAC in One Plan",
+        difficulty: "Advanced",
+        estimatedTime: "5 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-argocd',
-    title: 'Kubernetes + ArgoCD',
-    icon: 'GitBranch',
+    id: "k8s-argocd",
+    title: "Kubernetes + ArgoCD",
+    icon: "GitBranch",
     skills: 40,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'GitOps is the future of Kubernetes delivery, and ArgoCD is its engine. You\'ll install ArgoCD, declare applications as Git sources, enforce self-healing reconciliation, manage secrets with Sealed Secrets, build an App of Apps pattern for multi-cluster delivery, and integrate progressive delivery with Argo Rollouts — so your cluster is always a perfect reflection of your repository.',
-    color: 'bg-orange-500',
+    description: "Learn GitOps with ArgoCD, including installation, application declaration, self-healing reconciliation, and integration with Sealed Secrets and Argo Rollouts.",
+    color: "bg-orange-500",
     courses: [
-      { id: 'argocd-fundamentals', title: 'GitOps with ArgoCD', duration: '7h', level: 'Advanced', lessons: 26 },
-      { id: 'argocd-advanced', title: 'Multi-cluster Delivery and Argo Rollouts', duration: '8h', level: 'Advanced', lessons: 28 },
+      {
+        id: "argocd-fundamentals",
+        title: "GitOps Fundamentals with ArgoCD",
+        duration: "7 hours",
+        level: "Advanced",
+        lessons: 26
+      },
+      {
+        id: "argocd-advanced",
+        title: "Advanced ArgoCD and Multi-cluster Delivery",
+        duration: "8 hours",
+        level: "Advanced",
+        lessons: 28
+      }
     ],
     projects: [
-      { id: 'ka-01', title: 'Install ArgoCD on a Kubernetes Cluster', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'ka-02', title: 'Connect ArgoCD to a GitHub Repository', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'ka-03', title: 'Create an ArgoCD Application from a YAML Manifest', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'ka-04', title: 'Enable Auto-sync and Self-healing on an Application', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'ka-05', title: 'Trigger a Sync and Watch the Rollout in the ArgoCD UI', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'ka-06', title: 'Manage an ArgoCD App Using the argocd CLI', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'ka-07', title: 'Deploy a Helm Chart via an ArgoCD Application', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'ka-08', title: 'Deploy a kustomize Overlay via ArgoCD', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'ka-09', title: 'Manage Secrets in Git with Sealed Secrets + ArgoCD', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ka-10', title: 'Implement the App of Apps Pattern', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'ka-11', title: 'Set Up an ApplicationSet for Multi-cluster Delivery', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'ka-12', title: 'Configure ArgoCD RBAC — Restrict Developers to One Namespace', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'ka-13', title: 'Configure SSO Login to ArgoCD with GitHub OAuth', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'ka-14', title: 'Set Up Argo Rollouts for Canary Deployments', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ka-15', title: 'Implement a Blue-Green Rollout with Argo Rollouts', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ka-16', title: 'Add Analysis Templates to Auto-promote or Abort a Rollout', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'ka-17', title: 'Integrate ArgoCD with GitHub Actions for Image Tag Updates', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'ka-18', title: 'Implement Notifications for Sync Success/Failure to Slack', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'ka-19', title: 'Disaster Recovery — Restore Apps from Git After Cluster Wipe', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'ka-20', title: 'Full GitOps Platform: ArgoCD + Sealed Secrets + Rollouts + Notifications', difficulty: 'Advanced', estimatedTime: '6h' },
+      {
+        id: "linux-server-setup",
+        title: "Install ArgoCD on a Kubernetes Cluster",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "github-connection",
+        title: "Connect ArgoCD to a GitHub Repository",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "argocd-app-creation",
+        title: "Create an ArgoCD Application from a YAML Manifest",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "auto-sync-enablement",
+        title: "Enable Auto-sync and Self-healing on an Application",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "sync-triggering",
+        title: "Trigger a Sync and Watch the Rollout in the ArgoCD UI",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "argocd-cli-management",
+        title: "Manage an ArgoCD App Using the argocd CLI",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "helm-chart-deployment",
+        title: "Deploy a Helm Chart via an ArgoCD Application",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "kustomize-deployment",
+        title: "Deploy a kustomize Overlay via ArgoCD",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "secret-management",
+        title: "Manage Secrets in Git with Sealed Secrets + ArgoCD",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "app-of-apps-pattern",
+        title: "Implement the App of Apps Pattern",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "multi-cluster-delivery-setup",
+        title: "Set Up an ApplicationSet for Multi-cluster Delivery",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "rbac-configuration",
+        title: "Configure ArgoCD RBAC — Restrict Developers to One Namespace",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "sso-configuration",
+        title: "Configure SSO Login to ArgoCD with GitHub OAuth",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "rollouts-configuration",
+        title: "Set Up Argo Rollouts for Canary Deployments",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "blue-green-rollout-implementation",
+        title: "Implement a Blue-Green Rollout with Argo Rollouts",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "analysis-template-implementation",
+        title: "Add Analysis Templates to Auto-promote or Abort a Rollout",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "github-actions-integration",
+        title: "Integrate ArgoCD with GitHub Actions for Image Tag Updates",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "notification-implementation",
+        title: "Implement Notifications for Sync Success/Failure to Slack",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "disaster-recovery-plan",
+        title: "Disaster Recovery — Restore Apps from Git After Cluster Wipe",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "full-gitops-platform-implementation",
+        title: "Full GitOps Platform: ArgoCD + Sealed Secrets + Rollouts + Notifications",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-prometheus',
-    title: 'Kubernetes + Prometheus',
-    icon: 'Activity',
+    id: "k8s-prometheus",
+    title: "Kubernetes and Prometheus",
+    icon: "Activity",
     skills: 40,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'Prometheus is the de-facto monitoring standard for Kubernetes. You\'ll deploy the kube-prometheus-stack, write PromQL queries from scratch, configure alerting rules and Alertmanager routing, instrument your own applications with client libraries, and build a self-healing observability platform that pages the right person when anything goes wrong.',
-    color: 'bg-rose-600',
+    description: "Learn to deploy and manage Prometheus in Kubernetes, write PromQL queries, configure alerting rules, and instrument applications for observability.",
+    color: "bg-rose-600",
     courses: [
-      { id: 'prom-fundamentals', title: 'Prometheus Fundamentals and PromQL', duration: '7h', level: 'Intermediate', lessons: 26 },
-      { id: 'prom-alerting', title: 'Alerting, Recording Rules and Federation', duration: '6h', level: 'Advanced', lessons: 22 },
+      {
+        id: "prom-fundamentals",
+        title: "Prometheus Fundamentals and PromQL",
+        duration: "7 hours",
+        level: "Intermediate",
+        lessons: 26
+      },
+      {
+        id: "prom-alerting",
+        title: "Alerting, Recording Rules, and Federation",
+        duration: "6 hours",
+        level: "Advanced",
+        lessons: 22
+      }
     ],
     projects: [
-      { id: 'kp-01', title: 'Deploy kube-prometheus-stack with Helm', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'kp-02', title: 'Explore the Prometheus UI and Default Metrics', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kp-03', title: 'Write a PromQL Query for CPU Usage by Pod', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kp-04', title: 'Write a PromQL Query for HTTP Request Rate (rate())', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kp-05', title: 'Create a Recording Rule to Pre-compute a Heavy Query', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kp-06', title: 'Create an Alerting Rule for High Pod Restart Count', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kp-07', title: 'Configure Alertmanager to Route Alerts to Slack', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kp-08', title: 'Configure Alertmanager to Route Critical Alerts to PagerDuty', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kp-09', title: 'Create a ServiceMonitor to Scrape a Custom App', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kp-10', title: 'Instrument a Go App with the Prometheus Client Library', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kp-11', title: 'Instrument a Node.js App and Expose /metrics Endpoint', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kp-12', title: 'Use a PodMonitor to Scrape a Sidecar Container', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kp-13', title: 'Configure Prometheus Remote Write to Thanos', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kp-14', title: 'Query Aggregated Metrics Across Clusters with Thanos Query', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kp-15', title: 'Set Up Long-term Metric Storage with Thanos Store + Object Storage', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kp-16', title: 'Silence a Non-actionable Alert in Alertmanager', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'kp-17', title: 'Write a Multi-window Multi-burn-rate SLO Alert', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kp-18', title: 'Debug Missing Scrape Targets in the Prometheus /targets Page', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kp-19', title: 'Configure Prometheus Operator TLS Scraping', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kp-20', title: 'Full Observability Stack: Metrics + Alerts + SLOs + Thanos', difficulty: 'Advanced', estimatedTime: '6h' },
+      {
+        id: "linux-server-setup",
+        title: "Deploy kube-prometheus-stack with Helm",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "prometheus-ui-exploration",
+        title: "Explore the Prometheus UI and Default Metrics",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "promql-cpu-usage",
+        title: "Write a PromQL Query for CPU Usage by Pod",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "promql-http-request-rate",
+        title: "Write a PromQL Query for HTTP Request Rate (rate())",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "recording-rule",
+        title: "Create a Recording Rule to Pre-compute a Heavy Query",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "alerting-rule",
+        title: "Create an Alerting Rule for High Pod Restart Count",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "alertmanager-routing",
+        title: "Configure Alertmanager to Route Alerts to Slack",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "alertmanager-pagerduty",
+        title: "Configure Alertmanager to Route Critical Alerts to PagerDuty",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "servicemonitor",
+        title: "Create a ServiceMonitor to Scrape a Custom App",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "prometheus-client-library",
+        title: "Instrument a Go App with the Prometheus Client Library",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "nodejs-instrumentation",
+        title: "Instrument a Node.js App and Expose /metrics Endpoint",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "podmonitor",
+        title: "Use a PodMonitor to Scrape a Sidecar Container",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "prometheus-remote-write",
+        title: "Configure Prometheus Remote Write to Thanos",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "thanos-query",
+        title: "Query Aggregated Metrics Across Clusters with Thanos Query",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "thanos-store",
+        title: "Set Up Long-term Metric Storage with Thanos Store + Object Storage",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "silence-alert",
+        title: "Silence a Non-actionable Alert in Alertmanager",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "slo-alert",
+        title: "Write a Multi-window Multi-burn-rate SLO Alert",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "debug-missing-scrape-targets",
+        title: "Debug Missing Scrape Targets in the Prometheus /targets Page",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "prometheus-operator-tls",
+        title: "Configure Prometheus Operator TLS Scraping",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "full-observability-stack",
+        title: "Full Observability Stack: Metrics + Alerts + SLOs + Thanos",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-grafana',
-    title: 'Kubernetes + Grafana',
-    icon: 'BarChart3',
+    id: "k8s-grafana",
+    title: "Kubernetes and Grafana",
+    icon: "BarChart3",
     skills: 40,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'Turn raw metrics into actionable insights with Grafana. You\'ll build dashboards from scratch, create reusable variables and template queries, connect multiple data sources including Loki and Tempo, configure alerting, and export production-grade dashboards to Git — making your platform\'s health visible to everyone from on-call engineers to business stakeholders.',
-    color: 'bg-amber-500',
+    description: "Learn to build actionable insights with Grafana by creating dashboards, connecting data sources, configuring alerting, and exporting production-grade dashboards to Git.",
+    color: "bg-amber-500",
     courses: [
-      { id: 'grafana-dashboards', title: 'Building Grafana Dashboards', duration: '6h', level: 'Intermediate', lessons: 22 },
-      { id: 'grafana-advanced', title: 'Alerting, Loki and Unified Observability', duration: '7h', level: 'Advanced', lessons: 26 },
+      {
+        id: "grafana-dashboards",
+        title: "Building Grafana Dashboards",
+        duration: "6 hours",
+        level: "Intermediate",
+        lessons: 22
+      },
+      {
+        id: "grafana-advanced",
+        title: "Alerting, Loki, and Unified Observability",
+        duration: "7 hours",
+        level: "Advanced",
+        lessons: 26
+      }
     ],
     projects: [
-      { id: 'kg-01', title: 'Deploy Grafana with Helm and Configure Persistence', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'kg-02', title: 'Connect Grafana to a Prometheus Data Source', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'kg-03', title: 'Import the Kubernetes Cluster Overview Dashboard (ID 315)', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'kg-04', title: 'Build a Time-series Panel for CPU Usage', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'kg-05', title: 'Build a Stat Panel for Total Requests per Second', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kg-06', title: 'Add a Dashboard Variable to Filter by Namespace', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kg-07', title: 'Add a Table Panel Showing Top 10 Memory-using Pods', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kg-08', title: 'Create a Row with Collapsed Panels for Each Service', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kg-09', title: 'Configure a Grafana Alert Rule for High Error Rate', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kg-10', title: 'Route Grafana Alerts to a Slack Contact Point', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kg-11', title: 'Deploy Loki and Connect It as a Log Data Source', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kg-12', title: 'Query Kubernetes Pod Logs in Grafana Explore with LogQL', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kg-13', title: 'Correlate Logs and Metrics in a Single Dashboard Panel', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kg-14', title: 'Deploy Tempo and Enable Distributed Tracing', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kg-15', title: 'Link Traces from Grafana to Tempo from a Log Line', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kg-16', title: 'Provision Dashboards as Code via Grafana Operator / ConfigMap', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kg-17', title: 'Export and Version-control a Dashboard JSON in Git', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kg-18', title: 'Build a SLO / Error-budget Dashboard', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kg-19', title: 'Share a Public Dashboard Snapshot', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'kg-20', title: 'Full Observability Platform: Metrics + Logs + Traces in One Dashboard', difficulty: 'Advanced', estimatedTime: '5h' },
+      {
+        id: "linux-server-setup",
+        title: "Deploy Grafana with Helm and Configure Persistence",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "prometheus-connection",
+        title: "Connect Grafana to a Prometheus Data Source",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "cluster-overview-dashboard",
+        title: "Import the Kubernetes Cluster Overview Dashboard (ID 315)",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "cpu-usage-panel",
+        title: "Build a Time-series Panel for CPU Usage",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "requests-per-second-panel",
+        title: "Build a Stat Panel for Total Requests per Second",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "namespace-filter-variable",
+        title: "Add a Dashboard Variable to Filter by Namespace",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "top-memory-pods-panel",
+        title: "Add a Table Panel Showing Top 10 Memory-using Pods",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "service-row-with-collapsed-panels",
+        title: "Create a Row with Collapsed Panels for Each Service",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "error-rate-alert-rule",
+        title: "Configure a Grafana Alert Rule for High Error Rate",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "slack-contact-point",
+        title: "Route Grafana Alerts to a Slack Contact Point",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "loki-deployment",
+        title: "Deploy Loki and Connect It as a Log Data Source",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "log-queries",
+        title: "Query Kubernetes Pod Logs in Grafana Explore with LogQL",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "logs-and-metrics-correlation",
+        title: "Correlate Logs and Metrics in a Single Dashboard Panel",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "tempo-deployment",
+        title: "Deploy Tempo and Enable Distributed Tracing",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "tracing-link",
+        title: "Link Traces from Grafana to Tempo from a Log Line",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "dashboards-as-code",
+        title: "Provision Dashboards as Code via Grafana Operator / ConfigMap",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "dashboard-export",
+        title: "Export and Version-control a Dashboard JSON in Git",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "slo-error-budget-dashboard",
+        title: "Build a SLO / Error-budget Dashboard",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "public-dashboard-snapshot",
+        title: "Share a Public Dashboard Snapshot",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "full-observability-platform",
+        title: "Full Observability Platform: Metrics + Logs + Traces in One Dashboard",
+        difficulty: "Advanced",
+        estimatedTime: "5 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-fluentd',
-    title: 'Kubernetes + Fluentd',
-    icon: 'FileText',
+    id: "k8s-fluentd",
+    title: "Kubernetes and Fluentd Log Management",
+    icon: "FileText",
     skills: 35,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'Centralise and structure every log emitted by your cluster with Fluentd. You\'ll deploy Fluentd as a DaemonSet, parse and enrich log records with filters, route logs to Elasticsearch and object storage, tune buffer and retry policies for production reliability, and build a pipeline that makes any log searchable in seconds.',
-    color: 'bg-teal-600',
+    description: "Centralize and structure logs emitted by your cluster with Fluentd. Learn to deploy Fluentd as a DaemonSet, parse and enrich log records, route logs to Elasticsearch and object storage, and build a pipeline for real-time log search.",
+    color: "bg-teal-600",
     courses: [
-      { id: 'fluentd-basics', title: 'Log Collection with Fluentd on Kubernetes', duration: '5h', level: 'Intermediate', lessons: 18 },
-      { id: 'fluentd-pipelines', title: 'Building Reliable Log Pipelines', duration: '6h', level: 'Advanced', lessons: 22 },
+      {
+        id: "fluentd-basics",
+        title: "Log Collection with Fluentd on Kubernetes",
+        duration: "5 hours",
+        level: "Intermediate",
+        lessons: 18
+      },
+      {
+        id: "fluentd-pipelines",
+        title: "Building Reliable Log Pipelines",
+        duration: "6 hours",
+        level: "Advanced",
+        lessons: 22
+      }
     ],
     projects: [
-      { id: 'kfl-01', title: 'Deploy Fluentd as a DaemonSet with Helm', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'kfl-02', title: 'Collect All Container Logs from /var/log/containers', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'kfl-03', title: 'Parse a JSON-format Application Log with a Parser', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kfl-04', title: 'Parse a Multi-line Java Stack Trace Log', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kfl-05', title: 'Add Kubernetes Metadata (namespace, pod, node) to Each Log', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kfl-06', title: 'Filter Out Health-check Noise with a grep Filter', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'kfl-07', title: 'Route Logs to Elasticsearch with the Elasticsearch Output Plugin', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kfl-08', title: 'Route Logs to Azure Blob Storage (Azure Output Plugin)', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kfl-09', title: 'Route Logs to S3 with the S3 Output Plugin', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kfl-10', title: 'Configure Buffer + Retry Policy for Reliability', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kfl-11', title: 'Route Critical Logs to a Separate Index', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kfl-12', title: 'Mask PII Fields in Logs with a Record Transformer', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kfl-13', title: 'Deploy Fluent Bit as a Lightweight Alternative on Edge Nodes', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kfl-14', title: 'Set Up a Fluentd Aggregator Pattern (Forwarder → Aggregator)', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kfl-15', title: 'Monitor Fluentd Buffer Metrics with Prometheus', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kfl-16', title: 'Handle Log Backpressure — Tune Buffer Size and Limits', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kfl-17', title: 'Add a Structured Logging Pattern to a Node.js App', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kfl-18', title: 'Configure RBAC for the Fluentd ServiceAccount', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kfl-19', title: 'Rotate Log Output Files with the File Output Plugin', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kfl-20', title: 'Full Log Pipeline: App → Fluent Bit → Fluentd → Elasticsearch → Grafana', difficulty: 'Advanced', estimatedTime: '5h' },
+      {
+        id: "linux-server-setup",
+        title: "Deploy Fluentd as a DaemonSet with Helm",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "collect-container-logs",
+        title: "Collect All Container Logs from /var/log/containers",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "parse-json-log",
+        title: "Parse a JSON-format Application Log with a Parser",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "parse-java-stack-trace",
+        title: "Parse a Multi-line Java Stack Trace Log",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "add-kubernetes-metadata",
+        title: "Add Kubernetes Metadata (namespace, pod, node) to Each Log",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "filter-health-check-noise",
+        title: "Filter Out Health-check Noise with a grep Filter",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "route-logs-to-elasticsearch",
+        title: "Route Logs to Elasticsearch with the Elasticsearch Output Plugin",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "route-logs-to-azure-blob-storage",
+        title: "Route Logs to Azure Blob Storage (Azure Output Plugin)",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "route-logs-to-s3",
+        title: "Route Logs to S3 with the S3 Output Plugin",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "configure-buffer-retry-policy",
+        title: "Configure Buffer + Retry Policy for Reliability",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "route-critical-logs",
+        title: "Route Critical Logs to a Separate Index",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "mask-pii-fields",
+        title: "Mask PII Fields in Logs with a Record Transformer",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "deploy-fluent-bit",
+        title: "Deploy Fluent Bit as a Lightweight Alternative on Edge Nodes",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "set-up-aggregator-pattern",
+        title: "Set Up a Fluentd Aggregator Pattern (Forwarder → Aggregator)",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "monitor-fluentd-buffer-metrics",
+        title: "Monitor Fluentd Buffer Metrics with Prometheus",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "handle-log-backpressure",
+        title: "Handle Log Backpressure — Tune Buffer Size and Limits",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "add-structured-logging-pattern",
+        title: "Add a Structured Logging Pattern to a Node.js App",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "configure-rbac",
+        title: "Configure RBAC for the Fluentd ServiceAccount",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "rotate-log-output-files",
+        title: "Rotate Log Output Files with the File Output Plugin",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "full-log-pipeline",
+        title: "Full Log Pipeline: App → Fluent Bit → Fluentd → Elasticsearch → Grafana",
+        difficulty: "Advanced",
+        estimatedTime: "5 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-istio',
-    title: 'Kubernetes + Istio',
-    icon: 'Network',
+    id: "k8s-istio",
+    title: "Kubernetes + Istio",
+    icon: "Network",
     skills: 45,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'Istio gives you a transparent service mesh that handles mTLS encryption, advanced traffic management, and distributed observability without changing a single line of application code. You\'ll deploy Istio, inject sidecars, enforce zero-trust mTLS policies, run canary and mirror traffic experiments, and integrate with Prometheus and Jaeger for full mesh telemetry.',
-    color: 'bg-indigo-600',
+    description: "Istio provides a transparent service mesh for handling mTLS encryption, advanced traffic management, and distributed observability without modifying application code. This learning path covers deploying Istio, injecting sidecars, enforcing zero-trust mTLS policies, running canary and mirror traffic experiments, and integrating with Prometheus and Jaeger for full mesh telemetry.",
+    color: "bg-indigo-600",
     courses: [
-      { id: 'istio-fundamentals', title: 'Service Mesh Fundamentals with Istio', duration: '7h', level: 'Advanced', lessons: 26 },
-      { id: 'istio-traffic', title: 'Traffic Management and Security Policies', duration: '8h', level: 'Advanced', lessons: 28 },
+      {
+        id: "istio-fundamentals",
+        title: "Service Mesh Fundamentals with Istio",
+        duration: "7 hours",
+        level: "Advanced",
+        lessons: 26
+      },
+      {
+        id: "istio-traffic",
+        title: "Traffic Management and Security Policies",
+        duration: "8 hours",
+        level: "Advanced",
+        lessons: 28
+      }
     ],
     projects: [
-      { id: 'ki-01', title: 'Install Istio with istioctl and Verify the Control Plane', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'ki-02', title: 'Enable Automatic Sidecar Injection on a Namespace', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'ki-03', title: 'Deploy the Bookinfo Sample App and Explore the Mesh', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'ki-04', title: 'Create a VirtualService to Route Traffic by Weight', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'ki-05', title: 'Create a DestinationRule with Subsets (v1 / v2)', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'ki-06', title: 'Run a Canary Release Using VirtualService Weight Splits', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ki-07', title: 'Mirror Live Traffic to a New Version (Traffic Shadowing)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ki-08', title: 'Configure a Timeout and Circuit Breaker in a DestinationRule', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ki-09', title: 'Inject a Fault (delay + abort) to Test Resilience', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'ki-10', title: 'Enforce Strict mTLS Across the Entire Mesh', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ki-11', title: 'Configure an AuthorizationPolicy to Deny All by Default', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ki-12', title: 'Allow Only Specific Service-to-service Communication', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ki-13', title: 'Configure a Gateway and VirtualService for Ingress Traffic', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'ki-14', title: 'Terminate TLS at the Istio Ingress Gateway', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ki-15', title: 'Configure an Egress Gateway to Control Outbound Traffic', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ki-16', title: 'Collect Distributed Traces with Jaeger via Istio', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'ki-17', title: 'View Mesh Topology in Kiali', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'ki-18', title: 'Configure Rate Limiting on a VirtualService', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ki-19', title: 'Upgrade Istio with Canary Control Plane Strategy', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'ki-20', title: 'Full Mesh Setup: mTLS + AuthPolicy + Canary + Traces + Kiali', difficulty: 'Advanced', estimatedTime: '6h' },
+      {
+        id: "linux-server-setup",
+        title: "Install Istio with istioctl and Verify the Control Plane",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "automatic-sidecar-injection",
+        title: "Enable Automatic Sidecar Injection on a Namespace",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "bookinfo-sample-app",
+        title: "Deploy the Bookinfo Sample App and Explore the Mesh",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "traffic-routing-by-weight",
+        title: "Create a VirtualService to Route Traffic by Weight",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "destination-rule-with-subsets",
+        title: "Create a DestinationRule with Subsets (v1 / v2)",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "canary-release",
+        title: "Run a Canary Release Using VirtualService Weight Splits",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "traffic-shadowing",
+        title: "Mirror Live Traffic to a New Version (Traffic Shadowing)",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "timeout-and-circuit-breaker",
+        title: "Configure a Timeout and Circuit Breaker in a DestinationRule",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "inject-fault",
+        title: "Inject a Fault (delay + abort) to Test Resilience",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "enforce-mtls",
+        title: "Enforce Strict mTLS Across the Entire Mesh",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "authorization-policy",
+        title: "Configure an AuthorizationPolicy to Deny All by Default",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "allow-specific-communication",
+        title: "Allow Only Specific Service-to-service Communication",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "configure-gateway",
+        title: "Configure a Gateway and VirtualService for Ingress Traffic",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "terminate-tls",
+        title: "Terminate TLS at the Istio Ingress Gateway",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "configure-egress-gateway",
+        title: "Configure an Egress Gateway to Control Outbound Traffic",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "collect-distributed-traces",
+        title: "Collect Distributed Traces with Jaeger via Istio",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "view-mesh-topology",
+        title: "View Mesh Topology in Kiali",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "configure-rate-limiting",
+        title: "Configure Rate Limiting on a VirtualService",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "upgrade-istio",
+        title: "Upgrade Istio with Canary Control Plane Strategy",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "full-mesh-setup",
+        title: "Full Mesh Setup: mTLS + AuthPolicy + Canary + Traces + Kiali",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-nginx-ingress',
-    title: 'Kubernetes + NGINX Ingress',
-    icon: 'Globe',
+    id: "k8s-nginx-ingress",
+    title: "Kubernetes + NGINX Ingress",
+    icon: "Globe",
     skills: 35,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'The NGINX Ingress Controller is the most widely deployed gateway for Kubernetes workloads. You\'ll configure host and path routing, terminate TLS with cert-manager, apply rate limiting and IP allowlisting, expose gRPC and WebSocket services, tune performance with upstream keepalives and buffering, and harden the controller for production traffic.',
-    color: 'bg-green-600',
+    description: "Configure NGINX Ingress Controller for Kubernetes workloads, including host and path routing, TLS termination, rate limiting, IP allowlisting, and more.",
+    color: "bg-green-600",
     courses: [
-      { id: 'nginx-ingress-basics', title: 'NGINX Ingress Controller Fundamentals', duration: '5h', level: 'Intermediate', lessons: 18 },
-      { id: 'nginx-ingress-advanced', title: 'Advanced Traffic Routing and Security', duration: '6h', level: 'Advanced', lessons: 22 },
+      {
+        id: "nginx-ingress-basics",
+        title: "NGINX Ingress Controller Fundamentals",
+        duration: "5 hours",
+        level: "Intermediate",
+        lessons: 18
+      },
+      {
+        id: "nginx-ingress-advanced",
+        title: "Advanced Traffic Routing and Security",
+        duration: "6 hours",
+        level: "Advanced",
+        lessons: 22
+      }
     ],
     projects: [
-      { id: 'kni-01', title: 'Install NGINX Ingress Controller with Helm', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kni-02', title: 'Create an Ingress for a Single Service', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kni-03', title: 'Configure Path-based Fan-out to Two Backends', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'kni-04', title: 'Configure Host-based Virtual Hosting', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'kni-05', title: 'Install cert-manager and Create a ClusterIssuer (Let\'s Encrypt)', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kni-06', title: 'Automate TLS Certificate Provisioning for an Ingress', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kni-07', title: 'Configure HTTP → HTTPS Redirect', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kni-08', title: 'Apply a Rate Limit Annotation (nginx.ingress.kubernetes.io/limit-rps)', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kni-09', title: 'Allow Traffic Only from a Specific IP Range (whitelist)', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kni-10', title: 'Configure Basic Auth on an Ingress', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'kni-11', title: 'Configure a Custom Default Backend for 404 Errors', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kni-12', title: 'Enable CORS Headers on an Ingress', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kni-13', title: 'Configure Rewrite Rules with nginx.ingress.kubernetes.io/rewrite-target', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kni-14', title: 'Expose a gRPC Service Through an Ingress', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kni-15', title: 'Expose a WebSocket Service Through an Ingress', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kni-16', title: 'Configure Session Affinity (Sticky Sessions)', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kni-17', title: 'Configure Upstream Keepalive and Proxy Buffer Tuning', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kni-18', title: 'Enable ModSecurity WAF on the Ingress Controller', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kni-19', title: 'Deploy Two Ingress Controller Classes (public + internal)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kni-20', title: 'Full Routing Setup: TLS + Rate Limit + WAF + CORS + gRPC', difficulty: 'Advanced', estimatedTime: '5h' },
+      {
+        id: "kni-01",
+        title: "Install NGINX Ingress Controller with Helm",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "kni-02",
+        title: "Create an Ingress for a Single Service",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "kni-03",
+        title: "Configure Path-based Fan-out to Two Backends",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "kni-04",
+        title: "Configure Host-based Virtual Hosting",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "kni-05",
+        title: "Install cert-manager and Create a ClusterIssuer (Let's Encrypt)",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "kni-06",
+        title: "Automate TLS Certificate Provisioning for an Ingress",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "kni-07",
+        title: "Configure HTTP → HTTPS Redirect",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "kni-08",
+        title: "Apply a Rate Limit Annotation (nginx.ingress.kubernetes.io/limit-rps)",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "kni-09",
+        title: "Allow Traffic Only from a Specific IP Range (whitelist)",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "kni-10",
+        title: "Configure Basic Auth on an Ingress",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "kni-11",
+        title: "Configure a Custom Default Backend for 404 Errors",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "kni-12",
+        title: "Enable CORS Headers on an Ingress",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "kni-13",
+        title: "Configure Rewrite Rules with nginx.ingress.kubernetes.io/rewrite-target",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "kni-14",
+        title: "Expose a gRPC Service Through an Ingress",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kni-15",
+        title: "Expose a WebSocket Service Through an Ingress",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kni-16",
+        title: "Configure Session Affinity (Sticky Sessions)",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "kni-17",
+        title: "Configure Upstream Keepalive and Proxy Buffer Tuning",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kni-18",
+        title: "Enable ModSecurity WAF on the Ingress Controller",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "kni-19",
+        title: "Deploy Two Ingress Controller Classes (public + internal)",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kni-20",
+        title: "Full Routing Setup: TLS + Rate Limit + WAF + CORS + gRPC",
+        difficulty: "Advanced",
+        estimatedTime: "5 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-keda',
-    title: 'Kubernetes + KEDA',
-    icon: 'Zap',
+    id: "k8s-keda",
+    title: "Kubernetes and KEDA",
+    icon: "Zap",
     skills: 35,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'KEDA (Kubernetes Event-Driven Autoscaling) lets your workloads scale on any signal — queue depth, Kafka lag, cron schedule, Prometheus metrics, or HTTP request rate. You\'ll deploy KEDA, wire up scalers for Azure Service Bus, RabbitMQ, Kafka and more, implement scale-to-zero for cost efficiency, and build a fully event-driven architecture that responds to demand in seconds.',
-    color: 'bg-yellow-500',
+    description: "Learn to deploy KEDA, implement event-driven autoscaling, and build a fully event-driven architecture with Kubernetes.",
+    color: "bg-yellow-500",
     courses: [
-      { id: 'keda-fundamentals', title: 'Event-driven Autoscaling with KEDA', duration: '6h', level: 'Intermediate', lessons: 22 },
-      { id: 'keda-advanced', title: 'Advanced Scalers and Scale-to-zero Patterns', duration: '6h', level: 'Advanced', lessons: 22 },
+      {
+        id: "keda-fundamentals",
+        title: "Event-driven Autoscaling with KEDA",
+        duration: "6 hours",
+        level: "Intermediate",
+        lessons: 22
+      },
+      {
+        id: "keda-advanced",
+        title: "Advanced Scalers and Scale-to-zero Patterns",
+        duration: "6 hours",
+        level: "Advanced",
+        lessons: 22
+      }
     ],
     projects: [
-      { id: 'kk-01', title: 'Install KEDA with Helm', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'kk-02', title: 'Create a ScaledObject Backed by a Cron Trigger', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'kk-03', title: 'Scale a Deployment Based on a Prometheus Metric', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kk-04', title: 'Scale a Worker Based on RabbitMQ Queue Depth', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kk-05', title: 'Scale a Consumer Based on Kafka Consumer Group Lag', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kk-06', title: 'Scale a Job Based on Azure Storage Queue Length', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kk-07', title: 'Scale a Deployment Based on Azure Service Bus Queue', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kk-08', title: 'Implement Scale-to-zero with KEDA ScaledObject', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kk-09', title: 'Configure HTTP Add-on for HTTP-based Scaling', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kk-10', title: 'Configure ScaledJob for Batch Processing on Events', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kk-11', title: 'Set Min / Max Replicas and Cooldown Period', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kk-12', title: 'Add Multiple Triggers to a Single ScaledObject', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kk-13', title: 'Use TriggerAuthentication to Store Credentials in a Secret', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kk-14', title: 'Use ClusterTriggerAuthentication for Cross-namespace Reuse', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kk-15', title: 'Monitor KEDA Scaling Events with Prometheus + Grafana', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kk-16', title: 'Debug a ScaledObject That Is Not Scaling (paused / no metrics)', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kk-17', title: 'Combine KEDA with HPA for Hybrid Scaling', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kk-18', title: 'Implement a Cost-saving Night-mode Scale-down Schedule', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kk-19', title: 'Load Test a KEDA-scaled API and Observe Scale-out', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kk-20', title: 'Full Event-driven Architecture: Queue → KEDA → Worker → Scale-to-zero', difficulty: 'Advanced', estimatedTime: '5h' },
+      {
+        id: "linux-server-setup",
+        title: "Install KEDA with Helm",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "scaled-object-cron-trigger",
+        title: "Create a ScaledObject Backed by a Cron Trigger",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "prometheus-metric-scaling",
+        title: "Scale a Deployment Based on a Prometheus Metric",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "rabbitmq-queue-depth-scaling",
+        title: "Scale a Worker Based on RabbitMQ Queue Depth",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "kafka-consumer-group-lag-scaling",
+        title: "Scale a Consumer Based on Kafka Consumer Group Lag",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "azure-storage-queue-length-scaling",
+        title: "Scale a Job Based on Azure Storage Queue Length",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "azure-service-bus-queue-scaling",
+        title: "Scale a Deployment Based on Azure Service Bus Queue",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "scale-to-zero-with-keda",
+        title: "Implement Scale-to-zero with KEDA ScaledObject",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "http-add-on-configuration",
+        title: "Configure HTTP Add-on for HTTP-based Scaling",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "scaled-job-configuration",
+        title: "Configure ScaledJob for Batch Processing on Events",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "min-max-replicas-configuration",
+        title: "Set Min / Max Replicas and Cooldown Period",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "multiple-triggers-configuration",
+        title: "Add Multiple Triggers to a Single ScaledObject",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "trigger-authentication-configuration",
+        title: "Use TriggerAuthentication to Store Credentials in a Secret",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "cluster-trigger-authentication-configuration",
+        title: "Use ClusterTriggerAuthentication for Cross-namespace Reuse",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "prometheus-grafana-monitoring",
+        title: "Monitor KEDA Scaling Events with Prometheus + Grafana",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "debugging-scaled-object",
+        title: "Debug a ScaledObject That Is Not Scaling (paused / no metrics)",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "keda-hpa-combination",
+        title: "Combine KEDA with HPA for Hybrid Scaling",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "night-mode-scale-down-schedule",
+        title: "Implement a Cost-saving Night-mode Scale-down Schedule",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "load-testing-keda-scaled-api",
+        title: "Load Test a KEDA-scaled API and Observe Scale-out",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "full-event-driven-architecture",
+        title: "Full Event-driven Architecture: Queue → KEDA → Worker → Scale-to-zero",
+        difficulty: "Advanced",
+        estimatedTime: "5 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-vault',
-    title: 'Kubernetes + Vault',
-    icon: 'Lock',
+    id: "k8s-vault",
+    title: "Kubernetes + Vault",
+    icon: "Lock",
     skills: 40,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'HashiCorp Vault is the gold standard for secrets management in cloud-native platforms. You\'ll deploy Vault on Kubernetes, configure the Kubernetes auth method, use the Agent Injector and the Vault Secrets Operator to deliver secrets to pods, manage dynamic database credentials, and implement PKI for automated certificate lifecycle — eliminating static secrets from your clusters entirely.',
-    color: 'bg-slate-700',
+    description: "Learn how to deploy Vault on Kubernetes, configure the Kubernetes auth method, use the Agent Injector and the Vault Secrets Operator to deliver secrets to pods, and implement PKI for automated certificate lifecycle.",
+    color: "bg-slate-700",
     courses: [
-      { id: 'vault-k8s-basics', title: 'Vault on Kubernetes — Auth and Secret Engines', duration: '7h', level: 'Advanced', lessons: 26 },
-      { id: 'vault-k8s-dynamic', title: 'Dynamic Secrets, PKI and the Vault Secrets Operator', duration: '7h', level: 'Advanced', lessons: 26 },
+      {
+        id: "vault-k8s-basics",
+        title: "Vault on Kubernetes: Auth and Secret Engines",
+        duration: "7 hours",
+        level: "Advanced",
+        lessons: 26
+      },
+      {
+        id: "vault-k8s-dynamic",
+        title: "Dynamic Secrets, PKI and the Vault Secrets Operator",
+        duration: "7 hours",
+        level: "Advanced",
+        lessons: 26
+      }
     ],
     projects: [
-      { id: 'kv-01', title: 'Deploy Vault on Kubernetes with Helm (Dev Mode)', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'kv-02', title: 'Initialise and Unseal a Production Vault Cluster', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kv-03', title: 'Configure the Kubernetes Auth Method', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kv-04', title: 'Write a Secret to KV v2 and Read It Back', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kv-05', title: 'Configure a Vault Policy and Bind It to a ServiceAccount', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kv-06', title: 'Inject Secrets into a Pod via the Vault Agent Injector', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'kv-07', title: 'Use the Vault Secrets Operator to Sync Secrets to K8s Secrets', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kv-08', title: 'Configure Dynamic PostgreSQL Credentials with the Database Engine', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kv-09', title: 'Configure Dynamic Azure Service Principal Credentials', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kv-10', title: 'Configure Dynamic AWS IAM Credentials', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kv-11', title: 'Set Up Vault PKI to Issue Short-lived TLS Certificates', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kv-12', title: 'Configure cert-manager to Use Vault as a CA', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kv-13', title: 'Configure Secret Leases, Renewals and Revocation', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kv-14', title: 'Enable Audit Logging and Inspect Vault Access Logs', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kv-15', title: 'Configure Auto-unseal with Azure Key Vault', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kv-16', title: 'Implement Secret Versioning and Rollback with KV v2', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kv-17', title: 'Configure Vault Namespaces for Multi-team Isolation', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kv-18', title: 'Migrate Existing Kubernetes Secrets to Vault', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kv-19', title: 'Monitor Vault Health with Prometheus Metrics', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kv-20', title: 'Full Secrets Platform: Vault + Agent Injector + PKI + Dynamic DB Creds', difficulty: 'Advanced', estimatedTime: '6h' },
+      {
+        id: "linux-server-setup",
+        title: "Deploy Vault on Kubernetes with Helm (Dev Mode)",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "vault-unseal",
+        title: "Initialise and Unseal a Production Vault Cluster",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kubernetes-auth",
+        title: "Configure the Kubernetes Auth Method",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "kv-write-read",
+        title: "Write a Secret to KV v2 and Read It Back",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "vault-policy",
+        title: "Configure a Vault Policy and Bind It to a ServiceAccount",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "vault-agent-injector",
+        title: "Inject Secrets into a Pod via the Vault Agent Injector",
+        difficulty: "Intermediate",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "vault-secrets-operator",
+        title: "Use the Vault Secrets Operator to Sync Secrets to K8s Secrets",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "dynamic-postgres",
+        title: "Configure Dynamic PostgreSQL Credentials with the Database Engine",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "dynamic-azure",
+        title: "Configure Dynamic Azure Service Principal Credentials",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "dynamic-aws",
+        title: "Configure Dynamic AWS IAM Credentials",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "vault-pki",
+        title: "Set Up Vault PKI to Issue Short-lived TLS Certificates",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "cert-manager",
+        title: "Configure cert-manager to Use Vault as a CA",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "secret-leases",
+        title: "Configure Secret Leases, Renewals and Revocation",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "audit-logging",
+        title: "Enable Audit Logging and Inspect Vault Access Logs",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "auto-unseal",
+        title: "Configure Auto-unseal with Azure Key Vault",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "secret-versioning",
+        title: "Implement Secret Versioning and Rollback with KV v2",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "vault-namespaces",
+        title: "Configure Vault Namespaces for Multi-team Isolation",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "migrate-secrets",
+        title: "Migrate Existing Kubernetes Secrets to Vault",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "monitor-vault",
+        title: "Monitor Vault Health with Prometheus Metrics",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "full-secrets-platform",
+        title: "Full Secrets Platform: Vault + Agent Injector + PKI + Dynamic DB Creds",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-opa',
-    title: 'Kubernetes + OPA',
-    icon: 'Shield',
+    id: "k8s-opa",
+    title: "Kubernetes + OPA",
+    icon: "Shield",
     skills: 35,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'Open Policy Agent and Gatekeeper bring Policy as Code to Kubernetes, letting you enforce security and compliance rules across every resource admission. You\'ll write Rego policies, deploy Gatekeeper, create ConstraintTemplates and Constraints, test policies with conftest, and build a governance framework that blocks non-compliant workloads before they ever touch the cluster.',
-    color: 'bg-red-700',
+    description: "Enforce security and compliance rules across every resource admission in Kubernetes using Open Policy Agent and Gatekeeper.",
+    color: "bg-red-700",
     courses: [
-      { id: 'opa-rego', title: 'Writing Policies in Rego', duration: '6h', level: 'Advanced', lessons: 22 },
-      { id: 'opa-gatekeeper', title: 'Enforcing Policy with OPA Gatekeeper', duration: '7h', level: 'Advanced', lessons: 26 },
+      {
+        id: "opa-rego",
+        title: "Writing Policies in Rego",
+        duration: "6 hours",
+        level: "Advanced",
+        lessons: 22
+      },
+      {
+        id: "opa-gatekeeper",
+        title: "Enforcing Policy with OPA Gatekeeper",
+        duration: "7 hours",
+        level: "Advanced",
+        lessons: 26
+      }
     ],
     projects: [
-      { id: 'ko-01', title: 'Install OPA Gatekeeper with Helm', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'ko-02', title: 'Write Your First Rego Policy (allow/deny)', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'ko-03', title: 'Test a Rego Policy with the OPA CLI', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'ko-04', title: 'Create a ConstraintTemplate to Block Privileged Pods', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'ko-05', title: 'Create a Constraint That Requires Resource Limits on All Containers', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'ko-06', title: 'Create a Constraint That Requires a Required Label on Namespaces', difficulty: 'Beginner', estimatedTime: '1h' },
-      { id: 'ko-07', title: 'Enforce a Trusted Registry Allowlist', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'ko-08', title: 'Enforce runAsNonRoot on All Pods', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'ko-09', title: 'Block hostPath Volume Mounts', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'ko-10', title: 'Block hostNetwork and hostPID on Pods', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'ko-11', title: 'Set Gatekeeper to Warn Mode for a Constraint', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'ko-12', title: 'Exempt a System Namespace from a Constraint', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'ko-13', title: 'Use conftest to Validate Manifests in a CI Pipeline', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ko-14', title: 'Write a Policy That Enforces Ingress Domain Allowlist', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ko-15', title: 'Write a Policy to Enforce Unique Ingress Hostnames', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ko-16', title: 'Use Gatekeeper Mutations to Inject a Sidecar Automatically', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'ko-17', title: 'Audit Existing Resources for Policy Violations', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'ko-18', title: 'Use Kyverno as an Alternative Policy Engine', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'ko-19', title: 'Build a Policy Test Suite with OPA Unit Tests', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ko-20', title: 'Full Policy Framework: Gatekeeper + conftest CI Gate + Audit + Mutations', difficulty: 'Advanced', estimatedTime: '5h' },
+      {
+        id: "linux-server-setup",
+        title: "Install OPA Gatekeeper with Helm",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "rego-policy-allow-deny",
+        title: "Write Your First Rego Policy (allow/deny)",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "opa-cli-policy-test",
+        title: "Test a Rego Policy with the OPA CLI",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "constraint-template-block-privileged-pods",
+        title: "Create a ConstraintTemplate to Block Privileged Pods",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "constraint-resource-limits",
+        title: "Create a Constraint That Requires Resource Limits on All Containers",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "constraint-required-label",
+        title: "Create a Constraint That Requires a Required Label on Namespaces",
+        difficulty: "Beginner",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "trusted-registry-allowlist",
+        title: "Enforce a Trusted Registry Allowlist",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "run-as-non-root",
+        title: "Enforce runAsNonRoot on All Pods",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "block-hostpath-volume-mounts",
+        title: "Block hostPath Volume Mounts",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "block-hostnetwork-hostpid",
+        title: "Block hostNetwork and hostPID on Pods",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "gatekeeper-warn-mode",
+        title: "Set Gatekeeper to Warn Mode for a Constraint",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "exempt-system-namespace",
+        title: "Exempt a System Namespace from a Constraint",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "conftest-validation",
+        title: "Use conftest to Validate Manifests in a CI Pipeline",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "ingress-domain-allowlist",
+        title: "Write a Policy That Enforces Ingress Domain Allowlist",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "unique-ingress-hostnames",
+        title: "Write a Policy to Enforce Unique Ingress Hostnames",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "gatekeeper-mutations",
+        title: "Use Gatekeeper Mutations to Inject a Sidecar Automatically",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "audit-policy-violations",
+        title: "Audit Existing Resources for Policy Violations",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "kyverno-policy-engine",
+        title: "Use Kyverno as an Alternative Policy Engine",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "opa-unit-tests",
+        title: "Build a Policy Test Suite with OPA Unit Tests",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "full-policy-framework",
+        title: "Full Policy Framework: Gatekeeper + conftest CI Gate + Audit + Mutations",
+        difficulty: "Advanced",
+        estimatedTime: "5 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-kubecost',
-    title: 'Kubernetes + Kubecost',
-    icon: 'DollarSign',
+    id: "k8s-kubecost",
+    title: "Kubernetes and Kubecost Cost Management",
+    icon: "DollarSign",
     skills: 30,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'Uncontrolled Kubernetes spend is a top FinOps challenge. Kubecost gives you real-time cost visibility at every level — cluster, namespace, deployment, and pod. You\'ll install Kubecost, configure cloud billing integration, allocate costs to teams, set budget alerts, identify wasted spend, and build a chargeback model that makes every team accountable for what they run.',
-    color: 'bg-emerald-600',
+    description: "Gain real-time cost visibility and control in Kubernetes environments with Kubecost. Learn to configure cloud billing integration, allocate costs to teams, set budget alerts, and identify wasted spend.",
+    color: "bg-emerald-600",
     courses: [
-      { id: 'kubecost-visibility', title: 'Kubernetes Cost Visibility with Kubecost', duration: '5h', level: 'Intermediate', lessons: 18 },
-      { id: 'kubecost-finops', title: 'FinOps Practices and Chargeback Modelling', duration: '5h', level: 'Advanced', lessons: 18 },
+      {
+        id: "kubecost-visibility",
+        title: "Kubernetes Cost Visibility with Kubecost",
+        duration: "5 hours",
+        level: "Intermediate",
+        lessons: 18
+      },
+      {
+        id: "kubecost-finops",
+        title: "FinOps Practices and Chargeback Modelling",
+        duration: "5 hours",
+        level: "Advanced",
+        lessons: 18
+      }
     ],
     projects: [
-      { id: 'kc-01', title: 'Install Kubecost with Helm', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kc-02', title: 'Explore the Kubecost UI — Cluster, Namespaces, Deployments', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kc-03', title: 'Configure Cloud Billing Integration (Azure Cost Export)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kc-04', title: 'Configure Cloud Billing Integration (AWS Cost and Usage Report)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kc-05', title: 'Allocate Costs to Teams Using Namespace Labels', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kc-06', title: 'Set a Budget Alert for a Namespace', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kc-07', title: 'Identify the Top 5 Most Expensive Deployments', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kc-08', title: 'Identify Idle / Unused Resources (right-sizing)', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kc-09', title: 'Implement a Resource Quota to Enforce Cost Ceiling', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kc-10', title: 'Query Kubecost Allocation API Programmatically', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kc-11', title: 'Export Cost Data to a Grafana Dashboard', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kc-12', title: 'Configure Savings Recommendations and Apply Right-sizing', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kc-13', title: 'Set Up Kubecost for a Multi-cluster Environment', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kc-14', title: 'Model Spot vs On-demand Node Cost Comparison', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kc-15', title: 'Schedule a Cost Report Email with the Kubecost API', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kc-16', title: 'Configure Shared Cost Allocation (cluster overhead split)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kc-17', title: 'Implement a Chargeback Report Exported to CSV', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kc-18', title: 'Use Kubecost Turndown to Schedule Node Pool Scale-down', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kc-19', title: 'Set Up Slack Alerts for Spend Anomalies', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kc-20', title: 'Full FinOps Platform: Kubecost + Cloud Billing + Grafana + Chargeback Reports', difficulty: 'Advanced', estimatedTime: '5h' },
+      {
+        id: "linux-server-setup",
+        title: "Install Kubecost with Helm",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "kubecost-ui-exploration",
+        title: "Explore the Kubecost UI — Cluster, Namespaces, Deployments",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "azure-cost-export",
+        title: "Configure Cloud Billing Integration (Azure Cost Export)",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "aws-cost-export",
+        title: "Configure Cloud Billing Integration (AWS Cost and Usage Report)",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "cost-allocation",
+        title: "Allocate Costs to Teams Using Namespace Labels",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "budget-alert",
+        title: "Set a Budget Alert for a Namespace",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "top-expensive-deployments",
+        title: "Identify the Top 5 Most Expensive Deployments",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "right-sizing",
+        title: "Identify Idle / Unused Resources (right-sizing)",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "resource-quota",
+        title: "Implement a Resource Quota to Enforce Cost Ceiling",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "allocation-api",
+        title: "Query Kubecost Allocation API Programmatically",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "grafana-dashboard",
+        title: "Export Cost Data to a Grafana Dashboard",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "savings-recommendations",
+        title: "Configure Savings Recommendations and Apply Right-sizing",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "multi-cluster-environment",
+        title: "Set Up Kubecost for a Multi-cluster Environment",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "spot-vs-on-demand",
+        title: "Model Spot vs On-demand Node Cost Comparison",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "cost-report-email",
+        title: "Schedule a Cost Report Email with the Kubecost API",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "shared-cost-allocation",
+        title: "Configure Shared Cost Allocation (cluster overhead split)",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "chargeback-report",
+        title: "Implement a Chargeback Report Exported to CSV",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "node-pool-scale-down",
+        title: "Use Kubecost Turndown to Schedule Node Pool Scale-down",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "slack-alerts",
+        title: "Set Up Slack Alerts for Spend Anomalies",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "full-finops-platform",
+        title: "Full FinOps Platform: Kubecost + Cloud Billing + Grafana + Chargeback Reports",
+        difficulty: "Advanced",
+        estimatedTime: "5 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-crossplane',
-    title: 'Kubernetes + Crossplane',
-    icon: 'Layers',
+    id: "k8s-crossplane",
+    title: "Kubernetes and Crossplane",
+    icon: "Layers",
     skills: 45,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'Crossplane turns Kubernetes into a Universal Control Plane for all your cloud infrastructure. You\'ll install Crossplane, provision Azure and AWS resources as Kubernetes CRDs, build Compositions and CompositeResourceDefinitions, publish self-service platform APIs for developers, and implement the full Platform Engineering workflow — no Terraform required.',
-    color: 'bg-sky-600',
+    description: "Crossplane turns Kubernetes into a Universal Control Plane for all your cloud infrastructure. You'll learn to install Crossplane, provision Azure and AWS resources as Kubernetes CRDs, build Compositions and CompositeResourceDefinitions, publish self-service platform APIs for developers, and implement the full Platform Engineering workflow.",
+    color: "bg-sky-600",
     courses: [
-      { id: 'crossplane-basics', title: 'Crossplane Fundamentals and Cloud Providers', duration: '7h', level: 'Advanced', lessons: 26 },
-      { id: 'crossplane-compositions', title: 'Compositions, XRDs and Platform APIs', duration: '8h', level: 'Advanced', lessons: 28 },
+      {
+        id: "crossplane-basics",
+        title: "Crossplane Fundamentals and Cloud Providers",
+        duration: "7 hours",
+        level: "Advanced",
+        lessons: 26
+      },
+      {
+        id: "crossplane-compositions",
+        title: "Compositions, XRDs, and Platform APIs",
+        duration: "8 hours",
+        level: "Advanced",
+        lessons: 28
+      }
     ],
     projects: [
-      { id: 'kcr-01', title: 'Install Crossplane and the Azure Provider', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kcr-02', title: 'Configure Azure Provider Credentials via a ProviderConfig', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kcr-03', title: 'Provision an Azure Resource Group as a Managed Resource', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kcr-04', title: 'Provision an Azure PostgreSQL Flexible Server', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kcr-05', title: 'Provision an Azure Storage Account and Blob Container', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kcr-06', title: 'Provision an AKS Cluster via a Crossplane Managed Resource', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kcr-07', title: 'Install the AWS Provider and Provision an S3 Bucket', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kcr-08', title: 'Provision an RDS PostgreSQL Instance on AWS', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kcr-09', title: 'Create a Composition That Bundles a DB + Secret', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kcr-10', title: 'Define a CompositeResourceDefinition (XRD) for a Platform API', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kcr-11', title: 'Publish a Claim-based API for Developer Self-service', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kcr-12', title: 'Observe and Patch Resources in a Composition', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kcr-13', title: 'Debug a Managed Resource Stuck in Creating State', difficulty: 'Advanced', estimatedTime: '1.5h' },
-      { id: 'kcr-14', title: 'Configure RBAC for Platform Consumers vs Platform Admins', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kcr-15', title: 'Use Configuration Packages to Distribute Compositions', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kcr-16', title: 'Publish a Crossplane Package to a Registry', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kcr-17', title: 'Implement a Multi-cloud Composition (Azure + AWS)', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: 'kcr-18', title: 'Integrate ArgoCD with Crossplane for GitOps Infrastructure', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: 'kcr-19', title: 'Monitor Crossplane Resources with Prometheus', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kcr-20', title: 'Full Platform Engineering: XRD + Composition + ArgoCD + Dev Self-service', difficulty: 'Advanced', estimatedTime: '7h' },
+      {
+        id: "linux-server-setup",
+        title: "Install Crossplane and the Azure Provider",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "azure-provider-config",
+        title: "Configure Azure Provider Credentials via a ProviderConfig",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "azure-resource-group",
+        title: "Provision an Azure Resource Group as a Managed Resource",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "azure-postgresql",
+        title: "Provision an Azure PostgreSQL Flexible Server",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "azure-storage-account",
+        title: "Provision an Azure Storage Account and Blob Container",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "aks-cluster",
+        title: "Provision an AKS Cluster via a Crossplane Managed Resource",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "aws-provider-install",
+        title: "Install the AWS Provider and Provision an S3 Bucket",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "aws-rds-postgresql",
+        title: "Provision an RDS PostgreSQL Instance on AWS",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "composition-bundle-db-secret",
+        title: "Create a Composition That Bundles a DB + Secret",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "composite-resource-definition",
+        title: "Define a CompositeResourceDefinition (XRD) for a Platform API",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "claim-based-api",
+        title: "Publish a Claim-based API for Developer Self-service",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "observe-patch-resources",
+        title: "Observe and Patch Resources in a Composition",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "debug-managed-resource",
+        title: "Debug a Managed Resource Stuck in Creating State",
+        difficulty: "Advanced",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "rbac-configuration",
+        title: "Configure RBAC for Platform Consumers vs Platform Admins",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "configuration-packages",
+        title: "Use Configuration Packages to Distribute Compositions",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "crossplane-package-publish",
+        title: "Publish a Crossplane Package to a Registry",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "multi-cloud-composition",
+        title: "Implement a Multi-cloud Composition (Azure + AWS)",
+        difficulty: "Advanced",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "argocd-integration",
+        title: "Integrate ArgoCD with Crossplane for GitOps Infrastructure",
+        difficulty: "Advanced",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "prometheus-monitoring",
+        title: "Monitor Crossplane Resources with Prometheus",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "full-platform-engineering",
+        title: "Full Platform Engineering: XRD + Composition + ArgoCD + Dev Self-service",
+        difficulty: "Advanced",
+        estimatedTime: "7 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-cilium',
-    title: 'Kubernetes + Cilium',
-    icon: 'Shield',
+    id: "k8s-cilium",
+    title: "Kubernetes + Cilium Networking and Security",
+    icon: "Shield",
     skills: 40,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'Cilium is the next-generation CNI that uses eBPF to deliver high-performance, identity-aware networking and security for Kubernetes. You\'ll install Cilium, enforce L3/L4 and L7 NetworkPolicies, enable mutual authentication, deploy Hubble for real-time network flow visibility, configure cluster mesh for multi-cluster connectivity, and replace kube-proxy entirely.',
-    color: 'bg-orange-600',
+    description: "Learn to install Cilium as the CNI, enforce network policies, enable mutual authentication, and deploy Hubble for real-time network flow visibility in Kubernetes.",
+    color: "bg-orange-600",
     courses: [
-      { id: 'cilium-networking', title: 'eBPF Networking with Cilium', duration: '7h', level: 'Advanced', lessons: 26 },
-      { id: 'cilium-security', title: 'Identity-aware Security and Hubble Observability', duration: '7h', level: 'Advanced', lessons: 26 },
+      {
+        id: "cilium-networking",
+        title: "eBPF Networking with Cilium",
+        duration: "7 hours",
+        level: "Advanced",
+        lessons: 26
+      },
+      {
+        id: "cilium-security",
+        title: "Identity-aware Security and Hubble Observability",
+        duration: "7 hours",
+        level: "Advanced",
+        lessons: 26
+      }
     ],
     projects: [
-      { id: 'kcil-01', title: 'Install Cilium as the CNI and Verify Node Connectivity', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kcil-02', title: 'Replace kube-proxy with Cilium eBPF (kube-proxy free)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kcil-03', title: 'Apply a Cilium L3/L4 NetworkPolicy (allow by identity)', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kcil-04', title: 'Apply a Cilium L7 HTTP NetworkPolicy (allow GET /api only)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kcil-05', title: 'Apply a DNS-based Egress Policy (allow only *.azure.com)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kcil-06', title: 'Enable Mutual Authentication (mTLS) Between Two Services', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kcil-07', title: 'Deploy Hubble and Inspect Live Network Flows', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kcil-08', title: 'Use the Hubble CLI to Filter Flows by Namespace/Pod', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kcil-09', title: 'View the Service Map in the Hubble UI', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kcil-10', title: 'Debug a Dropped Flow in Hubble', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kcil-11', title: 'Configure Cilium Cluster Mesh for Two Clusters', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: 'kcil-12', title: 'Enable Global Services Across a Cluster Mesh', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kcil-13', title: 'Configure Bandwidth Management (Egress Rate Limiting)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kcil-14', title: 'Enable Encrypted Pod-to-pod Traffic with WireGuard', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kcil-15', title: 'Configure IPAM with Azure IPAM for AKS', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kcil-16', title: 'Enable the Cilium Load Balancer IP Address Management (LB-IPAM)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kcil-17', title: 'Run the Cilium Connectivity Test Suite', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kcil-18', title: 'Monitor Cilium with Prometheus and Grafana', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kcil-19', title: 'Apply a CiliumClusterwideNetworkPolicy for Global Deny-all', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kcil-20', title: 'Full Network Security Stack: Cilium + L7 Policies + mTLS + Hubble + Cluster Mesh', difficulty: 'Advanced', estimatedTime: '7h' },
+      {
+        id: "linux-server-setup",
+        title: "Install Cilium as the CNI and Verify Node Connectivity",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "cilium-proxy-free",
+        title: "Replace kube-proxy with Cilium eBPF (kube-proxy free)",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "cilium-l3-l4-policy",
+        title: "Apply a Cilium L3/L4 NetworkPolicy (allow by identity)",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "cilium-l7-policy",
+        title: "Apply a Cilium L7 HTTP NetworkPolicy (allow GET /api only)",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "cilium-dns-policy",
+        title: "Apply a DNS-based Egress Policy (allow only *.azure.com)",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "cilium-mutual-auth",
+        title: "Enable Mutual Authentication (mTLS) Between Two Services",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "cilium-hubble-deploy",
+        title: "Deploy Hubble and Inspect Live Network Flows",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "cilium-hubble-cli",
+        title: "Use the Hubble CLI to Filter Flows by Namespace/Pod",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "cilium-hubble-ui",
+        title: "View the Service Map in the Hubble UI",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "cilium-debug-flow",
+        title: "Debug a Dropped Flow in Hubble",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "cilium-cluster-mesh",
+        title: "Configure Cilium Cluster Mesh for Two Clusters",
+        difficulty: "Advanced",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "cilium-global-services",
+        title: "Enable Global Services Across a Cluster Mesh",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "cilium-bandwidth-management",
+        title: "Configure Bandwidth Management (Egress Rate Limiting)",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "cilium-wireguard",
+        title: "Enable Encrypted Pod-to-pod Traffic with WireGuard",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "cilium-ipam-azure",
+        title: "Configure IPAM with Azure IPAM for AKS",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "cilium-lb-ipam",
+        title: "Enable the Cilium Load Balancer IP Address Management (LB-IPAM)",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "cilium-connectivity-test",
+        title: "Run the Cilium Connectivity Test Suite",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "cilium-prometheus-grafana",
+        title: "Monitor Cilium with Prometheus and Grafana",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "cilium-clusterwide-policy",
+        title: "Apply a CiliumClusterwideNetworkPolicy for Global Deny-all",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "cilium-full-security-stack",
+        title: "Full Network Security Stack: Cilium + L7 Policies + mTLS + Hubble + Cluster Mesh",
+        difficulty: "Advanced",
+        estimatedTime: "7 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-kubeflow',
-    title: 'Kubernetes + Kubeflow',
-    icon: 'Cpu',
+    id: "k8s-kubeflow",
+    title: "Kubernetes and Kubeflow",
+    icon: "Cpu",
     skills: 45,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'Kubeflow is the open-source ML platform built on Kubernetes, designed to make ML workflows portable and scalable. You\'ll deploy Kubeflow Pipelines, author and run DAG-based pipelines, train models with distributed training operators (PyTorch, TensorFlow), use Katib for hyperparameter tuning, and serve models with KFServing — the complete MLOps stack on your own cluster.',
-    color: 'bg-cyan-600',
+    description: "Learn to deploy Kubeflow Pipelines, author and run DAG-based pipelines, train models with distributed training operators, and serve models with KFServing on your own Kubernetes cluster.",
+    color: "bg-cyan-600",
     courses: [
-      { id: 'kubeflow-pipelines', title: 'ML Pipelines with Kubeflow', duration: '8h', level: 'Advanced', lessons: 28 },
-      { id: 'kubeflow-training', title: 'Distributed Training and Model Serving', duration: '8h', level: 'Advanced', lessons: 28 },
+      {
+        id: "kubeflow-pipelines",
+        title: "Kubeflow Pipelines",
+        duration: "8 hours",
+        level: "Advanced",
+        lessons: 28
+      },
+      {
+        id: "kubeflow-training",
+        title: "Distributed Training and Model Serving",
+        duration: "8 hours",
+        level: "Advanced",
+        lessons: 28
+      }
     ],
     projects: [
-      { id: 'kkf-01', title: 'Install Kubeflow Pipelines on a Kubernetes Cluster', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kkf-02', title: 'Create a Simple One-step Pipeline with the KFP SDK', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'kkf-03', title: 'Build a Multi-step DAG Pipeline (preprocess → train → evaluate)', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kkf-04', title: 'Pass Data Between Components Using Artifacts', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kkf-05', title: 'Run a Pipeline with Persistent Volume Claim for Data Storage', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kkf-06', title: 'Schedule a Recurring Pipeline Run', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kkf-07', title: 'Track Metrics and Artifacts in the Kubeflow UI', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kkf-08', title: 'Train a PyTorch Model with the PyTorchJob Operator', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kkf-09', title: 'Train a TensorFlow Model with the TFJob Operator', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kkf-10', title: 'Run Distributed Training Across Multiple GPU Nodes', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: 'kkf-11', title: 'Use Katib for Automated Hyperparameter Tuning', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kkf-12', title: 'Configure Katib with a Custom Search Algorithm', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kkf-13', title: 'Serve a Model with the KServe InferenceService', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kkf-14', title: 'A/B Test Two Model Versions with KServe Canary', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kkf-15', title: 'Monitor Prediction Latency and Throughput with Prometheus', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kkf-16', title: 'Use Kubeflow Notebooks for Interactive Data Science', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kkf-17', title: 'Build an End-to-end Training Pipeline with MLflow Tracking', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: 'kkf-18', title: 'Implement a Feature Store Integration with Feast', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: 'kkf-19', title: 'Set Up Multi-tenancy with Kubeflow Profiles and RBAC', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kkf-20', title: 'Full MLOps Pipeline: Kubeflow Pipelines + Katib + KServe + Monitoring', difficulty: 'Advanced', estimatedTime: '8h' },
+      {
+        id: "k8s-kubeflow-01",
+        title: "Install Kubeflow Pipelines on a Kubernetes Cluster",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "k8s-kubeflow-02",
+        title: "Create a Simple One-step Pipeline with the KFP SDK",
+        difficulty: "Intermediate",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "k8s-kubeflow-03",
+        title: "Build a Multi-step DAG Pipeline (preprocess → train → evaluate)",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "k8s-kubeflow-04",
+        title: "Pass Data Between Components Using Artifacts",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "k8s-kubeflow-05",
+        title: "Run a Pipeline with Persistent Volume Claim for Data Storage",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "k8s-kubeflow-06",
+        title: "Schedule a Recurring Pipeline Run",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "k8s-kubeflow-07",
+        title: "Track Metrics and Artifacts in the Kubeflow UI",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "k8s-kubeflow-08",
+        title: "Train a PyTorch Model with the PyTorchJob Operator",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "k8s-kubeflow-09",
+        title: "Train a TensorFlow Model with the TFJob Operator",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "k8s-kubeflow-10",
+        title: "Run Distributed Training Across Multiple GPU Nodes",
+        difficulty: "Advanced",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "k8s-kubeflow-11",
+        title: "Use Katib for Automated Hyperparameter Tuning",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "k8s-kubeflow-12",
+        title: "Configure Katib with a Custom Search Algorithm",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "k8s-kubeflow-13",
+        title: "Serve a Model with the KServe InferenceService",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "k8s-kubeflow-14",
+        title: "A/B Test Two Model Versions with KServe Canary",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "k8s-kubeflow-15",
+        title: "Monitor Prediction Latency and Throughput with Prometheus",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "k8s-kubeflow-16",
+        title: "Use Kubeflow Notebooks for Interactive Data Science",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "k8s-kubeflow-17",
+        title: "Build an End-to-end Training Pipeline with MLflow Tracking",
+        difficulty: "Advanced",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "k8s-kubeflow-18",
+        title: "Implement a Feature Store Integration with Feast",
+        difficulty: "Advanced",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "k8s-kubeflow-19",
+        title: "Set Up Multi-tenancy with Kubeflow Profiles and RBAC",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "k8s-kubeflow-20",
+        title: "Full MLOps Pipeline: Kubeflow Pipelines + Katib + KServe + Monitoring",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-mlflow',
-    title: 'Kubernetes + MLflow',
-    icon: 'BarChart3',
+    id: "k8s-mlflow",
+    title: "Kubernetes and MLflow",
+    icon: "BarChart3",
     skills: 35,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'MLflow is the open-source ML lifecycle platform for tracking experiments, packaging models, and deploying them to production. You\'ll deploy the MLflow Tracking Server on Kubernetes with S3/Azure Blob artifact storage, log runs from Jupyter and CI pipelines, register and version models in the Model Registry, and serve models via the MLflow serving container.',
-    color: 'bg-blue-500',
+    description: "Learn to deploy MLflow on Kubernetes, track experiments, package models, and deploy them to production.",
+    color: "bg-blue-500",
     courses: [
-      { id: 'mlflow-tracking', title: 'Experiment Tracking with MLflow', duration: '6h', level: 'Intermediate', lessons: 22 },
-      { id: 'mlflow-deployment', title: 'Model Registry and Production Serving', duration: '6h', level: 'Advanced', lessons: 22 },
+      {
+        id: "mlflow-tracking",
+        title: "Experiment Tracking with MLflow",
+        duration: "6 hours",
+        level: "Intermediate",
+        lessons: 22
+      },
+      {
+        id: "mlflow-deployment",
+        title: "Model Registry and Production Serving",
+        duration: "6 hours",
+        level: "Advanced",
+        lessons: 22
+      }
     ],
     projects: [
-      { id: 'kmf-01', title: 'Deploy the MLflow Tracking Server on Kubernetes', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kmf-02', title: 'Configure Azure Blob Storage as the Artifact Store', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kmf-03', title: 'Configure S3 as the Artifact Store', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kmf-04', title: 'Configure PostgreSQL as the MLflow Backend Store', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kmf-05', title: 'Log a Training Run with Parameters and Metrics', difficulty: 'Beginner', estimatedTime: '1h' },
-      { id: 'kmf-06', title: 'Log a Trained Model as an Artifact', difficulty: 'Beginner', estimatedTime: '1h' },
-      { id: 'kmf-07', title: 'Compare Two Runs in the MLflow UI', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kmf-08', title: 'Register a Model in the MLflow Model Registry', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kmf-09', title: 'Transition a Model from Staging to Production', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kmf-10', title: 'Serve a Registered Model with mlflow models serve', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kmf-11', title: 'Build a Docker Image from a Registered MLflow Model', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kmf-12', title: 'Deploy a Model Container as a Kubernetes Deployment + Service', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kmf-13', title: 'Configure Authentication on the MLflow Tracking Server', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kmf-14', title: 'Integrate MLflow with a Kubeflow Pipeline Step', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kmf-15', title: 'Auto-log a scikit-learn Experiment with mlflow.autolog()', difficulty: 'Beginner', estimatedTime: '1h' },
-      { id: 'kmf-16', title: 'Run a Hyperparameter Grid Search and Log All Runs', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'kmf-17', title: 'Use the MLflow Projects Format to Reproduce a Training Run', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kmf-18', title: 'Trigger Model Promotion via GitHub Actions on New Best Score', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kmf-19', title: 'Monitor a Served Model for Data Drift with Evidently', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kmf-20', title: 'Full ML Lifecycle: Train → Track → Register → Containerise → Serve → Monitor', difficulty: 'Advanced', estimatedTime: '6h' },
+      {
+        id: "linux-server-setup",
+        title: "Deploy the MLflow Tracking Server on Kubernetes",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "azure-blob-storage",
+        title: "Configure Azure Blob Storage as the Artifact Store",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "s3-artifact-store",
+        title: "Configure S3 as the Artifact Store",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "postgresql-backend",
+        title: "Configure PostgreSQL as the MLflow Backend Store",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "log-training-run",
+        title: "Log a Training Run with Parameters and Metrics",
+        difficulty: "Beginner",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "log-trained-model",
+        title: "Log a Trained Model as an Artifact",
+        difficulty: "Beginner",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "compare-runs",
+        title: "Compare Two Runs in the MLflow UI",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "register-model",
+        title: "Register a Model in the MLflow Model Registry",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "transition-model",
+        title: "Transition a Model from Staging to Production",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "serve-model",
+        title: "Serve a Registered Model with mlflow models serve",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "build-docker-image",
+        title: "Build a Docker Image from a Registered MLflow Model",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "deploy-model-container",
+        title: "Deploy a Model Container as a Kubernetes Deployment + Service",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "configure-authentication",
+        title: "Configure Authentication on the MLflow Tracking Server",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "integrate-kubeflow",
+        title: "Integrate MLflow with a Kubeflow Pipeline Step",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "auto-log-scikit-learn",
+        title: "Auto-log a scikit-learn Experiment with mlflow.autolog()",
+        difficulty: "Beginner",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "hyperparameter-grid-search",
+        title: "Run a Hyperparameter Grid Search and Log All Runs",
+        difficulty: "Intermediate",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "mlflow-projects-format",
+        title: "Use the MLflow Projects Format to Reproduce a Training Run",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "trigger-model-promotion",
+        title: "Trigger Model Promotion via GitHub Actions on New Best Score",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "monitor-served-model",
+        title: "Monitor a Served Model for Data Drift with Evidently",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "full-ml-lifecycle",
+        title: "Full ML Lifecycle: Train → Track → Register → Containerise → Serve → Monitor",
+        difficulty: "Advanced",
+        estimatedTime: "6 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-kserve',
-    title: 'Kubernetes + KServe',
-    icon: 'Cpu',
+    id: "k8s-kserve",
+    title: "Kubernetes and KServe",
+    icon: "Cpu",
     skills: 40,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'KServe is the standard model inference platform for Kubernetes, providing serverless, auto-scaling model serving for TensorFlow, PyTorch, scikit-learn, ONNX, and LLMs. You\'ll deploy InferenceServices, run canary and shadow deployments for model upgrades, enable GPU scheduling, configure transformer and explainer components, and build production-grade serving infrastructure for any ML model.',
-    color: 'bg-violet-600',
+    description: "KServe is a standard model inference platform for Kubernetes, providing serverless, auto-scaling model serving for various machine learning frameworks. This learning path covers deploying InferenceServices, running canary and shadow deployments, enabling GPU scheduling, and building production-grade serving infrastructure.",
+    color: "bg-violet-600",
     courses: [
-      { id: 'kserve-basics', title: 'Model Serving with KServe', duration: '7h', level: 'Advanced', lessons: 26 },
-      { id: 'kserve-advanced', title: 'Canary Rollouts, Transformers and LLM Serving', duration: '7h', level: 'Advanced', lessons: 26 },
+      {
+        id: "kserve-basics",
+        title: "Model Serving with KServe",
+        duration: "7 hours",
+        level: "Advanced",
+        lessons: 26
+      },
+      {
+        id: "kserve-advanced",
+        title: "Canary Rollouts, Transformers, and LLM Serving",
+        duration: "7 hours",
+        level: "Advanced",
+        lessons: 26
+      }
     ],
     projects: [
-      { id: 'ks-01', title: 'Install KServe with the Knative Serverless Stack', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ks-02', title: 'Deploy a scikit-learn Model with an InferenceService', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'ks-03', title: 'Deploy a TensorFlow SavedModel with an InferenceService', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'ks-04', title: 'Deploy a PyTorch TorchServe Model', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ks-05', title: 'Deploy an ONNX Model', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'ks-06', title: 'Send an Inference Request with curl and Inspect the Response', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'ks-07', title: 'Enable Canary Traffic Split Between Two Model Versions', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ks-08', title: 'Configure Shadow Deployment for Safe Model Testing', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ks-09', title: 'Configure Scale-to-zero with Knative Serving', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ks-10', title: 'Configure GPU Node Scheduling for a Model', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ks-11', title: 'Add a Transformer to Pre-process Requests Before Inference', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'ks-12', title: 'Add an Explainer (SHAP) to an InferenceService', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'ks-13', title: 'Enable TLS on an InferenceService Endpoint', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ks-14', title: 'Monitor Prediction Metrics with Prometheus + Grafana', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'ks-15', title: 'Configure Model Storage from Azure Blob / S3', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'ks-16', title: 'Deploy an LLM (Llama 2) with KServe Hugging Face Runtime', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: 'ks-17', title: 'Implement a Custom Runtime for a Proprietary Model Format', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: 'ks-18', title: 'Set Up Multi-model Serving on a Single Inference Server', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'ks-19', title: 'Configure Request Batching for High-throughput Inference', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'ks-20', title: 'Full Serving Platform: KServe + Canary + GPU + Transformer + Monitoring', difficulty: 'Advanced', estimatedTime: '7h' },
+      {
+        id: "linux-server-setup",
+        title: "Install KServe with the Knative Serverless Stack",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "scikit-learn-deployment",
+        title: "Deploy a scikit-learn Model with an InferenceService",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "tensorflow-deployment",
+        title: "Deploy a TensorFlow SavedModel with an InferenceService",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "pytorch-deployment",
+        title: "Deploy a PyTorch TorchServe Model",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "onnx-deployment",
+        title: "Deploy an ONNX Model",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "inference-request",
+        title: "Send an Inference Request with curl and Inspect the Response",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "canary-traffic-split",
+        title: "Enable Canary Traffic Split Between Two Model Versions",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "shadow-deployment",
+        title: "Configure Shadow Deployment for Safe Model Testing",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "scale-to-zero",
+        title: "Configure Scale-to-zero with Knative Serving",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "gpu-scheduling",
+        title: "Configure GPU Node Scheduling for a Model",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "transformer-configuration",
+        title: "Add a Transformer to Pre-process Requests Before Inference",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "explainer-configuration",
+        title: "Add an Explainer (SHAP) to an InferenceService",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "tls-configuration",
+        title: "Enable TLS on an InferenceService Endpoint",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "prediction-metrics",
+        title: "Monitor Prediction Metrics with Prometheus + Grafana",
+        difficulty: "Intermediate",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "model-storage",
+        title: "Configure Model Storage from Azure Blob / S3",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "llm-deployment",
+        title: "Deploy an LLM (Llama 2) with KServe Hugging Face Runtime",
+        difficulty: "Advanced",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "custom-runtime",
+        title: "Implement a Custom Runtime for a Proprietary Model Format",
+        difficulty: "Advanced",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "multi-model-serving",
+        title: "Set Up Multi-model Serving on a Single Inference Server",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "request-batching",
+        title: "Configure Request Batching for High-throughput Inference",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "full-serving-platform",
+        title: "Full Serving Platform: KServe + Canary + GPU + Transformer + Monitoring",
+        difficulty: "Advanced",
+        estimatedTime: "7 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-ollama',
-    title: 'Kubernetes + Ollama',
-    icon: 'Cpu',
+    id: "k8s-ollama",
+    title: "Kubernetes and Ollama",
+    icon: "Cpu",
     skills: 35,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'Ollama makes it trivially easy to run LLMs locally and in your own infrastructure. On Kubernetes, you\'ll deploy Ollama as a GPU-accelerated Deployment, pull and serve open-source models like Llama 3, Mistral, and Gemma, expose inference via an OpenAI-compatible API, implement model caching with Persistent Volumes, auto-scale with KEDA, and build production-ready private LLM serving without sending a single token to an external provider.',
-    color: 'bg-gray-700',
+    description: "Deploy and operate Ollama on Kubernetes for private LLM serving. Learn to deploy Ollama as a GPU-accelerated Deployment, expose inference via an OpenAI-compatible API, implement model caching, auto-scale with KEDA, and more.",
+    color: "bg-gray-700",
     courses: [
-      { id: 'ollama-deploy', title: 'Running LLMs on Kubernetes with Ollama', duration: '6h', level: 'Advanced', lessons: 22 },
-      { id: 'ollama-scale', title: 'Scaling and Operating Private LLM Serving', duration: '6h', level: 'Advanced', lessons: 22 },
+      {
+        id: "ollama-deploy",
+        title: "Deploying LLMs on Kubernetes with Ollama",
+        duration: "6 hours",
+        level: "Advanced",
+        lessons: 22
+      },
+      {
+        id: "ollama-scale",
+        title: "Scaling and Operating Private LLM Serving with Ollama",
+        duration: "6 hours",
+        level: "Advanced",
+        lessons: 22
+      }
     ],
     projects: [
-      { id: 'kol-01', title: 'Deploy Ollama as a Kubernetes Deployment with a PVC', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kol-02', title: 'Pull and Run a Llama 3 Model Inside the Ollama Pod', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kol-03', title: 'Pull and Run Mistral 7B Inside the Ollama Pod', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kol-04', title: 'Expose Ollama via a ClusterIP Service', difficulty: 'Beginner', estimatedTime: '20m' },
-      { id: 'kol-05', title: 'Send a Chat Completion Request via curl to the Ollama API', difficulty: 'Beginner', estimatedTime: '30m' },
-      { id: 'kol-06', title: 'Use the OpenAI-compatible API Endpoint from a Python App', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kol-07', title: 'Pre-pull Models at Startup with an Init Container', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kol-08', title: 'Configure GPU Resource Requests on the Ollama Deployment', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kol-09', title: 'Deploy Ollama on a GPU Node Pool (AKS / EKS)', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kol-10', title: 'Persist Model Files Across Pod Restarts with a PVC', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kol-11', title: 'Expose Ollama Externally via NGINX Ingress with Auth', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kol-12', title: 'Scale Ollama with KEDA Based on Request Queue Depth', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kol-13', title: 'Deploy Open WebUI as a Chat Front-end for Ollama', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kol-14', title: 'Deploy LiteLLM as a Proxy in Front of Multiple Ollama Pods', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kol-15', title: 'Monitor Ollama Request Latency with Prometheus + Grafana', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kol-16', title: 'Run a Fine-tuned Model (Modelfile) in Ollama', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kol-17', title: 'Implement a RAG Pipeline Using Ollama + Chroma on Kubernetes', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: 'kol-18', title: 'Implement Rate Limiting on the Ollama Ingress', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kol-19', title: 'Use a ConfigMap to Hot-swap the Default Ollama Model', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kol-20', title: 'Full Private LLM Platform: Ollama + Open WebUI + LiteLLM + KEDA + GPU', difficulty: 'Advanced', estimatedTime: '7h' },
+      {
+        id: "linux-server-setup",
+        title: "Deploy Ollama as a Kubernetes Deployment with a Persistent Volume Claim",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "pull-llama-model",
+        title: "Pull and Run a Llama 3 Model Inside the Ollama Pod",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "pull-mistral-model",
+        title: "Pull and Run Mistral 7B Inside the Ollama Pod",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "expose-ollama-service",
+        title: "Expose Ollama via a ClusterIP Service",
+        difficulty: "Beginner",
+        estimatedTime: "20 minutes"
+      },
+      {
+        id: "send-chat-request",
+        title: "Send a Chat Completion Request via curl to the Ollama API",
+        difficulty: "Beginner",
+        estimatedTime: "30 minutes"
+      },
+      {
+        id: "use-openai-api",
+        title: "Use the OpenAI-compatible API Endpoint from a Python App",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "pre-pull-models",
+        title: "Pre-pull Models at Startup with an Init Container",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "configure-gpu-resources",
+        title: "Configure GPU Resource Requests on the Ollama Deployment",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "deploy-gpu-node-pool",
+        title: "Deploy Ollama on a GPU Node Pool (AKS / EKS)",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "persist-model-files",
+        title: "Persist Model Files Across Pod Restarts with a Persistent Volume Claim",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "expose-ollama-externally",
+        title: "Expose Ollama Externally via NGINX Ingress with Authentication",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "scale-ollama-with-keda",
+        title: "Scale Ollama with KEDA Based on Request Queue Depth",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "deploy-open-webui",
+        title: "Deploy Open WebUI as a Chat Front-end for Ollama",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "deploy-litellem-proxy",
+        title: "Deploy LiteLLM as a Proxy in Front of Multiple Ollama Pods",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "monitor-ollama-latency",
+        title: "Monitor Ollama Request Latency with Prometheus + Grafana",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "run-fine-tuned-model",
+        title: "Run a Fine-tuned Model (Modelfile) in Ollama",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "implement-rag-pipeline",
+        title: "Implement a RAG Pipeline Using Ollama + Chroma on Kubernetes",
+        difficulty: "Advanced",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "implement-rate-limiting",
+        title: "Implement Rate Limiting on the Ollama Ingress",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "hot-swap-model",
+        title: "Use a ConfigMap to Hot-swap the Default Ollama Model",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "full-private-llm-platform",
+        title: "Full Private LLM Platform: Ollama + Open WebUI + LiteLLM + KEDA + GPU",
+        difficulty: "Advanced",
+        estimatedTime: "7 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-envoy',
-    title: 'Kubernetes + Envoy',
-    icon: 'Network',
+    id: "k8s-envoy",
+    title: "Kubernetes and Envoy",
+    icon: "Network",
     skills: 40,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'Envoy is the high-performance L7 proxy at the heart of Istio, Contour, and Ambassador. You\'ll deploy Envoy standalone as an edge proxy, configure routes, clusters, and listeners via xDS API, apply traffic management features like retries, circuit breaking and rate limiting, integrate gRPC transcoding, and use the Envoy Admin API for live diagnostics — building deep intuition for the proxy layer running every major service mesh.',
-    color: 'bg-purple-700',
+    description: "Learn to deploy Envoy as a high-performance L7 proxy, configure routes, clusters, and listeners via xDS API, and apply traffic management features like retries, circuit breaking, and rate limiting.",
+    color: "bg-purple-700",
     courses: [
-      { id: 'envoy-fundamentals', title: 'Envoy Proxy Fundamentals', duration: '7h', level: 'Advanced', lessons: 26 },
-      { id: 'envoy-xds', title: 'xDS Dynamic Configuration and Traffic Management', duration: '7h', level: 'Advanced', lessons: 26 },
+      {
+        id: "envoy-fundamentals",
+        title: "Envoy Proxy Fundamentals",
+        duration: "7 hours",
+        level: "Advanced",
+        lessons: 26
+      },
+      {
+        id: "envoy-xds",
+        title: "xDS Dynamic Configuration and Traffic Management",
+        duration: "7 hours",
+        level: "Advanced",
+        lessons: 26
+      }
     ],
     projects: [
-      { id: 'kenv-01', title: 'Deploy Envoy as a Sidecar Proxy Alongside a Service', difficulty: 'Intermediate', estimatedTime: '2h' },
-      { id: 'kenv-02', title: 'Configure a Static Listener and Route to a Cluster', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kenv-03', title: 'Configure Weighted Routing Between Two Upstream Clusters', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kenv-04', title: 'Configure a Health Check on an Upstream Cluster', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kenv-05', title: 'Configure Retries and Retry Budget on a Route', difficulty: 'Intermediate', estimatedTime: '1.5h' },
-      { id: 'kenv-06', title: 'Configure a Circuit Breaker (Outlier Detection)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kenv-07', title: 'Configure a Global Rate Limit Filter', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kenv-08', title: 'Configure a Local Rate Limit Filter on a Route', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kenv-09', title: 'Configure Timeouts (connection + stream) on a Route', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kenv-10', title: 'Enable mTLS Between Envoy Sidecars', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kenv-11', title: 'Configure HTTP/2 and gRPC Proxying', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kenv-12', title: 'Configure gRPC-JSON Transcoding', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kenv-13', title: 'Configure Access Logging to stdout (JSON format)', difficulty: 'Beginner', estimatedTime: '45m' },
-      { id: 'kenv-14', title: 'Enable Distributed Tracing with Zipkin/Jaeger via Envoy', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kenv-15', title: 'Expose Envoy Stats to Prometheus via the /stats/prometheus Endpoint', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kenv-16', title: 'Use the Envoy Admin API to Inspect Live Config and Stats', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kenv-17', title: 'Implement Dynamic Configuration via an xDS Control Plane', difficulty: 'Advanced', estimatedTime: '4h' },
-      { id: 'kenv-18', title: 'Deploy Contour as a Kubernetes-native Envoy Ingress', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kenv-19', title: 'Write a Custom Envoy Filter in WebAssembly (Wasm)', difficulty: 'Advanced', estimatedTime: '5h' },
-      { id: 'kenv-20', title: 'Full L7 Traffic Stack: Envoy Edge + Rate Limit + Tracing + Circuit Breaker', difficulty: 'Advanced', estimatedTime: '7h' },
+      {
+        id: "linux-server-setup",
+        title: "Deploy Envoy as a Sidecar Proxy Alongside a Service",
+        difficulty: "Intermediate",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "static-listener-config",
+        title: "Configure a Static Listener and Route to a Cluster",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "weighted-routing-config",
+        title: "Configure Weighted Routing Between Two Upstream Clusters",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "health-check-config",
+        title: "Configure a Health Check on an Upstream Cluster",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "retry-config",
+        title: "Configure Retries and Retry Budget on a Route",
+        difficulty: "Intermediate",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "circuit-breaker-config",
+        title: "Configure a Circuit Breaker (Outlier Detection)",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "global-rate-limit-config",
+        title: "Configure a Global Rate Limit Filter",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "local-rate-limit-config",
+        title: "Configure a Local Rate Limit Filter on a Route",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "timeout-config",
+        title: "Configure Timeouts (connection + stream) on a Route",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "mtls-config",
+        title: "Enable mTLS Between Envoy Sidecars",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "http2-grpc-proxying",
+        title: "Configure HTTP/2 and gRPC Proxying",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "grpc-json-transcoding",
+        title: "Configure gRPC-JSON Transcoding",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "access-logging",
+        title: "Configure Access Logging to stdout (JSON format)",
+        difficulty: "Beginner",
+        estimatedTime: "45 minutes"
+      },
+      {
+        id: "distributed-tracing",
+        title: "Enable Distributed Tracing with Zipkin/Jaeger via Envoy",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "prometheus-stats",
+        title: "Expose Envoy Stats to Prometheus via the /stats/prometheus Endpoint",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "envoy-admin-api",
+        title: "Use the Envoy Admin API to Inspect Live Config and Stats",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "dynamic-configuration",
+        title: "Implement Dynamic Configuration via an xDS Control Plane",
+        difficulty: "Advanced",
+        estimatedTime: "4 hours"
+      },
+      {
+        id: "contour-deployment",
+        title: "Deploy Contour as a Kubernetes-native Envoy Ingress",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "custom-filter",
+        title: "Write a Custom Envoy Filter in WebAssembly (Wasm)",
+        difficulty: "Advanced",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "full-l7-traffic-stack",
+        title: "Full L7 Traffic Stack: Envoy Edge + Rate Limit + Tracing + Circuit Breaker",
+        difficulty: "Advanced",
+        estimatedTime: "7 hours"
+      }
     ]
   },
 
   {
-    id: 'k8s-inference-gateway',
-    title: 'Kubernetes + Inference Gateway',
-    icon: 'Zap',
+    id: "k8s-inference-gateway",
+    title: "Kubernetes Inference Gateway",
+    icon: "Zap",
     skills: 35,
     coursesCount: 2,
     projectsCount: 20,
-    description: 'The Kubernetes Inference Gateway (KIG) is a new CNCF project that extends the Gateway API to route, load-balance and manage LLM inference traffic across heterogeneous model backends. You\'ll deploy KIG, configure InferenceModel and InferencePool resources, implement prompt-aware routing, apply per-model rate limiting, observe token throughput and latency, and build a multi-model LLM serving platform that\'s fully native to Kubernetes.',
-    color: 'bg-pink-600',
+    description: "Learn to deploy, configure, and manage the Kubernetes Inference Gateway (KIG) for routing, load-balancing, and managing large language model (LLM) inference traffic.",
+    color: "bg-pink-600",
     courses: [
-      { id: 'kig-fundamentals', title: 'Kubernetes Inference Gateway Fundamentals', duration: '6h', level: 'Advanced', lessons: 22 },
-      { id: 'kig-advanced', title: 'Multi-model Routing, Rate Limiting and Observability', duration: '6h', level: 'Advanced', lessons: 22 },
+      {
+        id: "kig-fundamentals",
+        title: "Kubernetes Inference Gateway Fundamentals",
+        duration: "6 hours",
+        level: "Advanced",
+        lessons: 22
+      },
+      {
+        id: "kig-advanced",
+        title: "Multi-model Routing, Rate Limiting, and Observability",
+        duration: "6 hours",
+        level: "Advanced",
+        lessons: 22
+      }
     ],
     projects: [
-      { id: 'kig-01', title: 'Install the Kubernetes Inference Gateway CRDs and Controller', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kig-02', title: 'Deploy a vLLM Backend as a Kubernetes Deployment', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kig-03', title: 'Register a Model Backend with an InferenceModel Resource', difficulty: 'Advanced', estimatedTime: '1.5h' },
-      { id: 'kig-04', title: 'Create an InferencePool to Group Multiple Model Replicas', difficulty: 'Advanced', estimatedTime: '1.5h' },
-      { id: 'kig-05', title: 'Route Requests to a Specific Model via a Gateway HTTPRoute', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kig-06', title: 'Send an OpenAI-compatible Chat Completion Request via KIG', difficulty: 'Intermediate', estimatedTime: '1h' },
-      { id: 'kig-07', title: 'Configure Load Balancing Across Two vLLM Replicas', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kig-08', title: 'Implement Model-level Rate Limiting (tokens per minute)', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kig-09', title: 'Implement per-user Token Budget Enforcement', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kig-10', title: 'Route to a Different Model Based on Request Header', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kig-11', title: 'A/B Route Traffic Between Two LLM Models', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kig-12', title: 'Configure Prefix Caching Awareness for KV Cache Efficiency', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kig-13', title: 'Scale a vLLM Backend with KEDA on GPU Utilisation', difficulty: 'Advanced', estimatedTime: '3h' },
-      { id: 'kig-14', title: 'Observe Token Throughput and TTFT with Prometheus Metrics', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kig-15', title: 'Build a Grafana Dashboard for LLM Serving RED Metrics', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kig-16', title: 'Implement Circuit Breaking When a Model Backend is Overloaded', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kig-17', title: 'Configure TLS Termination at the Inference Gateway', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kig-18', title: 'Deploy Ollama as a Backend Behind KIG', difficulty: 'Advanced', estimatedTime: '2h' },
-      { id: 'kig-19', title: 'Implement Semantic Routing (route by topic/intent) via an Ext Proc Filter', difficulty: 'Advanced', estimatedTime: '5h' },
-      { id: 'kig-20', title: 'Full LLM Routing Platform: KIG + vLLM + Ollama + Rate Limit + Observability', difficulty: 'Advanced', estimatedTime: '8h' },
+      {
+        id: "kig-linux-server-setup",
+        title: "Install Kubernetes Inference Gateway CRDs and Controller",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kig-vllm-backend-deployment",
+        title: "Deploy a vLLM Backend as a Kubernetes Deployment",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kig-model-registration",
+        title: "Register a Model Backend with an InferenceModel Resource",
+        difficulty: "Advanced",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "kig-inference-pool-creation",
+        title: "Create an InferencePool to Group Multiple Model Replicas",
+        difficulty: "Advanced",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "kig-routing-requests",
+        title: "Route Requests to a Specific Model via a Gateway HTTPRoute",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kig-openai-chat-completion",
+        title: "Send an OpenAI-compatible Chat Completion Request via KIG",
+        difficulty: "Intermediate",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "kig-load-balancing",
+        title: "Configure Load Balancing Across Two vLLM Replicas",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kig-rate-limiting",
+        title: "Implement Model-level Rate Limiting (tokens per minute)",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kig-token-budget-enforcement",
+        title: "Implement per-user Token Budget Enforcement",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "kig-header-based-routing",
+        title: "Route to a Different Model Based on Request Header",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kig-ab-routing",
+        title: "A/B Route Traffic Between Two LLM Models",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kig-prefix-caching",
+        title: "Configure Prefix Caching Awareness for KV Cache Efficiency",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "kig-keda-scaling",
+        title: "Scale a vLLM Backend with KEDA on GPU Utilisation",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      },
+      {
+        id: "kig-prometheus-metrics",
+        title: "Observe Token Throughput and TTFT with Prometheus Metrics",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kig-grafana-dashboard",
+        title: "Build a Grafana Dashboard for LLM Serving RED Metrics",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kig-circuit-breaking",
+        title: "Implement Circuit Breaking When a Model Backend is Overloaded",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kig-tls-termination",
+        title: "Configure TLS Termination at the Inference Gateway",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kig-ollama-deployment",
+        title: "Deploy Ollama as a Backend Behind KIG",
+        difficulty: "Advanced",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "kig-semantic-routing",
+        title: "Implement Semantic Routing (route by topic/intent) via an Ext Proc Filter",
+        difficulty: "Advanced",
+        estimatedTime: "5 hours"
+      },
+      {
+        id: "kig-full-routing-platform",
+        title: "Full LLM Routing Platform: KIG + vLLM + Ollama + Rate Limit + Observability",
+        difficulty: "Advanced",
+        estimatedTime: "8 hours"
+      }
     ]
   },
 ];

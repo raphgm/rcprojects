@@ -293,14 +293,14 @@ export function SreCommandCenter({ onStartLab, completedLabs, xp }: SreCommandCe
   ];
 
   const cyberQuests = [
-    { id: 'cyber-nmap-recon', title: 'Recon Operative', labTitle: 'Network Vulnerability Assessment with Nmap', signal: 'Security team needs a full port scan before the pen test window closes.', reward: '+ threat visibility', accent: 'rose' },
-    { id: 'cyber-snort-ids', title: 'Intrusion Watchdog', labTitle: 'Intrusion Detection with Snort IDS', signal: 'Anomalous packets are flowing through the perimeter with no detection coverage.', reward: '+ IDS coverage', accent: 'amber' },
-    { id: 'cyber-waf-config', title: 'WAF Firewall Setup', labTitle: 'Web Application Firewall Configuration', signal: 'The web tier has no WAF rules. SQL injection probes are already in the logs.', reward: '+ application defence', accent: 'purple' },
-    { id: 'cyber-siem-splunk', title: 'SIEM Command Post', labTitle: 'SIEM Setup with Splunk', signal: 'Logs are scattered across 12 services. Security team cannot correlate events.', reward: '+ log correlation', accent: 'cyan' },
-    { id: 'cyber-soc-playbook', title: 'SOC Incident Response', labTitle: 'SOC Analyst Playbook', signal: 'Incident response is ad hoc. A formal playbook is required before audit week.', reward: '+ response speed', accent: 'rose' },
-    { id: 'cyber-vuln-scan', title: 'Vulnerability Sweep', labTitle: 'OpenVAS Vulnerability Scanner', signal: 'Compliance team needs a full CVE scan report before the quarterly review.', reward: '+ compliance score', accent: 'emerald' },
-    { id: 'cyber-ssh-hardening', title: 'SSH Fortress', labTitle: 'SSH Hardening and Key Management', signal: 'Password auth is still enabled on 8 production servers. Close the gap now.', reward: '+ access control', accent: 'amber' },
-    { id: 'cyber-container-sec', title: 'Container Lockdown', labTitle: 'Container Security with Falco', signal: 'Runtime threats in the container layer are invisible without a syscall monitor.', reward: '+ runtime defence', accent: 'purple' }
+    { id: '125', title: 'Network Recon', labTitle: 'Network Vulnerability Assessment with Nmap', signal: 'Rogue devices detected on the management subnet. Run a full discovery scan.', reward: '+ threat visibility', accent: 'cyan' },
+    { id: '117', title: 'Intrusion Detection', labTitle: 'Intrusion Detection with Snort IDS', signal: 'Suspicious outbound traffic spikes at 3 AM. Deploy an IDS to monitor the wire.', reward: '+ network defense', accent: 'amber' },
+    { id: '123', title: 'WAF Deployment', labTitle: 'Web Application Firewall Configuration', signal: 'SQL injection attempts are hitting the login page. Block them at the edge.', reward: '+ app security', accent: 'emerald' },
+    { id: '121', title: 'SIEM Integration', labTitle: 'SIEM Setup with ELK Stack', signal: 'Logs are scattered across 50 nodes. Centralize them before the audit.', reward: '+ log correlation', accent: 'purple' },
+    { id: '121', title: 'SOC Incident Response', labTitle: 'SOC Analyst Playbook', signal: 'Incident response is ad hoc. A formal playbook is required before audit week.', reward: '+ response speed', accent: 'rose' },
+    { id: '127', title: 'Vulnerability Sweep', labTitle: 'Vulnerability Management Scanner', signal: 'Compliance team needs a full CVE scan report before the quarterly review.', reward: '+ compliance score', accent: 'emerald' },
+    { id: 'ssh-hardening', title: 'SSH Fortress', labTitle: 'SSH Hardening and Key Management', signal: 'Password auth is still enabled on 8 production servers. Close the gap now.', reward: '+ access control', accent: 'amber' },
+    { id: '129', title: 'Container Lockdown', labTitle: 'Container Security in CI/CD', signal: 'Runtime threats in the container layer are invisible without a syscall monitor.', reward: '+ runtime defence', accent: 'purple' }
   ];
 
   const finopsQuests = [

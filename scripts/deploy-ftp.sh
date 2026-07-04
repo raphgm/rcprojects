@@ -41,6 +41,7 @@ set ftp:ssl-allow no
 set ssl:verify-certificate no
 set net:max-retries 3
 set net:timeout 30
+set xfer:use-temp-file no
 mirror --reverse --delete --verbose --parallel=4 \
   --exclude-glob .DS_Store \
   --exclude-glob .git/ \
