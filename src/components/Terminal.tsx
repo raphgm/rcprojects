@@ -1683,7 +1683,7 @@ Change: 2026-07-04 08:00:00.000000000 +0000
           break;
         }
         case 'wc': {
-          const path = args[1];
+          const path = args.slice(1).find(arg => !arg.startsWith('-'));
           const isLines = args.includes('-l') || args.some(arg => arg.startsWith('-') && arg.includes('l'));
           const isWords = args.includes('-w') || args.some(arg => arg.startsWith('-') && arg.includes('w'));
           const isBytes = args.includes('-c') || args.some(arg => arg.startsWith('-') && arg.includes('c'));

@@ -1284,8 +1284,10 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                   </div>
                   {lab.xpReward && (
                     <div className="flex flex-col items-center px-4 py-2.5 bg-white/15 text-white backdrop-blur-sm border border-white/20 rounded-xl shrink-0">
-                      <span className="text-sm font-black leading-none">{lab.xpReward} XP</span>
-                      <span className="text-[8px] font-black uppercase tracking-widest mt-0.5 text-white/70">Reward</span>
+                      <span className="text-sm font-black leading-none">
+                        {Math.round((currentStepIndex / lab.steps.length) * lab.xpReward)} / {lab.xpReward} XP
+                      </span>
+                      <span className="text-[8px] font-black uppercase tracking-widest mt-0.5 text-white/70">Earned</span>
                     </div>
                   )}
                 </div>
