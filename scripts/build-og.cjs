@@ -3,9 +3,6 @@ const path = require('path');
 
 const projectsFilePath = path.join(__dirname, '../src/data/projects.ts');
 const distDir = path.join(__dirname, '../dist');
-const indexHtmlPath = path.join(distDir, 'index.html');
-const indexPhpPath = path.join(distDir, 'index.php');
-const htaccessPath = path.join(distDir, '.htaccess');
 const metaJsonPath = path.join(distDir, 'projects_meta.json');
 
 function main() {
@@ -33,7 +30,6 @@ function main() {
   }
 
   // Add explicit backup/fallback projects if regex skips any complex objects
-  // Ensure all our 4 key labs are present in the manifest
   const fallbackProjects = {
     'linux-navigation-drill': {
       title: 'Filesystem Detective: Navigation Drill',
@@ -60,86 +56,7 @@ function main() {
   const finalMeta = { ...fallbackProjects, ...projectsMeta };
   fs.writeFileSync(metaJsonPath, JSON.stringify(finalMeta, null, 2));
   console.log(`✅ Saved ${Object.keys(finalMeta).length} project metadata entries to projects_meta.json`);
-
-  // 3. Read index.html
-  if (!fs.existsSync(indexHtmlPath)) {
-    console.error('❌ index.html not found in dist/. Cannot inject.');
-    process.exit(1);
-  }
-  let html = fs.readFileSync(indexHtmlPath, 'utf8');
-
-  // 4. Inject PHP metadata header block at the absolute top of the index file
-  const phpHeader = `<?php
-$request_uri = $_SERVER['REQUEST_URI'];
-$lab_id = null;
-
-if (preg_match('/\\/lab\\/([a-zA-Z0-9_-]+)/', $request_uri, $matches)) {
-    $lab_id = $matches[1];
-} elseif (preg_match('/\\/project\\/([a-zA-Z0-9_-]+)/', $request_uri, $matches)) {
-    $lab_id = $matches[1];
-}
-
-$title = "Realcloud Projects";
-$description = "The world's most advanced hands-on learning platform for cloud engineers. Master real infrastructure.";
-$image = "https://images.unsplash.com/photo-1629654297299-c8506221ca97?q=80&w=800&auto=format&fit=crop";
-
-if ($lab_id) {
-    $meta_json = @file_get_contents(__DIR__ . '/projects_meta.json');
-    if ($meta_json) {
-        $projects = json_decode($meta_json, true);
-        if (isset($projects[$lab_id])) {
-            $p = $projects[$lab_id];
-            $title = $p['title'] . " | Realcloud Projects";
-            $description = $p['description'];
-            if (!empty($p['image'])) {
-                $image = $p['image'];
-            }
-        }
-    }
-}
-?>
-`;
-
-  // 5. Insert PHP dynamic values into HTML tags
-  const replacementMetaTags = `
-    <title><?php echo htmlspecialchars($title); ?></title>
-    <meta property="og:title" content="<?php echo htmlspecialchars($title); ?>" />
-    <meta property="og:description" content="<?php echo htmlspecialchars($description); ?>" />
-    <meta property="og:image" content="<?php echo htmlspecialchars($image); ?>" />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="<?php echo htmlspecialchars($title); ?>" />
-    <meta name="twitter:description" content="<?php echo htmlspecialchars($description); ?>" />
-    <meta name="twitter:image" content="<?php echo htmlspecialchars($image); ?>" />
-  `;
-
-  // Replace existing title tag
-  html = html.replace(/<title>[\s\S]*?<\/title>/, replacementMetaTags);
-
-  // Combine phpHeader and modified html
-  const phpOutput = phpHeader + html;
-
-  fs.writeFileSync(indexPhpPath, phpOutput);
-  console.log('✅ Created index.php with dynamic Open Graph injection.');
-
-  // Clean up static index.html so Apache uses index.php for the root directory index
-  if (fs.existsSync(indexHtmlPath)) {
-    fs.unlinkSync(indexHtmlPath);
-    console.log('✅ Removed static index.html from dist folder.');
-  }
-
-  // 6. Update .htaccess file inside dist/ to fallback to index.php
-  if (fs.existsSync(htaccessPath)) {
-    let htaccess = fs.readFileSync(htaccessPath, 'utf8');
-    htaccess = htaccess.replace(/index\.html/g, 'index.php');
-    htaccess = htaccess.replace(/FilesMatch "index\\.html"/g, 'FilesMatch "index\\.(html|php)"');
-    fs.writeFileSync(htaccessPath, htaccess);
-    console.log('✅ Updated .htaccess to direct routing fallback to index.php');
-  } else {
-    console.warn('⚠️ dist/.htaccess not found. Check public/.htaccess.');
-  }
-
-  console.log('🎉 Open Graph build injection completed successfully!');
+  console.log('🎉 Open Graph build completed successfully!');
 }
 
 main();
