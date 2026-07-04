@@ -5,7 +5,7 @@ import {
   Terminal as TerminalIcon, Play,
   BookOpen, Target, Lightbulb,
   MessageSquare, ThumbsUp, Send,
-  ChevronDown, Monitor, Shield, Copy
+  ChevronDown, Monitor, Shield, Copy, Cpu
 } from 'lucide-react';
 import { LabContent, LabStep } from '../types/content';
 import { Terminal } from './Terminal';
@@ -1579,6 +1579,45 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                       </h4>
                       <p className="text-zinc-600 text-sm leading-relaxed pl-3">
                         {currentStep.whyNeeded}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Local Setup Practice */}
+                  {currentStep.localSetup && (
+                    <div className="bg-gradient-to-br from-zinc-50 to-white border border-zinc-200/80 rounded-2xl p-5 shadow-sm shadow-zinc-100/50 relative overflow-hidden">
+                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-400 to-indigo-500 rounded-r-full" />
+                      
+                      <div className="flex items-center justify-between pl-3 mb-3">
+                        <h4 className="text-[10px] font-black text-zinc-400 uppercase tracking-[0.2em] flex items-center gap-2">
+                          <Cpu className="w-3.5 h-3.5 text-blue-500" />
+                          Local Practice Setup
+                        </h4>
+                        <span className="text-[8px] bg-blue-100/80 text-blue-700 font-black px-2 py-0.5 rounded-full uppercase tracking-wider">
+                          Optional
+                        </span>
+                      </div>
+                      
+                      <p className="text-zinc-600 text-[11px] leading-relaxed pl-3 mb-3 font-medium">
+                        {currentStep.localSetup.description}
+                      </p>
+                      
+                      <div className="space-y-2 pl-3 mb-3">
+                        {currentStep.localSetup.commands.map((c: any, index: number) => (
+                          <div key={index} className="bg-zinc-900 rounded-xl p-3 border border-zinc-800">
+                            <span className="block text-[8px] font-black text-zinc-400 uppercase tracking-widest mb-1">
+                              {c.os}
+                            </span>
+                            <code className="block text-[10px] font-mono text-cyan-400 break-all select-all">
+                              {c.cmd}
+                            </code>
+                          </div>
+                        ))}
+                      </div>
+                      
+                      <p className="text-zinc-500 text-[10px] leading-relaxed pl-3 border-t border-zinc-100 pt-2.5">
+                        <span className="font-bold text-zinc-700">What this does: </span>
+                        {currentStep.localSetup.explanation}
                       </p>
                     </div>
                   )}

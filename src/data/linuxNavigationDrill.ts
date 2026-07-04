@@ -106,7 +106,16 @@ export const linuxNavigationDrill: LabContent = {
       ],
       expectedOutput: "4.2M\t/var/log/syslog\n1.1M\t/var/log/apache2/access.log\n220K\t/var/log/apache2/error.log\n120K\t/var/log/nginx/access.log\n45K\t/var/log/nginx/error.log",
       hint: "Type the full find command with du, sort, and head options to locate the top 5 largest log files.",
-      command: "sudo find /var/log -type f -exec du -h {} + 2>/dev/null | sort -rh | head -5"
+      command: "sudo find /var/log -type f -exec du -h {} + 2>/dev/null | sort -rh | head -5",
+      localSetup: {
+        description: "To run this on your own machine, create a mock syslog file inside /var/log:",
+        commands: [
+          { os: "Linux / macOS", cmd: "sudo mkdir -p /var/log && sudo touch /var/log/syslog && sudo chmod 644 /var/log/syslog" },
+          { os: "Windows (WSL)", cmd: "wsl --install  # Run inside Linux: sudo mkdir -p /var/log && sudo touch /var/log/syslog && sudo chmod 644 /var/log/syslog" },
+          { os: "Windows (Git Bash)", cmd: "mkdir -p /var/log && touch /var/log/syslog" }
+        ],
+        explanation: "This command runs find inside /var/log, executes du -h to fetch human-readable file sizes, redirects errors (like permission warnings) to /dev/null, sorts the sizes numerically in reverse order, and shows the first 5 lines."
+      }
     },
     {
       id: 'nav-drill-7',
@@ -119,7 +128,15 @@ export const linuxNavigationDrill: LabContent = {
       ],
       expectedOutput: "Jul  4 08:22:15 ubuntu-prod-server systemd[1]: webapp.service: Succeeded.\nJul  4 08:23:00 ubuntu-prod-server kernel: [ 1234.999999] firewall: Blocked incoming TCP connection from 203.0.113.42:80\nWaiting for connections...\n(Live updating...)",
       hint: "Type tail with -n 50 and -f flags followed by /var/log/syslog to follow the log live.",
-      command: "tail -n 50 -f /var/log/syslog"
+      command: "tail -n 50 -f /var/log/syslog",
+      localSetup: {
+        description: "To follow this log live on your local machine, write some mock events to the syslog file:",
+        commands: [
+          { os: "Linux / macOS / WSL", cmd: "sudo tee -a /var/log/syslog <<EOF\nJul  4 08:15:30 my-server [ERROR] DB connection timeout\nJul  4 08:22:15 my-server webapp succeeded\nEOF" },
+          { os: "Windows (Git Bash)", cmd: "echo -e 'Jul 4 08:15:30 my-server [ERROR] DB connection timeout\\nJul 4 08:22:15 my-server webapp succeeded' >> /var/log/syslog" }
+        ],
+        explanation: "The tail command opens /var/log/syslog, prints the last 50 lines, and keeps watching. Any new events you write to the log will immediately stream live in your terminal."
+      }
     },
     {
       id: 'nav-drill-8',
