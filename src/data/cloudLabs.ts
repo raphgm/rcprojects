@@ -30,7 +30,7 @@ import { opaLabs } from './opaLabs';
 import { prometheusLabs } from './prometheusLabs';
 import { terraformLabs } from './terraformLabs';
 import { vaultLabs } from './vaultLabs';
-
+import { devopsCourseLabs } from './devopsCourseLabs';
 
 const linuxLabs: LabContent[] = [
   {
@@ -386,14 +386,14 @@ const linuxLabs: LabContent[] = [
       {
         id: 'step-6',
         title: 'Global Environment Variables',
-        instruction: 'Insert a top-level env block into the existing workflow to inject environment variables without touching any other lines.',
+        instruction: 'Insert a top-level env block into the existing workflow to inject environment variables.',
         summary: 'Parameterise the workflow with env vars.',
         whyNeeded: 'Hardcoding values like API keys, registry URLs, or environment names directly in the YAML is a security risk and makes the pipeline inflexible. env: variables are visible in logs; secrets: variables are masked and never exposed.',
         pillarConnection: 'Security — separating configuration from code is a core Twelve-Factor App principle. Secrets stored in GitHub Settings are encrypted at rest and masked in all log output.',
         commands: [
           {
-            text: "python3 -c \"\nt = open('.github/workflows/main.yml').read()\nt = t.replace('\\njobs:', '\\nenv:\\n  DEPLOY_ENV: production\\n  NODE_ENV: production\\n\\njobs:')\nopen('.github/workflows/main.yml', 'w').write(t)\n\"",
-            explanation: 'Inserts the env: block immediately before jobs: using a targeted string replacement — only two lines are added, nothing else in the file changes. NODE_ENV: production tells bundlers like Vite and Webpack to enable production optimisations. Sensitive values should be stored in GitHub Settings → Secrets and referenced as ${{ secrets.MY_SECRET }}.'
+            text: "cat <<'EOF' > .github/workflows/main.yml\nname: React CI/CD\non:\n  push:\n    branches: [main]\nenv:\n  DEPLOY_ENV: production\n  NODE_ENV: production\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n      - name: Set up Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: \"20\"\n      - name: Install dependencies\n        run: npm ci\n      - name: Run tests\n        run: npm test --if-present\n      - name: Build application\n        run: npm run build\n      - name: Upload production-ready build artifacts\n        uses: actions/upload-artifact@v4\n        with:\n          name: production-files\n          path: dist/\n          retention-days: 7\nEOF",
+            explanation: 'Rewrites the file to include the env: block immediately before jobs:. NODE_ENV: production tells bundlers like Vite and Webpack to enable production optimisations. Sensitive values should be stored in GitHub Settings → Secrets and referenced as ${{ secrets.MY_SECRET }}.'
           }
         ],
         checkCommand: 'grep "DEPLOY_ENV" .github/workflows/main.yml',
@@ -408,12 +408,8 @@ const linuxLabs: LabContent[] = [
         pillarConnection: 'Performance Efficiency — CI feedback loops under 2 minutes keep developers in flow. Caching is the single highest-impact optimisation you can make to a Node.js pipeline.',
         commands: [
           {
-            text: "python3 -c \"\nt = open('.github/workflows/main.yml').read()\nt = t.replace(\n    '    branches: [main]\\n',\n    '    branches: [main]\\n  pull_request:\\n    branches: [main]\\n  workflow_dispatch:\\n',\n    1\n)\nopen('.github/workflows/main.yml', 'w').write(t)\n\"",
-            explanation: 'Adds the pull_request and workflow_dispatch triggers by replacing only the first occurrence of the push branches line. The rest of the file is untouched.'
-          },
-          {
-            text: "python3 -c \"\ncache = '''      - name: Cache npm dependencies\n        uses: actions/cache@v4\n        with:\n          path: ~/.npm\n          key: npm-\\${{ runner.os }}-\\${{ hashFiles(\\\"**/package-lock.json\\\") }}\n          restore-keys: |\n            npm-\\${{ runner.os }}-\n'''\nt = open('.github/workflows/main.yml').read()\nt = t.replace('      - name: Install dependencies\\n', cache + '      - name: Install dependencies\\n')\nopen('.github/workflows/main.yml', 'w').write(t)\n\"",
-            explanation: 'Inserts the cache step immediately before the Install dependencies step. The cache key is hashed from package-lock.json — if dependencies change the hash changes and a fresh install runs. restore-keys provides a fallback to the most recent partial cache.'
+            text: "cat <<'EOF' > .github/workflows/main.yml\nname: React CI/CD\non:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n  workflow_dispatch:\nenv:\n  DEPLOY_ENV: production\n  NODE_ENV: production\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n      - name: Set up Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: \"20\"\n      - name: Cache npm dependencies\n        uses: actions/cache@v4\n        with:\n          path: ~/.npm\n          key: npm-${{ runner.os }}-${{ hashFiles(\"**/package-lock.json\") }}\n          restore-keys: |\n            npm-${{ runner.os }}-\n      - name: Install dependencies\n        run: npm ci\n      - name: Run tests\n        run: npm test --if-present\n      - name: Build application\n        run: npm run build\n      - name: Upload production-ready build artifacts\n        uses: actions/upload-artifact@v4\n        with:\n          name: production-files\n          path: dist/\n          retention-days: 7\nEOF",
+            explanation: 'Rewrites the file to include pull_request and workflow_dispatch triggers, and inserts the cache step before dependencies. The cache key is hashed from package-lock.json — if dependencies change, a fresh install runs. restore-keys provides a fallback.'
           }
         ],
         checkCommand: 'grep "actions/cache" .github/workflows/main.yml',
@@ -442,14 +438,14 @@ const linuxLabs: LabContent[] = [
       {
         id: 'step-9',
         title: 'Automated Alerting',
-        instruction: 'Insert a Slack failure notification step into the build job without touching any other part of the file.',
+        instruction: 'Insert a Slack failure notification step into the build job.',
         summary: 'Alert the team on pipeline failure.',
         whyNeeded: 'A broken main branch costs the team every minute it goes unnoticed. A Slack notification via curl and a webhook fires in seconds and requires no third-party Actions — just a secret stored in your repo settings.',
         pillarConnection: 'Operational Excellence — proactive alerting reduces Mean Time To Repair (MTTR) by surfacing failures immediately rather than waiting for a developer to check the Actions tab.',
         commands: [
           {
-            text: "python3 -c \"\nnotify = '''      - name: Notify Slack on failure\n        if: failure()\n        run: |\n          curl -s -X POST \\\"\\${{ secrets.SLACK_WEBHOOK_URL }}\\\" \\\\\\\\\n            -H \\\"Content-type: application/json\\\" \\\\\\\\\n            -d \\'{\\'\\\"text\\'\\\":\\'\\\"Pipeline failed on \\`\\${{ github.ref_name }}\\` \\\\u2014 <\\${{ github.server_url }}/\\${{ github.repository }}/actions/runs/\\${{ github.run_id }}|View run>\\\"}\\'\\n'''\nt = open('.github/workflows/main.yml').read()\nt = t.replace('\\n  containerize:', '\\n' + notify + '\\n  containerize:')\nopen('.github/workflows/main.yml', 'w').write(t)\n\"",
-            explanation: 'Inserts the Slack step inside the build job immediately before the containerize job declaration — only this one step is added. if: failure() means the step is skipped on success and only fires when a previous step fails. Store the webhook URL under GitHub repo → Settings → Secrets → Actions → SLACK_WEBHOOK_URL.'
+            text: "cat <<'EOF' > .github/workflows/main.yml\nname: React CI/CD\non:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n  workflow_dispatch:\nenv:\n  DEPLOY_ENV: production\n  NODE_ENV: production\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n      - name: Set up Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: \"20\"\n      - name: Cache npm dependencies\n        uses: actions/cache@v4\n        with:\n          path: ~/.npm\n          key: npm-${{ runner.os }}-${{ hashFiles(\"**/package-lock.json\") }}\n          restore-keys: |\n            npm-${{ runner.os }}-\n      - name: Install dependencies\n        run: npm ci\n      - name: Run tests\n        run: npm test --if-present\n      - name: Build application\n        run: npm run build\n      - name: Upload production-ready build artifacts\n        uses: actions/upload-artifact@v4\n        with:\n          name: production-files\n          path: dist/\n          retention-days: 7\n      - name: Notify Slack on failure\n        if: failure()\n        run: |\n          curl -s -X POST \"${{ secrets.SLACK_WEBHOOK_URL }}\" \\\n            -H \"Content-type: application/json\" \\\n            -d '{\"text\":\"Pipeline failed on `${{ github.ref_name }}` — <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View run>\"}'\n\n  containerize:\n    runs-on: ubuntu-latest\n    needs: build\n    if: github.ref == 'refs/heads/main'\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n      - name: Build Docker image\n        run: docker build -t cloud-app:${{ github.sha }} .\n      - name: Tag image as latest\n        run: docker tag cloud-app:${{ github.sha }} cloud-app:latest\nEOF",
+            explanation: 'Rewrites the file to include the Slack step inside the build job immediately before the containerize job declaration. if: failure() means the step is skipped on success and only fires when a previous step fails.'
           }
         ],
         checkCommand: 'grep "if: failure()" .github/workflows/main.yml',
@@ -10561,4 +10557,4 @@ const cybersecLabs: LabContent[] = [
   }
 ];
 
-export const cloudLabs: LabContent[] = [...linuxLabs, ...excelLabs, ...sapLabs, ...powerBiLabs, ...espLabs, ...cybersecLabs, ...aiLabs, ...argocdLabs, ...blockchainLabs, ...ciliumLabs, ...ckaLabs, ...ckadLabs, ...crossplaneLabs, ...dockerLabs, ...envoyLabs, ...finopsLabs, ...fluentdLabs, ...grafanaLabs, ...helmLabs, ...inferenceGatewayLabs, ...istioLabs, ...kedaLabs, ...kserveLabs, ...kubecostLabs, ...kubeflowLabs, ...mlflowLabs, ...nginxIngressLabs, ...ollamaLabs, ...opaLabs, ...prometheusLabs, ...terraformLabs, ...vaultLabs];
+export const cloudLabs: LabContent[] = [...linuxLabs, ...excelLabs, ...sapLabs, ...powerBiLabs, ...espLabs, ...cybersecLabs, ...aiLabs, ...argocdLabs, ...blockchainLabs, ...ciliumLabs, ...ckaLabs, ...ckadLabs, ...crossplaneLabs, ...dockerLabs, ...envoyLabs, ...finopsLabs, ...fluentdLabs, ...grafanaLabs, ...helmLabs, ...inferenceGatewayLabs, ...istioLabs, ...kedaLabs, ...kserveLabs, ...kubecostLabs, ...kubeflowLabs, ...mlflowLabs, ...nginxIngressLabs, ...ollamaLabs, ...opaLabs, ...prometheusLabs, ...terraformLabs, ...vaultLabs, ...devopsCourseLabs];
