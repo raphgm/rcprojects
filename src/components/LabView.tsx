@@ -462,6 +462,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
   const [checkProgressTrigger, setCheckProgressTrigger] = useState<number>(0);
   const [isCheckingProgress, setIsCheckingProgress] = useState(false);
   const [isQuickRefOpen, setIsQuickRefOpen] = useState(false);
+  const [warningMessage, setWarningMessage] = useState<string | null>(null);
   const [isQuestBriefOpen, setIsQuestBriefOpen] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [activeParticles, setActiveParticles] = useState<{ id: number; x: number; y: number; color: string; scale: number; rotation: number }[]>([]);
@@ -996,6 +997,19 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
   };
 
   const handleCheckProgress = () => {
+    if (completedSteps.includes(currentStep.id)) {
+      return;
+    }
+    const isSandbox = lab.projectId.startsWith('excel-') || 
+                      lab.projectId.startsWith('sap-') || 
+                      lab.projectId.startsWith('pbi-') || 
+                      lab.projectId.startsWith('esp-') || 
+                      lab.projectId === '83';
+    if (isSandbox) {
+      setWarningMessage('You have uncompleted tasks! Please attempt and complete the sandbox tasks before checking progress.');
+      setTimeout(() => setWarningMessage(null), 5000);
+      return;
+    }
     setCheckProgressTrigger(prev => prev + 1);
   };
 
@@ -1037,6 +1051,31 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-[60] bg-zinc-50 flex flex-col h-screen w-screen overflow-hidden font-sans"
     >
+      <AnimatePresence>
+        {warningMessage && (
+          <motion.div
+            initial={{ opacity: 0, y: -50, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.95 }}
+            className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] max-w-md w-full bg-amber-500/10 backdrop-blur-md border border-amber-500/20 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3"
+          >
+            <div className="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center text-white shrink-0 shadow-lg shadow-amber-500/20 animate-bounce">
+              <Shield className="w-4 h-4" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-black text-amber-800 uppercase tracking-wider">Uncompleted Task</p>
+              <p className="text-zinc-650 text-[11px] font-medium leading-normal mt-0.5">{warningMessage}</p>
+            </div>
+            <button 
+              onClick={() => setWarningMessage(null)}
+              className="text-zinc-400 hover:text-zinc-600 cursor-pointer p-1"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* 1. Step Indicator Bar */}
       <div className="bg-white border-b border-zinc-200/60 py-4 px-8 flex justify-between items-center shrink-0 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
         <div className="w-8 h-8 shrink-0 invisible" />
@@ -1840,6 +1879,10 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                   setProgressPercentage(progress);
                 }}
                 onCommandFix={handleCommandFix}
+                onWarning={(msg) => {
+                  setWarningMessage(msg);
+                  setTimeout(() => setWarningMessage(null), 5000);
+                }}
                 currentStep={currentStep}
                 allSteps={lab.steps}
                 currentStepIndex={currentStepIndex}

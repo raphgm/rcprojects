@@ -662,6 +662,7 @@ interface TerminalProps {
   checkProgressTrigger?: number | null;
   onCheckingProgressChange?: (isChecking: boolean, progress: number) => void;
   onCommandFix?: (stepId: string, cmdIndex: number, correctedCmd: string) => void;
+  onWarning?: (msg: string) => void;
 }
 
 const tokenizeCommand = (cmd: string): string[] => {
@@ -691,6 +692,8 @@ const tokenizeCommand = (cmd: string): string[] => {
   return tokens;
 };
 
+const SESSION_API = import.meta.env.VITE_SESSION_API_URL ?? 'ws://localhost:3001';
+
 export const Terminal: React.FC<TerminalProps> = ({
   initialMessage = 'Welcome to the Realcloud Sandbox!',
   availableCommands = ['ls', 'pwd', 'whoami', 'date', 'clear'],
@@ -713,6 +716,7 @@ export const Terminal: React.FC<TerminalProps> = ({
   checkProgressTrigger = 0,
   onCheckingProgressChange,
   onCommandFix,
+  onWarning,
 }) => {
   const [history, setHistory] = useState<string[]>([]);
   const commandHistoryRef = useRef<string[]>([]);
@@ -2480,6 +2484,17 @@ Change: 2026-07-04 08:00:00.000000000 +0000
 
   const handleCheckProgress = async () => {
     if (isCheckingProgress || !currentStep) return;
+
+    if (commandHistoryRef.current.length === 0) {
+      setHistory(prev => [
+        ...prev, 
+        '\r\n\x1b[33m⚠️ WARNING: You have uncompleted tasks. Please run the commands to attempt the task first.\x1b[0m\r\n'
+      ]);
+      if (onWarning) {
+        onWarning('You have uncompleted tasks! Please type and execute the step commands in the terminal before checking progress.');
+      }
+      return;
+    }
 
     setIsCheckingProgress(true);
     setProgressPercentage(0);

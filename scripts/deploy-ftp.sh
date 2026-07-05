@@ -42,6 +42,7 @@ set ssl:verify-certificate no
 set net:max-retries 3
 set net:timeout 30
 set xfer:use-temp-file no
+set xfer:temp-file-name ""
 mirror --reverse --delete --verbose \
   --exclude-glob .DS_Store \
   --exclude-glob .git/ \
