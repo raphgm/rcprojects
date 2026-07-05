@@ -20,7 +20,7 @@ import { JenkinsSandbox } from './JenkinsSandbox';
 import { CybersecNetworkSandbox } from './CybersecNetworkSandbox';
 import { CybersecWebSandbox } from './CybersecWebSandbox';
 import { CybersecSocSandbox } from './CybersecSocSandbox';
-import { SquigglyArrow, Sparkle, DoodleWrapper } from './Doodles';
+import { SquigglyArrow, Sparkle, DoodleWrapper, HandCircle, ZigZag } from './Doodles';
 import { projects } from '../data/projects';
 import { conceptDictionary } from '../data/conceptDictionary';
 import Markdown from 'react-markdown';
@@ -1303,9 +1303,9 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
       ) : (
         <div className="flex-1 flex flex-row overflow-hidden">
           {/* Left Column: Guide */}
-          <div className="w-[45%] min-w-[360px] max-w-[55%] border-r border-zinc-200/60 bg-gradient-to-b from-white via-zinc-50/80 to-zinc-100/50 h-full overflow-y-auto flex flex-col scrollbar-thin scrollbar-thumb-zinc-300">
+          <div className="w-[45%] min-w-[360px] max-w-[55%] border-r border-zinc-200/60 bg-gradient-to-b from-white via-zinc-50/80 to-zinc-100/50 h-full overflow-y-auto flex flex-col scrollbar-thin scrollbar-thumb-zinc-300 relative">
             {/* Top Navigation Row */}
-            <div className="flex justify-between items-center px-6 py-3.5 bg-zinc-950 border-b border-zinc-800 shrink-0 shadow-[0_1px_3px_rgba(0,0,0,0.2)]">
+            <div className="flex justify-between items-center px-6 py-3.5 bg-zinc-950 border-b border-zinc-800 shrink-0 shadow-[0_1px_3px_rgba(0,0,0,0.2)] z-10">
               <button 
                 onClick={onClose}
                 className="flex items-center gap-1.5 bg-white/10 border border-white/15 hover:bg-white/20 hover:border-white/25 text-white px-3.5 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all active:scale-[0.98] cursor-pointer"
@@ -1322,6 +1322,20 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                 {shareText}
               </button>
             </div>
+
+            {/* Background watermark doodles */}
+            <DoodleWrapper className="top-24 -left-4 w-28 h-28 text-zinc-400/5 rotate-12">
+              <SquigglyArrow className="w-full h-full" />
+            </DoodleWrapper>
+            <DoodleWrapper className="top-[320px] -right-6 w-32 h-32 text-zinc-400/5 -rotate-45">
+              <HandCircle className="w-full h-full" />
+            </DoodleWrapper>
+            <DoodleWrapper className="top-[550px] left-8 w-20 h-20 text-zinc-400/5 rotate-45">
+              <Sparkle className="w-full h-full" />
+            </DoodleWrapper>
+            <DoodleWrapper className="bottom-20 -left-6 w-36 h-36 text-zinc-400/5 -rotate-12">
+              <ZigZag className="w-full h-full" />
+            </DoodleWrapper>
 
             {/* Header Card */}
             <div className={`${questTheme?.headerBg || 'bg-gradient-to-br from-brand-blue via-blue-600 to-indigo-700'} text-white px-6 pb-6 pt-6 m-6 mt-4 rounded-2xl flex flex-col justify-between relative shadow-lg shadow-brand-blue/15`}>
