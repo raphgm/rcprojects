@@ -1324,16 +1324,16 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
             </div>
 
             {/* Background watermark doodles */}
-            <DoodleWrapper className="top-24 -left-4 w-28 h-28 text-zinc-400/5 rotate-12">
+            <DoodleWrapper className="top-24 -left-4 w-28 h-28 text-zinc-400/25 rotate-12">
               <SquigglyArrow className="w-full h-full" />
             </DoodleWrapper>
-            <DoodleWrapper className="top-[320px] -right-6 w-32 h-32 text-zinc-400/5 -rotate-45">
+            <DoodleWrapper className="top-[320px] -right-6 w-32 h-32 text-zinc-400/25 -rotate-45">
               <HandCircle className="w-full h-full" />
             </DoodleWrapper>
-            <DoodleWrapper className="top-[550px] left-8 w-20 h-20 text-zinc-400/5 rotate-45">
+            <DoodleWrapper className="top-[550px] left-8 w-20 h-20 text-zinc-400/25 rotate-45">
               <Sparkle className="w-full h-full" />
             </DoodleWrapper>
-            <DoodleWrapper className="bottom-20 -left-6 w-36 h-36 text-zinc-400/5 -rotate-12">
+            <DoodleWrapper className="bottom-20 -left-6 w-36 h-36 text-zinc-400/25 -rotate-12">
               <ZigZag className="w-full h-full" />
             </DoodleWrapper>
 
