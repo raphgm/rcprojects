@@ -43,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
             >
               Labs
             </button>
-            {user && user.email === 'raphgm@gmail.com' && (
+            {user && user.email === 'raphdafemomoh@gmail.com' && (
               <button
                 onClick={() => onTabChange('admin')}
                 className={`text-sm font-bold transition-colors flex items-center gap-1 ${activeTab === 'admin' ? 'text-zinc-950 font-black' : 'text-zinc-500 hover:text-zinc-900'}`}

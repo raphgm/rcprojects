@@ -19,7 +19,7 @@ export interface UserProfile {
 }
 
 // Hard-coded owner email — bootstraps owner permissions without manual Firestore edits.
-export const OWNER_EMAIL = 'raphgm@gmail.com';
+export const OWNER_EMAIL = 'raphdafemomoh@gmail.com';
 
 export const canWriteTutorials = (
   email: string | null | undefined,
