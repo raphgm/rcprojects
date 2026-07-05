@@ -9,7 +9,7 @@ interface NavbarProps {
   xp?: number;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
+export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange, onSignInClick }) => {
   const { user, xp, logout, loginRedirect } = useAuth();
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
 
@@ -43,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
             >
               Labs
             </button>
-            {user && user.email === 'raphdafemomoh@gmail.com' && (
+            {user?.email === 'raphdafemomoh@gmail.com' && (
               <button
                 onClick={() => onTabChange('admin')}
                 className={`text-sm font-bold transition-colors flex items-center gap-1 ${activeTab === 'admin' ? 'text-zinc-950 font-black' : 'text-zinc-500 hover:text-zinc-900'}`}
@@ -94,8 +94,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
                   onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
                   className="flex items-center gap-2 p-1 rounded-full hover:bg-zinc-100 transition-colors"
                 >
-                  {user.avatar ? (
-                    <img src={user.avatar} alt={user.name || 'User'} className="w-8 h-8 rounded-full border border-zinc-200" referrerPolicy="no-referrer" />
+                  {user?.avatar ? (
+                    <img src={user?.avatar} alt={user?.name || 'User'} className="w-8 h-8 rounded-full border border-zinc-200" referrerPolicy="no-referrer" />
                   ) : (
                     <div className="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center border border-zinc-200">
                       <User className="w-4 h-4 text-zinc-500" />
@@ -106,8 +106,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
                 {isUserMenuOpen && (
                   <div className="absolute right-0 mt-2 w-48 bg-white border border-zinc-200 rounded-2xl shadow-2xl py-2 z-[60]">
                     <div className="px-4 py-2 border-b border-zinc-100 mb-2">
-                      <p className="text-xs font-bold text-zinc-900 truncate">{user.name || 'User'}</p>
-                      <p className="text-[10px] text-zinc-400 truncate">{user.email}</p>
+                      <p className="text-xs font-bold text-zinc-900 truncate">{user?.name || 'User'}</p>
+                      <p className="text-[10px] text-zinc-400 truncate">{user?.email}</p>
                     </div>
                     <button
                       onClick={() => { logout(); setIsUserMenuOpen(false); }}
@@ -122,7 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
             )}
             {!user && (
               <button
-                onClick={loginRedirect}
+                onClick={onSignInClick || loginRedirect}
                 className="flex items-center gap-1.5 px-4.5 py-2 bg-gradient-to-r from-brand-blue to-blue-600 hover:from-blue-600 hover:to-brand-blue text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-brand-blue/15 hover:shadow-brand-blue/25 cursor-pointer active:scale-[0.98]"
               >
                 Sign In
