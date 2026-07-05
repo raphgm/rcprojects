@@ -137,7 +137,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onStart, isCo
           {isLocked ? (
             <>
               <Lock className="w-4 h-4" />
-              Upgrade to Pro
+              Start Lab
             </>
           ) : (
             <>

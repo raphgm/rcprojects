@@ -70,7 +70,7 @@ const PathCard: React.FC<{ path: LearningPath; onClick: () => void; isLocked?: b
 
       <div className={`flex items-center font-bold text-sm transition-all ${isLocked ? 'text-amber-500 hover:text-amber-600' : 'text-zinc-900 group-hover:gap-2'}`}>
         {isLocked ? (
-          <>Upgrade to Pro <Lock className="w-3 h-3 ml-1.5" /></>
+          <>Start Learning <Lock className="w-3 h-3 ml-1.5" /></>
         ) : (
           <>Start Learning <ArrowRight className="w-4 h-4 ml-1" /></>
         )}
