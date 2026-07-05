@@ -2,13 +2,15 @@ import React, { useState, useEffect } from 'react';
 import {
   Search, Sun, CloudSun, CloudRain, Circle, CheckCircle2, Play, Settings,
   Users, ListTree, Server, Plus, KeyRound, HardDrive, ChevronRight, Bell,
-  HelpCircle, LogOut, FolderGit2, XCircle, Home, Package
+  HelpCircle, LogOut, FolderGit2, XCircle, Home, Package, AlertTriangle
 } from 'lucide-react';
 
 interface JenkinsSandboxProps {
   currentStepIndex: number;
   onVerifyStep: (action: string, inputs: { [key: string]: string }) => boolean;
   onStepSuccess: () => void;
+  onWarning?: (msg: string) => void;
+  checkProgressTrigger?: number | null;
 }
 
 /** Official Jenkins butler logo. Loads the real asset, falls back to an inline mark. */
@@ -80,7 +82,17 @@ const BuildBall = ({ ball }: { ball: Ball }) => {
 
 type NavView = 'dashboard' | 'pipeline' | 'manage-jenkins' | 'nodes' | 'new-item' | 'people' | 'build-history';
 
-export function JenkinsSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }: JenkinsSandboxProps) {
+export function JenkinsSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWarning, checkProgressTrigger }: JenkinsSandboxProps) {
+  const [showWarningBanner, setShowWarningBanner] = useState(false);
+
+  useEffect(() => {
+    if (checkProgressTrigger && checkProgressTrigger > 0) {
+      setShowWarningBanner(true);
+      setTimeout(() => setShowWarningBanner(false), 5000);
+      onWarning?.('You have uncompleted tasks! Please attempt and complete the sandbox tasks before checking progress.');
+    }
+  }, [checkProgressTrigger]);
+
   const [status, setStatus] = useState<{ type: 'info' | 'success' | 'error'; text: string }>({
     type: 'info',
     text: 'Jenkins 2.x is up. Controller online at :8080.',
@@ -850,6 +862,14 @@ export function JenkinsSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }
   // ── Layout ─────────────────────────────────────────────────────────────
   return (
     <div className="w-full h-full flex flex-col bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm">
+      {showWarningBanner && (
+        <div className="bg-amber-50 border-b-2 border-amber-500 px-4 py-2.5 flex items-center gap-2.5 shrink-0 font-sans">
+          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+          <span className="text-xs font-bold text-amber-900">
+            ⚠️ WARNING: You have uncompleted tasks. Please attempt the task first.
+          </span>
+        </div>
+      )}
       {/* Top header */}
       <div className="h-12 bg-[#333333] flex items-center px-3 gap-3 shrink-0">
         <button

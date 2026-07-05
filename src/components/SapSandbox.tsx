@@ -14,9 +14,10 @@ interface SapSandboxProps {
   ) => boolean;
   onStepSuccess: () => void;
   onWarning?: (msg: string) => void;
+  checkProgressTrigger?: number | null;
 }
 
-export function SapSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWarning }: SapSandboxProps) {
+export function SapSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWarning, checkProgressTrigger }: SapSandboxProps) {
   // Navigation & UI States
   const [environment, setEnvironment] = useState<'gui' | 'fiori'>('gui');
   const [currentTCode, setCurrentTCode] = useState<string>('EASY_ACCESS');
@@ -43,6 +44,12 @@ export function SapSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWa
 
   const [verificationError, setVerificationError] = useState<string | null>(null);
   const [showWarningBanner, setShowWarningBanner] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (checkProgressTrigger && checkProgressTrigger > 0) {
+      triggerCheck();
+    }
+  }, [checkProgressTrigger]);
 
   // Quick T-Code shortcuts helper
   const handleTCodeSubmit = (e: React.FormEvent) => {

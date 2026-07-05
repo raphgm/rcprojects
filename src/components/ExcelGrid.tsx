@@ -20,9 +20,10 @@ interface ExcelGridProps {
   ) => boolean;
   onStepSuccess: () => void;
   onWarning?: (msg: string) => void;
+  checkProgressTrigger?: number | null;
 }
 
-export function ExcelGrid({ currentStepIndex, onVerifyStep, onStepSuccess, onWarning }: ExcelGridProps) {
+export function ExcelGrid({ currentStepIndex, onVerifyStep, onStepSuccess, onWarning, checkProgressTrigger }: ExcelGridProps) {
   const [grid, setGrid] = useState<{ [key: string]: string }>({
     A1: '', A2: '', A3: '', A4: '', A5: '',
     B1: '', B2: '', B3: '', B4: '', B5: '',
@@ -46,6 +47,12 @@ export function ExcelGrid({ currentStepIndex, onVerifyStep, onStepSuccess, onWar
   useEffect(() => {
     setFormulaValue(grid[selectedCell] || '');
   }, [selectedCell, grid]);
+
+  useEffect(() => {
+    if (checkProgressTrigger && checkProgressTrigger > 0) {
+      verifyCurrentStep();
+    }
+  }, [checkProgressTrigger]);
 
   // Evaluates cell values
   const evaluateCell = (val: string): string => {

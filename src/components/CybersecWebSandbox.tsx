@@ -9,6 +9,8 @@ interface Props {
   currentStepIndex: number;
   onVerifyStep: (action: string, inputs: Record<string, string>) => boolean;
   onStepSuccess: () => void;
+  onWarning?: (msg: string) => void;
+  checkProgressTrigger?: number | null;
 }
 
 type NavTab = 'intercept' | 'scanner' | 'waf' | 'headers';
@@ -101,8 +103,18 @@ Accept: text/html,application/xhtml+xml
 Cookie: session=abc123def456
 Connection: keep-alive`;
 
-export function CybersecWebSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }: Props) {
+export function CybersecWebSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWarning, checkProgressTrigger }: Props) {
   const [tab, setTab] = useState<NavTab>('scanner');
+  const [showWarningBanner, setShowWarningBanner] = useState(false);
+
+  useEffect(() => {
+    if (checkProgressTrigger && checkProgressTrigger > 0) {
+      setShowWarningBanner(true);
+      setTimeout(() => setShowWarningBanner(false), 5000);
+      onWarning?.('You have uncompleted tasks! Please attempt and complete the sandbox tasks before checking progress.');
+    }
+  }, [checkProgressTrigger]);
+
   const [status, setStatus] = useState<{ type: 'success' | 'error' | 'info'; text: string }>({ type: 'info', text: 'Web Security Workstation ready. Select a vulnerability to test.' });
   const [findings, setFindings] = useState<Finding[]>(VULNERABILITIES);
   const [wafRules, setWafRules] = useState<WafRule[]>(DEFAULT_WAF_RULES);
@@ -236,6 +248,14 @@ export function CybersecWebSandbox({ currentStepIndex, onVerifyStep, onStepSucce
 
   return (
     <div className="border border-zinc-200 bg-[#f4f5f6] rounded-2xl overflow-hidden text-zinc-800 flex flex-col h-full font-mono text-sm shadow-xl">
+      {showWarningBanner && (
+        <div className="bg-amber-50 border-b-2 border-amber-500 px-4 py-2.5 flex items-center gap-2.5 shrink-0 font-sans">
+          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+          <span className="text-xs font-bold text-amber-900">
+            ⚠️ WARNING: You have uncompleted tasks. Please attempt the task first.
+          </span>
+        </div>
+      )}
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-2.5 bg-[#1e2433] text-white border-b border-zinc-700">
         <div className="flex items-center gap-2">

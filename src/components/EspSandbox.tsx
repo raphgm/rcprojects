@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Shield, Mail, ShieldAlert, Key, AlertTriangle, Eye, Check, XCircle, Search, Laptop, Monitor, AlertCircle, RefreshCw, Star
 } from 'lucide-react';
@@ -13,9 +13,10 @@ interface EspSandboxProps {
   ) => boolean;
   onStepSuccess: () => void;
   onWarning?: (msg: string) => void;
+  checkProgressTrigger?: number | null;
 }
 
-export function EspSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWarning }: EspSandboxProps) {
+export function EspSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWarning, checkProgressTrigger }: EspSandboxProps) {
   // Navigation
   const [activeTab, setActiveTab] = useState<'inbox' | 'mfa' | 'desk' | 'url'>('inbox');
   const [statusBar, setStatusBar] = useState<{ type: 'success' | 'warning' | 'error' | 'info'; text: string }>({
@@ -39,6 +40,12 @@ export function EspSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWa
     mfaInputToken: '',
     selectedAction: ''
   });
+
+  useEffect(() => {
+    if (checkProgressTrigger && checkProgressTrigger > 0) {
+      triggerCheck();
+    }
+  }, [checkProgressTrigger]);
 
   const handleAction = (actionType: string) => {
     setVerificationError(null);

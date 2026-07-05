@@ -10,6 +10,8 @@ interface Props {
   currentStepIndex: number;
   onVerifyStep: (action: string, inputs: Record<string, string>) => boolean;
   onStepSuccess: () => void;
+  onWarning?: (msg: string) => void;
+  checkProgressTrigger?: number | null;
 }
 
 type NavTab = 'logs' | 'alerts' | 'incidents' | 'playbooks';
@@ -141,8 +143,18 @@ const PLAYBOOKS: Playbook[] = [
   },
 ];
 
-export function CybersecSocSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }: Props) {
+export function CybersecSocSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWarning, checkProgressTrigger }: Props) {
   const [tab, setTab] = useState<NavTab>('logs');
+  const [showWarningBanner, setShowWarningBanner] = useState(false);
+
+  useEffect(() => {
+    if (checkProgressTrigger && checkProgressTrigger > 0) {
+      setShowWarningBanner(true);
+      setTimeout(() => setShowWarningBanner(false), 5000);
+      onWarning?.('You have uncompleted tasks! Please attempt and complete the sandbox tasks before checking progress.');
+    }
+  }, [checkProgressTrigger]);
+
   const [status, setStatus] = useState<{ type: 'success' | 'error' | 'info'; text: string }>({ type: 'info', text: 'SOC Console active. 7 unacknowledged alerts in queue.' });
   const [logs, setLogs] = useState<LogEntry[]>(INITIAL_LOGS);
   const [alerts, setAlerts] = useState<SiemAlert[]>(INITIAL_ALERTS);
@@ -250,6 +262,14 @@ export function CybersecSocSandbox({ currentStepIndex, onVerifyStep, onStepSucce
 
   return (
     <div className="border border-zinc-200 bg-[#f4f5f6] rounded-2xl overflow-hidden text-zinc-800 flex flex-col h-full font-mono text-sm shadow-xl">
+      {showWarningBanner && (
+        <div className="bg-amber-50 border-b-2 border-amber-500 px-4 py-2.5 flex items-center gap-2.5 shrink-0 font-sans">
+          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+          <span className="text-xs font-bold text-amber-900">
+            ⚠️ WARNING: You have uncompleted tasks. Please attempt the task first.
+          </span>
+        </div>
+      )}
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-2.5 bg-[#0f172a] text-white border-b border-slate-700">
         <div className="flex items-center gap-2">

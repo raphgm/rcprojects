@@ -1012,9 +1012,8 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
     if (isSandbox) {
       setWarningMessage('You have uncompleted tasks! Please attempt and complete the sandbox tasks before checking progress.');
       setTimeout(() => setWarningMessage(null), 5000);
-      return;
     }
-    setCheckProgressTrigger(prev => prev + 1);
+    setCheckProgressTrigger(prev => (prev || 0) + 1);
   };
 
   // Find category/concepts
@@ -1812,6 +1811,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                   setWarningMessage(msg);
                   setTimeout(() => setWarningMessage(null), 5000);
                 }}
+                checkProgressTrigger={checkProgressTrigger}
               />
             ) : lab.projectId.startsWith('sap-') ? (
               <SapSandbox 
@@ -1827,6 +1827,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                   setWarningMessage(msg);
                   setTimeout(() => setWarningMessage(null), 5000);
                 }}
+                checkProgressTrigger={checkProgressTrigger}
               />
             ) : lab.projectId.startsWith('pbi-') ? (
               <PowerBiSandbox 
@@ -1842,6 +1843,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                   setWarningMessage(msg);
                   setTimeout(() => setWarningMessage(null), 5000);
                 }}
+                checkProgressTrigger={checkProgressTrigger}
               />
             ) : lab.projectId.startsWith('esp-') ? (
               <EspSandbox 
@@ -1857,6 +1859,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                   setWarningMessage(msg);
                   setTimeout(() => setWarningMessage(null), 5000);
                 }}
+                checkProgressTrigger={checkProgressTrigger}
               />
             ) : (lab.environment === 'cybersec-network' || lab.environment === 'cybersec-ids') ? (
               <CybersecNetworkSandbox
@@ -1868,6 +1871,11 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                     triggerConfettiAndXp(25);
                   }
                 }}
+                onWarning={(msg) => {
+                  setWarningMessage(msg);
+                  setTimeout(() => setWarningMessage(null), 5000);
+                }}
+                checkProgressTrigger={checkProgressTrigger}
               />
             ) : lab.environment === 'cybersec-webapp' ? (
               <CybersecWebSandbox
@@ -1879,6 +1887,11 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                     triggerConfettiAndXp(25);
                   }
                 }}
+                onWarning={(msg) => {
+                  setWarningMessage(msg);
+                  setTimeout(() => setWarningMessage(null), 5000);
+                }}
+                checkProgressTrigger={checkProgressTrigger}
               />
             ) : lab.environment === 'cybersec-soc' ? (
               <CybersecSocSandbox
@@ -1890,6 +1903,11 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                     triggerConfettiAndXp(25);
                   }
                 }}
+                onWarning={(msg) => {
+                  setWarningMessage(msg);
+                  setTimeout(() => setWarningMessage(null), 5000);
+                }}
+                checkProgressTrigger={checkProgressTrigger}
               />
             ) : lab.projectId === '83' ? (
               <JenkinsSandbox
@@ -1901,6 +1919,11 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                     triggerConfettiAndXp(25);
                   }
                 }}
+                onWarning={(msg) => {
+                  setWarningMessage(msg);
+                  setTimeout(() => setWarningMessage(null), 5000);
+                }}
+                checkProgressTrigger={checkProgressTrigger}
               />
             ) : (
               <Terminal 

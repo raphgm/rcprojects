@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   BarChart2, Grid, Layers, Play, Check, Shield, FileText, Layout, Database, RefreshCw, 
   Settings, FileSpreadsheet, Plus, HelpCircle, ChevronRight, ChevronDown, Table, 
@@ -16,9 +16,10 @@ interface PowerBiSandboxProps {
   ) => boolean;
   onStepSuccess: () => void;
   onWarning?: (msg: string) => void;
+  checkProgressTrigger?: number | null;
 }
 
-export function PowerBiSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWarning }: PowerBiSandboxProps) {
+export function PowerBiSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWarning, checkProgressTrigger }: PowerBiSandboxProps) {
   // Navigation & UI States
   const [viewMode, setViewMode] = useState<'report' | 'data' | 'model'>('report');
   const [activeTab, setActiveTab] = useState<'home' | 'insert' | 'modeling' | 'view' | 'help'>('home');
@@ -48,6 +49,12 @@ export function PowerBiSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, 
 
   const [verificationError, setVerificationError] = useState<string | null>(null);
   const [showWarningBanner, setShowWarningBanner] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (checkProgressTrigger && checkProgressTrigger > 0) {
+      triggerCheck();
+    }
+  }, [checkProgressTrigger]);
 
   const handleAction = (actionType: string) => {
     setVerificationError(null);
