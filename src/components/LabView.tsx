@@ -1080,7 +1080,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
       <div className="bg-white border-b border-zinc-200/60 py-4 px-8 flex justify-between items-center shrink-0 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
         <div className="w-8 h-8 shrink-0 invisible" />
         
-        <div className="flex items-center gap-2 overflow-x-auto py-1 max-w-full">
+        <div className="flex items-center gap-2 overflow-x-auto py-1 max-w-full mx-6">
           {lab.steps.map((step, idx) => {
             const isActive = idx === currentStepIndex;
             const isCompleted = completedSteps.includes(step.id);
