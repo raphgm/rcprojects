@@ -20,7 +20,7 @@ import { JenkinsSandbox } from './JenkinsSandbox';
 import { CybersecNetworkSandbox } from './CybersecNetworkSandbox';
 import { CybersecWebSandbox } from './CybersecWebSandbox';
 import { CybersecSocSandbox } from './CybersecSocSandbox';
-import { SquigglyArrow, Sparkle, DoodleWrapper, HandCircle, ZigZag } from './Doodles';
+import { SquigglyArrow, Sparkle, DoodleWrapper, HandCircle, ZigZag, CurlyLoop, DrawnStar } from './Doodles';
 import { projects } from '../data/projects';
 import { conceptDictionary } from '../data/conceptDictionary';
 import Markdown from 'react-markdown';
@@ -1330,10 +1330,10 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
             <DoodleWrapper className="top-[320px] -right-6 w-32 h-32 text-zinc-400/25 -rotate-45">
               <HandCircle className="w-full h-full" />
             </DoodleWrapper>
-            <DoodleWrapper className="top-[550px] left-8 w-20 h-20 text-zinc-400/25 rotate-45">
-              <Sparkle className="w-full h-full" />
+            <DoodleWrapper className="top-[520px] right-10 w-24 h-24 text-zinc-400/25 -rotate-12">
+              <CurlyLoop className="w-full h-full" />
             </DoodleWrapper>
-            <DoodleWrapper className="bottom-20 -left-6 w-36 h-36 text-zinc-400/25 -rotate-12">
+            <DoodleWrapper className="bottom-20 -left-12 w-28 h-28 text-zinc-400/25 -rotate-12">
               <ZigZag className="w-full h-full" />
             </DoodleWrapper>
 
