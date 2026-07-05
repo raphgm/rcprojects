@@ -3942,17 +3942,27 @@ const staticProjects: Project[] = [
 const derivedProjects: Project[] = [];
 
 learningPaths.forEach(path => {
-  if (path.id === 'kubernetes' || path.id.startsWith('k8s-')) {
+  if (
+    path.id === 'kubernetes' || 
+    path.id.startsWith('k8s-') ||
+    path.id === 'ai-engineering' ||
+    path.id === 'aws-ml-engineering' ||
+    path.id === 'ml-optimisation' ||
+    path.id === 'kafka-mlops'
+  ) {
     path.projects.forEach(proj => {
       const tags = path.title.split(' + ').map(t => t.trim());
+      let category: 'Linux' | 'Azure' | 'Kubernetes' | 'DevOps' | 'Security' | 'Data Science' | 'Python' | 'Excel' | 'SAP' | 'Power BI' = 'Data Science';
+      if (path.id === 'kafka-mlops') category = 'DevOps';
+
       derivedProjects.push({
         id: proj.id,
         title: proj.title,
         description: `Hands-on lab project from the "${path.title}" learning tree. Solve step-by-step in the browser terminal.`,
-        category: 'Kubernetes',
+        category: category,
         difficulty: proj.difficulty || 'Intermediate',
         duration: proj.estimatedTime || '1 hour',
-        tags: [...tags, 'Interactive Lab', 'Kubernetes'],
+        tags: [...tags, 'Interactive Lab', 'Machine Learning', 'AI'],
         image: `https://picsum.photos/seed/${proj.id}/800/600`
       });
     });

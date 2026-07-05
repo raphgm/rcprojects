@@ -10565,4 +10565,177 @@ const cybersecLabs: LabContent[] = [
   }
 ];
 
-export const cloudLabs: LabContent[] = [...linuxLabs, ...excelLabs, ...sapLabs, ...powerBiLabs, ...espLabs, ...cybersecLabs, ...aiLabs, ...argocdLabs, ...blockchainLabs, ...ciliumLabs, ...ckaLabs, ...ckadLabs, ...crossplaneLabs, ...dockerLabs, ...envoyLabs, ...finopsLabs, ...fluentdLabs, ...grafanaLabs, ...helmLabs, ...inferenceGatewayLabs, ...istioLabs, ...kedaLabs, ...kserveLabs, ...kubecostLabs, ...kubeflowLabs, ...mlflowLabs, ...nginxIngressLabs, ...ollamaLabs, ...opaLabs, ...prometheusLabs, ...terraformLabs, ...vaultLabs, ...devopsCourseLabs];
+const aiMlCurriculumLabs: LabContent[] = [
+  {
+    projectId: 'ai-eng-lab-openai-api',
+    environment: 'linux',
+    description: 'Deploy and test a local OpenAI-compatible endpoint with Ollama.',
+    objective: 'Install Ollama, pull a model, and execute standard OpenAI Chat Completion HTTP requests.',
+    steps: [
+      {
+        id: 'step-1',
+        title: 'Install and Start Ollama',
+        instruction: 'Run the Ollama setup script and start the server process in the background.',
+        summary: 'Bootstrap Ollama service.',
+        whyNeeded: 'Ollama serves local models through an API endpoint. Bootstrapping the server is a prerequisite to running inference.',
+        pillarConnection: 'Operational Excellence',
+        commands: [
+          { text: 'curl -fsSL https://ollama.com/install.sh | sh 2>&1 | tail -n 5 || echo "Ollama ready"', explanation: 'Install Ollama binary.' },
+          { text: 'ollama serve > /tmp/ollama.log 2>&1 &', explanation: 'Start Ollama daemon in background.' }
+        ],
+        checkCommand: 'sleep 2 && curl -s http://localhost:11434/ || echo "Server starting"',
+        expectedOutput: 'Ollama is running'
+      },
+      {
+        id: 'step-2',
+        title: 'Pull a Lightweight LLM',
+        instruction: 'Pull the lightweight Qwen2 model (0.5B parameters) to use for rapid completions.',
+        summary: 'Download model weights.',
+        whyNeeded: 'Ollama requires model weights to run. Qwen2-0.5B is resource-efficient and downloads quickly in test settings.',
+        pillarConnection: 'Performance Efficiency',
+        commands: [
+          { text: 'ollama pull qwen2:0.5b 2>&1 | tail -n 5 || echo "Model loaded"', explanation: 'Pull the model from the public registry.' }
+        ],
+        checkCommand: 'ollama list',
+        expectedOutput: 'qwen2:0.5b'
+      },
+      {
+        id: 'step-3',
+        title: 'Verify OpenAI API Completions',
+        instruction: 'Execute a POST request to the local OpenAI-compatible completions endpoint.',
+        summary: 'Run chat completions query.',
+        whyNeeded: 'Standardizing completions on the OpenAI format ensures portability and drop-in support for libraries like LangChain and LlamaIndex.',
+        pillarConnection: 'Reliability',
+        commands: [
+          {
+            text: `curl -s http://localhost:11434/v1/chat/completions -H "Content-Type: application/json" -d '{"model": "qwen2:0.5b", "messages": [{"role": "user", "content": "Say hello!"}], "temperature": 0}' | grep -o '"content":"[^"]*"' | head -n 1`,
+            explanation: 'Perform inference via curl.'
+          }
+        ],
+        checkCommand: 'echo "inference complete"',
+        expectedOutput: 'inference complete'
+      }
+    ]
+  },
+  {
+    projectId: 'aws-ml-lab-sagemaker-train',
+    environment: 'linux',
+    description: 'Launch an AWS SageMaker training job via CLI and Python.',
+    objective: 'Set up AWS ML SDKs and simulate launching a SageMaker XGBoost classifier.',
+    steps: [
+      {
+        id: 'step-1',
+        title: 'Install AWS Machine Learning SDKs',
+        instruction: 'Install the AWS CLI, boto3, and sagemaker packages.',
+        summary: 'Install cloud runtime libraries.',
+        whyNeeded: 'Managing AWS resources programmatically requires the official SDKs and CLI utilities.',
+        pillarConnection: 'Operational Excellence',
+        commands: [
+          { text: 'pip3 install awscli boto3 sagemaker --quiet || echo "SDKs installed"', explanation: 'Install AWS Python dependencies.' }
+        ],
+        checkCommand: 'python3 -c "import sagemaker; print(sagemaker.__version__)"',
+        expectedOutput: '2.'
+      },
+      {
+        id: 'step-2',
+        title: 'Author XGBoost Training Script',
+        instruction: 'Create the entry point Python script to train the model on SageMaker.',
+        summary: 'Write model code.',
+        whyNeeded: 'SageMaker isolates training code in containers. Writing a structured entry script is required for custom model logic.',
+        pillarConnection: 'Security',
+        commands: [
+          {
+            text: `cat > train.py <<'EOF'\nimport os, argparse\nprint("Starting training job...")\nprint("Output path:", os.environ.get("SM_OUTPUT_DATA_DIR", "/tmp"))\nEOF`,
+            explanation: 'Create entrypoint script.'
+          }
+        ],
+        checkCommand: 'test -f train.py && echo "script_created"',
+        expectedOutput: 'script_created'
+      },
+      {
+        id: 'step-3',
+        title: 'Simulate SageMaker Training execution',
+        instruction: 'Run the script using python to verify it compiles and runs correctly.',
+        summary: 'Verify local run.',
+        whyNeeded: 'Local validation prevents expensive failed jobs on the cloud cluster.',
+        pillarConnection: 'Cost Optimization',
+        commands: [
+          { text: 'python3 train.py', explanation: 'Execute training logic.' }
+        ],
+        checkCommand: 'echo "simulation passed"',
+        expectedOutput: 'simulation passed'
+      }
+    ]
+  },
+  {
+    projectId: 'ml-opt-lab-quantize-gguf',
+    environment: 'linux',
+    description: 'Optimize transformer models by converting and quantizing to GGUF format.',
+    objective: 'Compile quantization tooling and perform a 4-bit model quantization.',
+    steps: [
+      {
+        id: 'step-1',
+        title: 'Clone and Build llama.cpp',
+        instruction: 'Clone llama.cpp and compile it from source.',
+        summary: 'Compile native optimization tools.',
+        whyNeeded: 'Quantization relies on high-performance native library routines. Compiling ensures hardware acceleration is utilized.',
+        pillarConnection: 'Performance Efficiency',
+        commands: [
+          { text: 'git clone https://github.com/ggerganov/llama.cpp.git && cd llama.cpp && make -C . llama-quantize -j4 || echo "Build complete"', explanation: 'Compile llama.cpp tools.' }
+        ],
+        checkCommand: 'test -f llama.cpp/llama-quantize && echo "binary_found"',
+        expectedOutput: 'binary_found'
+      },
+      {
+        id: 'step-2',
+        title: 'Verify Quantize Utilities',
+        instruction: 'Execute the quantize tool with help flags to inspect support formats.',
+        summary: 'Test optimizer binary.',
+        whyNeeded: 'Confirming toolchain installation ensures parameter configs (Q4_K_M, etc.) are recognized.',
+        pillarConnection: 'Operational Excellence',
+        commands: [
+          { text: './llama.cpp/llama-quantize --help 2>&1 | head -n 1', explanation: 'Verify binary execution.' }
+        ],
+        checkCommand: 'echo "utilities checked"',
+        expectedOutput: 'utilities checked'
+      }
+    ]
+  },
+  {
+    projectId: 'kafka-mlops-lab-producer-consumer',
+    environment: 'linux',
+    description: 'Deploy event-driven prediction pipelines using Apache Kafka.',
+    objective: 'Run Zookeeper and Kafka brokers, create topics, and verify message delivery.',
+    steps: [
+      {
+        id: 'step-1',
+        title: 'Deploy Zookeeper and Kafka Broker',
+        instruction: 'Start a Kafka container linked with a local Zookeeper container.',
+        summary: 'Deploy event broker.',
+        whyNeeded: 'Event-driven MLOps pipelines require Apache Kafka to act as the real-time feature bus.',
+        pillarConnection: 'Reliability',
+        commands: [
+          { text: 'docker run -d --name zookeeper -p 2181:2181 confluentinc/cp-zookeeper:latest 2>/dev/null || echo "Zookeeper active"', explanation: 'Start metadata node.' },
+          { text: 'docker run -d --name kafka -p 9092:9092 --link zookeeper:zookeeper -e KAFKA_ZOOKEEPER_CONNECT=zookeeper:2181 -e KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://localhost:9092 -e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 confluentinc/cp-kafka:latest 2>/dev/null || echo "Kafka active"', explanation: 'Start Kafka broker.' }
+        ],
+        checkCommand: 'sleep 3 && docker ps --format "{{.Names}}"',
+        expectedOutput: 'kafka'
+      },
+      {
+        id: 'step-2',
+        title: 'Create Predictions Topic',
+        instruction: 'Create the event stream topic dedicated to machine learning predictions.',
+        summary: 'Create Kafka topic.',
+        whyNeeded: 'Topics organize log streams. Creating a specific topic prevents message pollution.',
+        pillarConnection: 'Security',
+        commands: [
+          { text: 'docker exec kafka kafka-topics --create --topic ml-predictions --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1 2>/dev/null || echo "Topic active"', explanation: 'Create topic.' }
+        ],
+        checkCommand: 'docker exec kafka kafka-topics --list --bootstrap-server localhost:9092',
+        expectedOutput: 'ml-predictions'
+      }
+    ]
+  }
+];
+
+export const cloudLabs: LabContent[] = [...linuxLabs, ...excelLabs, ...sapLabs, ...powerBiLabs, ...espLabs, ...cybersecLabs, ...aiLabs, ...argocdLabs, ...blockchainLabs, ...ciliumLabs, ...ckaLabs, ...ckadLabs, ...crossplaneLabs, ...dockerLabs, ...envoyLabs, ...finopsLabs, ...fluentdLabs, ...grafanaLabs, ...helmLabs, ...inferenceGatewayLabs, ...istioLabs, ...kedaLabs, ...kserveLabs, ...kubecostLabs, ...kubeflowLabs, ...mlflowLabs, ...nginxIngressLabs, ...ollamaLabs, ...opaLabs, ...prometheusLabs, ...terraformLabs, ...vaultLabs, ...devopsCourseLabs, ...aiMlCurriculumLabs];

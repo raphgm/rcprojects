@@ -8076,4 +8076,228 @@ export const learningPaths: LearningPath[] = [
       }
     ]
   },
+  {
+    id: "ai-engineering",
+    title: "AI Engineering",
+    icon: "Brain",
+    color: "bg-blue-600",
+    skills: 85,
+    coursesCount: 3,
+    projectsCount: 3,
+    description: "Master modern AI systems development. Build robust RAG pipelines, design self-correcting agentic workflows, and orchestrate multi-agent applications using standard tooling.",
+    courses: [
+      {
+        id: "ai-eng-fundamentals",
+        title: "LLM Foundations & Prompt Engineering",
+        duration: "5 hours",
+        level: "Beginner",
+        difficulty: "Beginner",
+        lessons: 10
+      },
+      {
+        id: "ai-eng-rag-systems",
+        title: "Building Retrieval-Augmented Generation (RAG) Systems",
+        duration: "8 hours",
+        level: "Intermediate",
+        difficulty: "Intermediate",
+        lessons: 15
+      },
+      {
+        id: "ai-eng-agentic-frameworks",
+        title: "Agentic AI Workflows & Multi-Agent Orchestration",
+        duration: "12 hours",
+        level: "Advanced",
+        difficulty: "Advanced",
+        lessons: 20
+      }
+    ],
+    projects: [
+      {
+        id: "ai-eng-lab-openai-api",
+        title: "Ollama Local OpenAI API Sandbox",
+        difficulty: "Beginner",
+        estimatedTime: "1 hour"
+      },
+      {
+        id: "ai-eng-lab-chromadb-rag",
+        title: "ChromaDB RAG Pipeline Implementation",
+        difficulty: "Intermediate",
+        estimatedTime: "2 hours"
+      },
+      {
+        id: "ai-eng-lab-langgraph-agents",
+        title: "Self-Correcting Coding Agent with LangGraph",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      }
+    ]
+  },
+  {
+    id: "aws-ml-engineering",
+    title: "AWS Machine Learning Engineering",
+    icon: "Cloud",
+    color: "bg-amber-500",
+    skills: 90,
+    coursesCount: 3,
+    projectsCount: 3,
+    description: "Learn to build, train, optimize, and deploy machine learning models on Amazon Web Services using SageMaker, Pipelines, Feature Store, and Triton Inference Server.",
+    courses: [
+      {
+        id: "aws-ml-sage-maker",
+        title: "Model Development with AWS SageMaker",
+        duration: "6 hours",
+        level: "Beginner",
+        difficulty: "Beginner",
+        lessons: 12
+      },
+      {
+        id: "aws-ml-pipelines",
+        title: "SageMaker Pipelines & Feature Store",
+        duration: "10 hours",
+        level: "Intermediate",
+        difficulty: "Intermediate",
+        lessons: 18
+      },
+      {
+        id: "aws-ml-production",
+        title: "Deploying Models to Production on AWS",
+        duration: "14 hours",
+        level: "Advanced",
+        difficulty: "Advanced",
+        lessons: 25
+      }
+    ],
+    projects: [
+      {
+        id: "aws-ml-lab-sagemaker-train",
+        title: "SageMaker Classifier Training Job",
+        difficulty: "Beginner",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "aws-ml-lab-sagemaker-pipeline",
+        title: "SageMaker Pipeline Orchestration",
+        difficulty: "Intermediate",
+        estimatedTime: "2.5 hours"
+      },
+      {
+        id: "aws-ml-lab-triton-serving",
+        title: "SageMaker Triton Multi-Model Endpoints",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      }
+    ]
+  },
+  {
+    id: "ml-optimisation",
+    title: "Machine Learning Optimisation",
+    icon: "Zap",
+    color: "bg-teal-600",
+    skills: 95,
+    coursesCount: 3,
+    projectsCount: 3,
+    description: "Deep dive into resource-efficient machine learning. Study quantization, structural pruning, TensorRT compilation, and high-throughput LLM serving via DeepSpeed.",
+    courses: [
+      {
+        id: "ml-opt-quantization",
+        title: "Quantization, Pruning, & Distillation",
+        duration: "5 hours",
+        level: "Beginner",
+        difficulty: "Beginner",
+        lessons: 10
+      },
+      {
+        id: "ml-opt-hardware-acceleration",
+        title: "Hardware Acceleration: GPUs, TPUs & TensorRT",
+        duration: "9 hours",
+        level: "Intermediate",
+        difficulty: "Intermediate",
+        lessons: 16
+      },
+      {
+        id: "ml-opt-vllm-serving",
+        title: "High-Throughput LLM Serving with vLLM & DeepSpeed",
+        duration: "12 hours",
+        level: "Advanced",
+        difficulty: "Advanced",
+        lessons: 22
+      }
+    ],
+    projects: [
+      {
+        id: "ml-opt-lab-quantize-gguf",
+        title: "HuggingFace to GGUF Model Quantization",
+        difficulty: "Beginner",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "ml-opt-lab-tensorrt-convert",
+        title: "ONNX to TensorRT GPU Engine Conversion",
+        difficulty: "Intermediate",
+        estimatedTime: "2.5 hours"
+      },
+      {
+        id: "ml-opt-lab-vllm-deepspeed",
+        title: "High-Throughput Inference with vLLM & DeepSpeed",
+        difficulty: "Advanced",
+        estimatedTime: "3 hours"
+      }
+    ]
+  },
+  {
+    id: "kafka-mlops",
+    title: "Data Streaming & MLOps",
+    icon: "Infinity",
+    color: "bg-indigo-600",
+    skills: 110,
+    coursesCount: 3,
+    projectsCount: 3,
+    description: "Design and implement event-driven machine learning systems. Deploy Apache Kafka streaming pipelines, compute real-time features, and build automated drift-detection mechanisms.",
+    courses: [
+      {
+        id: "kafka-mlops-streaming",
+        title: "Real-Time Data Streaming with Apache Kafka",
+        duration: "6 hours",
+        level: "Beginner",
+        difficulty: "Beginner",
+        lessons: 12
+      },
+      {
+        id: "kafka-mlops-feature-calculation",
+        title: "Real-time Feature Calculation with Kafka Streams & Flink",
+        duration: "10 hours",
+        level: "Intermediate",
+        difficulty: "Intermediate",
+        lessons: 18
+      },
+      {
+        id: "kafka-mlops-deployment",
+        title: "Continuous Delivery & Drift Detection in Event-Driven MLOps",
+        duration: "12 hours",
+        level: "Advanced",
+        difficulty: "Advanced",
+        lessons: 20
+      }
+    ],
+    projects: [
+      {
+        id: "kafka-mlops-lab-producer-consumer",
+        title: "Kafka Streaming Producer & Consumer Pipeline",
+        difficulty: "Beginner",
+        estimatedTime: "1.5 hours"
+      },
+      {
+        id: "kafka-mlops-lab-realtime-inference",
+        title: "Real-Time Inference Service via Faust Stream",
+        difficulty: "Intermediate",
+        estimatedTime: "2.5 hours"
+      },
+      {
+        id: "kafka-mlops-lab-drift-detection",
+        title: "Evidently AI Real-time Data Drift Detection",
+        difficulty: "Advanced",
+        estimatedTime: "3.5 hours"
+      }
+    ]
+  }
 ];
