@@ -7,7 +7,7 @@ import {
   Coffee, Cpu, Atom, Cloud, Wrench, Binary,
   Layers, Brain, FileCode, Server, Command,
   CloudFog, CloudSun, X, Clock, BarChart3,
-  CheckCircle2, PlayCircle, Lock, Sparkles
+  CheckCircle2, PlayCircle, Sparkles
 } from 'lucide-react';
 import { learningPaths, LearningPath, Course, Project } from '../data/learningPaths';
 import { SquigglyArrow, Sparkle, ZigZag, DoodleWrapper } from './Doodles';
@@ -20,27 +20,20 @@ const iconMap: Record<string, any> = {
   Server, Command, CloudFog, CloudSun
 };
 
-const PathCard: React.FC<{ path: LearningPath; onClick: () => void; isLocked?: boolean }> = ({ path, onClick, isLocked }) => {
+const PathCard: React.FC<{ path: LearningPath; onClick: () => void }> = ({ path, onClick }) => {
   const Icon = iconMap[path.icon] || BookOpen;
 
   return (
     <motion.div
-      whileHover={isLocked ? { scale: 1.01 } : { y: -5 }}
+      whileHover={{ y: -5 }}
       onClick={() => { onClick(); }}
-      className={`relative bg-white border border-zinc-200 rounded-2xl p-6 transition-all group overflow-hidden cursor-pointer ${isLocked ? 'hover:border-amber-300' : 'hover:shadow-xl'}`}
+      className="relative bg-white border border-zinc-200 rounded-2xl p-6 transition-all group overflow-hidden cursor-pointer hover:shadow-xl"
     >
-      {isLocked && (
-        <div className="absolute top-3 right-3 z-20 flex items-center justify-center w-6 h-6 rounded-full bg-white/90 backdrop-blur-sm shadow-sm border border-zinc-100 pointer-events-none">
-          <Lock className="w-3 h-3 text-amber-500" />
-        </div>
-      )}
-      
       <div className={`w-12 h-12 ${path.color} rounded-xl flex items-center justify-center mb-6 text-white shadow-lg relative`}>
         <Icon className="w-6 h-6" />
-        {isLocked && <div className="absolute inset-0 bg-white/10 rounded-xl backdrop-blur-[1px]" />}
       </div>
       
-      <h3 className={`text-xl font-bold mb-2 transition-colors ${isLocked ? 'text-zinc-400' : 'text-zinc-900 group-hover:text-zinc-700'}`}>
+      <h3 className="text-xl font-bold mb-2 transition-colors text-zinc-900 group-hover:text-zinc-700">
         {path.title}
       </h3>
       <p className="text-zinc-500 text-sm mb-6 line-clamp-2">
@@ -68,12 +61,8 @@ const PathCard: React.FC<{ path: LearningPath; onClick: () => void; isLocked?: b
         )}
       </div>
 
-      <div className={`flex items-center font-bold text-sm transition-all ${isLocked ? 'text-amber-500 hover:text-amber-600' : 'text-zinc-900 group-hover:gap-2'}`}>
-        {isLocked ? (
-          <>Start Learning <Lock className="w-3 h-3 ml-1.5" /></>
-        ) : (
-          <>Start Learning <ArrowRight className="w-4 h-4 ml-1" /></>
-        )}
+      <div className="flex items-center font-bold text-sm transition-all text-zinc-900 group-hover:gap-2">
+        Start Learning <ArrowRight className="w-4 h-4 ml-1" />
       </div>
     </motion.div>
   );
@@ -334,7 +323,6 @@ export const LearnView: React.FC<LearnViewProps> = ({ onStartCourse, onStartLab,
             <PathCard 
               path={path} 
               onClick={() => setSelectedPath(path)}
-              isLocked={false}
             />
             {enrolledPaths.includes(path.id) && (
               <div className="absolute top-4 right-4 bg-brand-blue text-white p-1 rounded-full shadow-lg">
