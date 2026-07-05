@@ -10,7 +10,7 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
-  const { user, xp, logout } = useAuth();
+  const { user, xp, logout, loginRedirect } = useAuth();
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
 
   return (
@@ -119,6 +119,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
                   </div>
                 )}
               </div>
+            )}
+            {!user && (
+              <button
+                onClick={loginRedirect}
+                className="flex items-center gap-1.5 px-4.5 py-2 bg-gradient-to-r from-brand-blue to-blue-600 hover:from-blue-600 hover:to-brand-blue text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-md shadow-brand-blue/15 hover:shadow-brand-blue/25 cursor-pointer active:scale-[0.98]"
+              >
+                Sign In
+              </button>
             )}
             <button className="md:hidden p-2 text-zinc-500 hover:text-zinc-900 transition-colors">
               <Menu className="w-5 h-5" />
