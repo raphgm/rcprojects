@@ -6,7 +6,7 @@ import {
   Terminal as TerminalIcon, Play,
   BookOpen, Target, Lightbulb,
   MessageSquare, ThumbsUp, Send,
-  ChevronDown, Monitor, Shield, Copy, Cpu
+  ChevronDown, Monitor, Shield, Copy, Cpu, X
 } from 'lucide-react';
 import { LabContent, LabStep } from '../types/content';
 import { Terminal } from './Terminal';
@@ -1030,7 +1030,9 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
       className="fixed inset-0 z-[60] bg-zinc-50 flex flex-col h-screen w-screen overflow-hidden font-sans"
     >
       {/* 1. Step Indicator Bar */}
-      <div className="bg-white border-b border-zinc-200/60 py-4 px-8 flex justify-center items-center shrink-0 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+      <div className="bg-white border-b border-zinc-200/60 py-4 px-8 flex justify-between items-center shrink-0 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+        <div className="w-8 h-8 shrink-0 invisible" />
+        
         <div className="flex items-center gap-2 overflow-x-auto py-1 max-w-full">
           {lab.steps.map((step, idx) => {
             const isActive = idx === currentStepIndex;
@@ -1064,6 +1066,14 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
             );
           })}
         </div>
+
+        <button
+          onClick={onClose}
+          className="w-8 h-8 rounded-full border border-zinc-200 bg-white hover:bg-zinc-50 flex items-center justify-center transition-all duration-200 group text-zinc-400 hover:text-zinc-600 shadow-sm cursor-pointer shrink-0"
+          title="Exit Lab"
+        >
+          <X className="w-4 h-4 transition-transform group-hover:rotate-90 duration-300" />
+        </button>
       </div>
 
       {/* 2. Main content split/unsplit based on isStarted */}
@@ -1147,21 +1157,21 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                   className="flex flex-col relative z-10"
                 >
                   {/* Premium Hero header with doodles */}
-                  <div className="relative bg-gradient-to-br from-zinc-50 via-slate-50 to-zinc-100 px-8 pt-12 pb-14 overflow-hidden rounded-t-[1.5rem] border-b border-zinc-200/60">
+                  <div className="relative bg-gradient-to-br from-zinc-800 via-zinc-850 to-zinc-900 px-8 pt-12 pb-14 overflow-hidden rounded-t-[1.5rem] border-b border-zinc-950/20">
                     {/* Cute hand-drawn doodles */}
                     <motion.div 
                       animate={{ rotate: [0, 15, -15, 0] }}
                       transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
                       className="absolute top-6 left-8 pointer-events-none"
                     >
-                      <Sparkle className="w-5 h-5 text-brand-blue/30 fill-brand-blue/10" />
+                      <Sparkle className="w-5 h-5 text-white/20 fill-white/5" />
                     </motion.div>
                     <motion.div 
                       animate={{ y: [0, -4, 0] }}
                       transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
                       className="absolute bottom-6 right-8 pointer-events-none"
                     >
-                      <Sparkle className="w-4 h-4 text-brand-blue/20 fill-brand-blue/5" />
+                      <Sparkle className="w-4 h-4 text-white/20 fill-white/5" />
                     </motion.div>
                     
                     <div className="relative z-10 flex flex-col items-center">
@@ -1176,7 +1186,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                       {/* Premium Badge */}
                       <div className="relative group">
                         <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full blur opacity-10 group-hover:opacity-25 transition-opacity duration-500"></div>
-                        <div className="relative px-4 py-1.5 rounded-full bg-zinc-900 text-white text-[10px] font-black uppercase tracking-[0.3em] shadow-md shadow-zinc-900/10">
+                        <div className="relative px-4 py-1.5 rounded-full bg-white text-zinc-900 text-[10px] font-black uppercase tracking-[0.3em] shadow-md shadow-zinc-900/10">
                           {questTheme ? questTheme.label : 'Lab Session'}
                         </div>
                       </div>
