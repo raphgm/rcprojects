@@ -63,9 +63,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onStart, isCo
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 10 }}
-      whileHover={isLocked ? {} : { y: -4, transition: { duration: 0.2 } }}
-      onClick={() => { if (!isLocked) onStart(); }}
-      className={`group bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col h-full relative transition-all shadow-sm ${isLocked ? 'cursor-not-allowed opacity-75' : 'cursor-pointer hover:shadow-md'}`}
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      onClick={(e) => { e.stopPropagation(); onStart(); }}
+      className={`group bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col h-full relative transition-all shadow-sm cursor-pointer hover:shadow-md ${isLocked ? 'opacity-75' : ''}`}
     >
       {/* Top Header Section */}
       <div className="relative h-[170px] bg-[#283593] flex items-center justify-center shrink-0">
@@ -128,17 +128,16 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onStart, isCo
         {/* Start Lab Button */}
         <button
           onClick={(e) => { e.stopPropagation(); onStart(); }}
-          disabled={isLocked}
           className={`w-full py-3 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition-colors ${
             isLocked 
-              ? 'bg-gray-100 text-gray-400' 
+              ? 'bg-amber-100 text-amber-700 hover:bg-amber-200' 
               : 'bg-[#2563EB] hover:bg-blue-700 text-white shadow-sm'
           }`}
         >
           {isLocked ? (
             <>
               <Lock className="w-4 h-4" />
-              Locked
+              Upgrade to Pro
             </>
           ) : (
             <>

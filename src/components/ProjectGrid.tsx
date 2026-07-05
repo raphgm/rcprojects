@@ -88,15 +88,24 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ onStartLab, completedL
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
-        {filteredProjects.slice(0, 11).map((project) => (
-          <ProjectCard 
-            key={project.id} 
-            project={project} 
-            isCompleted={completedLabs.includes(project.id)}
-            isLocked={false}
-            onStart={() => onStartLab(project.id, project.title)} 
-          />
-        ))}
+        {filteredProjects.slice(0, 11).map((project) => {
+          const isLocked = project.id !== 'linux-navigation-drill';
+          return (
+            <ProjectCard 
+              key={project.id} 
+              project={project} 
+              isCompleted={completedLabs.includes(project.id)}
+              isLocked={isLocked}
+              onStart={() => {
+                if (isLocked) {
+                  window.open('https://skill-sch.com/pricing', '_blank');
+                } else {
+                  onStartLab(project.id, project.title);
+                }
+              }} 
+            />
+          );
+        })}
         
         {filteredProjects.length > 11 && (
           <div className="bg-[#0052cc] rounded-2xl p-8 flex flex-col items-center justify-center text-center shadow-sm relative overflow-hidden group">

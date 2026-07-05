@@ -26,8 +26,8 @@ const PathCard: React.FC<{ path: LearningPath; onClick: () => void; isLocked?: b
   return (
     <motion.div
       whileHover={isLocked ? { scale: 1.01 } : { y: -5 }}
-      onClick={() => { if (!isLocked) onClick(); }}
-      className={`relative bg-white border border-zinc-200 rounded-2xl p-6 transition-all group overflow-hidden ${isLocked ? 'cursor-not-allowed' : 'cursor-pointer hover:shadow-xl'}`}
+      onClick={() => { onClick(); }}
+      className={`relative bg-white border border-zinc-200 rounded-2xl p-6 transition-all group overflow-hidden cursor-pointer ${isLocked ? 'hover:border-amber-300' : 'hover:shadow-xl'}`}
     >
       {isLocked && (
         <div className="absolute top-3 right-3 z-20 flex items-center justify-center w-6 h-6 rounded-full bg-white/90 backdrop-blur-sm shadow-sm border border-zinc-100 pointer-events-none">
@@ -68,9 +68,9 @@ const PathCard: React.FC<{ path: LearningPath; onClick: () => void; isLocked?: b
         )}
       </div>
 
-      <div className={`flex items-center font-bold text-sm transition-all ${isLocked ? 'text-zinc-300' : 'text-zinc-900 group-hover:gap-2'}`}>
+      <div className={`flex items-center font-bold text-sm transition-all ${isLocked ? 'text-amber-500 hover:text-amber-600' : 'text-zinc-900 group-hover:gap-2'}`}>
         {isLocked ? (
-          <>Coming Soon <Sparkles className="w-3 h-3 ml-1.5 text-amber-500/50" /></>
+          <>Upgrade to Pro <Lock className="w-3 h-3 ml-1.5" /></>
         ) : (
           <>Start Learning <ArrowRight className="w-4 h-4 ml-1" /></>
         )}
@@ -332,8 +332,10 @@ export const LearnView: React.FC<LearnViewProps> = ({ onStartCourse, onStartLab,
           <div key={path.id} className="relative">
             <PathCard 
               path={path} 
-              onClick={() => setSelectedPath(path)}
-              isLocked={false}
+              onClick={() => {
+                window.open('https://skill-sch.com/pricing', '_blank');
+              }}
+              isLocked={true}
             />
             {enrolledPaths.includes(path.id) && (
               <div className="absolute top-4 right-4 bg-brand-blue text-white p-1 rounded-full shadow-lg">

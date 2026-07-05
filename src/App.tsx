@@ -201,6 +201,11 @@ export default function App() {
       const params = new URLSearchParams(window.location.search);
       const labId = params.get('lab');
       if (labId) {
+        if (labId !== 'linux-navigation-drill') {
+          window.history.replaceState({}, '', window.location.pathname);
+          window.open('https://skill-sch.com/pricing', '_blank');
+          return;
+        }
         const project = projects.find(p => p.id === labId);
         if (project) {
           const staticLab = cloudLabs.find(l => l.projectId === labId);
@@ -219,6 +224,11 @@ export default function App() {
     const params = new URLSearchParams(window.location.search);
     const labId = params.get('lab');
     if (labId) {
+      if (labId !== 'linux-navigation-drill') {
+        window.history.replaceState({}, '', window.location.pathname);
+        window.open('https://skill-sch.com/pricing', '_blank');
+        return;
+      }
       const project = projects.find(p => p.id === labId);
       if (project) {
         const staticLab = cloudLabs.find(l => l.projectId === labId);
