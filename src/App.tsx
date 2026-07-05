@@ -34,12 +34,15 @@ import { generateFallbackLab } from './data/labGenerator';
 import { useAuth } from './context/AuthContext';
 
 import { AccessCodeModal } from './components/AccessCodeModal';
+import { AuthModal } from './components/AuthModal';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<FooterTab>('projects');
   const [activeLesson, setActiveLesson] = useState<{ courseId: string, lessons: Lesson[], title: string } | null>(null);
   const [activeLab, setActiveLab] = useState<{ lab: LabContent, title: string } | null>(null);
   const [isAccessModalOpen, setIsAccessModalOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [authModalMode, setAuthModalMode] = useState<'login' | 'signup'>('login');
   const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
   const [hasAccessCode, setHasAccessCode] = useState(() => localStorage.getItem('lab_access_code') === 'validated');
   const { xp, completedLabs, completeLab } = useAuth();
@@ -263,10 +266,19 @@ export default function App() {
             }
           }}
         />
+        <AuthModal 
+          isOpen={isAuthModalOpen}
+          onClose={() => setIsAuthModalOpen(false)}
+          mode={authModalMode}
+        />
       <Navbar
         activeTab={activeTab === 'projects' || activeTab === 'learn' ? activeTab : 'projects'}
         onTabChange={(tab) => setActiveTab(tab)}
         xp={xp}
+        onSignInClick={() => {
+          setAuthModalMode('login');
+          setIsAuthModalOpen(true);
+        }}
       />
       <main>
         {activeTab === 'projects' && (
