@@ -40,12 +40,13 @@ export default function App() {
   const [activeLab, setActiveLab] = useState<{ lab: LabContent, title: string } | null>(null);
   const [isAccessModalOpen, setIsAccessModalOpen] = useState(false);
   const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
+  const [hasAccessCode, setHasAccessCode] = useState(() => localStorage.getItem('lab_access_code') === 'validated');
   const { xp, completedLabs, completeLab } = useAuth();
   const [linuxFlavor, setLinuxFlavor] = useState<LinuxFlavor>('ubuntu');
   const [cloudProvider, setCloudProvider] = useState<CloudProvider>('azure');
 
   const requireAccessCode = (action: () => void, labId?: string) => {
-    if (labId === 'linux-navigation-drill' || localStorage.getItem('lab_access_code') === 'validated') {
+    if (labId === 'linux-navigation-drill' || hasAccessCode || localStorage.getItem('lab_access_code') === 'validated') {
       action();
     } else {
       setPendingAction(() => action);
@@ -58,25 +59,23 @@ export default function App() {
   }, [activeTab]);
 
   const startCourse = (courseId: string, courseTitle: string) => {
-    requireAccessCode(() => {
-      setActiveLab(null); // Clear active lab
-      const content = courseContents.find(c => c.courseId === courseId);
-      if (content) {
-        setActiveLesson({ courseId, lessons: content.lessons, title: courseTitle });
-      } else {
-        // Generate a full set of interactive lessons for any course defined in learningPaths
-        let lessonCount = 20;
-        for (const path of learningPaths) {
-          const course = path.courses.find(c => c.id === courseId);
-          if (course) { lessonCount = course.lessons || 20; break; }
-        }
-        setActiveLesson({
-          courseId,
-          lessons: generateFallbackLessons(courseId, courseTitle, lessonCount),
-          title: courseTitle
-        });
+    setActiveLab(null); // Clear active lab
+    const content = courseContents.find(c => c.courseId === courseId);
+    if (content) {
+      setActiveLesson({ courseId, lessons: content.lessons, title: courseTitle });
+    } else {
+      // Generate a full set of interactive lessons for any course defined in learningPaths
+      let lessonCount = 20;
+      for (const path of learningPaths) {
+        const course = path.courses.find(c => c.id === courseId);
+        if (course) { lessonCount = course.lessons || 20; break; }
       }
-    });
+      setActiveLesson({
+        courseId,
+        lessons: generateFallbackLessons(courseId, courseTitle, lessonCount),
+        title: courseTitle
+      });
+    }
   };
 
   const inferCategoryFromTitle = (title: string): string => {
@@ -192,25 +191,23 @@ export default function App() {
   };
 
   const startLab = (projectId: string, projectTitle: string, pushHistory = true) => {
-    requireAccessCode(() => {
-      setActiveLesson(null); // Clear active lesson
-      const content = cloudLabs.find(l => l.projectId === projectId);
-      let chosenLab;
-      if (content) {
-        chosenLab = configureKubernetesLab(content);
-      } else {
-        let category = inferCategoryFromTitle(projectTitle);
-        const project = projects.find(p => p.id === projectId);
-        if (project) category = project.category;
-        chosenLab = configureKubernetesLab(generateFallbackLab(projectId, projectTitle, category));
-      }
-      
-      setActiveLab({ lab: chosenLab, title: projectTitle });
-      
-      if (pushHistory) {
-        window.history.pushState({ labId: projectId }, '', `?lab=${encodeURIComponent(projectId)}`);
-      }
-    }, projectId);
+    setActiveLesson(null); // Clear active lesson
+    const content = cloudLabs.find(l => l.projectId === projectId);
+    let chosenLab;
+    if (content) {
+      chosenLab = configureKubernetesLab(content);
+    } else {
+      let category = inferCategoryFromTitle(projectTitle);
+      const project = projects.find(p => p.id === projectId);
+      if (project) category = project.category;
+      chosenLab = configureKubernetesLab(generateFallbackLab(projectId, projectTitle, category));
+    }
+    
+    setActiveLab({ lab: chosenLab, title: projectTitle });
+    
+    if (pushHistory) {
+      window.history.pushState({ labId: projectId }, '', `?lab=${encodeURIComponent(projectId)}`);
+    }
   };
 
   useEffect(() => {
@@ -218,12 +215,6 @@ export default function App() {
       const params = new URLSearchParams(window.location.search);
       const labId = params.get('lab');
       if (labId) {
-        if (labId !== 'linux-navigation-drill' && localStorage.getItem('lab_access_code') !== 'validated') {
-          window.history.replaceState({}, '', window.location.pathname);
-          setPendingAction(() => () => startLab(labId, 'Lab', true));
-          setIsAccessModalOpen(true);
-          return;
-        }
         const project = projects.find(p => p.id === labId);
         if (project) {
           const staticLab = cloudLabs.find(l => l.projectId === labId);
@@ -242,19 +233,13 @@ export default function App() {
     const params = new URLSearchParams(window.location.search);
     const labId = params.get('lab');
     if (labId) {
-      if (labId !== 'linux-navigation-drill' && localStorage.getItem('lab_access_code') !== 'validated') {
-        window.history.replaceState({}, '', window.location.pathname);
-        setPendingAction(() => () => startLab(labId, 'Lab', true));
-        setIsAccessModalOpen(true);
-      } else {
-        const project = projects.find(p => p.id === labId);
-        if (project) {
-          const staticLab = cloudLabs.find(l => l.projectId === labId);
-          setActiveLab({
-            lab: staticLab ? configureKubernetesLab(staticLab) : configureKubernetesLab(generateFallbackLab(labId, project.title, project.category)),
-            title: project.title
-          });
-        }
+      const project = projects.find(p => p.id === labId);
+      if (project) {
+        const staticLab = cloudLabs.find(l => l.projectId === labId);
+        setActiveLab({
+          lab: staticLab ? configureKubernetesLab(staticLab) : configureKubernetesLab(generateFallbackLab(labId, project.title, project.category)),
+          title: project.title
+        });
       }
     }
 
@@ -270,6 +255,7 @@ export default function App() {
           onClose={() => setIsAccessModalOpen(false)} 
           onSuccess={() => {
             setIsAccessModalOpen(false);
+            setHasAccessCode(true);
             if (pendingAction) {
               pendingAction();
               setPendingAction(null);
@@ -381,14 +367,14 @@ export default function App() {
               />
               <div className="max-w-6xl mx-auto px-6 relative z-10">
                 <h2 className="text-xs font-black tracking-widest text-zinc-400 mb-8 uppercase relative z-10">ALL LAB MISSION DIRECTORY</h2>
-                <ProjectGrid onStartLab={startLab} completedLabs={completedLabs} />
+                <ProjectGrid onStartLab={startLab} completedLabs={completedLabs} hasAccessCode={hasAccessCode} />
               </div>
             </div>
           </>
         )}
 
         {activeTab === 'learn' && (
-          <LearnView onStartCourse={startCourse} onStartLab={startLab} completedLabs={completedLabs} />
+          <LearnView onStartCourse={startCourse} onStartLab={startLab} completedLabs={completedLabs} hasAccessCode={hasAccessCode} />
         )}
 
         {activeTab === 'about' && (

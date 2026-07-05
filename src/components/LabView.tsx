@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { AccessCodeModal } from './AccessCodeModal';
 import {
   ChevronLeft, Check, Share2,
   Terminal as TerminalIcon, Play,
@@ -439,6 +440,7 @@ const getExcelHint = (check: string, currentStep?: any): string => {
 
 export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, projectTitle, currentXp = 0 }) => {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
+  const [isAccessModalOpen, setIsAccessModalOpen] = useState(false);
   const [completedSteps, setCompletedSteps] = useState<string[]>([]);
   const [isStarted, setIsStarted] = useState(false);
   const [isConnecting, setIsConnecting] = useState(false);
@@ -897,6 +899,10 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
   };
 
   const startLabSession = () => {
+    if (lab.projectId !== 'linux-navigation-drill' && localStorage.getItem('lab_access_code') !== 'validated') {
+      setIsAccessModalOpen(true);
+      return;
+    }
     setIsConnecting(true);
     const statuses = [
       'Initializing secure tunnel...',
@@ -1969,6 +1975,15 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
           style={{ backgroundColor: p.color }}
         />
       ))}
+
+      <AccessCodeModal
+        isOpen={isAccessModalOpen}
+        onClose={() => setIsAccessModalOpen(false)}
+        onSuccess={() => {
+          setIsAccessModalOpen(false);
+          startLabSession();
+        }}
+      />
     </motion.div>
   );
 };

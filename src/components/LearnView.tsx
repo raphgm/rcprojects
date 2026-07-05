@@ -263,9 +263,10 @@ interface LearnViewProps {
   onStartCourse: (id: string, title: string) => void;
   onStartLab: (id: string, title: string) => void;
   completedLabs: string[];
+  hasAccessCode?: boolean;
 }
 
-export const LearnView: React.FC<LearnViewProps> = ({ onStartCourse, onStartLab, completedLabs }) => {
+export const LearnView: React.FC<LearnViewProps> = ({ onStartCourse, onStartLab, completedLabs, hasAccessCode = false }) => {
   const [selectedPath, setSelectedPath] = useState<LearningPath | null>(null);
   const [enrolledPaths, setEnrolledPaths] = useState<string[]>([]);
 
@@ -333,7 +334,7 @@ export const LearnView: React.FC<LearnViewProps> = ({ onStartCourse, onStartLab,
             <PathCard 
               path={path} 
               onClick={() => setSelectedPath(path)}
-              isLocked={true}
+              isLocked={false}
             />
             {enrolledPaths.includes(path.id) && (
               <div className="absolute top-4 right-4 bg-brand-blue text-white p-1 rounded-full shadow-lg">

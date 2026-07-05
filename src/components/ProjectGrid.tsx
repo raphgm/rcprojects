@@ -7,18 +7,19 @@ import { Rocket, Search } from 'lucide-react';
 import { SquigglyArrow, ZigZag, DoodleWrapper, Sparkle, HandCircle } from './Doodles';
 
 interface ProjectGridProps {
-  onStartLab: (id: string, title: string) => void;
-  completedLabs: string[];
+  onStartLab: (projectId: string, projectTitle: string) => void;
+  completedLabs?: string[];
+  hasAccessCode?: boolean;
 }
 
-export const ProjectGrid: React.FC<ProjectGridProps> = ({ onStartLab, completedLabs }) => {
-  const [activeCategory, setActiveCategory] = useState('All');
+export const ProjectGrid: React.FC<ProjectGridProps> = ({ onStartLab, completedLabs = [], hasAccessCode = false }) => {
+  const [activeCategory, setActiveCategory] = useState<string>('All Categories');
   const [searchQuery, setSearchQuery] = useState('');
 
   const categories = Array.from(new Set(projects.map(p => p.category)));
 
   const filteredProjects = projects.filter(p => {
-    const matchesCategory = activeCategory === 'All' || p.category === activeCategory;
+    const matchesCategory = activeCategory === 'All Categories' || p.category === activeCategory;
     const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
                           p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           p.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
@@ -89,7 +90,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ onStartLab, completedL
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
         {filteredProjects.slice(0, 11).map((project) => {
-          const isLocked = project.id !== 'linux-navigation-drill';
+          const isLocked = false;
           return (
             <ProjectCard 
               key={project.id} 
