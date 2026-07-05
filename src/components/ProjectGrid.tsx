@@ -96,13 +96,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ onStartLab, completedL
               project={project} 
               isCompleted={completedLabs.includes(project.id)}
               isLocked={isLocked}
-              onStart={() => {
-                if (isLocked) {
-                  window.open('https://skill-sch.com/pricing', '_blank');
-                } else {
-                  onStartLab(project.id, project.title);
-                }
-              }} 
+              onStart={() => onStartLab(project.id, project.title)} 
             />
           );
         })}

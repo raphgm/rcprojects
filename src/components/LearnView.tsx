@@ -332,9 +332,7 @@ export const LearnView: React.FC<LearnViewProps> = ({ onStartCourse, onStartLab,
           <div key={path.id} className="relative">
             <PathCard 
               path={path} 
-              onClick={() => {
-                window.open('https://skill-sch.com/pricing', '_blank');
-              }}
+              onClick={() => setSelectedPath(path)}
               isLocked={true}
             />
             {enrolledPaths.includes(path.id) && (
