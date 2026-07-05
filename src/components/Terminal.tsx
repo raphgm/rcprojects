@@ -2572,7 +2572,14 @@ Change: 2026-07-04 08:00:00.000000000 +0000
         onStepComplete(currentStep.id);
       }
     } else {
-      setHistory(prev => [...prev, 'FAIL: Expected output not found. Complete the step commands first, then check again.']);
+      setHistory(prev => [
+        ...prev,
+        'FAIL: Expected output not found. Complete the step commands first, then check again.',
+        '\r\n\x1b[33m⚠️ WARNING: You have uncompleted tasks. Please run the commands to attempt the task first.\x1b[0m\r\n'
+      ]);
+      if (onWarning) {
+        onWarning('You have uncompleted tasks! Please run the commands to attempt the task first.');
+      }
     }
 
     setIsCheckingProgress(false);

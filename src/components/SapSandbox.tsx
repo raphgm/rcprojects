@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Check, Save, ArrowLeft, XCircle, Terminal as TermIcon, Play, RefreshCw,
-  Layout, Layers, Monitor, Shield, FileText, Database, Server, Settings, UserPlus, ShoppingCart, Briefcase, Key
+  Layout, Layers, Monitor, Shield, FileText, Database, Server, Settings, UserPlus, ShoppingCart, Briefcase, Key, AlertTriangle
 } from 'lucide-react';
 
 interface SapSandboxProps {
@@ -13,9 +13,10 @@ interface SapSandboxProps {
     environment: 'gui' | 'fiori'
   ) => boolean;
   onStepSuccess: () => void;
+  onWarning?: (msg: string) => void;
 }
 
-export function SapSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }: SapSandboxProps) {
+export function SapSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWarning }: SapSandboxProps) {
   // Navigation & UI States
   const [environment, setEnvironment] = useState<'gui' | 'fiori'>('gui');
   const [currentTCode, setCurrentTCode] = useState<string>('EASY_ACCESS');
@@ -41,6 +42,7 @@ export function SapSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }: Sa
   });
 
   const [verificationError, setVerificationError] = useState<string | null>(null);
+  const [showWarningBanner, setShowWarningBanner] = useState<boolean>(false);
 
   // Quick T-Code shortcuts helper
   const handleTCodeSubmit = (e: React.FormEvent) => {
@@ -119,15 +121,28 @@ export function SapSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }: Sa
     const isOk = onVerifyStep('check_progress', inputs, currentTCode, environment);
     if (isOk) {
       setVerificationError(null);
+      setShowWarningBanner(false);
       onStepSuccess();
     } else {
       setVerificationError('Step requirements not met. Please follow the instructions and complete the SAP form fields/T-Codes.');
+      setShowWarningBanner(true);
+      setTimeout(() => setShowWarningBanner(false), 5000);
+      onWarning?.('You have uncompleted tasks! Please attempt and complete the sandbox tasks before checking progress.');
     }
   };
 
   return (
     <div className="border border-zinc-200 bg-[#f0f0f0] rounded-2xl p-0 shadow-2xl overflow-hidden text-zinc-800 flex flex-col h-full font-sans">
-      
+
+      {showWarningBanner && (
+        <div className="bg-amber-50 border-b-2 border-amber-500 px-4 py-2.5 flex items-center gap-2.5 shrink-0">
+          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+          <span className="text-xs font-bold text-amber-900">
+            ⚠️ WARNING: You have uncompleted tasks. Please attempt the task first.
+          </span>
+        </div>
+      )}
+
       {/* View Switcher Ribbon */}
       <div className="bg-[#242f3d] text-white px-5 py-2.5 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2">

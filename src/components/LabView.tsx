@@ -1004,7 +1004,11 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                       lab.projectId.startsWith('sap-') || 
                       lab.projectId.startsWith('pbi-') || 
                       lab.projectId.startsWith('esp-') || 
-                      lab.projectId === '83';
+                      lab.projectId === '83' ||
+                      lab.environment === 'cybersec-network' ||
+                      lab.environment === 'cybersec-ids' ||
+                      lab.environment === 'cybersec-webapp' ||
+                      lab.environment === 'cybersec-soc';
     if (isSandbox) {
       setWarningMessage('You have uncompleted tasks! Please attempt and complete the sandbox tasks before checking progress.');
       setTimeout(() => setWarningMessage(null), 5000);
@@ -1804,6 +1808,10 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                     triggerConfettiAndXp(25);
                   }
                 }}
+                onWarning={(msg) => {
+                  setWarningMessage(msg);
+                  setTimeout(() => setWarningMessage(null), 5000);
+                }}
               />
             ) : lab.projectId.startsWith('sap-') ? (
               <SapSandbox 
@@ -1814,6 +1822,10 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                     setCompletedSteps(prev => [...prev, currentStep.id]);
                     triggerConfettiAndXp(25);
                   }
+                }}
+                onWarning={(msg) => {
+                  setWarningMessage(msg);
+                  setTimeout(() => setWarningMessage(null), 5000);
                 }}
               />
             ) : lab.projectId.startsWith('pbi-') ? (
@@ -1826,6 +1838,10 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                     triggerConfettiAndXp(25);
                   }
                 }}
+                onWarning={(msg) => {
+                  setWarningMessage(msg);
+                  setTimeout(() => setWarningMessage(null), 5000);
+                }}
               />
             ) : lab.projectId.startsWith('esp-') ? (
               <EspSandbox 
@@ -1836,6 +1852,10 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                     setCompletedSteps(prev => [...prev, currentStep.id]);
                     triggerConfettiAndXp(25);
                   }
+                }}
+                onWarning={(msg) => {
+                  setWarningMessage(msg);
+                  setTimeout(() => setWarningMessage(null), 5000);
                 }}
               />
             ) : (lab.environment === 'cybersec-network' || lab.environment === 'cybersec-ids') ? (

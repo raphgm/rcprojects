@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Play, Check, FileSpreadsheet, Bold, Italic, AlignLeft, AlignCenter, AlignRight, Grid, Palette, Layout } from 'lucide-react';
+import { Play, Check, FileSpreadsheet, Bold, Italic, AlignLeft, AlignCenter, AlignRight, Grid, Palette, Layout, AlertTriangle } from 'lucide-react';
 
 interface CellFormat {
   bold?: boolean;
@@ -19,9 +19,10 @@ interface ExcelGridProps {
     lastAction: string
   ) => boolean;
   onStepSuccess: () => void;
+  onWarning?: (msg: string) => void;
 }
 
-export function ExcelGrid({ currentStepIndex, onVerifyStep, onStepSuccess }: ExcelGridProps) {
+export function ExcelGrid({ currentStepIndex, onVerifyStep, onStepSuccess, onWarning }: ExcelGridProps) {
   const [grid, setGrid] = useState<{ [key: string]: string }>({
     A1: '', A2: '', A3: '', A4: '', A5: '',
     B1: '', B2: '', B3: '', B4: '', B5: '',
@@ -35,6 +36,7 @@ export function ExcelGrid({ currentStepIndex, onVerifyStep, onStepSuccess }: Exc
   const [selectedCell, setSelectedCell] = useState<string>('A1');
   const [formulaValue, setFormulaValue] = useState<string>('');
   const [verificationError, setVerificationError] = useState<string | null>(null);
+  const [showWarningBanner, setShowWarningBanner] = useState<boolean>(false);
   const [history, setHistory] = useState<{ grid: { [key: string]: string }, formats: { [key: string]: CellFormat } }[]>([]);
   const [lastAction, setLastAction] = useState<string>('');
 
@@ -125,9 +127,13 @@ export function ExcelGrid({ currentStepIndex, onVerifyStep, onStepSuccess }: Exc
     const isSuccessful = onVerifyStep(grid, formats, lastAction);
     if (isSuccessful) {
       setVerificationError(null);
+      setShowWarningBanner(false);
       onStepSuccess();
     } else {
       setVerificationError('Step verification failed. Please follow the formatting guidelines.');
+      setShowWarningBanner(true);
+      setTimeout(() => setShowWarningBanner(false), 5000);
+      onWarning?.('You have uncompleted tasks! Please attempt and complete the sandbox tasks before checking progress.');
     }
   };
 
@@ -135,7 +141,16 @@ export function ExcelGrid({ currentStepIndex, onVerifyStep, onStepSuccess }: Exc
 
   return (
     <div className="border border-zinc-200 bg-white rounded-none p-0 shadow-2xl overflow-hidden text-zinc-800 flex flex-col h-full">
-      
+
+      {showWarningBanner && (
+        <div className="bg-amber-50 border-b-2 border-amber-500 px-4 py-2.5 flex items-center gap-2.5 shrink-0">
+          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+          <span className="text-xs font-bold text-amber-900">
+            ⚠️ WARNING: You have uncompleted tasks. Please attempt the task first.
+          </span>
+        </div>
+      )}
+
       {/* Top Ribbon / Title bar */}
       <div className="flex items-center justify-between bg-[#107c41] text-white px-5 py-3 shrink-0">
         <div className="flex items-center gap-2">

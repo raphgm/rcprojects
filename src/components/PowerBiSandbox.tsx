@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { 
   BarChart2, Grid, Layers, Play, Check, Shield, FileText, Layout, Database, RefreshCw, 
   Settings, FileSpreadsheet, Plus, HelpCircle, ChevronRight, ChevronDown, Table, 
-  Map, PieChart, TrendingUp, Cpu, HardDrive, ZoomIn, Sliders, Maximize2, Download, ExternalLink
+  Map, PieChart, TrendingUp, Cpu, HardDrive, ZoomIn, Sliders, Maximize2, Download, ExternalLink,
+  AlertTriangle
 } from 'lucide-react';
 
 interface PowerBiSandboxProps {
@@ -14,9 +15,10 @@ interface PowerBiSandboxProps {
     daxFormula: string
   ) => boolean;
   onStepSuccess: () => void;
+  onWarning?: (msg: string) => void;
 }
 
-export function PowerBiSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }: PowerBiSandboxProps) {
+export function PowerBiSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWarning }: PowerBiSandboxProps) {
   // Navigation & UI States
   const [viewMode, setViewMode] = useState<'report' | 'data' | 'model'>('report');
   const [activeTab, setActiveTab] = useState<'home' | 'insert' | 'modeling' | 'view' | 'help'>('home');
@@ -45,6 +47,7 @@ export function PowerBiSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }
   });
 
   const [verificationError, setVerificationError] = useState<string | null>(null);
+  const [showWarningBanner, setShowWarningBanner] = useState<boolean>(false);
 
   const handleAction = (actionType: string) => {
     setVerificationError(null);
@@ -82,15 +85,28 @@ export function PowerBiSandbox({ currentStepIndex, onVerifyStep, onStepSuccess }
     const isOk = onVerifyStep('check_progress', inputs, viewMode, daxFormula);
     if (isOk) {
       setVerificationError(null);
+      setShowWarningBanner(false);
       onStepSuccess();
     } else {
       setVerificationError('Step requirements not met. Check DAX query syntax, active view configurations, or form values.');
+      setShowWarningBanner(true);
+      setTimeout(() => setShowWarningBanner(false), 5000);
+      onWarning?.('You have uncompleted tasks! Please attempt and complete the sandbox tasks before checking progress.');
     }
   };
 
   return (
     <div className="border border-zinc-300 bg-[#f3f2f1] rounded-none p-0 shadow-2xl overflow-hidden text-zinc-800 flex flex-col h-full font-sans select-none">
-      
+
+      {showWarningBanner && (
+        <div className="bg-amber-50 border-b-2 border-amber-500 px-4 py-2.5 flex items-center gap-2.5 shrink-0">
+          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+          <span className="text-xs font-bold text-amber-900">
+            ⚠️ WARNING: You have uncompleted tasks. Please attempt the task first.
+          </span>
+        </div>
+      )}
+
       {/* Power BI Title Bar */}
       <div className="bg-[#1f1f1f] text-zinc-300 px-4 py-1.5 flex items-center justify-between text-[11px] shrink-0 border-b border-zinc-800">
         <div className="flex items-center gap-2">
