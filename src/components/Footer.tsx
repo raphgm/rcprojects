@@ -12,7 +12,8 @@ export type FooterTab =
   | 'about'
   | 'careers'
   | 'privacy'
-  | 'terms';
+  | 'terms'
+  | 'admin';
 
 interface FooterProps {
   onTabChange: (tab: FooterTab) => void;

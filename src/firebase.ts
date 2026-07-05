@@ -1,6 +1,6 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
-import { getFirestore, doc, setDoc, getDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
+import { getFirestore, doc, setDoc, getDoc, serverTimestamp, Timestamp, collection, addDoc } from 'firebase/firestore';
 import firebaseConfig from '../firebase-applet-config.json';
 
 // Initialize Firebase SDK
@@ -58,3 +58,28 @@ export const signInWithGoogle = async () => {
 };
 
 export const logout = () => signOut(auth);
+
+export const logLabActivity = async (
+  userId: string | null | undefined,
+  userName: string | null | undefined,
+  userEmail: string | null | undefined,
+  projectId: string,
+  projectTitle: string,
+  type: 'play' | 'complete'
+) => {
+  if (!userEmail) return;
+  try {
+    const activityRef = collection(db, 'lab_user_activity');
+    await addDoc(activityRef, {
+      userId: userId || '',
+      userName: userName || '',
+      userEmail: userEmail,
+      projectId,
+      projectTitle,
+      type,
+      timestamp: serverTimestamp()
+    });
+  } catch (error) {
+    console.error("Error logging lab activity:", error);
+  }
+};

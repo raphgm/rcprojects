@@ -2531,6 +2531,20 @@ Change: 2026-07-04 08:00:00.000000000 +0000
         if (!content || !content.includes(expectedOut)) {
           passed = false;
         }
+      } else {
+        // Fallback for non-filesystem verification: check if the user has run the required commands
+        const requiredCommands = currentStep.commands?.map(c => c.text.trim()) || [];
+        const executedCommands = commandHistoryRef.current.map(c => c.trim());
+        const hasRun = requiredCommands.some(reqCmd => 
+          executedCommands.some(execCmd => {
+            const cleanReq = reqCmd.toLowerCase().replace(/\s+/g, '');
+            const cleanExec = execCmd.toLowerCase().replace(/\s+/g, '');
+            return cleanExec.includes(cleanReq) || cleanReq.includes(cleanExec);
+          })
+        );
+        if (!hasRun && requiredCommands.length > 0) {
+          passed = false;
+        }
       }
     }
 

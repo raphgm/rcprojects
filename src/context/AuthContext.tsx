@@ -1,4 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { logLabActivity } from '../firebase';
+import { projects } from '../data/projects';
 
 export interface User {
   id: string;
@@ -114,6 +116,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
       // If user is authenticated via SSO, sync back to skill-sch.com
       if (user) {
+        // Log completion to Firestore
+        const proj = projects.find(p => p.id === projectId);
+        const title = proj ? proj.title : 'Lab';
+        logLabActivity(user.id, user.name, user.email, projectId, title, 'complete');
+
         try {
           const ssoToken = localStorage.getItem('realcloud_sso_token');
           // NOTE: Replace this endpoint with the actual skill-sch.com API endpoint

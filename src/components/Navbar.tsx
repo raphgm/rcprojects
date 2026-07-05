@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Search, Bell, User, Menu, LogOut, Sparkle } from 'lucide-react';
+import { Search, Bell, User, Menu, LogOut, Sparkle, Shield } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import type { FooterTab } from './Footer';
 
 interface NavbarProps {
-  activeTab: 'projects' | 'learn';
-  onTabChange: (tab: 'projects' | 'learn') => void;
+  activeTab: FooterTab;
+  onTabChange: (tab: FooterTab) => void;
   xp?: number;
 }
 
@@ -42,6 +43,15 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
             >
               Labs
             </button>
+            {user && user.email === 'raphgm@gmail.com' && (
+              <button
+                onClick={() => onTabChange('admin')}
+                className={`text-sm font-bold transition-colors flex items-center gap-1 ${activeTab === 'admin' ? 'text-zinc-950 font-black' : 'text-zinc-500 hover:text-zinc-900'}`}
+              >
+                <Shield className="w-3.5 h-3.5 text-brand-blue" />
+                Admin
+              </button>
+            )}
             <a
               href="#about"
               onClick={() => onTabChange('projects')}

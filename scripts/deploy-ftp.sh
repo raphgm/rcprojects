@@ -42,7 +42,7 @@ set ssl:verify-certificate no
 set net:max-retries 3
 set net:timeout 30
 set xfer:use-temp-file no
-mirror --reverse --delete --verbose --parallel=4 \
+mirror --reverse --delete --verbose \
   --exclude-glob .DS_Store \
   --exclude-glob .git/ \
   dist/ "$FTP_REMOTE_DIR/"

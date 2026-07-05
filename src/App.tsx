@@ -6,6 +6,7 @@ import { Hero } from './components/Hero';
 import { LearnView } from './components/LearnView';
 import { LessonView } from './components/LessonView';
 import { LabView } from './components/LabView';
+import { AdminDashboard } from './components/AdminDashboard';
 import { Footer } from './components/Footer';
 import { TrustedBy } from './components/TrustedBy';
 import { Features } from './components/Features';
@@ -386,6 +387,12 @@ export default function App() {
         {activeTab === 'blog' && (
           <div className="pt-12">
             <Blog />
+          </div>
+        )}
+
+        {activeTab === 'admin' && (
+          <div className="pt-6">
+            <AdminDashboard />
           </div>
         )}
 

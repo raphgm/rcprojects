@@ -9,6 +9,8 @@ import {
   ChevronDown, Monitor, Shield, Copy, Cpu, X
 } from 'lucide-react';
 import { LabContent, LabStep } from '../types/content';
+import { useAuth } from '../context/AuthContext';
+import { logLabActivity } from '../firebase';
 import { Terminal } from './Terminal';
 import { ExcelGrid } from './ExcelGrid';
 import { SapSandbox } from './SapSandbox';
@@ -439,6 +441,7 @@ const getExcelHint = (check: string, currentStep?: any): string => {
 };
 
 export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, projectTitle, currentXp = 0 }) => {
+  const { user } = useAuth();
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [isAccessModalOpen, setIsAccessModalOpen] = useState(false);
   const [completedSteps, setCompletedSteps] = useState<string[]>([]);
@@ -903,6 +906,11 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
       setIsAccessModalOpen(true);
       return;
     }
+
+    if (user) {
+      logLabActivity(user.id, user.name, user.email, lab.projectId, projectTitle, 'play');
+    }
+
     setIsConnecting(true);
     const statuses = [
       'Initializing secure tunnel...',
