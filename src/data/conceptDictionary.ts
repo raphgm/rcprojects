@@ -626,8 +626,16 @@ export const conceptDictionary: Record<string, { title: string; description: str
     title: 'cd (Command)',
     description: 'Change Directory. Used to navigate through the Linux file system.'
   },
+  'pwd': {
+    title: 'pwd (Command)',
+    description: 'Print Working Directory. Displays the full path of the directory you are currently in.'
+  },
   '||': {
     title: '|| (Operator)',
     description: 'Logical OR. Executes the command on its right ONLY IF the command on its left fails (returns an error).'
+  },
+  ';': {
+    title: '; (Operator)',
+    description: 'Command Separator. Runs the next command after the first one finishes, regardless of whether the first command succeeded or failed.'
   },
 };

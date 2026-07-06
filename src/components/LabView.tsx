@@ -402,6 +402,20 @@ const getCommandBreakdown = (cmd: string): { term: string; explanation: string }
     });
   }
 
+  if (cleanCmd.includes(';')) {
+    breakdown.push({
+      term: ";",
+      explanation: "Command separator. Runs the next command after the first one finishes, regardless of whether the first command succeeded or failed."
+    });
+  }
+
+  if (cleanCmd.startsWith('pwd') || cleanCmd.includes(' pwd ') || cleanCmd.includes(' pwd;')) {
+    breakdown.push({
+      term: "pwd",
+      explanation: "Print Working Directory. Displays the full path of the directory you are currently in."
+    });
+  }
+
   if (cleanCmd.startsWith('cd ') || cleanCmd.includes(' cd ')) {
     breakdown.push({
       term: "cd",
