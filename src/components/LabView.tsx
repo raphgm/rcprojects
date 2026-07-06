@@ -186,7 +186,7 @@ const getCommandBreakdown = (cmd: string): { term: string; explanation: string }
     });
   }
 
-  if (cleanCmd.includes('tail ') && cleanCmd.includes('-f')) {
+  if (cleanCmd.includes('tail ')) {
     breakdown.push({
       term: "tail",
       explanation: "Displays the end (tail) of a file. By default, it shows the last 10 lines."
@@ -199,14 +199,16 @@ const getCommandBreakdown = (cmd: string): { term: string; explanation: string }
         explanation: `Number of lines: tells tail to show the last ${lines} lines instead of the default 10.`
       });
     }
-    breakdown.push({
-      term: "-f",
-      explanation: "Follow: the magic option. Instead of exiting, it stays running and waits for new lines, displaying events as they happen like a live feed."
-    });
+    if (cleanCmd.includes('-f')) {
+      breakdown.push({
+        term: "-f",
+        explanation: "Follow: the magic option. Instead of exiting, it stays running and waits for new lines, displaying events as they happen like a live feed."
+      });
+    }
     if (cleanCmd.includes('/var/log/syslog')) {
       breakdown.push({
         term: "/var/log/syslog",
-        explanation: "The primary system log file being monitored. Every time an important system event occurs, a line is appended here."
+        explanation: "The primary system log file on many Linux distributions. Records kernel, service, and application events."
       });
     }
   }
@@ -667,8 +669,9 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
     try {
       const model = getGenerativeModel(ai, { model: 'gemini-2.5-flash' });
       const prompt = `Break this command down piece by piece: "${cmdText}"
-      Explain what each flag and argument does. Show a sample input/output data flow if applicable.
-      Format the response using Markdown tables and code blocks. Make it easy to read for beginners.`;
+      Explain what each flag and argument does clearly.
+      Format the response as neat, human-readable text using simple lists or short paragraphs. 
+      Do NOT use Markdown tables, do NOT use large complex code blocks. Keep it conversational, neat, and highly readable for a beginner.`;
       
       const result = await model.generateContentStream(prompt);
       
