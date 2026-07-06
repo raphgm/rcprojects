@@ -582,4 +582,28 @@ export const conceptDictionary: Record<string, { title: string; description: str
     title: 'Clean Desk Security Policy',
     description: 'A physical security policy requiring employees to lock workstations and clear passwords notes, badges, and documents before leaving their desks.'
   },
+  'head': {
+    title: 'head (Command)',
+    description: 'Displays the beginning (head) of a file. It is the quickest way to preview a file without opening the entire thing. \n- Use `-n 5` to specify the exact number of lines to display (e.g., `head -n 5 /etc/passwd`).\n- Much faster than `cat` for huge files because it stops reading early.'
+  },
+  'tail': {
+    title: 'tail (Command)',
+    description: 'Displays the end (tail) of a file. \n- Use `-n` to specify the number of lines to display.\n- Use `-f` (follow) to watch a file live as it updates, commonly used for monitoring log files in real-time (e.g., `tail -f /var/log/syslog`).'
+  },
+  'cat': {
+    title: 'cat (Command)',
+    description: 'Short for concatenate. Opens one or more files and prints their entire contents exactly as they are directly to the terminal. Best used for reading short configuration files (e.g., `cat /etc/hostname`).'
+  },
+  'less': {
+    title: 'less (Command)',
+    description: 'A pager utility that opens a large text file in an interactive, scrollable viewer instead of dumping everything to the screen at once. \n- Use `Space` to page down, `b` to page up, `/` to search, and `q` to quit.'
+  },
+  'stat': {
+    title: 'stat (Command)',
+    description: 'Retrieves and displays detailed filesystem metadata (status) about a file. Shows size, permissions, owner, access/modify/change timestamps, and inode number without reading the actual file contents.'
+  },
+  'file': {
+    title: 'file (Command)',
+    description: 'Identifies the true type of a file by inspecting its contents and file signatures, rather than relying on file extensions like Windows does.'
+  },
 };
