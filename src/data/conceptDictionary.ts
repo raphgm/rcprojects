@@ -606,4 +606,8 @@ export const conceptDictionary: Record<string, { title: string; description: str
     title: 'file (Command)',
     description: 'Identifies the true type of a file by inspecting its contents and file signatures, rather than relying on file extensions like Windows does.'
   },
+  'grep': {
+    title: 'grep (Command)',
+    description: 'Global Regular Expression Print. A powerful search tool that scans files line by line and prints only the lines that match the text (or regex pattern) you are looking for. \n- Use `-i` to ignore case.\n- Use `-r` to search directories recursively.'
+  },
 };

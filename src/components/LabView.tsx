@@ -213,6 +213,40 @@ const getCommandBreakdown = (cmd: string): { term: string; explanation: string }
     }
   }
 
+  if (cleanCmd.includes('grep ')) {
+    breakdown.push({
+      term: "grep",
+      explanation: "Global Regular Expression Print. A powerful search tool that scans a file line by line and prints only the lines that match the text you're looking for."
+    });
+    
+    if (cleanCmd.includes('-i')) {
+      breakdown.push({
+        term: "-i",
+        explanation: "Ignore case. Tells grep to match the search pattern regardless of whether it is written in uppercase, lowercase, or a mix of both."
+      });
+    }
+
+    // Attempt to extract the search pattern
+    // This matches things like grep 'ERROR' or grep "ERROR" or grep ERROR
+    const match = cleanCmd.match(/grep\s+(?:-[a-zA-Z]+\s+)*['"]?([^'"\s]+)['"]?/);
+    if (match && match[1]) {
+      const searchPattern = match[1];
+      if (searchPattern !== "/var/log/syslog" && !searchPattern.startsWith('/')) {
+        breakdown.push({
+          term: `'${searchPattern}'`,
+          explanation: `The search pattern. grep will find and output every line containing exactly this text.`
+        });
+      }
+    }
+
+    if (cleanCmd.includes('/var/log/syslog')) {
+      breakdown.push({
+        term: "/var/log/syslog",
+        explanation: "The system log file being searched. It contains messages from the Linux kernel, system services, and applications."
+      });
+    }
+  }
+
   if (cleanCmd.includes('file /bin/bash') || (cleanCmd.includes('file ') && cleanCmd.includes('/bin/'))) {
     breakdown.push({
       term: "file",
