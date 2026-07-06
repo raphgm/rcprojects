@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { LabContent, LabStep } from '../types/content';
 import { useAuth } from '../context/AuthContext';
-import { logLabActivity } from '../firebase';
+import { logLabActivity, ai } from '../firebase';
 import { Terminal } from './Terminal';
 import { ExcelGrid } from './ExcelGrid';
 import { SapSandbox } from './SapSandbox';
@@ -24,6 +24,7 @@ import { SquigglyArrow, Sparkle, DoodleWrapper, HandCircle, ZigZag, CurlyLoop, D
 import { projects } from '../data/projects';
 import { conceptDictionary } from '../data/conceptDictionary';
 import Markdown from 'react-markdown';
+import { getGenerativeModel } from 'firebase/ai';
 
 const getOSCommand = (cmd: string, os: 'macos' | 'windows' | 'linux'): string => {
   if (os === 'linux') return cmd;
@@ -468,6 +469,48 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
   const [activeParticles, setActiveParticles] = useState<{ id: number; x: number; y: number; color: string; scale: number; rotation: number }[]>([]);
   const [floatingXp, setFloatingXp] = useState<{ id: number; amount: number; x: number; y: number } | null>(null);
   const earnedXp = lab.xpReward ?? 250;
+  
+  const [dynamicConcepts, setDynamicConcepts] = useState<Record<string, { title: string; description: string }>>({});
+  const [isExplainingCmd, setIsExplainingCmd] = useState<Record<string, boolean>>({});
+
+  const explainCommand = async (cmdText: string) => {
+    if (isExplainingCmd[cmdText] || dynamicConcepts[cmdText] || conceptDictionary[cmdText]) return;
+    
+    setIsExplainingCmd(prev => ({ ...prev, [cmdText]: true }));
+    setIsQuickRefOpen(true);
+    
+    try {
+      const model = getGenerativeModel(ai, { model: 'gemini-2.5-flash' });
+      const prompt = `Break this command down piece by piece: "${cmdText}"
+      Explain what each flag and argument does. Show a sample input/output data flow if applicable.
+      Format the response using Markdown tables and code blocks. Make it easy to read for beginners.`;
+      
+      const result = await model.generateContentStream(prompt);
+      
+      setDynamicConcepts(prev => ({
+        ...prev,
+        [cmdText]: { title: `Code Breakdown: ${cmdText.substring(0, 30)}${cmdText.length > 30 ? '...' : ''}`, description: '' }
+      }));
+
+      let fullText = '';
+      for await (const chunk of result.stream) {
+        const chunkText = chunk.text();
+        fullText += chunkText;
+        setDynamicConcepts(prev => ({
+          ...prev,
+          [cmdText]: { ...prev[cmdText], description: fullText }
+        }));
+      }
+    } catch (error) {
+      console.error('Error generating command explanation:', error);
+      setDynamicConcepts(prev => ({
+        ...prev,
+        [cmdText]: { title: 'Error', description: 'Failed to load explanation. Please ensure you are online and have Vertex AI enabled.' }
+      }));
+    } finally {
+      setIsExplainingCmd(prev => ({ ...prev, [cmdText]: false }));
+    }
+  };
 
   useEffect(() => {
     setShowHint(false);
@@ -1037,6 +1080,9 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
       const c = conceptDictionary['find /var/log'];
       if (c) concepts.push(c);
     }
+    if (dynamicConcepts[cmd.text]) {
+      concepts.push(dynamicConcepts[cmd.text]);
+    }
   });
 
   const uniqueConcepts = Array.from(
@@ -1484,8 +1530,16 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                                 if (breakdown.length === 0) return null;
                                 return (
                                   <div key={cIdx} className="bg-zinc-50 border border-zinc-200/50 rounded-xl p-3">
-                                    <div className="font-mono text-[10px] text-zinc-800 bg-zinc-200/50 px-2 py-1 rounded mb-2 border border-zinc-300/30 overflow-x-auto">
-                                      {cmd.text}
+                                    <div className="flex items-center justify-between font-mono text-[10px] text-zinc-800 bg-zinc-200/50 px-2 py-1 rounded mb-2 border border-zinc-300/30 overflow-x-auto">
+                                      <span className="whitespace-pre">{cmd.text}</span>
+                                      <button 
+                                        onClick={() => explainCommand(cmd.text)}
+                                        disabled={isExplainingCmd[cmd.text]}
+                                        className="ml-4 flex shrink-0 items-center gap-1 bg-white hover:bg-brand-blue hover:text-white text-brand-blue border border-brand-blue/20 px-2 py-1 rounded-lg shadow-sm text-[9px] font-sans font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                      >
+                                        <Sparkle className={`w-3 h-3 ${isExplainingCmd[cmd.text] ? 'animate-spin' : ''}`} />
+                                        {isExplainingCmd[cmd.text] ? 'Explaining...' : 'Explain Command'}
+                                      </button>
                                     </div>
                                     <div className="space-y-2">
                                       {breakdown.map((item, iIdx) => (
