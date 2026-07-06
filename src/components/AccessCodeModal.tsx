@@ -40,7 +40,7 @@ export const AccessCodeModal: React.FC<AccessCodeModalProps> = ({ isOpen, onClos
         }
       } else {
         // Fallback to the master code just in case they haven't set up Firebase data yet
-        if (formattedCode === 'SKILLSCH') {
+        if (formattedCode === 'SKILLSCH' || formattedCode === 'DOCKERK8S' || formattedCode === 'KUBERNETES') {
           localStorage.setItem('lab_access_code', 'validated');
           setCode('');
           onSuccess();
