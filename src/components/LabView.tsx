@@ -285,6 +285,51 @@ const getCommandBreakdown = (cmd: string): { term: string; explanation: string }
     });
   }
 
+  if (cleanCmd.includes('cat /etc/hostname') || (cleanCmd.includes('cat ') && cleanCmd.includes('/etc/hostname'))) {
+    breakdown.push({
+      term: "cat",
+      explanation: "Short for concatenate. It opens the specified file and prints its contents exactly as they are directly to the terminal."
+    });
+    breakdown.push({
+      term: "/etc/hostname",
+      explanation: "The configuration file that stores your computer's name (hostname) on the network. It usually contains just a single line of text."
+    });
+  }
+
+  if (cleanCmd.includes('less /etc/services') || (cleanCmd.includes('less ') && cleanCmd.includes('/etc/services'))) {
+    breakdown.push({
+      term: "less",
+      explanation: "A 'pager' utility that opens a large text file in an interactive, scrollable viewer instead of dumping everything to the screen at once. It lets you scroll up/down, search, and navigate."
+    });
+    breakdown.push({
+      term: "/etc/services",
+      explanation: "A system configuration file that acts as a directory or 'phone book' for well-known network services and their default port numbers (e.g., http uses port 80)."
+    });
+    breakdown.push({
+      term: "Navigation Keys",
+      explanation: "Use Space to page down, 'b' to page up, arrow keys to scroll, '/' to search for text, and 'q' to quit the viewer."
+    });
+  }
+
+  if (cleanCmd.includes('head ') && cleanCmd.includes('/etc/passwd')) {
+    breakdown.push({
+      term: "head",
+      explanation: "A utility that displays the beginning (head) of a file. It's a quick way to preview a file without opening the entire thing."
+    });
+    if (cleanCmd.includes('-n')) {
+      const match = cleanCmd.match(/-n\s+(\d+)/);
+      const lines = match ? match[1] : "10";
+      breakdown.push({
+        term: `-n ${lines}`,
+        explanation: `Number of lines: tells head to show exactly ${lines} lines instead of the default 10.`
+      });
+    }
+    breakdown.push({
+      term: "/etc/passwd",
+      explanation: "The file being read. It contains information about Linux user accounts (like UID, home directory, shell), with one user per line."
+    });
+  }
+
   if (cleanCmd.includes('crontab')) {
     breakdown.push({
       term: "crontab -l",
