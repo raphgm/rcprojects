@@ -145,6 +145,72 @@ const getCommandBreakdown = (cmd: string): { term: string; explanation: string }
     });
   }
 
+  if (cleanCmd.includes('find /var/log') || (cleanCmd.includes('find ') && cleanCmd.includes('du -h'))) {
+    if (cleanCmd.includes('sudo')) {
+      breakdown.push({
+        term: "sudo",
+        explanation: "Run as administrator (root). Required because many log files in /var/log are restricted."
+      });
+    }
+    breakdown.push({
+      term: "find /var/log",
+      explanation: "Search recursively starting in the /var/log directory."
+    });
+    breakdown.push({
+      term: "-type f",
+      explanation: "Only include files in the search results (ignore directories, symlinks, etc)."
+    });
+    breakdown.push({
+      term: "-exec ... {} +",
+      explanation: "Execute the specified command on all found files. The '+' runs one command for many files, which is much faster than running it once per file."
+    });
+    breakdown.push({
+      term: "du -h",
+      explanation: "Disk Usage: calculate the file size. The '-h' flag makes it human-readable (e.g., 2.3G, 850M)."
+    });
+    breakdown.push({
+      term: "2>/dev/null",
+      explanation: "Redirects 'stderr' (errors like permission denied) into the black hole (/dev/null), hiding errors so only valid results appear."
+    });
+    breakdown.push({
+      term: "|",
+      explanation: "Pipe: takes the output from the previous command and feeds it as input to the next command."
+    });
+    breakdown.push({
+      term: "sort -rh",
+      explanation: "Sorts lines in reverse order (largest first) and understands human-readable units (K, M, G)."
+    });
+    breakdown.push({
+      term: "head -5",
+      explanation: "Displays only the first 5 lines (the top 5 largest log files)."
+    });
+  }
+
+  if (cleanCmd.includes('tail ') && cleanCmd.includes('-f')) {
+    breakdown.push({
+      term: "tail",
+      explanation: "Displays the end (tail) of a file. By default, it shows the last 10 lines."
+    });
+    if (cleanCmd.includes('-n')) {
+      const match = cleanCmd.match(/-n\s+(\d+)/);
+      const lines = match ? match[1] : "50";
+      breakdown.push({
+        term: `-n ${lines}`,
+        explanation: `Number of lines: tells tail to show the last ${lines} lines instead of the default 10.`
+      });
+    }
+    breakdown.push({
+      term: "-f",
+      explanation: "Follow: the magic option. Instead of exiting, it stays running and waits for new lines, displaying events as they happen like a live feed."
+    });
+    if (cleanCmd.includes('/var/log/syslog')) {
+      breakdown.push({
+        term: "/var/log/syslog",
+        explanation: "The primary system log file being monitored. Every time an important system event occurs, a line is appended here."
+      });
+    }
+  }
+
   if (cleanCmd.includes('crontab')) {
     breakdown.push({
       term: "crontab -l",
