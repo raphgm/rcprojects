@@ -211,6 +211,41 @@ const getCommandBreakdown = (cmd: string): { term: string; explanation: string }
     }
   }
 
+  if (cleanCmd.includes('file /bin/bash') || (cleanCmd.includes('file ') && cleanCmd.includes('/bin/'))) {
+    breakdown.push({
+      term: "file",
+      explanation: "Identifies the type of a file by inspecting its contents (not its extension). It reads file signatures to determine what it truly is."
+    });
+    breakdown.push({
+      term: "/bin/bash",
+      explanation: "The target file to inspect. /bin contains essential system binaries, and bash is the Bourne Again SHell."
+    });
+    breakdown.push({
+      term: "ELF",
+      explanation: "Executable and Linkable Format: the standard executable format on Linux (similar to .exe on Windows)."
+    });
+    breakdown.push({
+      term: "64-bit",
+      explanation: "Indicates the program was compiled for a 64-bit CPU architecture."
+    });
+    breakdown.push({
+      term: "LSB",
+      explanation: "Least Significant Byte: refers to the little-endian byte order used by modern Intel/AMD processors."
+    });
+    breakdown.push({
+      term: "pie executable",
+      explanation: "Position Independent Executable: enables Address Space Layout Randomization (ASLR) security by allowing the program to load at random memory addresses."
+    });
+    breakdown.push({
+      term: "dynamically linked",
+      explanation: "The program uses shared system libraries (like libc.so) loaded at runtime rather than embedding all code within itself, saving memory."
+    });
+    breakdown.push({
+      term: "stripped",
+      explanation: "Debugging symbols have been removed from the executable to reduce file size and speed up loading."
+    });
+  }
+
   if (cleanCmd.includes('crontab')) {
     breakdown.push({
       term: "crontab -l",
