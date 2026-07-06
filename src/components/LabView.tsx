@@ -246,6 +246,45 @@ const getCommandBreakdown = (cmd: string): { term: string; explanation: string }
     });
   }
 
+  if (cleanCmd.includes('stat /etc/passwd') || (cleanCmd.includes('stat ') && cleanCmd.includes('/etc/'))) {
+    breakdown.push({
+      term: "stat",
+      explanation: "Retrieves and displays detailed filesystem metadata (status) about a file, such as its size, permissions, owner, timestamps, and inode number."
+    });
+    breakdown.push({
+      term: "/etc/passwd",
+      explanation: "The system file containing user account information. On modern Linux, it stores user details (like UID, GID, home directory) but NOT actual passwords."
+    });
+    breakdown.push({
+      term: "Size & Blocks",
+      explanation: "Shows the exact file size in bytes and how many filesystem blocks are allocated to store it."
+    });
+    breakdown.push({
+      term: "Inode & Links",
+      explanation: "The unique filesystem identifier (inode) for the file and the number of hard links pointing to it."
+    });
+    breakdown.push({
+      term: "Access (0644)",
+      explanation: "The file's numeric (0644) and symbolic (-rw-r--r--) permissions, indicating who can read, write, or execute it."
+    });
+    breakdown.push({
+      term: "Uid & Gid",
+      explanation: "The User ID (owner) and Group ID (owning group) of the file. For system files, this is usually 0/root."
+    });
+    breakdown.push({
+      term: "Access Time (atime)",
+      explanation: "The last time the file was read or accessed (e.g., using cat)."
+    });
+    breakdown.push({
+      term: "Modify Time (mtime)",
+      explanation: "The last time the file's contents were modified or changed."
+    });
+    breakdown.push({
+      term: "Change Time (ctime)",
+      explanation: "The last time the file's metadata (like permissions or ownership) was changed."
+    });
+  }
+
   if (cleanCmd.includes('crontab')) {
     breakdown.push({
       term: "crontab -l",
