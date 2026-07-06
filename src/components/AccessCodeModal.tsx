@@ -25,6 +25,14 @@ export const AccessCodeModal: React.FC<AccessCodeModalProps> = ({ isOpen, onClos
     setIsLoading(true);
 
     try {
+      // Fast-path for hardcoded master codes to bypass network/permission issues
+      if (formattedCode === 'SKILLSCH' || formattedCode === 'DOCKERK8S' || formattedCode === 'KUBERNETES') {
+        localStorage.setItem('lab_access_code', 'validated');
+        setCode('');
+        onSuccess();
+        return;
+      }
+
       // Firebase Database Validation
       const codeRef = doc(db, 'access_codes', formattedCode);
       const codeSnap = await getDoc(codeRef);
@@ -39,14 +47,7 @@ export const AccessCodeModal: React.FC<AccessCodeModalProps> = ({ isOpen, onClos
           setError('This access code has been deactivated.');
         }
       } else {
-        // Fallback to the master code just in case they haven't set up Firebase data yet
-        if (formattedCode === 'SKILLSCH' || formattedCode === 'DOCKERK8S' || formattedCode === 'KUBERNETES') {
-          localStorage.setItem('lab_access_code', 'validated');
-          setCode('');
-          onSuccess();
-        } else {
-          setError('Invalid access code. Please try again or get one below.');
-        }
+        setError('Invalid access code. Please try again or get one below.');
       }
     } catch (err) {
       console.error("Error validating code:", err);
