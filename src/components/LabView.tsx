@@ -226,6 +226,20 @@ const getCommandBreakdown = (cmd: string): { term: string; explanation: string }
       });
     }
 
+    if (cleanCmd.includes('-n')) {
+      breakdown.push({
+        term: "-n",
+        explanation: "Number. Tells grep to display the line number for each matching line, which is extremely useful for finding exactly where the error occurred."
+      });
+    }
+
+    if (cleanCmd.includes('-in') || cleanCmd.includes('-ni')) {
+      breakdown.push({
+        term: "-in",
+        explanation: "A combination of -i (ignore case) and -n (show line numbers)."
+      });
+    }
+
     // Attempt to extract the search pattern
     // This matches things like grep 'ERROR' or grep "ERROR" or grep ERROR
     const match = cleanCmd.match(/grep\s+(?:-[a-zA-Z]+\s+)*['"]?([^'"\s]+)['"]?/);
