@@ -1033,6 +1033,10 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
       const c = conceptDictionary['kubectl config current-context'];
       if (c) concepts.push(c);
     }
+    if (cmd.text.includes('find /var/log')) {
+      const c = conceptDictionary['find /var/log'];
+      if (c) concepts.push(c);
+    }
   });
 
   const uniqueConcepts = Array.from(
