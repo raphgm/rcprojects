@@ -388,11 +388,34 @@ const getCommandBreakdown = (cmd: string): { term: string; explanation: string }
     }
   }
 
-  if (cleanCmd.includes('|')) {
+  if (cleanCmd.includes('|') && !cleanCmd.includes('||')) {
     breakdown.push({
       term: "|",
       explanation: "Pipe. Takes the output of the command on the left and uses it as the input for the command on the right."
     });
+  }
+
+  if (cleanCmd.includes('||')) {
+    breakdown.push({
+      term: "||",
+      explanation: "Logical OR operator. It executes the command on its right ONLY IF the command on its left fails (returns an error)."
+    });
+  }
+
+  if (cleanCmd.startsWith('cd ') || cleanCmd.includes(' cd ')) {
+    breakdown.push({
+      term: "cd",
+      explanation: "Change Directory. Used to navigate through the Linux file system."
+    });
+    // Try to extract the directory name
+    const match = cleanCmd.match(/cd\s+([^\s|&;]+)/);
+    if (match && match[1]) {
+      const dir = match[1];
+      breakdown.push({
+        term: dir,
+        explanation: "The target directory you want to move into."
+      });
+    }
   }
 
   if (cleanCmd.includes('stat /etc/passwd') || (cleanCmd.includes('stat ') && cleanCmd.includes('/etc/'))) {

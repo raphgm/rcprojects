@@ -622,4 +622,12 @@ export const conceptDictionary: Record<string, { title: string; description: str
     title: 'ls (Command)',
     description: 'List. Displays the contents of a directory. \n- Use `-l` for a detailed long listing.\n- Use `-a` to show hidden files (which start with a dot).\n- Combine them as `-la` to show everything in detail.'
   },
+  'cd': {
+    title: 'cd (Command)',
+    description: 'Change Directory. Used to navigate through the Linux file system.'
+  },
+  '||': {
+    title: '|| (Operator)',
+    description: 'Logical OR. Executes the command on its right ONLY IF the command on its left fails (returns an error).'
+  },
 };
