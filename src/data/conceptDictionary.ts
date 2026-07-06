@@ -618,4 +618,8 @@ export const conceptDictionary: Record<string, { title: string; description: str
     title: 'echo (Command)',
     description: 'Prints text or variable values directly to the terminal. Commonly used with output redirection `>` to create simple text files or `>>` to append to them.'
   },
+  'ls': {
+    title: 'ls (Command)',
+    description: 'List. Displays the contents of a directory. \n- Use `-l` for a detailed long listing.\n- Use `-a` to show hidden files (which start with a dot).\n- Combine them as `-la` to show everything in detail.'
+  },
 };

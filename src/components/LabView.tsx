@@ -362,6 +362,39 @@ const getCommandBreakdown = (cmd: string): { term: string; explanation: string }
     }
   }
 
+  if (cleanCmd.includes('ls ')) {
+    breakdown.push({
+      term: "ls",
+      explanation: "List. Displays the contents of a directory (folders and files)."
+    });
+    if (cleanCmd.includes('-la') || cleanCmd.includes('-al')) {
+      breakdown.push({
+        term: "-la",
+        explanation: "A combination of -l (long listing format for detailed info like permissions and size) and -a (show all files, including hidden ones starting with a dot)."
+      });
+    } else {
+      if (cleanCmd.includes('-l')) {
+        breakdown.push({
+          term: "-l",
+          explanation: "Long listing format. Shows detailed information including permissions, owner, size, and modification date."
+        });
+      }
+      if (cleanCmd.includes('-a')) {
+        breakdown.push({
+          term: "-a",
+          explanation: "All files. Shows hidden files and directories (those starting with a dot)."
+        });
+      }
+    }
+  }
+
+  if (cleanCmd.includes('|')) {
+    breakdown.push({
+      term: "|",
+      explanation: "Pipe. Takes the output of the command on the left and uses it as the input for the command on the right."
+    });
+  }
+
   if (cleanCmd.includes('stat /etc/passwd') || (cleanCmd.includes('stat ') && cleanCmd.includes('/etc/'))) {
     breakdown.push({
       term: "stat",
