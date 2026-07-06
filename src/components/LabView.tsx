@@ -296,6 +296,72 @@ const getCommandBreakdown = (cmd: string): { term: string; explanation: string }
     });
   }
 
+  if (cleanCmd.includes('wc ')) {
+    breakdown.push({
+      term: "wc",
+      explanation: "Word Count. A Linux utility that counts lines, words, bytes, or characters in a file."
+    });
+    if (cleanCmd.includes('-l')) {
+      breakdown.push({
+        term: "-l",
+        explanation: "Lines. Tells wc to count and display only the number of lines."
+      });
+    }
+    if (cleanCmd.includes('-w')) {
+      breakdown.push({
+        term: "-w",
+        explanation: "Words. Tells wc to count and display only the number of words."
+      });
+    }
+    if (cleanCmd.includes('-c')) {
+      breakdown.push({
+        term: "-c",
+        explanation: "Bytes. Tells wc to count and display only the number of bytes."
+      });
+    }
+    if (cleanCmd.includes('-m')) {
+      breakdown.push({
+        term: "-m",
+        explanation: "Characters. Tells wc to count and display only the number of characters."
+      });
+    }
+    if (cleanCmd.includes('/etc/passwd')) {
+      breakdown.push({
+        term: "/etc/passwd",
+        explanation: "The file being analyzed. Because it stores user accounts with one user per line, counting its lines effectively counts the users on the system."
+      });
+    }
+  }
+
+  if (cleanCmd.includes('echo ')) {
+    breakdown.push({
+      term: "echo",
+      explanation: "A command that prints text or variable values directly to the terminal."
+    });
+    
+    // Extract the string being echoed
+    const match = cleanCmd.match(/echo\s+(['"]?)(.+?)\1(?:\s+>|\s*$)/);
+    if (match && match[2]) {
+      const text = match[2];
+      breakdown.push({
+        term: `"${text}"`,
+        explanation: "The exact text or variable that echo will display."
+      });
+    }
+
+    if (cleanCmd.includes('> ')) {
+      breakdown.push({
+        term: ">",
+        explanation: "Redirection operator. Instead of printing to the screen, this redirects the output to create a new file or overwrite an existing one."
+      });
+    } else if (cleanCmd.includes('>> ')) {
+      breakdown.push({
+        term: ">>",
+        explanation: "Append redirection operator. Instead of printing to the screen, this adds the output to the end of an existing file."
+      });
+    }
+  }
+
   if (cleanCmd.includes('stat /etc/passwd') || (cleanCmd.includes('stat ') && cleanCmd.includes('/etc/'))) {
     breakdown.push({
       term: "stat",

@@ -608,6 +608,14 @@ export const conceptDictionary: Record<string, { title: string; description: str
   },
   'grep': {
     title: 'grep (Command)',
-    description: 'Global Regular Expression Print. A powerful search tool that scans files line by line and prints only the lines that match the text (or regex pattern) you are looking for. \n- Use `-i` to ignore case.\n- Use `-r` to search directories recursively.'
+    description: 'Global Regular Expression Print. A powerful search tool that scans files line by line and prints only the lines that match the text (or regex pattern) you are looking for. \n- Use `-i` to ignore case.\n- Use `-n` to show line numbers.'
+  },
+  'wc': {
+    title: 'wc (Command)',
+    description: 'Word Count. A Linux command that counts and reports the number of lines, words, and bytes in a file. \n- Use `-l` to count only lines.\n- Use `-w` to count only words.\n- Use `-c` to count only bytes.'
+  },
+  'echo': {
+    title: 'echo (Command)',
+    description: 'Prints text or variable values directly to the terminal. Commonly used with output redirection `>` to create simple text files or `>>` to append to them.'
   },
 };
