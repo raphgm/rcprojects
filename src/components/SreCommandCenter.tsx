@@ -4,7 +4,7 @@ import {
   Server, Database, GitBranch, Shield, Activity, 
   Sparkles, Flame, Zap, Trophy, Users, Globe, ArrowUpRight, 
   DollarSign, AlertTriangle, CheckCircle, Plus, HardDrive, Terminal as TermIcon,
-  ChevronLeft, ChevronRight
+  ChevronLeft, ChevronRight, Search, X
 } from 'lucide-react';
 
 interface SreCommandCenterProps {
@@ -37,6 +37,7 @@ export function SreCommandCenter({ onStartLab, onLaunchDockerQuest, completedLab
   const [activeCyberQuestIndex, setActiveCyberQuestIndex] = useState(0);
   const [activeFinOpsQuestIndex, setActiveFinOpsQuestIndex] = useState(0);
   const [activeDockerQuestIndex, setActiveDockerQuestIndex] = useState(0);
+  const [questSearchQuery, setQuestSearchQuery] = useState('');
 
   // Live Terminal Logs
   const [logs, setLogs] = useState<string[]>([
@@ -348,6 +349,23 @@ export function SreCommandCenter({ onStartLab, onLaunchDockerQuest, completedLab
   const browseDockerQuest = (direction: -1 | 1) => {
     setActiveDockerQuestIndex((currentIndex) => (currentIndex + direction + dockerQuests.length) % dockerQuests.length);
   };
+
+  const allQuestsCombined = [
+    ...devOpsQuests.map(q => ({ ...q, category: 'DevOps SRE' })),
+    ...dataQuests.map(q => ({ ...q, category: 'Data Infrastructure' })),
+    ...cyberQuests.map(q => ({ ...q, category: 'Cyber Security' })),
+    ...finopsQuests.map(q => ({ ...q, category: 'FinOps Cost' })),
+    ...dockerQuests.map(q => ({ ...q, category: 'Docker Container' })),
+  ];
+
+  const filteredQuests = questSearchQuery.trim()
+    ? allQuestsCombined.filter(q =>
+        q.title.toLowerCase().includes(questSearchQuery.toLowerCase()) ||
+        q.labTitle.toLowerCase().includes(questSearchQuery.toLowerCase()) ||
+        q.signal.toLowerCase().includes(questSearchQuery.toLowerCase()) ||
+        q.category.toLowerCase().includes(questSearchQuery.toLowerCase())
+      )
+    : [];
   const accentClasses: Record<string, { border: string; text: string; bg: string; button: string; glow: string }> = {
     cyan: { border: 'border-cyan-500/40', text: 'text-cyan-400', bg: 'bg-cyan-950/20', button: 'bg-cyan-500 hover:bg-cyan-400', glow: 'shadow-cyan-500/20' },
     amber: { border: 'border-amber-500/40', text: 'text-amber-400', bg: 'bg-amber-950/20', button: 'bg-amber-400 hover:bg-amber-300', glow: 'shadow-amber-500/20' },
@@ -362,18 +380,90 @@ export function SreCommandCenter({ onStartLab, onLaunchDockerQuest, completedLab
       
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         
-        {/* Title bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-12 border-b border-zinc-800/80 pb-6">
+        {/* Title & Quest Search Bar */}
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 mb-8 border-b border-zinc-800/80 pb-6">
           <div className="flex items-center gap-3">
-            <Sparkles className="w-5 h-5 text-cyan-400 animate-pulse" />
+            <Sparkles className="w-5 h-5 text-cyan-400 animate-pulse shrink-0" />
             <div>
               <h2 className="text-sm font-black uppercase tracking-widest text-cyan-400">CLOUDQUEST: SRE IDLE TYCOON</h2>
               <div className="text-[10px] text-zinc-500">MANAGE TRAFFIC, BUY UPGRADES, UNLOCK LABS</div>
             </div>
           </div>
 
+          {/* Search Bar Across All Quests */}
+          <div className="relative w-full lg:w-[360px]">
+            <div className="relative">
+              <Search className="w-4 h-4 text-cyan-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={questSearchQuery}
+                onChange={(e) => setQuestSearchQuery(e.target.value)}
+                placeholder="Search all quests (e.g. Docker, Ansible, Kubecost)..."
+                className="w-full pl-10 pr-9 py-2 rounded-xl bg-zinc-950/90 border border-cyan-500/30 text-xs font-mono text-cyan-200 placeholder-zinc-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/40 transition-all shadow-inner"
+              />
+              {questSearchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setQuestSearchQuery('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-cyan-300"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            {/* Live Search Results Dropdown Overlay */}
+            {questSearchQuery.trim().length > 0 && (
+              <div className="absolute top-full left-0 right-0 mt-2 z-50 bg-zinc-950/95 backdrop-blur-md border border-cyan-500/40 rounded-2xl p-3 shadow-2xl shadow-cyan-950/80 max-h-80 overflow-y-auto space-y-2 font-mono">
+                <div className="flex items-center justify-between text-[10px] text-cyan-400 border-b border-zinc-800 pb-2 px-1 font-bold">
+                  <span>Found {filteredQuests.length} Quest Match{filteredQuests.length === 1 ? '' : 'es'}</span>
+                  <button onClick={() => setQuestSearchQuery('')} className="text-zinc-500 hover:text-white">Clear</button>
+                </div>
+
+                {filteredQuests.length === 0 ? (
+                  <div className="text-xs text-zinc-500 py-4 text-center">No quests matching "{questSearchQuery}"</div>
+                ) : (
+                  filteredQuests.map((quest) => {
+                    const isCompleted = completedLabs.includes(quest.id);
+                    const isDocker = quest.category === 'Docker Container' || quest.id.startsWith('world-');
+
+                    return (
+                      <div
+                        key={quest.id}
+                        onClick={() => {
+                          if (isDocker && onLaunchDockerQuest) {
+                            onLaunchDockerQuest();
+                          } else {
+                            onStartLab(quest.id, quest.labTitle);
+                          }
+                          setQuestSearchQuery('');
+                        }}
+                        className="p-2.5 rounded-xl border border-zinc-800 hover:border-cyan-500/50 bg-zinc-900/60 hover:bg-cyan-950/30 transition-all cursor-pointer flex items-center justify-between gap-3 group"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 mb-0.5">
+                            <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-cyan-950 text-cyan-400 border border-cyan-500/30">
+                              {quest.category}
+                            </span>
+                            <span className="text-xs font-bold text-zinc-100 truncate group-hover:text-cyan-300">{quest.title}</span>
+                          </div>
+                          <div className="text-[10px] text-zinc-400 truncate">{quest.labTitle}</div>
+                        </div>
+
+                        <button className="px-3 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 font-extrabold text-[10px] transition shrink-0 flex items-center gap-1">
+                          <span>{isCompleted ? 'Cleared' : 'Launch'}</span>
+                          <ArrowUpRight className="w-3 h-3" />
+                        </button>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            )}
+          </div>
+
           {/* Stats Bar */}
-          <div className="flex flex-wrap items-center gap-6 text-xs">
+          <div className="flex flex-wrap items-center gap-4 text-xs">
             <div className="flex items-center gap-2 border border-cyan-500/20 px-3 py-1.5 rounded-xl bg-cyan-950/10">
               <DollarSign className="w-4 h-4 text-emerald-400" />
               <span className="text-zinc-500 font-bold uppercase">CASH:</span>
