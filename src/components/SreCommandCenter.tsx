@@ -9,11 +9,12 @@ import {
 
 interface SreCommandCenterProps {
   onStartLab: (projectId: string, projectTitle: string) => void;
+  onLaunchDockerQuest?: () => void;
   completedLabs: string[];
   xp: number;
 }
 
-export function SreCommandCenter({ onStartLab, completedLabs, xp }: SreCommandCenterProps) {
+export function SreCommandCenter({ onStartLab, onLaunchDockerQuest, completedLabs, xp }: SreCommandCenterProps) {
   // Game Economy States
   const [cash, setCash] = useState<number>(10);
   const [activeUsers, setActiveUsers] = useState<number>(42);
@@ -35,6 +36,7 @@ export function SreCommandCenter({ onStartLab, completedLabs, xp }: SreCommandCe
   const [activeDataQuestIndex, setActiveDataQuestIndex] = useState(0);
   const [activeCyberQuestIndex, setActiveCyberQuestIndex] = useState(0);
   const [activeFinOpsQuestIndex, setActiveFinOpsQuestIndex] = useState(0);
+  const [activeDockerQuestIndex, setActiveDockerQuestIndex] = useState(0);
 
   // Live Terminal Logs
   const [logs, setLogs] = useState<string[]>([
@@ -312,14 +314,25 @@ export function SreCommandCenter({ onStartLab, completedLabs, xp }: SreCommandCe
     { id: '140', title: 'LimitRange Sweep', labTitle: 'LimitRange Default Injection', signal: 'Developers are shipping pods with no resource requests. Inject safe defaults.', reward: '+ cost predictability', accent: 'emerald' }
   ];
 
+  const dockerQuests = [
+    { id: 'world-1', title: 'Dependency Hell Mission', labTitle: 'District 1: Dependency Hell & Environment Isolation', signal: 'Dispatch server failed due to Python & Node library conflicts on host OS. Deploy Docker container pod to isolate environments.', reward: '+ CONTAINER ISOLATION', accent: 'cyan' },
+    { id: 'world-2', title: 'Shipping Port Pod Crate', labTitle: 'District 2: Standardized Transport Pod Crate', signal: 'Port manager needs NGINX web server pod packaged into a standardized shipping container pod.', reward: '+ UNIVERSAL PACKAGING', accent: 'cyan' },
+    { id: 'world-3', title: 'Pod Control & Exec Shell', labTitle: 'District 3: Container Lifecycle Ops & Interactive Shell', signal: 'Web pod overheated! Inspect, stop, restart & execute an interactive bash shell session inside the container core.', reward: '+ RUNTIME CONTROL', accent: 'cyan' },
+    { id: 'world-4', title: 'Image Vault Blueprints', labTitle: 'District 4: Image Vaults & Immutable Blueprints', signal: 'Redis cache blueprint vault must spawn multiple identical worker instances across server towers.', reward: '+ IMMUTABLE BLUEPRINT', accent: 'cyan' },
+    { id: 'world-5', title: 'Dockerfile Factory Floor', labTitle: 'District 5: Dockerfile Factory & Layer Cache', signal: 'Assemble custom Node.js application image with layer-cached assembly line instructions.', reward: '+ FAST LAYER BUILD', accent: 'cyan' },
+    { id: 'world-6', title: 'Volume Vault Storage', labTitle: 'District 6: Volume Vaults & Data Persistence', signal: 'PostgreSQL database container lost patient records! Secure data in persistent underground volume vault.', reward: '+ DATA PERSISTENCE', accent: 'cyan' }
+  ];
+
   const activeQuest = devOpsQuests[activeQuestIndex];
   const activeDataQuest = dataQuests[activeDataQuestIndex];
   const activeCyberQuest = cyberQuests[activeCyberQuestIndex];
   const activeFinOpsQuest = finopsQuests[activeFinOpsQuestIndex];
+  const activeDockerQuest = dockerQuests[activeDockerQuestIndex];
   const completedQuestCount = devOpsQuests.filter(quest => completedLabs.includes(quest.id)).length;
   const completedDataQuestCount = dataQuests.filter(quest => completedLabs.includes(quest.id)).length;
   const completedCyberQuestCount = cyberQuests.filter(quest => completedLabs.includes(quest.id)).length;
   const completedFinOpsQuestCount = finopsQuests.filter(quest => completedLabs.includes(quest.id)).length;
+  const completedDockerQuestCount = dockerQuests.filter(quest => completedLabs.includes(quest.id)).length;
   const browseQuest = (direction: -1 | 1) => {
     setActiveQuestIndex((currentIndex) => (currentIndex + direction + devOpsQuests.length) % devOpsQuests.length);
   };
@@ -331,6 +344,9 @@ export function SreCommandCenter({ onStartLab, completedLabs, xp }: SreCommandCe
   };
   const browseFinOpsQuest = (direction: -1 | 1) => {
     setActiveFinOpsQuestIndex((currentIndex) => (currentIndex + direction + finopsQuests.length) % finopsQuests.length);
+  };
+  const browseDockerQuest = (direction: -1 | 1) => {
+    setActiveDockerQuestIndex((currentIndex) => (currentIndex + direction + dockerQuests.length) % dockerQuests.length);
   };
   const accentClasses: Record<string, { border: string; text: string; bg: string; button: string; glow: string }> = {
     cyan: { border: 'border-cyan-500/40', text: 'text-cyan-400', bg: 'bg-cyan-950/20', button: 'bg-cyan-500 hover:bg-cyan-400', glow: 'shadow-cyan-500/20' },
@@ -1212,6 +1228,119 @@ export function SreCommandCenter({ onStartLab, completedLabs, xp }: SreCommandCe
                 </div>
                 <button onClick={() => onStartLab(activeFinOpsQuest.id, activeFinOpsQuest.labTitle)} className={`px-5 py-2.5 ${accentClasses[activeFinOpsQuest.accent].button} text-zinc-950 rounded-xl text-xs font-black hover:shadow-lg ${accentClasses[activeFinOpsQuest.accent].glow} transition-all flex items-center justify-center gap-1 cursor-pointer uppercase tracking-wider`}>
                   Launch FinOps Quest <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Docker Container Quest Section (Docker Blue Palette & Blue Whale) */}
+        <div className="mt-10 relative border border-cyan-500/25 rounded-2xl p-6 backdrop-blur-md overflow-hidden" style={{background: 'linear-gradient(135deg, #021f2d 0%, #032b3d 50%, #011420 100%)'}}>
+          {/* Ambient Docker Blue glow */}
+          <div aria-hidden className="pointer-events-none absolute -top-24 -left-20 w-96 h-96 rounded-full bg-cyan-500/20 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-32 -right-20 w-96 h-96 rounded-full bg-blue-600/20 blur-3xl" />
+          
+          <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <h3 className="text-xs font-black uppercase tracking-wider text-cyan-400 flex items-center gap-2">
+                <span className="text-base">🐳</span> DOCKER CONTAINER QUESTS
+              </h3>
+              <div className="text-[9px] text-zinc-400 mt-1 uppercase tracking-wider font-semibold">CONTAINERS, DOCKERFILES, VOLUMES, BRIDGES & DOCKER COMPOSE CITY</div>
+            </div>
+            <div className="flex items-center gap-4">
+              <div className="text-right">
+                <div className="text-[9px] text-zinc-400 uppercase font-bold">Cleared</div>
+                <div className="text-xs font-black text-cyan-400">{completedDockerQuestCount}/{dockerQuests.length}</div>
+              </div>
+              <div className="flex items-center gap-2">
+                <button type="button" onClick={() => browseDockerQuest(-1)} className="h-9 w-9 rounded-xl border border-cyan-500/30 bg-zinc-950/80 text-cyan-400 hover:bg-cyan-500/20 transition-colors flex items-center justify-center cursor-pointer" aria-label="Previous docker quest card">
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button type="button" onClick={() => browseDockerQuest(1)} className="h-9 w-9 rounded-xl border border-cyan-500/30 bg-zinc-950/80 text-cyan-400 hover:bg-cyan-500/20 transition-colors flex items-center justify-center cursor-pointer" aria-label="Next docker quest card">
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-5">
+              <div className="relative min-h-72">
+                {[3, 2, 1].map((depth) => (
+                  <div key={depth} className="absolute left-4 right-4 h-full rounded-2xl border border-cyan-500/15 bg-zinc-950/50" style={{ top: `${depth * 9}px`, transform: `scale(${1 - depth * 0.022})`, opacity: 0.34 - depth * 0.07, zIndex: 3 - depth }} />
+                ))}
+                <AnimatePresence mode="wait">
+                  <motion.div key={`${activeDockerQuest.id}-${activeDockerQuestIndex}`} initial={{ opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -12, scale: 0.98 }} transition={{ duration: 0.18 }} className="relative z-10 rounded-2xl border border-cyan-500/40 bg-cyan-950/20 p-6 min-h-72 shadow-2xl shadow-cyan-500/20 ring-1 ring-cyan-400/30">
+                    <div className="flex items-start justify-between gap-3 mb-5">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-12 h-12 rounded-2xl border border-cyan-400/40 bg-cyan-500/10 flex items-center justify-center shrink-0 text-2xl shadow-inner">
+                          🐳
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-[10px] font-black uppercase tracking-wider text-cyan-400">Docker Quest {activeDockerQuestIndex + 1}</div>
+                          <div className="text-xl font-black text-zinc-100 leading-tight">{activeDockerQuest.title}</div>
+                        </div>
+                      </div>
+                      <span className={`text-[8px] uppercase font-black px-2 py-1 rounded-full border ${completedLabs.includes(activeDockerQuest.id) ? 'border-emerald-500/30 text-emerald-400 bg-emerald-950/20' : 'border-cyan-500/30 text-cyan-400 bg-cyan-950/60'}`}>
+                        {completedLabs.includes(activeDockerQuest.id) ? 'Cleared' : 'Open'}
+                      </span>
+                    </div>
+
+                    <div className="text-[10px] text-cyan-400/80 uppercase font-bold tracking-wider mb-1">Target Lab</div>
+                    <div className="text-sm text-zinc-100 font-black leading-snug mb-4">{activeDockerQuest.labTitle}</div>
+                    <p className="text-xs text-zinc-300 leading-relaxed mb-6">{activeDockerQuest.signal}</p>
+
+                    <div className="mt-auto pt-4 border-t border-cyan-900/60 flex items-center justify-between gap-3">
+                      <span className="text-[9px] text-zinc-400 uppercase font-bold">Reward: <span className="text-cyan-400 font-black">{activeDockerQuest.reward}</span></span>
+                      <span className="text-[9px] text-cyan-400 uppercase font-black tracking-widest">Selected</span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {dockerQuests.map((quest, index) => {
+                  const isActive = index === activeDockerQuestIndex;
+                  const isCompleted = completedLabs.includes(quest.id);
+
+                  return (
+                    <button key={`${quest.id}-${index}`} type="button" onClick={() => setActiveDockerQuestIndex(index)} aria-pressed={isActive} className={`text-left rounded-xl border px-3 py-2.5 transition-all duration-200 cursor-pointer ${isActive ? 'border-cyan-400 bg-cyan-950/40 ring-1 ring-cyan-400/30' : 'border-zinc-800 bg-zinc-950/60 hover:border-cyan-500/30 hover:bg-zinc-900/80'}`}>
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <div className="w-8 h-8 rounded-lg border border-cyan-500/30 bg-cyan-950/30 flex items-center justify-center shrink-0 text-sm">
+                            {isCompleted ? <CheckCircle className="w-3.5 h-3.5 text-emerald-400" /> : <span>🐳</span>}
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-[8px] font-black uppercase tracking-wider text-cyan-400">Docker Quest {index + 1}</div>
+                            <div className="text-[10px] font-black text-zinc-200 truncate">{quest.title}</div>
+                          </div>
+                        </div>
+                        <span className={`text-[8px] uppercase font-black px-2 py-1 rounded-full border ${isCompleted ? 'border-emerald-500/30 text-emerald-400 bg-emerald-950/20' : 'border-cyan-500/20 text-cyan-400 bg-cyan-950/40'}`}>
+                          {isCompleted ? 'Cleared' : 'Open'}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center justify-center gap-1.5">
+                  {dockerQuests.map((quest, index) => {
+                    const isActive = index === activeDockerQuestIndex;
+                    const isCompleted = completedLabs.includes(quest.id);
+                    return (
+                      <button key={`${quest.id}-${index}-dot`} type="button" onClick={() => setActiveDockerQuestIndex(index)} className={`h-2 rounded-full transition-all cursor-pointer ${isActive ? 'w-6 bg-cyan-400' : isCompleted ? 'w-2 bg-emerald-400/70 hover:bg-emerald-400' : 'w-2 bg-zinc-700 hover:bg-zinc-500'}`} aria-label={`Select docker quest ${index + 1}`} />
+                    );
+                  })}
+                </div>
+                <button 
+                  onClick={() => onLaunchDockerQuest ? onLaunchDockerQuest() : onStartLab(activeDockerQuest.id, activeDockerQuest.labTitle)} 
+                  className="px-6 py-3 bg-cyan-400 hover:bg-cyan-300 text-zinc-950 rounded-xl text-xs font-black shadow-lg shadow-cyan-500/30 transition-all flex items-center justify-center gap-1.5 cursor-pointer uppercase tracking-wider"
+                >
+                  LAUNCH DOCKER QUEST ↗
                 </button>
               </div>
             </div>

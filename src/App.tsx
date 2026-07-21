@@ -294,6 +294,7 @@ export default function App() {
             />
             <SreCommandCenter 
               onStartLab={startLab}
+              onLaunchDockerQuest={() => setActiveTab('docker-quest')}
               completedLabs={completedLabs}
               xp={xp}
             />
