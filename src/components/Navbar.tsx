@@ -7,6 +7,7 @@ interface NavbarProps {
   activeTab: FooterTab;
   onTabChange: (tab: FooterTab) => void;
   xp?: number;
+  onSignInClick?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange, onSignInClick }) => {
