@@ -4,6 +4,7 @@ import { Github, Twitter, Linkedin, Youtube, Sparkle } from 'lucide-react';
 export type FooterTab =
   | 'projects'
   | 'learn'
+  | 'docker-quest'
   | 'enterprise'
   | 'docs'
   | 'community'

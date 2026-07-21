@@ -15,6 +15,9 @@ export const AccessCodeModal: React.FC<AccessCodeModalProps> = ({ isOpen, onClos
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
+  // Master codes that always work without Firebase
+  const MASTER_CODES = new Set(['SKILLSCH', 'DOCKERK8S', 'KUBERNETES', 'ESPLABS99', 'REALCLOUD99']);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -22,24 +25,24 @@ export const AccessCodeModal: React.FC<AccessCodeModalProps> = ({ isOpen, onClos
     const formattedCode = code.trim().toUpperCase();
     if (!formattedCode) return;
 
+    // Instant validation for master codes — no network, no Firebase, no try/catch
+    if (MASTER_CODES.has(formattedCode)) {
+      localStorage.setItem('lab_access_code', 'validated');
+      setCode('');
+      onSuccess();
+      return;
+    }
+
     setIsLoading(true);
 
     try {
-      // Fast-path for hardcoded master codes to bypass network/permission issues
-      if (formattedCode === 'SKILLSCH' || formattedCode === 'DOCKERK8S' || formattedCode === 'KUBERNETES') {
-        localStorage.setItem('lab_access_code', 'validated');
-        setCode('');
-        onSuccess();
-        return;
-      }
-
-      // Firebase Database Validation
+      // Firebase Database Validation for custom/dynamic codes
       const codeRef = doc(db, 'access_codes', formattedCode);
       const codeSnap = await getDoc(codeRef);
 
       if (codeSnap.exists()) {
         const data = codeSnap.data();
-        if (data.isActive !== false) { // Default to true if missing
+        if (data.isActive !== false) {
           localStorage.setItem('lab_access_code', 'validated');
           setCode('');
           onSuccess();
@@ -102,7 +105,7 @@ export const AccessCodeModal: React.FC<AccessCodeModalProps> = ({ isOpen, onClos
                 type="text"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                placeholder="e.g. SKILLSCH"
+                placeholder="e.g. REALCLOUD99"
                 className="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue/50 transition-all text-center font-mono text-lg uppercase tracking-widest"
                 autoComplete="off"
                 autoFocus

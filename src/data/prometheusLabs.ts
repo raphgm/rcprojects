@@ -241,8 +241,8 @@ export const prometheusLabs: LabContent[] = [
               explanation: "Create a new file named `servicemonitor.yaml`."
             },
             {
-              text: "nano servicemonitor.yaml",
-              explanation: "Open the `servicemonitor.yaml` file in the nano text editor."
+              text: "vi servicemonitor.yaml",
+              explanation: "Open the `servicemonitor.yaml` file in the vi text editor."
             }
           ]
         },

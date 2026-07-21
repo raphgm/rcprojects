@@ -188,6 +188,75 @@ const simulateLabCommand = (cmd: string, args: string[]): string | null => {
   };
 
   switch (base) {
+    case 'apt-get':
+    case 'apt': {
+      if (sub === 'update') {
+        const isDockerRepo = cmd.includes('download.docker.com');
+        return `Hit:1 http://archive.ubuntu.com/ubuntu focal InRelease
+Get:2 http://security.ubuntu.com/ubuntu focal-security InRelease [114 kB]
+${isDockerRepo ? 'Get:3 https://download.docker.com/linux/ubuntu focal InRelease [57.7 kB]\nGet:4 https://download.docker.com/linux/ubuntu focal/stable amd64 Packages [24.1 kB]\n' : ''}Fetched ${isDockerRepo ? '195.8 kB' : '114 kB'} in 1s (${isDockerRepo ? '195 kB/s' : '114 kB/s'})
+Reading package lists... Done`;
+      }
+      if (sub === 'install') {
+        const installList = rest.join(' ');
+        if (installList.includes('docker-ce') || installList.includes('docker-compose-plugin')) {
+          return `Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following additional packages will be installed:
+  containerd.io docker-buildx-plugin docker-ce-cli docker-compose-plugin
+Suggested packages:
+  docker-doc-html templates-sdk
+The following NEW packages will be installed:
+  containerd.io docker-buildx-plugin docker-ce docker-ce-cli docker-compose-plugin
+0 upgraded, 5 newly installed, 0 to remove and 0 not upgraded.
+Need to get 115 MB of archives.
+After this operation, 420 MB of additional disk space will be used.
+Get:1 https://download.docker.com/linux/ubuntu focal/stable amd64 containerd.io amd64 1.6.24-1 [28.5 MB]
+Get:2 https://download.docker.com/linux/ubuntu focal/stable amd64 docker-buildx-plugin amd64 0.11.2-1 [28.6 MB]
+Get:3 https://download.docker.com/linux/ubuntu focal/stable amd64 docker-ce-cli amd64 24.0.7-1 [13.3 MB]
+Get:4 https://download.docker.com/linux/ubuntu focal/stable amd64 docker-ce amd64 24.0.7-1 [22.1 MB]
+Get:5 https://download.docker.com/linux/ubuntu focal/stable amd64 docker-compose-plugin amd64 2.22.0-1 [22.4 MB]
+Fetched 115 MB in 3s (38.3 MB/s)
+Selecting previously unselected package containerd.io.
+(Reading database ... 84129 files and directories currently installed.)
+Preparing to unpack .../containerd.io_1.6.24-1_amd64.deb ...
+Unpacking containerd.io (1.6.24-1) ...
+Selecting previously unselected package docker-buildx-plugin.
+Preparing to unpack .../docker-buildx-plugin_0.11.2-1_amd64.deb ...
+Unpacking docker-buildx-plugin (0.11.2-1) ...
+Selecting previously unselected package docker-ce-cli.
+Preparing to unpack .../docker-ce-cli_24.0.7-1_amd64.deb ...
+Unpacking docker-ce-cli (24.0.7-1) ...
+Selecting previously unselected package docker-ce.
+Preparing to unpack .../docker-ce_24.0.7-1_amd64.deb ...
+Unpacking docker-ce (24.0.7-1) ...
+Selecting previously unselected package docker-compose-plugin.
+Preparing to unpack .../docker-compose-plugin_2.22.0-1_amd64.deb ...
+Unpacking docker-compose-plugin (2.22.0-1) ...
+Setting up containerd.io (1.6.24-1) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/containerd.service → /lib/systemd/system/containerd.service.
+Setting up docker-buildx-plugin (0.11.2-1) ...
+Setting up docker-ce-cli (24.0.7-1) ...
+Setting up docker-ce (24.0.7-1) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/docker.service → /lib/systemd/system/docker.service.
+Created symlink /etc/systemd/system/sockets.target.wants/docker.socket → /lib/systemd/system/docker.socket.
+Setting up docker-compose-plugin (2.22.0-1) ...
+Processing triggers for systemd (245.4-4ubuntu3.22) ...`;
+        }
+        return `Reading package lists... Done\nBuilding dependency tree\nReading state information... Done\nThe following additional packages will be installed:\n  ${rest.join(' ')}\n0 upgraded, ${rest.length || 1} newly installed, 0 to remove and 0 not upgraded.\nSetting up packages... Done`;
+      }
+      return '';
+    }
+    case 'systemctl': {
+      if (sub === 'start' || sub === 'restart' || sub === 'enable' || sub === 'disable' || sub === 'stop') {
+        return '';
+      }
+      if (sub === 'status') {
+        return `● ${rest[0] || 'service'}.service - Service\n   Loaded: loaded\n   Active: active (running) since ${new Date().toUTCString()}\n Main PID: ${Math.floor(Math.random() * 1000) + 1000} (process)\n    Tasks: 2 (limit: 4668)`;
+      }
+      return '';
+    }
     case 'kubectl': {
       if (!sub) return 'kubectl controls the Kubernetes cluster manager.';
       if (sub === 'version') return 'Client Version: v1.29.0\nServer Version: v1.29.0';
@@ -286,7 +355,29 @@ const simulateLabCommand = (cmd: string, args: string[]): string | null => {
       if (sub === 'install') return '✔ install finished';
       return '';
     }
+    case 'docker-compose':
     case 'docker': {
+      // If docker-compose was called directly, shift 'compose' into the logic so it shares handling
+      let effectiveSub = sub;
+      let effectiveRest = rest;
+      
+      if (base === 'docker-compose') {
+        effectiveSub = 'compose';
+        effectiveRest = [sub, ...rest].filter(Boolean); // e.g. ['up', '-d']
+      } else if (sub === 'compose') {
+        effectiveSub = 'compose';
+        effectiveRest = rest; // e.g. ['up', '-d']
+      }
+
+      if (effectiveSub === 'compose') {
+        const action = effectiveRest[0];
+        if (action === 'up') return '[+] Running 2/2\n ✔ Network default       Created\n ✔ Container web_proxy   Started';
+        if (action === 'down') return '[+] Running 2/2\n ✔ Container web_proxy   Removed\n ✔ Network default       Removed';
+        if (action === 'logs') return 'web_proxy  | /docker-entrypoint.sh: Configuration complete; ready for start up\nweb_proxy  | 2026/07/04 12:00:00 [notice] 1#1: start worker processes';
+        if (action === 'ps') return 'NAME          IMAGE          COMMAND                  SERVICE      CREATED         STATUS         PORTS\nweb_proxy     nginx:latest   "/docker-entrypoint.…"   nginx-proxy  2 minutes ago   Up 2 minutes   0.0.0.0:80->80/tcp';
+        return 'Container web-1  Running\nContainer db-1   Running';
+      }
+
       if (sub === 'swarm') {
         if (rest[0] === 'init') return 'Swarm initialized: current node (abc123def456) is now a manager.\n\nTo add a worker to this swarm, run the following command:\n    docker swarm join --token SWMTKN-1-3pu6hszjas19xyp7ghgosyx9k8atbfcr8p2is99znpy26u2lkl-7p73s1dx5in4tatdymyhg9hu2 127.0.0.1:2377';
         if (rest[0] === 'join') return 'This node joined a swarm as a worker.';
@@ -318,12 +409,11 @@ const simulateLabCommand = (cmd: string, args: string[]): string | null => {
       }
       if (sub === 'build') return 'Sending build context to Docker daemon...\nSuccessfully built abc123def456\nSuccessfully tagged ' + (args.find(a => a.startsWith('-t='))?.split('=')[1] || 'image:latest');
       if (sub === 'run') return 'Container started: ' + Math.random().toString(36).slice(2, 14);
-      if (sub === 'ps') return 'CONTAINER ID   IMAGE     COMMAND   STATUS         PORTS     NAMES\nabc123def456   nginx     "nginx"   Up 2 minutes   80/tcp    web';
+      if (sub === 'ps') return 'CONTAINER ID   IMAGE     COMMAND   STATUS         PORTS     NAMES\nabc123def456   nginx     "nginx"   Up 2 minutes   80/tcp    web_proxy';
       if (sub === 'pull') return `Using default tag: latest\nlatest: Pulling from library/${rest[0] || 'image'}\nDigest: sha256:fakedigest\nStatus: Downloaded newer image`;
       if (sub === 'push') return 'The push refers to repository [docker.io/...]\nlatest: digest: sha256:fakedigest size: 1234';
       if (sub === 'images') return 'REPOSITORY   TAG      IMAGE ID       CREATED        SIZE\nnginx        latest   abc123def456   2 weeks ago    142MB';
-      if (sub === 'exec') return '';
-      if (sub === 'compose') return 'Container web-1  Running\nContainer db-1   Running';
+      if (sub === 'exec') return '(exec session simulated — output suppressed)';
       if (sub === 'login') return 'Login Succeeded';
       if (sub === 'version') return 'Docker version 24.0.7, build afdd53b';
       return '';
@@ -389,12 +479,7 @@ const simulateLabCommand = (cmd: string, args: string[]): string | null => {
       if (base === 'ansible-galaxy') return `- ${rest[0] || 'role'} was created successfully`;
       return 'PLAY [all] **********\n\nTASK [Gathering Facts] **********\nok: [host1]\n\nPLAY RECAP **********\nhost1 : ok=5 changed=2 unreachable=0 failed=0';
     }
-    case 'systemctl': {
-      if (sub === 'status') return `● ${rest[0] || 'service'}.service - active (running)`;
-      if (sub === 'start' || sub === 'stop' || sub === 'restart' || sub === 'reload' || sub === 'enable' || sub === 'disable') return '';
-      if (sub === 'list-units') return 'UNIT                LOAD   ACTIVE SUB     DESCRIPTION\nnginx.service       loaded active running nginx web server';
-      return '';
-    }
+
     case 'journalctl':
       return `-- Logs begin at ${new Date().toUTCString()} --\n${new Date().toUTCString()} realcloud systemd[1]: Started service.`;
     case 'openssl': {
@@ -557,12 +642,7 @@ const simulateLabCommand = (cmd: string, args: string[]): string | null => {
 
     case 'crontab':
       return sub === '-l' ? '# m h  dom mon dow   command\n0 2 * * * /usr/local/bin/backup.sh' : '(crontab updated)';
-    // ---- Editors
-    case 'vi':
-    case 'vim':
-    case 'nano':
-    case 'emacs':
-      return `(opened ${args[1] || 'file'} in ${base} — type ':wq' to save and exit)`;
+    // ---- Editors handled in handleCommand
     // ---- Build / language tooling
     case 'make':
     case 'cmake':
@@ -2349,6 +2429,26 @@ Change: 2026-07-04 08:00:00.000000000 +0000
           }
           break;
         }
+        case 'vi':
+        case 'vim':
+        case 'nano':
+        case 'emacs': {
+          const fileName = args[1] || 'file';
+          const resolvedPath = fileName.startsWith('/') ? fileName : (currentDirRef.current === '/' ? `/${fileName}` : `${currentDirRef.current}/${fileName}`);
+          const content = virtualFilesRef.current[resolvedPath];
+          
+          if (content !== undefined) {
+            const lines = content.split('\n');
+            const preview = lines.slice(0, 15).join('\n');
+            const extraLines = lines.length > 15 ? '\n...' : '';
+            output = `${preview}${extraLines}\n~\n~\n"${fileName}" ${lines.length}L, ${content.length}C\n(opened ${fileName} in ${baseCmd} — type ':wq' to save and exit)`;
+          } else if (fileName === 'docker-compose.yml') {
+            output = `version: '3.8'\nservices:\n  nginx-proxy:\n    image: nginx:latest\n    container_name: web_proxy\n    ports:\n      - "80:80"\n    restart: always\n~\n~\n"${fileName}" [New File]\n(opened ${fileName} in ${baseCmd} — type ':wq' to save and exit)`;
+          } else {
+            output = `~\n~\n~\n"${fileName}" [New File]\n(opened ${fileName} in ${baseCmd} — type ':wq' to save and exit)`;
+          }
+          break;
+        }
         case 'a2ensite':
         case 'a2dissite': {
           const siteName = args[1] || '';
@@ -2485,13 +2585,24 @@ Change: 2026-07-04 08:00:00.000000000 +0000
   const handleCheckProgress = async () => {
     if (isCheckingProgress || !currentStep) return;
 
-    if (commandHistoryRef.current.length === 0) {
+    const requiredCommands = currentStep.commands?.map(c => c.text.trim()) || [];
+    const executedCommands = commandHistoryRef.current.map(c => c.trim());
+    
+    const hasRunAll = requiredCommands.length > 0 ? requiredCommands.every(reqCmd => 
+      executedCommands.some(execCmd => {
+        const cleanReq = reqCmd.toLowerCase().replace(/\s+/g, '');
+        const cleanExec = execCmd.toLowerCase().replace(/\s+/g, '');
+        return cleanExec.includes(cleanReq) || cleanReq.includes(cleanExec);
+      })
+    ) : executedCommands.length > 0;
+
+    if (!hasRunAll) {
       setHistory(prev => [
         ...prev, 
-        '\r\n\x1b[33m⚠️ WARNING: You have uncompleted tasks. Please run the commands to attempt the task first.\x1b[0m\r\n'
+        '\r\n\x1b[33m⚠️ WARNING: You have uncompleted tasks. Please run all the required commands to attempt the task first.\x1b[0m\r\n'
       ]);
       if (onWarning) {
-        onWarning('You have uncompleted tasks! Please type and execute the step commands in the terminal before checking progress.');
+        onWarning('You have uncompleted tasks! Please type and execute all step commands in the terminal before checking progress.');
       }
       return;
     }
@@ -2546,34 +2657,6 @@ Change: 2026-07-04 08:00:00.000000000 +0000
         if (!content || !content.includes(expectedOut)) {
           passed = false;
         }
-      } else {
-        // Fallback for non-filesystem verification: check if the user has run the required commands
-        const requiredCommands = currentStep.commands?.map(c => c.text.trim()) || [];
-        const executedCommands = commandHistoryRef.current.map(c => c.trim());
-        const hasRun = requiredCommands.some(reqCmd => 
-          executedCommands.some(execCmd => {
-            const cleanReq = reqCmd.toLowerCase().replace(/\s+/g, '');
-            const cleanExec = execCmd.toLowerCase().replace(/\s+/g, '');
-            return cleanExec.includes(cleanReq) || cleanReq.includes(cleanExec);
-          })
-        );
-        if (!hasRun && requiredCommands.length > 0) {
-          passed = false;
-        }
-      }
-    } else {
-      // If NO checkCommand or expectedOutput is provided, we MUST verify the user executed the required commands
-      const requiredCommands = currentStep.commands?.map(c => c.text.trim()) || [];
-      const executedCommands = commandHistoryRef.current.map(c => c.trim());
-      const hasRun = requiredCommands.some(reqCmd => 
-        executedCommands.some(execCmd => {
-          const cleanReq = reqCmd.toLowerCase().replace(/\s+/g, '');
-          const cleanExec = execCmd.toLowerCase().replace(/\s+/g, '');
-          return cleanExec.includes(cleanReq) || cleanReq.includes(cleanExec);
-        })
-      );
-      if (!hasRun && requiredCommands.length > 0) {
-        passed = false;
       }
     }
 

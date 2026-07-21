@@ -25,6 +25,16 @@ const staticProjects: Project[] = [
     image: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?q=80&w=800&auto=format&fit=crop',
   },
   {
+    id: 'go-oss-navigation-drill',
+    title: 'Go OSS Contributor: Terminal Quest',
+    description: 'An interactive simulation to take you from Go beginner to contributing to open-source projects.',
+    category: 'DevOps',
+    difficulty: 'Beginner',
+    duration: '1-2 hours',
+    tags: ['Go', 'Git', 'Open Source', 'CLI'],
+    image: 'https://images.unsplash.com/photo-1555099962-4199c345e5dd?q=80&w=800&auto=format&fit=crop',
+  },
+  {
     id: 'advanced-git-lab',
     title: 'Advanced Git: Rebase, Cherry-pick & Reflogs',
     description: 'Master advanced Git operations: rebasing branch histories, cherry-picking specific commits across branches, and navigating Git reflogs.',

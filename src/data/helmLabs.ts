@@ -311,7 +311,7 @@ export const helmLabs: LabContent[] = [
           },
           commands: [
             {
-              text: "nano values.yaml",
+              text: "vi values.yaml",
               explanation: "Edit the 'values.yaml' file to define values and helpers."
             },
             {
@@ -334,7 +334,7 @@ export const helmLabs: LabContent[] = [
           },
           commands: [
             {
-              text: "nano templates/deployment.yaml",
+              text: "vi templates/deployment.yaml",
               explanation: "Edit the 'deployment.yaml' file to create a deployment manifest."
             },
             {

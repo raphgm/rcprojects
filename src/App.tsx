@@ -35,6 +35,8 @@ import { useAuth } from './context/AuthContext';
 
 import { AccessCodeModal } from './components/AccessCodeModal';
 import { AuthModal } from './components/AuthModal';
+import { ResumeLabWidget } from './components/ResumeLabWidget';
+import { DockerQuestApp } from './components/dockerQuest/DockerQuestApp';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<FooterTab>('projects');
@@ -50,7 +52,7 @@ export default function App() {
   const [cloudProvider, setCloudProvider] = useState<CloudProvider>('azure');
 
   const requireAccessCode = (action: () => void, labId?: string) => {
-    if (labId === 'linux-navigation-drill' || hasAccessCode || localStorage.getItem('lab_access_code') === 'validated') {
+    if (labId === 'linux-navigation-drill' || labId === 'go-oss-navigation-drill' || hasAccessCode || localStorage.getItem('lab_access_code') === 'validated') {
       action();
     } else {
       setPendingAction(() => action);
@@ -386,6 +388,10 @@ export default function App() {
           </>
         )}
 
+        {activeTab === 'docker-quest' && (
+          <DockerQuestApp />
+        )}
+
         {activeTab === 'learn' && (
           <LearnView onStartCourse={startCourse} onStartLab={startLab} completedLabs={completedLabs} hasAccessCode={hasAccessCode} />
         )}
@@ -479,6 +485,12 @@ export default function App() {
           />
         )}
       </AnimatePresence>
+      {!activeLab && (
+        <ResumeLabWidget 
+          completedLabs={completedLabs}
+          onStartLab={startLab}
+        />
+      )}
     </div>
     </ErrorBoundary>
   );

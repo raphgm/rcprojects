@@ -1484,7 +1484,7 @@ export const learningPaths: LearningPath[] = [
     ],
     projects: [
       {
-        id: "linux-server-setup",
+        id: "cka-linux-server-setup",
         title: "Setting up a Highly Available Kubernetes Cluster",
         difficulty: "Intermediate",
         estimatedTime: "90 minutes"
@@ -4437,7 +4437,7 @@ export const learningPaths: LearningPath[] = [
     ],
     projects: [
       {
-        id: "linux-server-setup",
+        id: "ai-linux-server-setup",
         title: "Deploying AI Models on Linux Servers",
         difficulty: "Intermediate",
         estimatedTime: "5 hours"

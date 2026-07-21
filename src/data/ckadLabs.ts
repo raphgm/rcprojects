@@ -574,8 +574,8 @@ export const ckadLabs: LabContent[] = [
           },
           commands: [
             {
-              text: "nano deployment.yaml",
-              explanation: "Create a new file called deployment.yaml using nano editor."
+              text: "vi deployment.yaml",
+              explanation: "Create a new file called deployment.yaml using vi editor."
             },
             {
               text: "cat deployment.yaml",
@@ -826,7 +826,7 @@ export const ckadLabs: LabContent[] = [
           },
           commands: [
             {
-              text: "nano deployment.yaml",
+              text: "vi deployment.yaml",
               explanation: "Create a new file for the deployment YAML."
             },
             {
@@ -1036,8 +1036,8 @@ export const ckadLabs: LabContent[] = [
           },
           commands: [
             {
-              text: "nano job.yaml",
-              explanation: "Create a new file called job.yaml using nano."
+              text: "vi job.yaml",
+              explanation: "Create a new file called job.yaml using vi."
             },
             {
               text: "cat job.yaml",
@@ -1158,8 +1158,8 @@ export const ckadLabs: LabContent[] = [
           },
           commands: [
             {
-              text: "nano job.yaml",
-              explanation: "Open the Job YAML manifest in the nano editor."
+              text: "vi job.yaml",
+              explanation: "Open the Job YAML manifest in the vi editor."
             },
             {
               text: "apiVersion: batch/v1\nkind: Job\nmetadata:\n  name: my-job\nspec:\n  template:\n    spec:\n      containers:\n      - name: my-container\n        image: my-image\n        command: [\"/bin/sh\", \"-c\"]\n        args: [\"sleep 10\"]\n      backoffLimit: 5\n",
@@ -3121,7 +3121,7 @@ export const ckadLabs: LabContent[] = [
           },
           commands: [
             {
-              text: "docker pull <image-name>",
+              text: "docker pull nginx",
               explanation: "Pull the container image using Docker."
             }
           ]
@@ -5031,8 +5031,8 @@ export const ckadLabs: LabContent[] = [
               explanation: "Create a new file called values.yaml."
             },
             {
-              text: "nano values.yaml",
-              explanation: "Open the values.yaml file in the nano editor."
+              text: "vi values.yaml",
+              explanation: "Open the values.yaml file in the vi editor."
             }
           ]
         },
@@ -6012,7 +6012,7 @@ export const ckadLabs: LabContent[] = [
           },
           commands: [
             {
-              text: "nano statefulset.yaml",
+              text: "vi statefulset.yaml",
               explanation: "Open a text editor to create the StatefulSet YAML manifest."
             },
             {
@@ -6392,7 +6392,7 @@ export const ckadLabs: LabContent[] = [
           },
           commands: [
             {
-              text: "nano deployment.yaml",
+              text: "vi deployment.yaml",
               explanation: "Create a new file called deployment.yaml."
             },
             {
@@ -6806,7 +6806,7 @@ export const ckadLabs: LabContent[] = [
           },
           commands: [
             {
-              text: "nano deployment.yaml",
+              text: "vi deployment.yaml",
               explanation: "Create a new file called deployment.yaml."
             },
             {
@@ -9800,8 +9800,8 @@ export const ckadLabs: LabContent[] = [
           },
           commands: [
             {
-              text: "nano pod-uid-gid.yaml",
-              explanation: "Create a new file named `pod-uid-gid.yaml` using the `nano` editor."
+              text: "vi pod-uid-gid.yaml",
+              explanation: "Create a new file named `pod-uid-gid.yaml` using the `vi` editor."
             },
             {
               text: "cat pod-uid-gid.yaml",

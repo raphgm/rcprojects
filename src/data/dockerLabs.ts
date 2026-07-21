@@ -110,9 +110,57 @@ const baseDockerLabs: LabContent[] = [
         "description": "Establish a secure, localized registry service to store, tag, and distribute custom container images privately.",
         "objective": "Deploy a local Registry container, tag an upstream image, push it to the private registry, delete local cache copies, and pull it to test distribution.",
         "missionNumber": 1,
-        "totalMissions": 10,
+        "totalMissions": 11,
         "xpReward": 250,
         "steps": [
+            {
+                "id": "registry-step-install",
+                "title": "Install Docker from the Official Repository",
+                "instruction": "Configure the official Docker repository and install Docker Engine, CLI, and plugins on your Linux server.",
+                "summary": "Install Docker from the official repository.",
+                "whyNeeded": "Prior to deploying a private registry, Docker Engine must be installed and configured on the server.",
+                "pillarConnection": "Security/Reliability",
+                "commands": [
+                    {
+                        "text": "sudo apt-get update",
+                        "explanation": "Update the package index to prepare for new package installations."
+                    },
+                    {
+                        "text": "sudo apt-get install -y ca-certificates curl",
+                        "explanation": "Install prerequisites to fetch and install the Docker GPG key securely."
+                    },
+                    {
+                        "text": "sudo install -m 0755 -d /etc/apt/keyrings",
+                        "explanation": "Create a secure directory for the GPG keyring."
+                    },
+                    {
+                        "text": "sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc",
+                        "explanation": "Download Docker's official GPG key for package signature verification."
+                    },
+                    {
+                        "text": "sudo chmod a+r /etc/apt/keyrings/docker.asc",
+                        "explanation": "Set read permissions on the downloaded GPG key."
+                    },
+                    {
+                        "text": "echo \"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo \"$VERSION_CODENAME\") stable\" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null",
+                        "explanation": "Add the official Docker repository to your APT sources list."
+                    },
+                    {
+                        "text": "sudo apt-get update",
+                        "explanation": "Update the package list to index the newly added Docker repository."
+                    },
+                    {
+                        "text": "sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin",
+                        "explanation": "Install the official Docker Engine, CLI, Containerd, and Compose plugins."
+                    },
+                    {
+                        "text": "sudo systemctl start docker",
+                        "explanation": "Start the Docker service to enable container creation and management."
+                    }
+                ],
+                "checkCommand": "docker --version",
+                "expectedOutput": "Docker version"
+            },
             {
                 "id": "registry-step-1",
                 "title": "Launch the Private Registry Container",

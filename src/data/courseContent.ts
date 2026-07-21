@@ -3888,8 +3888,8 @@ pulumi config
               explanation: "This command will create a new file called `main.tf` in the current directory."
             },
             {
-              text: "nano main.tf",
-              explanation: "This command will open the `main.tf` file in the nano editor."
+              text: "vi main.tf",
+              explanation: "This command will open the `main.tf` file in the vi editor."
             }
           ]
         },

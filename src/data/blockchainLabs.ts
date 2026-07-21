@@ -384,8 +384,8 @@ export const blockchainLabs: LabContent[] = [
               explanation: "Create a new file for the smart contract using the touch command."
             },
             {
-              text: "nano contracts/Wallet.sol",
-              explanation: "Open the smart contract file in the nano editor to write the contract logic."
+              text: "vi contracts/Wallet.sol",
+              explanation: "Open the smart contract file in the vi editor to write the contract logic."
             }
           ]
         },
@@ -467,7 +467,7 @@ export const blockchainLabs: LabContent[] = [
               explanation: "Create a new file for your smart contract."
             },
             {
-              text: "nano contracts/MyContract.sol",
+              text: "vi contracts/MyContract.sol",
               explanation: "Write and save your smart contract."
             }
           ]

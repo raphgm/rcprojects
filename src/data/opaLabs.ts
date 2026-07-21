@@ -234,8 +234,8 @@ export const opaLabs: LabContent[] = [
           },
           commands: [
             {
-              text: "nano constraint.yaml",
-              explanation: "Create a new file named `constraint.yaml` using the `nano` text editor."
+              text: "vi constraint.yaml",
+              explanation: "Create a new file named `constraint.yaml` using the `vi` text editor."
             }
           ]
         },

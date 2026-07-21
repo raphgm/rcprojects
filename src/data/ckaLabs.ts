@@ -2,7 +2,7 @@ import { LabContent } from '../types/content';
 
 export const ckaLabs: LabContent[] = [
     {
-      projectId: "linux-server-setup",
+      projectId: "cka-linux-server-setup",
       environment: "kubernetes",
       description: "This lab will guide you through setting up a Linux server for Kubernetes.",
       objective: "Configure a Linux server to run a Kubernetes cluster.",

@@ -16,6 +16,7 @@ import { ExcelGrid } from './ExcelGrid';
 import { SapSandbox } from './SapSandbox';
 import { PowerBiSandbox } from './PowerBiSandbox';
 import { EspSandbox } from './EspSandbox';
+import { getEspConfig } from '../utils/espConfig';
 import { JenkinsSandbox } from './JenkinsSandbox';
 import { CybersecNetworkSandbox } from './CybersecNetworkSandbox';
 import { CybersecWebSandbox } from './CybersecWebSandbox';
@@ -814,7 +815,10 @@ const getExcelHint = (check: string, currentStep?: any): string => {
 
 export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, projectTitle, currentXp = 0 }) => {
   const { user } = useAuth();
-  const [currentStepIndex, setCurrentStepIndex] = useState(0);
+  const [currentStepIndex, setCurrentStepIndex] = useState(() => {
+    const saved = localStorage.getItem(`lab_progress_${lab.projectId}`);
+    return saved ? parseInt(saved, 10) : 0;
+  });
   const [isAccessModalOpen, setIsAccessModalOpen] = useState(false);
   const [completedSteps, setCompletedSteps] = useState<string[]>([]);
   const [isStarted, setIsStarted] = useState(false);
@@ -854,8 +858,9 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
       const model = getGenerativeModel(ai, { model: 'gemini-2.5-flash' });
       const prompt = `Break this command down piece by piece: "${cmdText}"
       Explain what each flag and argument does clearly.
-      Format the response as neat, human-readable text using simple lists or short paragraphs. 
-      Do NOT use Markdown tables, do NOT use large complex code blocks. Keep it conversational, neat, and highly readable for a beginner.`;
+      Do NOT use any Markdown formatting at all. No bolding, no italics, no code blocks, no headers, no bullet points.
+      Use only plain text with standard spacing and newlines. Keep it conversational, neat, and highly readable for a beginner.
+      Use simple text indentation if you need to create a visual breakdown.`;
       
       const result = await model.generateContentStream(prompt);
       
@@ -891,7 +896,8 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
   const [prevProjectId, setPrevProjectId] = useState(lab.projectId);
   if (lab.projectId !== prevProjectId) {
     setPrevProjectId(lab.projectId);
-    setCurrentStepIndex(0);
+    const saved = localStorage.getItem(`lab_progress_${lab.projectId}`);
+    setCurrentStepIndex(saved ? parseInt(saved, 10) : 0);
     setCompletedSteps([]);
     setIsStarted(false);
     setIsConnecting(false);
@@ -900,6 +906,12 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
     setProgressPercentage(0);
     setIsQuestBriefOpen(true);
   }
+
+  useEffect(() => {
+    localStorage.setItem(`lab_progress_${lab.projectId}`, currentStepIndex.toString());
+    localStorage.setItem('last_lab_id', lab.projectId);
+    localStorage.setItem('last_lab_title', projectTitle);
+  }, [lab.projectId, projectTitle, currentStepIndex]);
 
   const handleShare = () => {
     const url = `${window.location.origin}${window.location.pathname}?lab=${encodeURIComponent(lab.projectId)}`;
@@ -1281,21 +1293,23 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
     const step = lab.steps[currentStepIndex];
     if (!step) return false;
 
-    const expected = step.expectedOutput?.trim();
     const check = step.checkCommand?.trim();
+    const config = getEspConfig(lab.projectId);
 
     if (action === 'check_progress') {
       if (check === 'esp_action_inbox') {
         return currentTab === 'inbox' && inputs.selectedAction === 'report_phishing';
       }
       if (check === 'esp_action_mfa') {
-        return currentTab === 'mfa' && inputs.mfaInputToken === '124056';
+        return currentTab === 'mfa' && inputs.mfaInputToken === config.mfaCode;
       }
       if (check === 'esp_action_desk') {
         return currentTab === 'desk' && inputs.stickyPasswordSecure === 'true' && inputs.laptopLockSecure === 'true';
       }
       if (check === 'esp_action_url') {
-        return currentTab === 'url' && (inputs.reportedDomain === 'microsoft-security-auth.net' || inputs.reportedDomain.includes('microsoft-security'));
+        const domainInput = inputs.reportedDomain?.trim().toLowerCase() || '';
+        const targetDomain = config.phishingUrl.toLowerCase();
+        return currentTab === 'url' && (domainInput === targetDomain || domainInput.includes(targetDomain.split('.')[0]));
       }
       return false;
     }
@@ -1305,20 +1319,22 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
       return true;
     }
     if (action === 'setup_mfa' && check === 'esp_action_mfa') {
-      return inputs.mfaInputToken === '124056';
+      return inputs.mfaInputToken === config.mfaCode;
     }
     if (action === 'secure_desk' && check === 'esp_action_desk') {
       return inputs.stickyPasswordSecure === 'true' && inputs.laptopLockSecure === 'true';
     }
     if (action === 'verify_url' && check === 'esp_action_url') {
-      return inputs.reportedDomain === 'microsoft-security-auth.net' || inputs.reportedDomain.includes('microsoft-security');
+      const domainInput = inputs.reportedDomain?.trim().toLowerCase() || '';
+      const targetDomain = config.phishingUrl.toLowerCase();
+      return domainInput === targetDomain || domainInput.includes(targetDomain.split('.')[0]);
     }
 
     return false;
   };
 
   const startLabSession = () => {
-    if (lab.projectId !== 'linux-navigation-drill' && localStorage.getItem('lab_access_code') !== 'validated') {
+    if (lab.projectId !== 'linux-navigation-drill' && lab.projectId !== 'go-oss-navigation-drill' && localStorage.getItem('lab_access_code') !== 'validated') {
       setIsAccessModalOpen(true);
       return;
     }
@@ -1389,6 +1405,9 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
   const handleLabComplete = () => {
     onComplete(earnedXp);
     setShowReward(true);
+    localStorage.removeItem('last_lab_id');
+    localStorage.removeItem('last_lab_title');
+    localStorage.removeItem(`lab_progress_${lab.projectId}`);
   };
 
   const newTotalXp = currentXp + earnedXp;
@@ -1882,10 +1901,8 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                               <Sparkle className="w-3.5 h-3.5 text-brand-blue" />
                               {concept.title}
                             </h5>
-                            <div className="text-zinc-600 text-[11px] leading-relaxed prose prose-sm max-w-none prose-p:my-1 prose-headings:text-xs prose-headings:font-bold prose-headings:mt-2 prose-headings:mb-1 prose-ul:my-1 prose-li:my-0.5">
-                              <Markdown>
-                                {concept.description}
-                              </Markdown>
+                            <div className="text-zinc-700 text-[11px] leading-relaxed whitespace-pre-wrap break-words mt-1.5">
+                              {concept.description}
                             </div>
                           </div>
                         ))}
@@ -1913,11 +1930,11 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
                                         {isExplainingCmd[cmd.text] ? 'Explaining...' : 'Explain Command'}
                                       </button>
                                     </div>
-                                    <div className="space-y-2">
+                                    <div className="space-y-2.5">
                                       {breakdown.map((item, iIdx) => (
-                                        <div key={iIdx} className="text-[11px] leading-relaxed flex items-start gap-1.5">
-                                          <span className="font-mono font-bold text-brand-blue bg-blue-50 border border-blue-100/50 px-1 rounded shrink-0">{item.term}</span>
-                                          <span className="text-zinc-600">— {item.explanation}</span>
+                                        <div key={iIdx} className="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3 p-2.5 bg-white rounded-lg border border-zinc-100 shadow-sm">
+                                          <span className="font-mono text-[11px] font-black tracking-tight text-brand-blue bg-blue-50/80 border border-blue-200/60 px-2 py-1 rounded shrink-0">{item.term}</span>
+                                          <span className="text-zinc-700 text-xs leading-relaxed">{item.explanation}</span>
                                         </div>
                                       ))}
                                     </div>
@@ -2277,6 +2294,7 @@ export const LabView: React.FC<LabViewProps> = ({ lab, onClose, onComplete, proj
               />
             ) : lab.projectId.startsWith('esp-') ? (
               <EspSandbox 
+                projectId={lab.projectId}
                 currentStepIndex={currentStepIndex}
                 onVerifyStep={handleVerifyEspStep}
                 onStepSuccess={() => {

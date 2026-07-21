@@ -139,8 +139,8 @@ export const argocdLabs: LabContent[] = [
               explanation: "Create a new file named kustomization.yaml."
             },
             {
-              text: "nano kustomization.yaml",
-              explanation: "Open the kustomization.yaml file in the nano editor."
+              text: "vi kustomization.yaml",
+              explanation: "Open the kustomization.yaml file in the vi editor."
             }
           ]
         },
@@ -181,8 +181,8 @@ export const argocdLabs: LabContent[] = [
               explanation: "Create a new file named deployment.yaml."
             },
             {
-              text: "nano deployment.yaml",
-              explanation: "Open the deployment.yaml file in the nano editor."
+              text: "vi deployment.yaml",
+              explanation: "Open the deployment.yaml file in the vi editor."
             }
           ]
         },

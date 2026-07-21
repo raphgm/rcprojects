@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { 
   Shield, Mail, ShieldAlert, Key, AlertTriangle, Eye, Check, XCircle, Search, Laptop, Monitor, AlertCircle, RefreshCw, Star
 } from 'lucide-react';
+import { getEspConfig } from '../utils/espConfig';
 
 interface EspSandboxProps {
+  projectId: string;
   currentStepIndex: number;
   onVerifyStep: (
     action: string,
@@ -16,7 +18,7 @@ interface EspSandboxProps {
   checkProgressTrigger?: number | null;
 }
 
-export function EspSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWarning, checkProgressTrigger }: EspSandboxProps) {
+export function EspSandbox({ projectId, currentStepIndex, onVerifyStep, onStepSuccess, onWarning, checkProgressTrigger }: EspSandboxProps) {
   // Navigation
   const [activeTab, setActiveTab] = useState<'inbox' | 'mfa' | 'desk' | 'url'>('inbox');
   const [statusBar, setStatusBar] = useState<{ type: 'success' | 'warning' | 'error' | 'info'; text: string }>({
@@ -24,9 +26,11 @@ export function EspSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWa
     text: 'ESP Safe Environment active. Incident reporting enabled.'
   });
 
+  const config = getEspConfig(projectId);
+  const emailConfig = config.email;
+
   // State Management
-  const [mfaCode, setMfaCode] = useState<string>('');
-  const [selectedEmail, setSelectedEmail] = useState<string>('ceo_giftcard');
+  const [selectedEmail, setSelectedEmail] = useState<string>(emailConfig.id);
   const [score, setScore] = useState<number>(0);
   const [verificationError, setVerificationError] = useState<string | null>(null);
   const [showWarningBanner, setShowWarningBanner] = useState<boolean>(false);
@@ -42,6 +46,22 @@ export function EspSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWa
   });
 
   useEffect(() => {
+    setSelectedEmail(emailConfig.id);
+    // Reset inputs when lab changes
+    setInputs({
+      reportedDomain: '',
+      stickyPasswordSecure: 'false',
+      laptopLockSecure: 'false',
+      badgeLockSecure: 'false',
+      mfaInputToken: '',
+      selectedAction: ''
+    });
+    setScore(0);
+    setVerificationError(null);
+    setShowWarningBanner(false);
+  }, [projectId]);
+
+  useEffect(() => {
     if (checkProgressTrigger && checkProgressTrigger > 0) {
       triggerCheck();
     }
@@ -53,15 +73,16 @@ export function EspSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWa
     let isCorrect = false;
 
     if (actionType === 'report_phishing') {
-      if (selectedEmail === 'ceo_giftcard') {
-        successMsg = 'Excellent! CEO Gift Card email successfully flagged. BEC attack blocked.';
+      if (selectedEmail === emailConfig.id) {
+        successMsg = `Excellent! Phishing email successfully flagged. Threat blocked.`;
         isCorrect = true;
       } else {
         successMsg = 'Warning: This email does not appear to be a threat.';
       }
     } else if (actionType === 'verify_url') {
       const domain = inputs.reportedDomain.trim().toLowerCase();
-      if (domain === 'microsoft-security-auth.net' || domain.includes('microsoft-security')) {
+      const targetDomain = config.phishingUrl.toLowerCase();
+      if (domain === targetDomain || domain.includes(targetDomain.split('.')[0])) {
         successMsg = 'Correct! Identified spoofed domain hijack.';
         isCorrect = true;
       } else {
@@ -75,7 +96,7 @@ export function EspSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWa
         successMsg = 'Warning: Sticky notes or unlocked screens are still exposed.';
       }
     } else if (actionType === 'setup_mfa') {
-      if (inputs.mfaInputToken === '124056') {
+      if (inputs.mfaInputToken === config.mfaCode) {
         successMsg = 'Multi-Factor Authentication successfully enrolled. Account locked.';
         isCorrect = true;
       } else {
@@ -170,12 +191,12 @@ export function EspSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWa
             {/* Email select cards */}
             <div className="grid grid-cols-3 gap-3 shrink-0">
               <div 
-                onClick={() => setSelectedEmail('ceo_giftcard')}
-                className={`border rounded-xl p-3 cursor-pointer transition-all ${selectedEmail === 'ceo_giftcard' ? 'border-[#3b82f6] bg-blue-50/30' : 'border-zinc-200 hover:bg-zinc-50'}`}
+                onClick={() => setSelectedEmail(emailConfig.id)}
+                className={`border rounded-xl p-3 cursor-pointer transition-all ${selectedEmail === emailConfig.id ? 'border-[#3b82f6] bg-blue-50/30' : 'border-zinc-200 hover:bg-zinc-50'}`}
               >
                 <div className="text-[10px] font-black text-rose-600 uppercase">URGENT</div>
-                <div className="font-bold mt-1 text-zinc-850">CEO request</div>
-                <div className="text-[9px] text-zinc-400">Sender: CEO Office</div>
+                <div className="font-bold mt-1 text-zinc-850">{emailConfig.subject.substring(0, 16)}...</div>
+                <div className="text-[9px] text-zinc-400">Sender: {emailConfig.sender.split('<')[0].trim()}</div>
               </div>
               <div 
                 onClick={() => setSelectedEmail('hr_payroll')}
@@ -197,18 +218,17 @@ export function EspSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWa
 
             {/* Selected Email Panel */}
             <div className="border border-zinc-300 rounded-xl p-4 bg-zinc-50 space-y-3">
-              {selectedEmail === 'ceo_giftcard' ? (
+              {selectedEmail === emailConfig.id ? (
                 <>
                   <div className="flex justify-between items-start border-b pb-2">
                     <div>
-                      <span className="font-bold text-zinc-850 block">From: CEO Office &lt;ceo-urgent-mail-portal@gmail.com&gt;</span>
-                      <span className="text-[10px] text-zinc-400">Subject: Immediate purchase of gift cards required for client meeting.</span>
+                      <span className="font-bold text-zinc-850 block">From: {emailConfig.sender}</span>
+                      <span className="text-[10px] text-zinc-400">Subject: {emailConfig.subject}</span>
                     </div>
                     <span className="bg-rose-100 text-rose-800 font-bold px-2 py-0.5 rounded text-[8px]">Urgency Flag</span>
                   </div>
-                  <p className="text-zinc-600 leading-relaxed font-mono text-[10px]">
-                    Hi Team,<br />
-                    I am in a high-priority meeting. I need you to purchase 10 Amazon Gift Cards ($100 each) and send me the codes immediately. Do not call my phone as it is on silent. Reply as soon as possible.
+                  <p className="text-zinc-600 leading-relaxed font-mono text-[10px] whitespace-pre-line">
+                    {emailConfig.body}
                   </p>
                   <div className="flex gap-2 justify-end pt-2 border-t">
                     <button 
@@ -250,13 +270,13 @@ export function EspSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWa
               
               <div className="space-y-2">
                 <label className="block text-[10px] text-zinc-500 uppercase font-black">Step 2: Enter Verification Code</label>
-                <p className="text-[9px] text-zinc-400">Enter "124056" to verify the token connection.</p>
+                <p className="text-[9px] text-zinc-400">Enter "{config.mfaCode}" to verify the token connection.</p>
                 <div className="flex gap-2">
                   <input 
                     type="text" 
                     value={inputs.mfaInputToken}
                     onChange={e => setInputs({ ...inputs, mfaInputToken: e.target.value })}
-                    placeholder="e.g. 124056" 
+                    placeholder={`e.g. ${config.mfaCode}`} 
                     className="flex-1 bg-white border border-zinc-300 rounded px-2.5 py-1.5 font-mono focus:outline-none"
                   />
                   <button 
@@ -284,7 +304,7 @@ export function EspSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWa
                   <span className="font-bold text-zinc-800">Sticky Note Password</span>
                   <span className={`w-2 h-2 rounded-full ${inputs.stickyPasswordSecure === 'true' ? 'bg-emerald-500' : 'bg-rose-500'}`} />
                 </div>
-                <p className="text-[10px] text-zinc-500">A yellow sticky note containing "AdminPass123!" is stuck under the monitor screen.</p>
+                <p className="text-[10px] text-zinc-500">A yellow sticky note containing "{config.stickyNoteText}" is stuck under the monitor screen.</p>
                 <button 
                   onClick={() => setInputs({ ...inputs, stickyPasswordSecure: 'true' })}
                   className="w-full py-1 bg-zinc-150 hover:bg-zinc-200 text-zinc-700 rounded text-[9px] font-bold cursor-pointer"
@@ -299,7 +319,7 @@ export function EspSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWa
                   <span className="font-bold text-zinc-800">Laptop Screen Lock</span>
                   <span className={`w-2 h-2 rounded-full ${inputs.laptopLockSecure === 'true' ? 'bg-emerald-500' : 'bg-rose-500'}`} />
                 </div>
-                <p className="text-[10px] text-zinc-500">The laptop is active, unlocked, and logged into the corporate payroll dashboard database.</p>
+                <p className="text-[10px] text-zinc-500">{config.laptopLockText}</p>
                 <button 
                   onClick={() => setInputs({ ...inputs, laptopLockSecure: 'true' })}
                   className="w-full py-1 bg-zinc-150 hover:bg-zinc-200 text-zinc-700 rounded text-[9px] font-bold cursor-pointer"
@@ -329,7 +349,7 @@ export function EspSandbox({ currentStepIndex, onVerifyStep, onStepSuccess, onWa
               
               <div className="space-y-2">
                 <label className="block text-[10px] text-zinc-500 font-bold">Investigate Domain Name</label>
-                <p className="text-[9px] text-zinc-400">e.g. microsoft-security-auth.net</p>
+                <p className="text-[9px] text-zinc-400">e.g. {config.phishingUrl}</p>
                 <div className="flex gap-2">
                   <input 
                     type="text" 

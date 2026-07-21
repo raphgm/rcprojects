@@ -2,7 +2,7 @@ import { LabContent } from '../types/content';
 
 export const aiLabs: LabContent[] = [
     {
-      projectId: "linux-server-setup",
+      projectId: "ai-linux-server-setup",
       environment: "linux",
       description: "This hands-on lab guides you through deploying AI models on Linux servers, focusing on security, reliability, and cost-effectiveness.",
       objective: "Deploy a pre-trained AI model on a Linux server, ensuring secure data transfer, reliable model execution, and cost-efficient resource utilization.",
@@ -12,25 +12,51 @@ export const aiLabs: LabContent[] = [
       steps: [
         {
           id: "step-1",
-          title: "Step 1: Install Docker and Docker Compose",
-          instruction: "Install Docker and Docker Compose on your Linux server to create a containerized environment for your AI model.",
-          summary: "Install Docker and Docker Compose to enable containerization and orchestration.",
-          whyNeeded: "Containerization ensures secure and reliable execution of your AI model, while Docker Compose streamlines the deployment process.",
+          title: "Step 1: Install Docker from the Official Repository",
+          instruction: "Configure the official Docker repository and install Docker Engine, CLI, and plugins on your Linux server.",
+          summary: "Install Docker from the official repository to ensure the latest version and features.",
+          whyNeeded: "Installing from the official repository guarantees access to up-to-date features, security patches, and official plugins like Compose.",
           pillarConnection: "Security/Reliability",
           commands: [
             {
               text: "sudo apt-get update",
-              explanation: "Update the package list to ensure you have the latest versions of Docker and Docker Compose."
+              explanation: "Update the package index to prepare for new package installations."
             },
             {
-              text: "sudo apt-get install docker.io docker-compose",
-              explanation: "Install Docker and Docker Compose using the apt-get package manager."
+              text: "sudo apt-get install -y ca-certificates curl",
+              explanation: "Install prerequisites to fetch and install the Docker GPG key securely."
+            },
+            {
+              text: "sudo install -m 0755 -d /etc/apt/keyrings",
+              explanation: "Create a secure directory for the GPG keyring."
+            },
+            {
+              text: "sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc",
+              explanation: "Download Docker's official GPG key for package signature verification."
+            },
+            {
+              text: "sudo chmod a+r /etc/apt/keyrings/docker.asc",
+              explanation: "Set read permissions on the downloaded GPG key."
+            },
+            {
+              text: "echo \"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo \"$VERSION_CODENAME\") stable\" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null",
+              explanation: "Add the official Docker repository to your APT sources list."
+            },
+            {
+              text: "sudo apt-get update",
+              explanation: "Update the package list to index the newly added Docker repository."
+            },
+            {
+              text: "sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin",
+              explanation: "Install the official Docker Engine, CLI, Containerd, and Compose plugins."
             },
             {
               text: "sudo systemctl start docker",
               explanation: "Start the Docker service to enable container creation and management."
             }
-          ]
+          ],
+          checkCommand: "docker --version",
+          expectedOutput: "Docker version"
         },
         {
           id: "step-2",
@@ -41,8 +67,8 @@ export const aiLabs: LabContent[] = [
           pillarConnection: "Reliability",
           commands: [
             {
-              text: "docker pull <image-name>",
-              explanation: "Replace <image-name> with the actual name of the AI model container image."
+              text: "docker pull nginx",
+              explanation: "Pull the nginx container image using Docker."
             }
           ]
         },
@@ -55,8 +81,8 @@ export const aiLabs: LabContent[] = [
           pillarConnection: "Cost",
           commands: [
             {
-              text: "nano docker-compose.yml",
-              explanation: "Open the Docker Compose file in the nano text editor."
+              text: "vi docker-compose.yml",
+              explanation: "Open the Docker Compose file in the vi text editor."
             },
             {
               text: "version: '3'",
@@ -227,7 +253,7 @@ export const aiLabs: LabContent[] = [
           pillarConnection: "Reliability",
           commands: [
             {
-              text: "sudo nano /etc/rag-system/config.json",
+              text: "sudo vi /etc/rag-system/config.json",
               explanation: "Edit the configuration file to set up the database connection and AI tools."
             },
             {
