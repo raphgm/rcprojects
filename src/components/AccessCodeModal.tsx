@@ -105,7 +105,7 @@ export const AccessCodeModal: React.FC<AccessCodeModalProps> = ({ isOpen, onClos
                 type="text"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                placeholder="e.g. REALCLOUD99"
+                placeholder="e.g. SKILLSCH"
                 className="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue/50 transition-all text-center font-mono text-lg uppercase tracking-widest"
                 autoComplete="off"
                 autoFocus
@@ -135,14 +135,21 @@ export const AccessCodeModal: React.FC<AccessCodeModalProps> = ({ isOpen, onClos
           </form>
 
           <div className="bg-zinc-50 p-5 border-t border-zinc-100 text-center">
-            <p className="text-zinc-500 text-sm mb-3">Don't have an access code yet?</p>
-            <a 
-              href="https://skill-sch.com/pricing" 
-              target="_blank" 
-              rel="noopener noreferrer"
+            <p className="text-zinc-500 text-sm mb-2">Don't have an access code yet?</p>
+            <p className="text-xs text-zinc-600 mb-3 font-medium">
+              Users should request a voucher from{' '}
+              <a 
+                href="mailto:support@realcloudprojects.io?subject=Voucher%20Request&body=Hi%2C%20I%20would%20like%20to%20request%20an%20access%20voucher%20for%20RealCloudProjects%20labs."
+                className="font-bold text-brand-blue hover:underline"
+              >
+                support@realcloudprojects.io
+              </a>
+            </p>
+            <a
+              href="mailto:support@realcloudprojects.io?subject=Voucher%20Request&body=Hi%2C%20I%20would%20like%20to%20request%20an%20access%20voucher%20for%20RealCloudProjects%20labs."
               className="inline-flex items-center justify-center gap-2 text-brand-blue font-bold text-sm hover:text-blue-700 transition-colors"
             >
-              Get yours at skill-sch.com <ArrowRight className="w-4 h-4" />
+              Send an email to request your voucher <ArrowRight className="w-4 h-4" />
             </a>
           </div>
         </motion.div>

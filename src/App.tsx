@@ -39,7 +39,7 @@ import { ResumeLabWidget } from './components/ResumeLabWidget';
 import { DockerQuestApp } from './components/dockerQuest/DockerQuestApp';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<FooterTab>('projects');
+  const [activeTab, setActiveTab] = useState<FooterTab>('learn');
   const [activeLesson, setActiveLesson] = useState<{ courseId: string, lessons: Lesson[], title: string } | null>(null);
   const [activeLab, setActiveLab] = useState<{ lab: LabContent, title: string } | null>(null);
   const [isAccessModalOpen, setIsAccessModalOpen] = useState(false);

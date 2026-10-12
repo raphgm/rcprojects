@@ -105,14 +105,14 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ onStartLab, completedL
         {filteredProjects.length > 11 && (
           <div className="bg-[#0052cc] rounded-2xl p-8 flex flex-col items-center justify-center text-center shadow-sm relative overflow-hidden group">
             <h3 className="text-white text-2xl font-bold mb-4 z-10">Want more challenges?</h3>
-            <p className="text-white/90 text-sm mb-8 z-10 font-medium leading-relaxed">
-              We release new projects every Tuesday<br/>for Pro members.
+            <p className="text-white/90 text-sm mb-6 z-10 font-medium leading-relaxed">
+              We release new projects every Tuesday.<br/>Request a voucher from support@realcloudprojects.io to access all labs.
             </p>
-            <button 
-              onClick={() => window.open('https://skill-sch.com/pricing', '_blank')}
+            <button
+              onClick={() => window.open('mailto:support@realcloudprojects.io?subject=Voucher%20Request&body=Hi%2C%20I%20would%20like%20to%20request%20an%20access%20voucher%20for%20RealCloudProjects%20labs.', '_blank')}
               className="bg-white text-[#0052cc] text-sm font-bold py-3 px-6 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all z-10 cursor-pointer"
             >
-              Upgrade to Pro
+              Send an email to request your voucher
             </button>
             <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-0 pointer-events-none" />
           </div>
