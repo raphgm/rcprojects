@@ -8,21 +8,21 @@ export const Testimonials: React.FC = () => {
       content: "Realcloud changed how I learn DevOps. The instant sandbox environments are a game changer compared to setting up local VMs.",
       author: "Amara Okafor",
       role: "Platform Engineer at Northwind",
-      image: "https://picsum.photos/seed/amara/100/100",
+      image: "/avatars/engineer-1.jpg",
       rating: 5
     },
     {
       content: "The Kubernetes labs are the most comprehensive I've found. I passed my CKA exam thanks to the hands-on practice here.",
       author: "Marcus Rodriguez",
       role: "Cloud Architect",
-      image: "https://picsum.photos/seed/marcus/100/100",
+      image: "/avatars/engineer-2.jpg",
       rating: 5
     },
     {
       content: "As a hiring manager, I recommend Realcloud to all our junior engineers. It's the fastest way to get them up to speed with our stack.",
       author: "David Kim",
       role: "Engineering Manager at ScaleUp",
-      image: "https://picsum.photos/seed/david/100/100",
+      image: "/avatars/engineer-4.jpg",
       rating: 5
     }
   ];
@@ -56,13 +56,18 @@ export const Testimonials: React.FC = () => {
             className="flex items-center gap-6 p-6 bg-zinc-50 rounded-[2rem] border border-zinc-100"
           >
             <div className="flex -space-x-3">
-              {[1, 2, 3, 4, 5].map((i) => (
+              {[
+                '/avatars/engineer-1.jpg',
+                '/avatars/engineer-2.jpg',
+                '/avatars/engineer-3.jpg',
+                '/avatars/engineer-4.jpg',
+                '/avatars/engineer-5.jpg'
+              ].map((src, i) => (
                 <img 
                   key={i}
-                  src={`https://picsum.photos/seed/face_proof_${i}/100/100`} 
+                  src={src} 
                   alt="User" 
-                  className="w-12 h-12 rounded-2xl border-4 border-white shadow-sm object-cover"
-                  referrerPolicy="no-referrer"
+                  className="w-12 h-12 rounded-2xl border-4 border-white shadow-sm object-cover object-top"
                 />
               ))}
             </div>

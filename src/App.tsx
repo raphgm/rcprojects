@@ -292,12 +292,6 @@ export default function App() {
               }} 
               onViewSkillTrees={() => setActiveTab('learn')}
             />
-            <SreCommandCenter 
-              onStartLab={startLab}
-              onLaunchDockerQuest={() => setActiveTab('docker-quest')}
-              completedLabs={completedLabs}
-              xp={xp}
-            />
 
             {/* Onboarding Steps: From Zero to Expert */}
             <div className="bg-[#fcfbf9] text-zinc-900 py-24 border-y border-zinc-200/80 relative z-10 overflow-hidden">
@@ -368,6 +362,13 @@ export default function App() {
                 </div>
               </div>
             </div>
+
+            <SreCommandCenter 
+              onStartLab={startLab}
+              onLaunchDockerQuest={() => setActiveTab('docker-quest')}
+              completedLabs={completedLabs}
+              xp={xp}
+            />
 
             {/* Project Grid Container with White Background */}
             <div className="bg-white text-zinc-900 pt-8 pb-24 relative z-10 border-t border-zinc-200 overflow-hidden">

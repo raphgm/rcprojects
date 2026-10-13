@@ -164,18 +164,17 @@ export const Hero: React.FC<{ onStart?: () => void; onViewSkillTrees?: () => voi
             <div className="flex items-center gap-4">
               <div className="flex -space-x-3">
                 {[
-                  'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=80&fit=crop&crop=faces&q=80',
-                  'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&fit=crop&crop=faces&q=80',
-                  'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&fit=crop&crop=faces&q=80',
-                  'https://images.unsplash.com/photo-1507152832244-10d45c7eda57?w=80&fit=crop&crop=faces&q=80',
-                  'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=80&fit=crop&crop=faces&q=80'
+                  '/avatars/engineer-1.jpg',
+                  '/avatars/engineer-2.jpg',
+                  '/avatars/engineer-3.jpg',
+                  '/avatars/engineer-4.jpg',
+                  '/avatars/engineer-5.jpg'
                 ].map((url, idx) => (
                   <img
                     key={idx}
                     src={url}
                     alt="Engineer Profile"
-                    className="w-9 h-9 rounded-full border-2 border-white shadow-sm object-cover"
-                    referrerPolicy="no-referrer"
+                    className="w-9 h-9 rounded-full border-2 border-white shadow-sm object-cover object-top"
                   />
                 ))}
               </div>
