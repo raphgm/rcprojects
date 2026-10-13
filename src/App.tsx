@@ -198,6 +198,21 @@ export default function App() {
 
   const startLab = (projectId: string, projectTitle: string, pushHistory = true) => {
     setActiveLesson(null); // Clear active lesson
+    if (projectId === 'docker-quest') {
+      setActiveLab({
+        lab: {
+          projectId: 'docker-quest',
+          environment: 'docker',
+          steps: []
+        } as unknown as LabContent,
+        title: projectTitle || 'Docker Quest: Cyberpunk City Defense'
+      });
+      if (pushHistory) {
+        window.history.pushState({ labId: projectId }, '', `?lab=docker-quest`);
+      }
+      return;
+    }
+
     const content = cloudLabs.find(l => l.projectId === projectId);
     let chosenLab;
     if (content) {
@@ -220,6 +235,17 @@ export default function App() {
     const handlePopState = () => {
       const params = new URLSearchParams(window.location.search);
       const labId = params.get('lab');
+      if (labId === 'docker-quest') {
+        setActiveLab({
+          lab: {
+            projectId: 'docker-quest',
+            environment: 'docker',
+            steps: []
+          } as unknown as LabContent,
+          title: 'Docker Quest: Cyberpunk City Defense'
+        });
+        return;
+      }
       if (labId) {
         const project = projects.find(p => p.id === labId);
         if (project) {
@@ -238,7 +264,16 @@ export default function App() {
     
     const params = new URLSearchParams(window.location.search);
     const labId = params.get('lab');
-    if (labId) {
+    if (labId === 'docker-quest') {
+      setActiveLab({
+        lab: {
+          projectId: 'docker-quest',
+          environment: 'docker',
+          steps: []
+        } as unknown as LabContent,
+        title: 'Docker Quest: Cyberpunk City Defense'
+      });
+    } else if (labId) {
       const project = projects.find(p => p.id === labId);
       if (project) {
         const staticLab = cloudLabs.find(l => l.projectId === labId);
@@ -365,7 +400,7 @@ export default function App() {
 
             <SreCommandCenter 
               onStartLab={startLab}
-              onLaunchDockerQuest={() => setActiveTab('docker-quest')}
+              onLaunchDockerQuest={() => startLab('docker-quest', 'Docker Quest: Cyberpunk City Defense')}
               completedLabs={completedLabs}
               xp={xp}
             />
@@ -391,7 +426,7 @@ export default function App() {
         )}
 
         {activeTab === 'docker-quest' && (
-          <DockerQuestApp />
+          <DockerQuestApp onClose={() => setActiveTab('learn')} />
         )}
 
         {activeTab === 'learn' && (
@@ -477,14 +512,26 @@ export default function App() {
           />
         )}
         {activeLab && (
-          <LabView 
-            key="lab-view"
-            lab={activeLab.lab}
-            projectTitle={activeLab.title}
-            currentXp={xp}
-            onClose={() => { setActiveLab(null); window.history.pushState({}, '', window.location.pathname); }}
-            onComplete={(xpReward) => completeLab(activeLab.lab.projectId, xpReward)}
-          />
+          activeLab.lab.projectId === 'docker-quest' ? (
+            <motion.div 
+              key="docker-quest-modal"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-50 bg-slate-950 overflow-y-auto"
+            >
+              <DockerQuestApp onClose={() => { setActiveLab(null); window.history.pushState({}, '', window.location.pathname); }} />
+            </motion.div>
+          ) : (
+            <LabView 
+              key="lab-view"
+              lab={activeLab.lab}
+              projectTitle={activeLab.title}
+              currentXp={xp}
+              onClose={() => { setActiveLab(null); window.history.pushState({}, '', window.location.pathname); }}
+              onComplete={(xpReward) => completeLab(activeLab.lab.projectId, xpReward)}
+            />
+          )
         )}
       </AnimatePresence>
       {!activeLab && (

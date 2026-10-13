@@ -13,13 +13,13 @@ interface ProjectGridProps {
 }
 
 export const ProjectGrid: React.FC<ProjectGridProps> = ({ onStartLab, completedLabs = [], hasAccessCode = false }) => {
-  const [activeCategory, setActiveCategory] = useState<string>('All Categories');
+  const [activeCategory, setActiveCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
 
   const categories = Array.from(new Set(projects.map(p => p.category)));
 
   const filteredProjects = projects.filter(p => {
-    const matchesCategory = activeCategory === 'All Categories' || p.category === activeCategory;
+    const matchesCategory = activeCategory === 'All' || activeCategory === 'All Categories' || p.category === activeCategory;
     const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
                           p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           p.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));

@@ -15,6 +15,17 @@ export interface Project {
 
 const staticProjects: Project[] = [
   {
+    id: 'docker-quest',
+    title: 'Docker Quest: Cyberpunk City Defense (Interactive Game)',
+    description: 'An interactive AAA-style cyberpunk simulation game. Defend neon districts against container runtime corruptions, rogue daemons, memory leaks, and the Zombie Process Boss.',
+    category: 'DevOps',
+    difficulty: 'Intermediate',
+    duration: '2-3 hours',
+    tags: ['Docker', 'DevOps', 'Containers', 'Cyberpunk', 'Interactive Game'],
+    image: 'https://images.unsplash.com/photo-1605379399642-870262d3d051?q=80&w=800&auto=format&fit=crop',
+    createdAt: new Date().toISOString()
+  },
+  {
     id: 'linux-navigation-drill',
     title: 'Filesystem Detective: Navigation Drill',
     description: 'Explore the Linux filesystem, locate important directories, inspect files, and search logs just as a real Linux administrator would.',

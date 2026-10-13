@@ -33,18 +33,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange, onSignIn
 
           <div className="hidden md:flex items-center gap-8 ml-12">
             <button
-              onClick={() => onTabChange('docker-quest')}
-              className={`text-sm font-extrabold transition-all px-3 py-1 rounded-lg flex items-center gap-1.5 shadow-sm ${
-                activeTab === 'docker-quest'
-                  ? 'bg-cyan-500 text-slate-950 shadow-cyan-500/20'
-                  : 'bg-cyan-50 text-cyan-700 hover:bg-cyan-100 border border-cyan-200'
-              }`}
-            >
-              <span>🐳</span>
-              <span>Docker Quest</span>
-              <span className="text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded bg-cyan-900 text-cyan-200 font-mono">AAA Game</span>
-            </button>
-            <button
               onClick={() => onTabChange('learn')}
               className={`text-sm font-bold transition-colors ${activeTab === 'learn' ? 'text-zinc-900' : 'text-zinc-500 hover:text-zinc-900'}`}
             >

@@ -1,6 +1,6 @@
 import React from 'react';
 import { PlayerStats, WorldDistrict } from '../../types/dockerQuest';
-import { Trophy, Zap, Coins, Volume2, VolumeX, Shield, Play, LayoutGrid, Award, Box } from 'lucide-react';
+import { Trophy, Zap, Coins, Volume2, VolumeX, Shield, Play, LayoutGrid, Award, Box, X } from 'lucide-react';
 import { motion } from 'motion/react';
 
 interface HudProps {
@@ -12,6 +12,7 @@ interface HudProps {
   onToggleMute: () => void;
   onOpenSandbox: () => void;
   onOpenCosmetics: () => void;
+  onClose?: () => void;
 }
 
 export const DockerQuestHud: React.FC<HudProps> = ({
@@ -23,6 +24,7 @@ export const DockerQuestHud: React.FC<HudProps> = ({
   onToggleMute,
   onOpenSandbox,
   onOpenCosmetics,
+  onClose,
 }) => {
   const xpPercent = Math.min(100, Math.round((playerStats.xp / playerStats.nextRankXp) * 100));
 
@@ -124,6 +126,18 @@ export const DockerQuestHud: React.FC<HudProps> = ({
         >
           {isMuted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-cyan-400" />}
         </button>
+
+        {/* Exit Lab Button */}
+        {onClose && (
+          <button
+            onClick={onClose}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 transition text-xs font-bold"
+            title="Exit Docker Quest and return to Labs"
+          >
+            <X className="w-4 h-4 text-rose-400" />
+            <span>Exit Lab</span>
+          </button>
+        )}
       </div>
     </div>
   );

@@ -68,21 +68,33 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onStart, isCo
       className={`group bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col h-full relative transition-all shadow-sm cursor-pointer hover:shadow-md ${isLocked ? 'opacity-75' : ''}`}
     >
       {/* Top Header Section */}
-      <div className="relative h-[170px] bg-[#283593] flex items-center justify-center shrink-0">
-        <Icon className="w-10 h-10 text-white" strokeWidth={1.5} />
+      <div className={`relative h-[170px] ${project.id === 'docker-quest' ? 'bg-gradient-to-br from-slate-900 via-cyan-950 to-blue-900' : 'bg-[#283593]'} flex items-center justify-center shrink-0`}>
+        {project.id === 'docker-quest' ? (
+          <div className="flex flex-col items-center justify-center gap-1">
+            <span className="text-4xl filter drop-shadow-[0_0_12px_rgba(6,182,212,0.8)]">🐳</span>
+            <span className="text-[10px] font-mono font-black text-cyan-400 tracking-widest uppercase">AAA GAME SIMULATOR</span>
+          </div>
+        ) : (
+          <Icon className="w-10 h-10 text-white" strokeWidth={1.5} />
+        )}
         
         {/* Missions Badge (Bottom Left) */}
         <div className="absolute bottom-4 left-4 text-white text-[10px] font-bold tracking-wider">
-          {missionsCount} missions
+          {project.id === 'docker-quest' ? '6 Boss Districts' : `${missionsCount} missions`}
         </div>
 
-        {/* NEW Badge (Top Left) */}
-        {isNew && (
+        {/* NEW / GAME Badge (Top Left) */}
+        {project.id === 'docker-quest' ? (
+          <div className="absolute top-4 left-4 bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded flex items-center gap-1 uppercase tracking-widest shadow-md shadow-cyan-500/30">
+            <Sparkles className="w-3 h-3" />
+            INTERACTIVE GAME
+          </div>
+        ) : isNew ? (
           <div className="absolute top-4 left-4 bg-amber-500 text-white text-[9px] font-bold px-2 py-0.5 rounded flex items-center gap-1 uppercase tracking-widest shadow-sm shadow-amber-500/30">
             <Sparkles className="w-3 h-3" />
             NEW
           </div>
-        )}
+        ) : null}
 
         {/* Free Badge (Top Right) */}
         <div className="absolute top-4 right-4 bg-emerald-500 text-white text-[9px] font-bold px-2 py-0.5 rounded flex items-center gap-1 uppercase tracking-widest">
@@ -131,7 +143,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onStart, isCo
           className={`w-full py-3 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition-colors ${
             isLocked 
               ? 'bg-amber-100 text-amber-700 hover:bg-amber-200' 
-              : 'bg-[#2563EB] hover:bg-blue-700 text-white shadow-sm'
+              : project.id === 'docker-quest'
+                ? 'bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white shadow-md shadow-cyan-500/20'
+                : 'bg-[#2563EB] hover:bg-blue-700 text-white shadow-sm'
           }`}
         >
           {isLocked ? (
@@ -142,7 +156,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onStart, isCo
           ) : (
             <>
               <Play className="w-4 h-4 fill-current" />
-              Start Lab
+              {project.id === 'docker-quest' ? 'Play Game Lab' : 'Start Lab'}
             </>
           )}
         </button>

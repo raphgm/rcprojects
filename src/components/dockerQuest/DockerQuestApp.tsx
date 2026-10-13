@@ -11,7 +11,11 @@ import { DockerQuestSandbox } from './DockerQuestSandbox';
 import { motion, AnimatePresence } from 'motion/react';
 import { CheckCircle2, Award, Sparkles, X, Flame } from 'lucide-react';
 
-export const DockerQuestApp: React.FC = () => {
+interface DockerQuestAppProps {
+  onClose?: () => void;
+}
+
+export const DockerQuestApp: React.FC<DockerQuestAppProps> = ({ onClose }) => {
   const [districts, setDistricts] = useState<WorldDistrict[]>(INITIAL_WORLDS);
   const [activeDistrictId, setActiveDistrictId] = useState<string>('world-1');
   const [activeIncidentId, setActiveIncidentId] = useState<string>('inc-101');
@@ -225,6 +229,7 @@ export const DockerQuestApp: React.FC = () => {
         onToggleMute={() => setIsMuted(!isMuted)}
         onOpenSandbox={() => setIsSandboxOpen(true)}
         onOpenCosmetics={() => setIsCosmeticsOpen(true)}
+        onClose={onClose}
       />
 
       {/* Main Game Screen */}
