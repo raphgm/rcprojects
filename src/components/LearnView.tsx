@@ -300,7 +300,7 @@ export const LearnView: React.FC<LearnViewProps> = ({ onStartCourse, onStartLab,
           />
         )}
       </AnimatePresence>
-      <div className="mb-16 text-center max-w-3xl mx-auto">
+      <div className="mb-16 text-center max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -309,10 +309,10 @@ export const LearnView: React.FC<LearnViewProps> = ({ onStartCourse, onStartLab,
           <Star className="w-3 h-3 fill-zinc-600" />
           Interactive Learning
         </motion.div>
-        <h1 className="text-4xl md:text-5xl font-bold text-zinc-900 mb-6 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-zinc-900 mb-6 tracking-tight whitespace-nowrap">
           Start Learning with <span className="text-zinc-500">Hands-On Courses</span>
         </h1>
-        <p className="text-zinc-500 text-lg">
+        <p className="text-zinc-500 text-lg max-w-3xl mx-auto">
           Master Linux, DevOps, Cybersecurity & More with Interactive Labs — Learn by Doing!
         </p>
       </div>
